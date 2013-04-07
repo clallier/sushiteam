@@ -4,6 +4,6 @@
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry exported="true" kind="lib" path="libs/gdx.jar" sourcepath="libs/gdx-sources.jar"/>
 	<classpathentry kind="src" path="/gdx"/>
-	<classpathentry kind="src" path="/pwatch"/>
+	<classpathentry exported="true" kind="lib" path="libs/gdx-controllers.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
