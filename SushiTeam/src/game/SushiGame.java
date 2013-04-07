@@ -15,6 +15,6 @@ public class SushiGame extends Game {
 		setScreen(gameScreen);
 		
 		Gdx.input.setInputProcessor(gameScreen.getInputProcessors());
-		Controllers.addListener(gameScreen.getListener());
+		//Controllers.addListener(gameScreen.getListener());
 	}
 }
