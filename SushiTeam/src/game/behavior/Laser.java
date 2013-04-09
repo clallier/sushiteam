@@ -5,9 +5,6 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
-import engine.message.BaseMessage;
-import engine.message.CollisionMessage;
-import engine.message.MessageType;
 import game.entity.Beam;
 
 
@@ -15,16 +12,7 @@ public class Laser extends Weapon {
 
 	private float charge;
 
-	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		if(super.sendMessage(msg))
-			return true;
-		if(msg.messageType == MessageType.BeginCollision){
-			CollisionMessage c = (CollisionMessage) msg;
-		}
-		
-		return false;
-	}
+
 	
 	@Override
 	protected boolean fire() {
@@ -35,7 +23,7 @@ public class Laser extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = e.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Firepos?
+			//TODO Fire position?
 			pos.x += (32+100)*Math.cos(src.getAngle());
 			pos.y += (32+100)*Math.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
