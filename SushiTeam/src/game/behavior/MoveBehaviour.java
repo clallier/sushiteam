@@ -1,7 +1,6 @@
 package game.behavior;
 
 import com.badlogic.gdx.math.Vector2;
-import com.sun.corba.se.spi.legacy.connection.GetEndPointInfoAgainException;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
@@ -10,7 +9,17 @@ import engine.message.PositionMessage;
 
 public class MoveBehaviour extends Behavior{
 
-	Vector2 m = new Vector2();
+	private Vector2 m = new Vector2();
+	private float speed = 100;
+	
+	public float getSpeed() {
+		return speed;
+	}
+
+	public void setSpeed(float speed) {
+		this.speed = speed;
+	}
+
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.SetPosition){
@@ -24,9 +33,9 @@ public class MoveBehaviour extends Behavior{
 	
 	@Override
 	public void update(float dTime) {
-		Vector2 vel = new Vector2(0,m.y*100);
+		Vector2 vel = new Vector2(0,m.y*speed);
 		if(m.x != 0){
-			 vel = new Vector2(m.x*100,0);
+			 vel = new Vector2(m.x*speed,0);
 		}
 		mEntity.getBody().setLinearVelocity(vel);
 		if(m.y != 0){

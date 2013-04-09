@@ -31,8 +31,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ent.getBody().setType(BodyType.DynamicBody);
 		ent.createBehavior(MoveBehaviour.class.getName());
 		ent.setRenderer(Box2DRenderer.class.getName());
-		Laser l = ent.createBehavior(Laser.class.getName());
-		l.setSource(ent);
+		ent.createBehavior(Laser.class.getName());
+		
 	}
 
 }
