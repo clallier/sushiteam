@@ -1,6 +1,5 @@
 package game.behavior;
 
-import engine.Entity;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
@@ -11,7 +10,6 @@ public abstract class Weapon extends Behavior{
 	private float reloadTime;
 	private float reloadTimer;
 	private boolean toggled;
-	protected Entity source;
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
@@ -71,12 +69,4 @@ public abstract class Weapon extends Behavior{
 		return reloadTime >= reloadTimer;
 	}
 
-	public Entity getSource() {
-		return source;
-	}
-
-	public void setSource(Entity source) {
-		this.source = source;
-	}
-	
 }

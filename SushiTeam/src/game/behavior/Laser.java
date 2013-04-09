@@ -12,18 +12,23 @@ public class Laser extends Weapon {
 
 	private float charge;
 
+
+	
 	@Override
 	protected boolean fire() {
 		Entity e = null;
 		try {
 			e = mSimController.createEntity(Beam.class.getName(), 0, 0);
 			e.setRenderer(Box2DRenderer.class.getName());
-			Body src = source.getBody();
+			Body src = mEntity.getBody();
 			Body b = e.getBody();
 			Vector2 pos = src.getPosition();
-			pos.x += (16+100)*Math.cos(src.getAngle());
-			pos.y += (16+100)*Math.sin(src.getAngle());
+			//TODO Fire position?
+			pos.x += (32+100)*Math.cos(src.getAngle());
+			pos.y += (32+100)*Math.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
+			Temporary t = e.createBehavior(Temporary.class.getName());
+			t.setTimer(100f);
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
 		} catch (IllegalAccessException e1) {

@@ -2,3 +2,6 @@ SushiTeam-android\bin/
 SushiTeam-desktop\bin/
 SushiTeam\bin/
 *.class
+gen
+
+/SushiTeam-android/bin/AndroidManifest.xml

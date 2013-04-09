@@ -2,6 +2,7 @@ package game;
 
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 
+import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Box2DRenderer;
@@ -24,6 +25,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				}
 			}
 		}
+		Wall w = createEntity(Wall.class.getName(), 100, 100);
+		w.createBehavior(WallRenderer.class.getName());
+		w.setRenderer(Box2DRenderer.class.getName());
+		ContactListenerImpl l = new ContactListenerImpl();
+		mWorld.setContactListener(l);
 		
 		Entity ent = createEntity(Wall.class.getName(), 400, 400);
 		ent.getBody().setFixedRotation(true);
@@ -31,8 +37,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ent.getBody().setType(BodyType.DynamicBody);
 		ent.createBehavior(MoveBehaviour.class.getName());
 		ent.setRenderer(Box2DRenderer.class.getName());
-		Laser l = ent.createBehavior(Laser.class.getName());
-		l.setSource(ent);
+		ent.createBehavior(Laser.class.getName());
+		
 	}
 
 }
