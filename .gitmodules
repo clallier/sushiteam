@@ -1,3 +1,6 @@
 [submodule "SushiTeam/src/engine"]
 	path = SushiTeam/src/engine
-	url = https://clallier@bitbucket.org/clallier/coffeecake
+	url = https://bitbucket.org/clallier/coffeecake
+[submodule "SushiTeam/src/test"]
+	path = SushiTeam/src/test
+	url = C:/Users/cepage/Desktop/coffeecake
