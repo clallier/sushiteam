@@ -8,6 +8,9 @@ public abstract class Weapon extends Behavior{
 	
 	private boolean continuousFire = true;
 	private float reloadTime;
+
+
+
 	private float reloadTimer;
 	private boolean toggled;
 	
@@ -20,12 +23,7 @@ public abstract class Weapon extends Behavior{
 		return false;
 	}
 	
-	public float getReloadTimer() {
-		return reloadTimer;
-	}
-	public void setReloadTimer(float reloadTimer) {
-		this.reloadTimer = reloadTimer;
-	}
+
 	
 	protected void FireToggled(){
 		toggled = !toggled;
@@ -35,10 +33,23 @@ public abstract class Weapon extends Behavior{
 			onToggledOff();
 	}
 	
+	public float getReloadTimer() {
+		return reloadTimer;
+	}
+
+
+
+	public void setReloadTimer(float reloadTimer) {
+		this.reloadTimer = reloadTimer;
+	}
+
+
+
 	@Override
 	public void update(float dTime) {
 		if(toggled)
 			onUpdateWhileToggled(dTime);
+		reloadTime += dTime;
 	}
 	
 
@@ -59,8 +70,10 @@ public abstract class Weapon extends Behavior{
 	}
 	
 	public void	onUpdateWhileToggled(float dt){
-		if(continuousFire && isReloaded())
+		if(continuousFire && isReloaded()){
 			fire();
+			reload();
+		}
 	}
 	
 	protected abstract boolean fire();
@@ -69,4 +82,8 @@ public abstract class Weapon extends Behavior{
 		return reloadTime >= reloadTimer;
 	}
 
+	public void setContinuousFire(boolean continuousFire) {
+		this.continuousFire = continuousFire;
+	}
+	
 }
