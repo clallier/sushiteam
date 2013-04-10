@@ -11,7 +11,10 @@ SushiTeam-android\bin/
 SushiTeam-desktop\bin/
 SushiTeam\bin/
 *.class
+*.orig
+*.gwt-log
 gen
+
 
 /SushiTeam-android/bin/AndroidManifest.xml
 >>>>>>> ba114d63e335cb4f05242c2fa80d118067f45424
