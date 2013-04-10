@@ -8,8 +8,10 @@ import engine.SimulationController;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Laser;
 import game.behavior.MoveBehaviour;
+import game.behavior.Uzi;
 import game.behavior.WallRenderer;
 import game.entity.Wall;
+import game.trigger.surpriseTrigger;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
@@ -41,9 +43,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ent.createBehavior(MoveBehaviour.class.getName());
 		ent.setRenderer(Box2DRenderer.class.getName());
 
-		ent.createBehavior(Laser.class.getName());
-		//	Uzi u = ent.createBehavior(Uzi.class.getName());
-		//	u.setReloadTimer(100);
+		//ent.createBehavior(Laser.class.getName());
+		Uzi u = ent.createBehavior(Uzi.class.getName());
+		u.setReloadTimer(100);
+		
+		createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
 	}
 
 }

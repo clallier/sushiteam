@@ -1,0 +1,37 @@
+package game.trigger;
+
+import engine.Trigger;
+import engine.behavior.Box2DRenderer;
+import game.behavior.MoveRight;
+import game.behavior.WallRenderer;
+import game.entity.Wall;
+
+public class surpriseTrigger extends Trigger {
+
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		for(int i=0; i<3; ++i) {
+			Wall w;
+			try {
+				int y = (int)(Math.random()*800); 
+				w = mSimController.createEntity(Wall.class.getName(), 100, y);
+				w.createBehavior(WallRenderer.class.getName());
+				w.setRenderer(Box2DRenderer.class.getName());
+				w.createBehavior(MoveRight.class.getName());
+			} catch (InstantiationException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (IllegalAccessException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (ClassNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+
+		}
+	}
+
+}
