@@ -17,6 +17,7 @@ public class Bullet extends Entity{
 		if(msg.messageType == MessageType.BeginCollision){
 			CollisionMessage c = (CollisionMessage) msg;
 			mSimController.removeEntity(c.getOtherEntityId());
+			mSimController.removeEntity(getId());
 			return true;
 		}
 		return false;

@@ -11,8 +11,6 @@ import game.entity.Beam;
 public class Laser extends Weapon {
 
 	private float charge;
-
-
 	
 	@Override
 	protected boolean fire() {
@@ -36,10 +34,15 @@ public class Laser extends Weapon {
 		} catch (ClassNotFoundException e1) {
 			e1.printStackTrace();
 		}
-
 		return true;
 	}
 
+	@Override
+	protected void reload() {
+		super.reload();
+		charge = 0;
+	}
+	
 	@Override
 	protected void onToggledOn() {
 
@@ -56,5 +59,9 @@ public class Laser extends Weapon {
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		charge+=dt;
+		if(charge > 1000){
+			fire();
+			reload();
+		}
 	}
 }
