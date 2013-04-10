@@ -6,13 +6,15 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Box2DRenderer;
+import game.behavior.Laser;
 import game.behavior.MoveBehaviour;
-import game.behavior.Uzi;
 import game.behavior.WallRenderer;
 import game.entity.Wall;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
+	public enum Tags {Motion};
+	
 	@Override
 	public void init(String file) throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
@@ -25,6 +27,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				}
 			}
 		}
+		
 		Wall w = createEntity(Wall.class.getName(), 100, 100);
 		w.createBehavior(WallRenderer.class.getName());
 		w.setRenderer(Box2DRenderer.class.getName());
@@ -38,9 +41,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ent.createBehavior(MoveBehaviour.class.getName());
 		ent.setRenderer(Box2DRenderer.class.getName());
 
-	//	ent.createBehavior(Laser.class.getName());
-		Uzi u = ent.createBehavior(Uzi.class.getName());
-		u.setReloadTimer(100);
+		ent.createBehavior(Laser.class.getName());
+		//	Uzi u = ent.createBehavior(Uzi.class.getName());
+		//	u.setReloadTimer(100);
 	}
 
 }

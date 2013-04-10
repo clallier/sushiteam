@@ -3,6 +3,7 @@ package game.behavior;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
+import game.message.LockRotation;
 
 public abstract class Weapon extends Behavior{
 	
@@ -27,10 +28,15 @@ public abstract class Weapon extends Behavior{
 	
 	protected void FireToggled(){
 		toggled = !toggled;
-		if(toggled)
+		if(toggled){
 			onToggledOn();
-		else
+			mSimController.sendMessage(new LockRotation(mEntity.getId()));
+		}
+		else{
 			onToggledOff();
+			mSimController.sendMessage(new LockRotation(mEntity.getId()));
+		}
+		
 	}
 	
 	public float getReloadTimer() {
