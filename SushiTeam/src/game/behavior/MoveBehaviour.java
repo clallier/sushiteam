@@ -4,7 +4,9 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
+import engine.message.MessageType;
 import engine.message.PositionMessage;
+import game.message.SushiMessageType;
 
 public class MoveBehaviour extends Behavior{
 
@@ -23,13 +25,13 @@ public class MoveBehaviour extends Behavior{
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 
-		switch(msg.messageType){
-		case SetPosition:
+		if(msg.messageType == MessageType.SetPosition){
 			PositionMessage me = (PositionMessage) msg;
 			m.x += me.delta.x;
 			m.y += me.delta.y;
 			return true;
-		case LockRotation:
+		}
+		if(msg.messageType == SushiMessageType.LockRotation){
 			lockRotation(!rotationLocked);
 			return true;
 		}

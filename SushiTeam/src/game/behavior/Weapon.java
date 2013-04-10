@@ -3,7 +3,8 @@ package game.behavior;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
-import game.message.LockRotation;
+import game.message.EmptyMessage;
+import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
 	
@@ -30,11 +31,11 @@ public abstract class Weapon extends Behavior{
 		toggled = !toggled;
 		if(toggled){
 			onToggledOn();
-			mSimController.sendMessage(new LockRotation(mEntity.getId()));
+			mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
 		}
 		else{
 			onToggledOff();
-			mSimController.sendMessage(new LockRotation(mEntity.getId()));
+			mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
 		}
 		
 	}
