@@ -31,7 +31,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 
-		Entity ent = createEntity(Wall.class.getName(), 400, 400);
+		Entity ent = createEntity(Wall.class.getName(), 40, 40); //scaled
 		ent.getBody().setFixedRotation(true);
 		ent.getBody().setLinearDamping(0.001f);
 		ent.getBody().setType(BodyType.DynamicBody);

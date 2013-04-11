@@ -24,8 +24,8 @@ public class Uzi extends Weapon {
 			double cos = Math.cos(src.getAngle());
 			double sin = Math.sin(src.getAngle());
 			System.out.println(cos + " " + sin + " " + src.getAngle());
-			pos.x += (32)*cos;
-			pos.y += (32)*sin;
+			pos.x += (3)*cos;
+			pos.y += (3)*sin;
 			b.setTransform(pos, src.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);

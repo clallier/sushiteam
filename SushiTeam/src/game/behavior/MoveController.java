@@ -11,7 +11,7 @@ import game.message.SushiMessageType;
 public class MoveController extends Behavior{
 
 	private Vector2 m = new Vector2();
-	private float speed = 100;
+	private float speed = 10;
 	private boolean rotationLocked;
 
 	public float getSpeed() {
