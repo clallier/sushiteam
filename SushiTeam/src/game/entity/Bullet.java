@@ -27,7 +27,7 @@ public class Bullet extends Entity{
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
-		c.setRadius(1);
+		c.setRadius(.1f);
 		getBody().createFixture(c,1f).setSensor(true);
 	}
 

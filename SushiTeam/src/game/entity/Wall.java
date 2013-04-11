@@ -9,7 +9,7 @@ public class Wall extends Entity {
 	@Override
 	protected void initFixture() {
 		CircleShape p = new CircleShape();
-		p.setRadius(16);
+		p.setRadius(1.6f);
 		getBody().createFixture(p,1f);
 	}
 

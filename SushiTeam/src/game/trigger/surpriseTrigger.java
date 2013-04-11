@@ -4,7 +4,7 @@ import engine.Trigger;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
 import game.behavior.FSMBehaviour;
-import game.behavior.MoveRight;
+import game.behavior.MoveRandom;
 import game.entity.Wall;
 import game.state.Seeking;
 
@@ -16,10 +16,10 @@ public class surpriseTrigger extends Trigger {
 		for(int i=0; i<3; ++i) {
 			Wall w;
 			try {
-				int y = (int)(Math.random()*800); 
-				w = mSimController.createEntity(Wall.class.getName(), 100, y);
+				int y = (int)(Math.random()*80); 
+				w = mSimController.createEntity(Wall.class.getName(), 10, y); //scaled
 				w.setRenderer(Box2DRenderer.class.getName());
-				w.createBehavior(MoveRight.class.getName());
+				w.createBehavior(MoveRandom.class.getName());
 				
 				FSMBehaviour fsmb = w.createBehavior(FSMBehaviour.class.getName());
 				FSM fsm = fsmb.getFsm();

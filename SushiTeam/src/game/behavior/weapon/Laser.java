@@ -17,15 +17,15 @@ public class Laser extends Weapon {
 	protected boolean fire() {
 		Beam beam = null;
 		try {
-			beam = mSimController.createEntity(Beam.class.getName(), 0, 0);
+			beam = mSimController.createEntity(Beam.class.getName(), 0, 0); 
 			beam.setRenderer(Box2DRenderer.class.getName());
 			beam.setCharge(charge/chargeMax);
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
 			//TODO Fire position?
-			pos.x += (32+beam.getW())*Math.cos(src.getAngle());
-			pos.y += (32+beam.getW())*Math.sin(src.getAngle());
+			pos.x += (3+beam.getW())*Math.cos(src.getAngle());
+			pos.y += (3+beam.getW())*Math.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(100f);

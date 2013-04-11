@@ -10,8 +10,8 @@ import game.behavior.collision.Dammage;
 
 public class Beam extends Entity{
 
-	private int maxW = 1000;
-	private int maxH = 10;
+	private int maxW = 100;
+	private int maxH = 1;
 	Fixture beam;
 	private float charge;
 	
@@ -38,7 +38,7 @@ public class Beam extends Entity{
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(100, 1);
+		s.setAsBox(10, 0.1f);
 		beam = getBody().createFixture(s,1.0f);
 		beam.setSensor(true);
 

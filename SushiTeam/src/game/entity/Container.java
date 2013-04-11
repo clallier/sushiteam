@@ -9,8 +9,8 @@ public class Container extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(16, 16);
-		getBody().createFixture(s,1);
+		s.setAsBox(1.6f, 1.6f);
+		getBody().createFixture(s,1f);
 	}
 
 }
