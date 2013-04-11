@@ -42,7 +42,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		//Uzi u = ent.createBehavior(Uzi.class.getName());
 		//u.setReloadTimer(100);
 		
-		createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
+		createTrigger(surpriseTrigger.class.getName(), 0, 10, 1);
 	}
 
 }

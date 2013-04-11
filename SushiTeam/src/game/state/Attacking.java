@@ -1,8 +1,7 @@
 package game.state;
 
-import engine.fsm.State;
 
-public class Attacking extends State{
+public class Attacking extends EntityState{
 
 	@Override
 	public void onEnter() {
