@@ -1,38 +1,22 @@
 package game.trigger;
 
 import engine.Trigger;
-import engine.behavior.Box2DRenderer;
-import engine.fsm.FSM;
-import game.behavior.FSMBehaviour;
-import game.behavior.MoveRight;
-import game.entity.Wall;
-import game.state.Seeking;
+import game.entity.Mob;
 
 public class surpriseTrigger extends Trigger {
 
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		for(int i=0; i<3; ++i) {
-			Wall w;
+		for(int i=0; i<1; ++i) {
 			try {
 				int y = (int)(Math.random()*800); 
-				w = mSimController.createEntity(Wall.class.getName(), 100, y);
-				w.setRenderer(Box2DRenderer.class.getName());
-				w.createBehavior(MoveRight.class.getName());
-				
-				FSMBehaviour fsmb = w.createBehavior(FSMBehaviour.class.getName());
-				FSM fsm = fsmb.getFsm();
-				Seeking s = fsm.createState(Seeking.class.getName());
-				s.setEntity(w);
+				mSimController.createEntity(Mob.class.getName(), 100, y);
 			} catch (InstantiationException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			} catch (ClassNotFoundException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 			

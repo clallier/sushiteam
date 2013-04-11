@@ -15,7 +15,7 @@ public class Attacking extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		// TODO Auto-generated method stub
+		
 	}
 
 

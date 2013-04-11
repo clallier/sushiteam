@@ -24,8 +24,6 @@ public class Seeking extends EntityState{
 		if(timeToChange <= 0){
 			updateDirection();
 			timeToChange = getSimulation().getRNG().nextFloat()*10000;
-			System.out.println("send " + direction + " to " + getEntity().getId());
-
 			getSimulation().sendMessage(new PositionMessage(getEntity().getId(),direction));
 		}
 		else{
