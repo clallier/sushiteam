@@ -6,7 +6,6 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Box2DRenderer;
-import game.behavior.Laser;
 import game.behavior.MoveBehaviour;
 import game.behavior.Uzi;
 import game.behavior.WallRenderer;
