@@ -1,14 +1,15 @@
-package game.behavior;
+package game.behavior.weapon;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.behavior.Box2DRenderer;
+import game.behavior.Temporary;
 import game.entity.Bullet;
 
 public class Uzi extends Weapon {
 
-	int power = 3000;
+	int power = 30000000;
 	
 	@Override
 	protected boolean fire() {
