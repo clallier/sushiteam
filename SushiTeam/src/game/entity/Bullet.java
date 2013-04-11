@@ -1,26 +1,27 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.Entity;
-import engine.message.BaseMessage;
-import engine.message.CollisionMessage;
-import engine.message.MessageType;
+import engine.SimulationController;
+import game.behavior.collision.Dammage;
 
 
 public class Bullet extends Entity{
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		if(super.sendMessage(msg))
-			return true;
-		if(msg.messageType == MessageType.BeginCollision){
-			CollisionMessage c = (CollisionMessage) msg;
-			mSimController.removeEntity(c.getOtherEntityId());
-			mSimController.removeEntity(getId());
-			return true;
+	public void init(int id, SimulationController simController, Vector2 pos) {
+		super.init(id, simController, pos);
+		try {
+			createBehavior(Dammage.class.getName());
+		} catch (InstantiationException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
 		}
-		return false;
 	}
 	
 	@Override
