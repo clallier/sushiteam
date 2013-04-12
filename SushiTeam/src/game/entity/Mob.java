@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
+import game.behavior.FOV;
 import game.behavior.FSMBehaviour;
 import game.behavior.Move;
 import game.state.Attacking;
@@ -14,8 +15,6 @@ import game.transition.TargetLost;
 
 public class Mob extends Entity {
 	/*Line of sight fixture */
-	private FOV fov;
-
 	@Override
 	protected void initActions() {
 		super.initActions();
@@ -25,11 +24,8 @@ public class Mob extends Entity {
 			
 			FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());
 			
-			fov = createBehavior(FOV.class.getName());
+			FOV fov = createBehavior(FOV.class.getName());
 			fov.setSubject(this);
-			CircleShape circle = new CircleShape();
-			circle.setRadius(6.4f);
-			getBody().createFixture(circle, 0).setSensor(true);
 			
 			FSM fsm = fsmb.getFsm();
 			Seeking s = fsm.createState(Seeking.class.getName());
@@ -53,8 +49,12 @@ public class Mob extends Entity {
 	@Override
 	protected void initFixture() {
 		CircleShape p = new CircleShape();
-		p.setRadius(0.3f);
+		p.setRadius(1f);
 		getBody().createFixture(p,1f);
+		CircleShape circle = new CircleShape();
+		circle.setRadius(10f);
+		getBody().createFixture(circle, 0).setSensor(true);
+
 
 		
 	}

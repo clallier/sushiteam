@@ -1,4 +1,4 @@
-package game.entity;
+package game.behavior;
 
 import com.badlogic.gdx.utils.Array;
 
@@ -8,6 +8,7 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.CollisionMessage;
 import engine.message.MessageType;
+import game.entity.Hero;
 
 public class FOV extends Behavior{
 

@@ -2,7 +2,7 @@ package game.transition;
 
 import engine.fsm.State;
 import engine.fsm.Transition;
-import game.entity.FOV;
+import game.behavior.FOV;
 
 public class TargetLost extends Transition {
 	private FOV fov;
