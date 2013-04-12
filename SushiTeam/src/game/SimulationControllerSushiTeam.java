@@ -18,13 +18,17 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-		int nbW = 800/32;
-		int nbH = 800/32;
+		int nbW = 800/48;//48
+		int nbH = 800/48;//48
 		for(int i = 0 ; i <nbW; ++i ){
 			for(int j=0; j<nbH; ++j) {
 				if((i==0 || i == nbW-1 || j==0 || j == nbH-1)) {
 					Wall w = createEntity(Wall.class.getName(), i, j);
-					w.getBody().setTransform(new Vector2(1.6f+i*3.2f,1.6f+j*3.2f),w.getBody().getAngle());
+					w.getBody().setTransform(
+							new Vector2(
+									2.4f+i*4.8f,
+									2.4f+j*4.8f),
+									w.getBody().getAngle());
 				}
 			}
 		}

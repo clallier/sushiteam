@@ -23,19 +23,11 @@ public class Hero extends Entity{
 	}
 
 	@Override
-	protected void initActions() {
+	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		try {
-			createBehavior(MoveController.class.getName());
-			setRenderer(Box2DRenderer.class.getName());
-			createBehavior(Laser.class.getName());
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		createBehavior(MoveController.class.getName());
+		setRenderer(Box2DRenderer.class.getName());
+		createBehavior(Laser.class.getName());
 		//Uzi u = ent.createBehavior(Uzi.class.getName());
 		//u.setReloadTimer(100);
 	}

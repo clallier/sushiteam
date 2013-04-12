@@ -16,34 +16,24 @@ import game.transition.TargetLost;
 public class Mob extends Entity {
 	/*Line of sight fixture */
 	@Override
-	protected void initActions() {
+	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		try {
-			setRenderer(Box2DRenderer.class.getName());
-			createBehavior(Move.class.getName());
+		setRenderer(Box2DRenderer.class.getName());
+		createBehavior(Move.class.getName());
 			
-			FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());
+		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
+		FOV fov = createBehavior(FOV.class.getName());
+		fov.setSubject(this);
 			
-			FOV fov = createBehavior(FOV.class.getName());
-			fov.setSubject(this);
-			
-			FSM fsm = fsmb.getFsm();
-			Seeking s = fsm.createState(Seeking.class.getName());
-			s.setEntity(this);
-			Attacking a = fsm.createState(Attacking.class.getName());
-			a.setEntity(this);
-			TargetFound f = fsm.createTransition(TargetFound.class.getName(), s.getId(), a.getId());
-			f.setFov(fov);
-			TargetLost l = fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
-			l.setFov(fov);
-			
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		FSM fsm = fsmb.getFsm();
+		Seeking s = fsm.createState(Seeking.class.getName());
+		s.setEntity(this);
+		Attacking a = fsm.createState(Attacking.class.getName());
+		a.setEntity(this);
+		TargetFound f = fsm.createTransition(TargetFound.class.getName(), s.getId(), a.getId());
+		f.setFov(fov);
+		TargetLost l = fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
+		l.setFov(fov);
 	}
 
 	@Override
