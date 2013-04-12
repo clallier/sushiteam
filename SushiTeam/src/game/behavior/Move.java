@@ -9,7 +9,7 @@ import engine.message.PositionMessage;
 public class Move extends Behavior {
 
 	private Vector2 direction = new Vector2(0,0);
-	private float speed = 100;
+	private float speed = 1000;
 	int i = 0;
 	
 	

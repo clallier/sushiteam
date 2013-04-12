@@ -48,6 +48,9 @@ public class FOV extends Behavior{
 		this.subject = subject;
 	}
 
+	public int getFirstTarget(){
+		return contacts.get(0);
+	}
 	
 	public boolean hasTarget() {
 		return contacts.size > 0;
