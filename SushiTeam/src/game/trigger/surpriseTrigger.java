@@ -8,10 +8,11 @@ public class surpriseTrigger extends Trigger {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		for(int i=0; i<1; ++i) {
+		for(int i=0; i<10; ++i) {
 			try {
-				int y = (int)(Math.random()*800); 
-				mSimController.createEntity(Mob.class.getName(), 100, y);
+				int x = (int)(Math.random()*60)+10; 
+				int y = (int)(Math.random()*60)+10; 
+				mSimController.createEntity(Mob.class.getName(), x, y);
 			} catch (InstantiationException e) {
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {

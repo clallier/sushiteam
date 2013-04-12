@@ -23,7 +23,7 @@ public class Seeking extends EntityState{
 	public void onUpdate(float dTime) {
 		if(timeToChange <= 0){
 			updateDirection();
-			timeToChange = getSimulation().getRNG().nextFloat()*10000;
+			timeToChange = getSimulation().getRNG().nextFloat()*100000;
 			getSimulation().sendMessage(new PositionMessage(getEntity().getId(),direction));
 		}
 		else{

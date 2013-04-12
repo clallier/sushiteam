@@ -2,14 +2,21 @@ package game.transition;
 
 import engine.fsm.State;
 import engine.fsm.Transition;
+import game.entity.FOV;
 
 public class TargetLost extends Transition {
-
+	private FOV fov;
 	@Override
 	public boolean isVerified() {
-		System.out.println("checking target lost");
+		return !fov.hasTarget();
+	}
 
-		return false;
+	public FOV getFov() {
+		return fov;
+	}
+
+	public void setFov(FOV fov) {
+		this.fov = fov;
 	}
 
 	@Override

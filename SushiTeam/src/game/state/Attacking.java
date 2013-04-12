@@ -1,11 +1,15 @@
 package game.state;
 
+import com.badlogic.gdx.math.Vector2;
+
+import engine.message.PositionMessage;
+
 
 public class Attacking extends EntityState{
 
 	@Override
 	public void onEnter() {
-		// TODO Auto-generated method stub
+		getSimulation().sendMessage(new PositionMessage(getEntity().getId(),new Vector2(0,0)));
 	}
 
 	@Override

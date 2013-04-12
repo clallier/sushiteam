@@ -10,7 +10,6 @@ public class TargetFound extends Transition{
 	private FOV fov;
 	@Override
 	public boolean isVerified() {
-		System.out.println("checking target found");
 		return fov != null && fov.hasTarget();
 	}
 

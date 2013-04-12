@@ -40,7 +40,6 @@ public class Beam extends Entity{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(10, 0.1f);
 		beam = getBody().createFixture(s,1.0f);
-		beam.setSensor(true);
 
 	}
 

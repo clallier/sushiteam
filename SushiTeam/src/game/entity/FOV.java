@@ -1,30 +1,25 @@
 package game.entity;
 
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.SimulationController;
+import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.CollisionMessage;
 import engine.message.MessageType;
 
-public class FOV extends Entity{
+public class FOV extends Behavior{
 
 	private Array<Integer> contacts;
 	private Entity subject;
 	
 	@Override
-	public void init(int id, SimulationController simController, Vector2 pos) {
-		super.init(id, simController, pos);
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
 		contacts = new Array<Integer>();
-	}
+	};
 	
-	@Override
-	protected void initFixture() {
-		
-	}
-
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		super.sendMessage(msg);
@@ -32,7 +27,12 @@ public class FOV extends Entity{
 		if(msg.messageType == MessageType.BeginCollision){
 			CollisionMessage c = (CollisionMessage) msg;
 			if(c.getOtherEntityId() != subject.getId())
-				contacts.add(c.getOtherEntityId());
+			{
+				Entity e = mSimController.getEntity(c.getOtherEntityId());
+				if(e instanceof Hero){
+					contacts.add(c.getOtherEntityId());
+				}
+			}
 		}
 		
 		if(msg.messageType == MessageType.EndCollision){
@@ -47,14 +47,14 @@ public class FOV extends Entity{
 		this.subject = subject;
 	}
 
-	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-		getBody().setTransform(subject.getBody().getPosition(), subject.getBody().getAngle());
-	}
 	
 	public boolean hasTarget() {
 		return contacts.size > 0;
+	}
+
+	@Override
+	public void update(float dTime) {
+		
 	}
 	
 }

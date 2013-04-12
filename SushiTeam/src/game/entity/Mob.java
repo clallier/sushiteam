@@ -25,20 +25,21 @@ public class Mob extends Entity {
 			
 			FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());
 			
-			fov = mSimController.createEntity(FOV.class.getName(), 0, 0);
+			fov = createBehavior(FOV.class.getName());
 			fov.setSubject(this);
 			CircleShape circle = new CircleShape();
 			circle.setRadius(6.4f);
-			fov.getBody().createFixture(circle, 1).setSensor(true);
+			getBody().createFixture(circle, 0).setSensor(true);
 			
 			FSM fsm = fsmb.getFsm();
 			Seeking s = fsm.createState(Seeking.class.getName());
 			s.setEntity(this);
 			Attacking a = fsm.createState(Attacking.class.getName());
+			a.setEntity(this);
 			TargetFound f = fsm.createTransition(TargetFound.class.getName(), s.getId(), a.getId());
 			f.setFov(fov);
-			fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
-			
+			TargetLost l = fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
+			l.setFov(fov);
 			
 		} catch (InstantiationException e) {
 			e.printStackTrace();
@@ -52,7 +53,7 @@ public class Mob extends Entity {
 	@Override
 	protected void initFixture() {
 		CircleShape p = new CircleShape();
-		p.setRadius(1.6f);
+		p.setRadius(0.3f);
 		getBody().createFixture(p,1f);
 
 		

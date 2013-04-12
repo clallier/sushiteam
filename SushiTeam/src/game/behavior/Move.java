@@ -14,7 +14,7 @@ public class Move extends Behavior {
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		if(msg.messageType == MessageType.SetPosition){
+		if(msg.messageType == MessageType.SetPosition && msg.destEntityID == mEntity.getId()){
 			i = mSimController.getRNG().nextInt();
 			PositionMessage m = (PositionMessage) msg;
 			direction.x = m.delta.x;
@@ -26,12 +26,13 @@ public class Move extends Behavior {
 	
 	@Override
 	public void update(float dTime) {
-		
+		mEntity.getBody().setLinearVelocity(new Vector2(0,0));
+
 		Vector2 vel = new Vector2(0,direction.y*speed );
 		if(direction.x != 0){
 			vel = new Vector2(direction.x*speed,0);
 		}
-		mEntity.getBody().setLinearVelocity(vel);
+		mEntity.getBody().applyForceToCenter(vel, true);
 		if(direction.y != 0 ){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (direction.y*Math.PI/2));
 		}
