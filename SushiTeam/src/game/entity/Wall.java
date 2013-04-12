@@ -10,7 +10,7 @@ public class Wall extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(16,16);
+		p.setAsBox(1.6f,1.6f);
 		getBody().createFixture(p,1f);
 		getBody().setType(BodyType.KinematicBody);
 	}

@@ -6,7 +6,7 @@ import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
 import game.behavior.FSMBehaviour;
-import game.behavior.MoveRight;
+import game.behavior.Move;
 import game.state.Attacking;
 import game.state.Seeking;
 import game.transition.TargetFound;
@@ -21,14 +21,14 @@ public class Mob extends Entity {
 		super.initActions();
 		try {
 			setRenderer(Box2DRenderer.class.getName());
-			createBehavior(MoveRight.class.getName());
+			createBehavior(Move.class.getName());
 			
 			FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());
 			
 			fov = mSimController.createEntity(FOV.class.getName(), 0, 0);
 			fov.setSubject(this);
 			CircleShape circle = new CircleShape();
-			circle.setRadius(64);
+			circle.setRadius(6.4f);
 			fov.getBody().createFixture(circle, 1).setSensor(true);
 			
 			FSM fsm = fsmb.getFsm();
@@ -52,10 +52,9 @@ public class Mob extends Entity {
 	@Override
 	protected void initFixture() {
 		CircleShape p = new CircleShape();
-		p.setRadius(16);
+		p.setRadius(1.6f);
 		getBody().createFixture(p,1f);
-		p = new CircleShape();
-		p.setRadius(64);
+
 		
 	}
 
