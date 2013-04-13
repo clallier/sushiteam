@@ -7,7 +7,7 @@ import engine.message.PositionMessage;
 
 
 public class Seeking extends EntityState{
-	Vector2 direction = Vector2.Zero;
+	Vector2 direction = new Vector2();
 	private float timeToChange;
 	
 	@Override
@@ -17,14 +17,16 @@ public class Seeking extends EntityState{
 
 	@Override
 	public void onExit() {
-		// TODO Auto-generated method stub
+		direction.x = 0;
+		direction.y = 0;
+		getSimulation().sendMessage(new PositionMessage(getEntity().getId(),direction));
 	}
 
 	@Override
 	public void onUpdate(float dTime) {
 		if(timeToChange <= 0){
 			updateDirection();
-			timeToChange = MathUtils.random(100000);
+			timeToChange = MathUtils.random(500);
 			getSimulation().sendMessage(new PositionMessage(getEntity().getId(),direction));
 		}
 		else{

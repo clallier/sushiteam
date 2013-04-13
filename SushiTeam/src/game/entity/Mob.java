@@ -6,7 +6,7 @@ import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
 import game.behavior.FSMBehaviour;
-import game.behavior.Move;
+import game.behavior.MoveRandom;
 import game.behavior.collision.FOV;
 import game.state.Following;
 import game.state.Seeking;
@@ -19,7 +19,7 @@ public class Mob extends Entity {
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
-		createBehavior(Move.class.getName());
+		createBehavior(MoveRandom.class.getName());
 			
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FOV fov = createBehavior(FOV.class.getName());
