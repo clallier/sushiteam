@@ -1,12 +1,12 @@
 package game.entity;
 
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.weapon.Laser;
+import game.behavior.weapon.Uzi;
 
 public class Hero extends Entity{
 
@@ -27,9 +27,12 @@ public class Hero extends Entity{
 		super.initActions();
 		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
+		/*
 		createBehavior(Laser.class.getName());
-		//Uzi u = ent.createBehavior(Uzi.class.getName());
-		//u.setReloadTimer(100);
+		/*/
+		Uzi u = createBehavior(Uzi.class.getName());
+		u.setReloadTimer(100);
+		//*/
 	}
 
 }

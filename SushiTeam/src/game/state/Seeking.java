@@ -1,5 +1,6 @@
 package game.state;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.message.PositionMessage;
@@ -23,7 +24,7 @@ public class Seeking extends EntityState{
 	public void onUpdate(float dTime) {
 		if(timeToChange <= 0){
 			updateDirection();
-			timeToChange = getSimulation().getRNG().nextFloat()*100000;
+			timeToChange = MathUtils.random(100000);
 			getSimulation().sendMessage(new PositionMessage(getEntity().getId(),direction));
 		}
 		else{
@@ -34,8 +35,8 @@ public class Seeking extends EntityState{
 	private void updateDirection() {
 		direction.x = 0;
 		direction.y = 0;
-		boolean x = getSimulation().getRNG().nextBoolean();
-		int dir = getSimulation().getRNG().nextInt(2);
+		boolean x = MathUtils.randomBoolean();
+		int dir = MathUtils.random(1);
 		if(dir == 0)
 			dir = -1;
 		if(x){

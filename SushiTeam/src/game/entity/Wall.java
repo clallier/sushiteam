@@ -12,20 +12,21 @@ public class Wall extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(2.4f,2.4f);
-		getBody().createFixture(p,1f);
+		p.setAsBox(2.4f, 2.4f);
+		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 	}
-	
+
 	@Override
-	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
+	protected void initActions() throws InstantiationException,
+			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		/*
+		// *
 		TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
-		renderer.setTexture("building.png", 64, 128);	
-		/*/
-		setRenderer(Box2DRenderer.class.getName());
-		//*/
+		renderer.setTexture("building.png", 64, 128);
+		/*
+		 * / setRenderer(Box2DRenderer.class.getName()); //
+		 */
 	}
 
 }
