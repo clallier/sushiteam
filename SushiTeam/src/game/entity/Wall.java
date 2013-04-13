@@ -21,12 +21,12 @@ public class Wall extends Entity {
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		// *
+		/*
 		TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
 		renderer.setTexture("building.png", 64, 128);
-		/*
-		 * / setRenderer(Box2DRenderer.class.getName()); //
-		 */
+		/*/
+		setRenderer(Box2DRenderer.class.getName()); 
+		//*/
 	}
 
 }
