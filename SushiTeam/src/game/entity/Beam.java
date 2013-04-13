@@ -1,6 +1,7 @@
 package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
@@ -40,7 +41,7 @@ public class Beam extends Entity{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(10, 0.1f);
 		beam = getBody().createFixture(s,1.0f);
-
+		getBody().setType(BodyType.StaticBody);
 	}
 
 	public float getW() {

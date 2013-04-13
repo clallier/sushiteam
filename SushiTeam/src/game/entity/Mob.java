@@ -30,6 +30,7 @@ public class Mob extends Entity {
 		s.setEntity(this);
 		Attacking a = fsm.createState(Attacking.class.getName());
 		a.setEntity(this);
+		a.setFov(fov);
 		TargetFound f = fsm.createTransition(TargetFound.class.getName(), s.getId(), a.getId());
 		f.setFov(fov);
 		TargetLost l = fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
