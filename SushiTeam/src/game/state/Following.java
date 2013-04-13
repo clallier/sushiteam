@@ -1,18 +1,18 @@
 package game.state;
 
 import engine.message.PositionMessage;
-import game.behavior.FOV;
+import game.behavior.collision.FOV;
 
 import com.badlogic.gdx.math.Vector2;
 
 
 
-public class Attacking extends EntityState{
+public class Following extends EntityState{
 	private int target;
 	private Vector2 dir;
 	private FOV fov;
 	
-	public Attacking() {
+	public Following() {
 		dir = new Vector2();
 	}
 	
@@ -23,7 +23,8 @@ public class Attacking extends EntityState{
 
 	@Override
 	public void onExit() {
-
+		dir = Vector2.Zero;
+		getSimulation().sendMessage(new PositionMessage(getEntity().getId(),dir));
 	}
 
 	@Override

@@ -27,7 +27,7 @@ public abstract class Weapon extends Behavior{
 	
 
 	
-	protected void FireToggled(){
+	public void FireToggled(){
 		toggled = !toggled;
 		if(toggled){
 			onToggledOn();
@@ -85,7 +85,7 @@ public abstract class Weapon extends Behavior{
 	
 	protected abstract boolean fire();
 	
-	protected boolean isReloaded() {
+	public boolean isReloaded() {
 		return reloadTime >= reloadTimer;
 	}
 

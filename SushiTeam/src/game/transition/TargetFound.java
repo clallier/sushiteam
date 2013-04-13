@@ -2,7 +2,7 @@ package game.transition;
 
 import engine.fsm.State;
 import engine.fsm.Transition;
-import game.behavior.FOV;
+import game.behavior.collision.FOV;
 
 public class TargetFound extends Transition{
 	

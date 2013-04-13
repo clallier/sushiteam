@@ -23,7 +23,6 @@ public class Uzi extends Weapon {
 			//TODO Fire position?
 			double cos = Math.cos(src.getAngle());
 			double sin = Math.sin(src.getAngle());
-			System.out.println(cos + " " + sin + " " + src.getAngle());
 			pos.x += (3)*cos;
 			pos.y += (3)*sin;
 			b.setTransform(pos, src.getAngle());

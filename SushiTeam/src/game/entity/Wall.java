@@ -5,7 +5,6 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
-import engine.behavior.TextureRenderer;
 
 public class Wall extends Entity {
 

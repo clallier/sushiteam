@@ -11,8 +11,8 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class Laser extends Weapon {
 
 	private float charge;
-	private float chargeMax = 1000;
-	
+	private float chargeMax = 10;
+	private float beamTimer = 20;
 	@Override
 	protected boolean fire() {
 		Beam beam = null;
@@ -28,7 +28,7 @@ public class Laser extends Weapon {
 			pos.y += (3+beam.getW())*Math.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
-			t.setTimer(100f);
+			t.setTimer(beamTimer);
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
 		} catch (IllegalAccessException e1) {
