@@ -27,9 +27,12 @@ public class Hero extends Entity{
 		super.initActions();
 		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
-		//createBehavior(Laser.class.getName());
+		/*
+		createBehavior(Laser.class.getName());
+		/*/
 		Uzi u = createBehavior(Uzi.class.getName());
 		u.setReloadTimer(100);
+		//*/
 	}
 
 }

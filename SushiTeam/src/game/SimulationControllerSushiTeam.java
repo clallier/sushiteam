@@ -22,7 +22,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		int nbW = 800/48;//48
 		int nbH = 800/48;//48
 		for(int i = 0 ; i <nbW; ++i ){
-			for(int j=0; j<nbH; ++j) {
+			for(int j=nbH-1; j>=0; --j) {
 				if((i==0 || i == nbW-1 || j==0 || j == nbH-1)) {
 					Wall w = createEntity(Wall.class.getName(), i, j);
 					w.getBody().setTransform(

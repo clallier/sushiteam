@@ -4,6 +4,7 @@ import engine.behavior.Box2DRenderer;
 import game.behavior.Temporary;
 import game.entity.Beam;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
@@ -24,8 +25,8 @@ public class Laser extends Weapon {
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
 			//TODO Fire position?
-			pos.x += (3+beam.getW())*Math.cos(src.getAngle());
-			pos.y += (3+beam.getW())*Math.sin(src.getAngle());
+			pos.x += (3+beam.getW())*MathUtils.cos(src.getAngle());
+			pos.y += (3+beam.getW())*MathUtils.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);

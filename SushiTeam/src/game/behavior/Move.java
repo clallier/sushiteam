@@ -9,14 +9,11 @@ import engine.message.PositionMessage;
 public class Move extends Behavior {
 
 	private Vector2 direction = new Vector2(0,0);
-	private float speed = 1000;
-	int i = 0;
-	
+	private float speed = 100;	
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.SetPosition && msg.destEntityID == mEntity.getId()){
-			i = mSimController.getRNG().nextInt();
 			PositionMessage m = (PositionMessage) msg;
 			direction.x = m.delta.x;
 			direction.y = m.delta.y;

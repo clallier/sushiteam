@@ -1,5 +1,6 @@
 package game.trigger;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Trigger;
@@ -27,7 +28,7 @@ public class surpriseTrigger extends Trigger {
 	}
 
 	private Vector2 getSpawnPos(int i) {
-		int v = mSimController.getRNG().nextInt(60);
+		int v = MathUtils.random(60);
 		switch(i%4){
 		case 0:
 			return new Vector2(10,v+10); 
