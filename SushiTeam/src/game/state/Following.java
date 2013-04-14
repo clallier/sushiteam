@@ -1,5 +1,6 @@
 package game.state;
 
+import engine.Entity;
 import engine.message.PositionMessage;
 import game.behavior.collision.FOV;
 
@@ -9,11 +10,17 @@ import com.badlogic.gdx.math.Vector2;
 
 public class Following extends EntityState{
 	private int target;
-	private Vector2 dir;
+	private Vector2 dir = new Vector2();
 	private FOV fov;
 	
-	public Following() {
-		dir = new Vector2();
+	public Following(){
+		super();
+	}
+	
+	public Following(Entity e,int target,FOV fov) {
+		super(e);
+		this.target = target;
+		this.fov = fov;
 	}
 	
 	@Override

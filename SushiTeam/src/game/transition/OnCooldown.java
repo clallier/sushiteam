@@ -8,6 +8,15 @@ public class OnCooldown extends Transition{
 	
 	Skill s;
 	
+	
+	public OnCooldown(){
+		super();
+	}
+	
+	public OnCooldown(Skill skill) {
+		this.s = skill;
+	}
+	
 	@Override
 	public boolean isVerified() {
 		return !s.isExecuting() && !s.isUp();

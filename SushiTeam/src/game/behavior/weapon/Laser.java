@@ -67,4 +67,10 @@ public class Laser extends Weapon {
 			reload();
 		}
 	}
+
+
+	@Override
+	protected float getShotPerSec() {
+		return 1;
+	}
 }

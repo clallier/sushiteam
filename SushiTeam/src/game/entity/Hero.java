@@ -6,7 +6,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.weapon.Uzi;
+import game.behavior.weapon.Shotgun;
 
 public class Hero extends Entity{
 
@@ -30,9 +30,10 @@ public class Hero extends Entity{
 		/*
 		createBehavior(Laser.class.getName());
 		/*/
-		Uzi u = createBehavior(Uzi.class.getName());
-		u.setReloadTimer(100);
+		//createBehavior(SMG.class.getName());
 		//*/
+		//createBehavior(Gun.class.getName());
+		createBehavior( Shotgun.class.getName());
 	}
 
 }

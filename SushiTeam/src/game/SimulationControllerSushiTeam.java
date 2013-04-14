@@ -8,10 +8,9 @@ import game.entity.Boss;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Wall;
+import game.trigger.surpriseTrigger;
 
 public class SimulationControllerSushiTeam extends SimulationController {
-
-	public enum Tags {Motion};
 
 	@Override
 	public void init(String file) throws InstantiationException,
@@ -35,7 +34,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 
 
-		createEntity(Hero.class.getName(), 40, 40); //scaled
+		Hero player = createEntity(Hero.class.getName(), 40, 40); //scaled
+		setPlayer(player);
 		createEntity(Mob.class.getName(), 30, 30);
 		
 		createEntity(Boss.class.getName(), 10, 10);

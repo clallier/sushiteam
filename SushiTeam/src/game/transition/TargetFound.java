@@ -8,6 +8,15 @@ public class TargetFound extends Transition{
 	
 
 	private FOV fov;
+	
+	public TargetFound(){
+		super();
+	}
+	
+	public TargetFound(FOV fov){
+		this.fov = fov;
+	}
+	
 	@Override
 	public boolean isVerified() {
 		return fov != null && fov.hasTarget();

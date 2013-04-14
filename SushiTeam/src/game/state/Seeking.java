@@ -3,12 +3,21 @@ package game.state;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
+import engine.Entity;
 import engine.message.PositionMessage;
 
 
 public class Seeking extends EntityState{
 	Vector2 direction = new Vector2();
-	private float timeToChange;
+	private float timeToChange = 0;
+
+	public Seeking(){
+		super();
+	}
+	
+	public Seeking(Entity e){
+		super(e);
+	}
 	
 	@Override
 	public void onEnter() {

@@ -1,5 +1,7 @@
 package game.behavior.weapon;
 
+import engine.Entity;
+import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
@@ -10,11 +12,15 @@ public abstract class Weapon extends Behavior{
 	
 	private boolean continuousFire = true;
 	private float reloadTime;
-
-
-
 	private float reloadTimer;
 	private boolean toggled;
+	
+	
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		reloadTimer = 1000/getShotPerSec();
+	}
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
@@ -43,13 +49,6 @@ public abstract class Weapon extends Behavior{
 	public float getReloadTimer() {
 		return reloadTimer;
 	}
-
-
-
-	public void setReloadTimer(float reloadTimer) {
-		this.reloadTimer = reloadTimer;
-	}
-
 
 
 	@Override
@@ -83,6 +82,7 @@ public abstract class Weapon extends Behavior{
 		}
 	}
 	
+	protected abstract float getShotPerSec();
 	protected abstract boolean fire();
 	
 	public boolean isReloaded() {

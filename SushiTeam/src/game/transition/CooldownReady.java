@@ -6,6 +6,15 @@ import game.behavior.skill.Skill;
 
 public class CooldownReady extends Transition{
 	Skill skill;
+	
+	public CooldownReady(){
+		super();
+	}
+	
+	public CooldownReady(Skill skill) {
+		this.skill = skill;
+	}
+
 	@Override
 	public boolean isVerified() {
 		return skill.isUp();
@@ -13,7 +22,7 @@ public class CooldownReady extends Transition{
 
 	@Override
 	public void exec(State src, State target) {
-		
+
 	}
 
 	public void setSkill(Skill skill) {

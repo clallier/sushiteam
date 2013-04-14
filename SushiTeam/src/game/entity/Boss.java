@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
+import engine.fsm.State;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveRandom;
 import game.behavior.skill.RotatingLaser;
@@ -32,21 +33,16 @@ public class Boss extends Entity{
 		Laser l = createBehavior(Laser.class.getName());
 		RotatingLaser rot = createBehavior(RotatingLaser.class.getName());
 		createBehavior(MoveRandom.class.getName());
-		rot.setCooldown(10000);
+		rot.setCooldown(2000);
 		rot.setExecTime(1000);
 		rot.setLaser(l);
 		
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
 		FSM fsm = fsmb.getFsm();
-		Seeking a = fsm.createState(Seeking.class.getName());
-		a.setEntity(this);
-		ExecSkill skill = fsm.createState(ExecSkill.class.getName());
-		skill.setEntity(this);
-		skill.setSkill(rot);
-		CooldownReady cd = fsm.createTransition(CooldownReady.class.getName(), a.getId(), skill.getId());
-		cd.setSkill(rot);
-		OnCooldown oncd = fsm.createTransition(OnCooldown.class.getName(), skill.getId(), a.getId());
-		oncd.setS(rot);
+		State seek = fsm.createState(new Seeking(this));
+		State skill = fsm.createState(new ExecSkill(this,rot));
+		fsm.createTransition(new CooldownReady(rot), seek.getId(), skill.getId());
+		fsm.createTransition(new OnCooldown(rot), skill.getId(), seek.getId());
 	}
 
 }
