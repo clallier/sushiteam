@@ -6,7 +6,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.weapon.Laser;
+import game.behavior.weapon.FlameThrower;
+import game.behavior.weapon.MineLauncher;
+import game.behavior.weapon.MiniGun;
 
 public class Hero extends Entity{
 
@@ -27,10 +29,13 @@ public class Hero extends Entity{
 		super.initActions();
 		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
-		createBehavior(Laser.class.getName());
+		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
 		//createBehavior(Gun.class.getName());
 		//createBehavior( Shotgun.class.getName());
+		//createBehavior(FlameThrower.class.getName());
+		//createBehavior(MiniGun.class.getName());
+		createBehavior(MineLauncher.class.getName());
 	}
 
 }
