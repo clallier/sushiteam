@@ -9,6 +9,7 @@ public class RotatingLaser extends Skill{
 	
 	public void setLaser(Laser laser) {
 		this.laser = laser;
+		laser.setChargeMax(10);
 	}
 
 	@Override
@@ -20,6 +21,13 @@ public class RotatingLaser extends Skill{
 	@Override
 	public void end() {
 		laser.FireToggled();
+		mEntity.getBody().setAngularVelocity(0);
+	}
+	
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		mEntity.getBody().setAngularVelocity(omega);
 	}
 
 }

@@ -22,7 +22,8 @@ public class Boss extends Entity{
 		CircleShape c = new CircleShape();
 		c.setRadius(3);
 		getBody().createFixture(c,1);
-		
+		getBody().setFixedRotation(true);
+
 	}
 	
 	@Override

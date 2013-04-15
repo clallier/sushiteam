@@ -12,8 +12,14 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class Laser extends Weapon {
 
 	private float charge;
-	private float chargeMax = 10;
-	private float beamTimer = 20;
+	private float chargeMax = 1000;
+	private float beamTimer = 50;
+
+	public void setChargeMax(float chargeMax) {
+		this.chargeMax = chargeMax;
+	}
+
+
 	@Override
 	protected boolean fire() {
 		Beam beam = null;
@@ -71,6 +77,6 @@ public class Laser extends Weapon {
 
 	@Override
 	protected float getShotPerSec() {
-		return 1;
+		return 10;
 	}
 }

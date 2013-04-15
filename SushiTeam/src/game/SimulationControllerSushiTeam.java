@@ -8,9 +8,9 @@ import game.entity.Boss;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Wall;
-import game.trigger.surpriseTrigger;
 
 public class SimulationControllerSushiTeam extends SimulationController {
+
 
 	@Override
 	public void init(String file) throws InstantiationException,
@@ -41,5 +41,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(Boss.class.getName(), 10, 10);
 		//createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
 	}
+
+
 
 }
