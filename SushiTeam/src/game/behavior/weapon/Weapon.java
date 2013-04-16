@@ -5,21 +5,23 @@ import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
+import game.Ammo;
 import game.message.EmptyMessage;
 import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
 	
 	private boolean continuousFire = true;
-	private float reloadTime;
-	private float reloadTimer;
+	private float fireTimer;
+	private float fireTime;
 	private boolean toggled;
-	
+	private Ammo ammo;
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		reloadTimer = 1000/getShotPerSec();
+		fireTimer = 1000/getShotPerSec();
+		ammo = initAmmo();
 	}
 	
 	@Override
@@ -46,8 +48,8 @@ public abstract class Weapon extends Behavior{
 		
 	}
 	
-	public float getReloadTimer() {
-		return reloadTimer;
+	public float getfireTimer() {
+		return fireTimer;
 	}
 
 
@@ -55,19 +57,20 @@ public abstract class Weapon extends Behavior{
 	public void update(float dTime) {
 		if(toggled)
 			onUpdateWhileToggled(dTime);
-		reloadTime += dTime;
+		fireTime += dTime;
 	}
 	
 
 	
-	protected void reload(){
-		reloadTime = 0;
+	protected void cooldown(){
+		fireTime = 0;
 	}
 
 	protected void onToggledOn(){
-		if(isReloaded()){
+		if(isReloaded() && canFire()){
 			fire();
-			reload();
+			consumeAmmo(getAmmoConsumed(0));
+			cooldown();
 		}
 	}
 	
@@ -76,17 +79,31 @@ public abstract class Weapon extends Behavior{
 	}
 	
 	public void	onUpdateWhileToggled(float dt){
-		if(continuousFire && isReloaded()){
+		if(continuousFire && canFire()){
 			fire();
-			reload();
+			consumeAmmo(getAmmoConsumed(dt));
+			cooldown();
 		}
 	}
 	
+	public void consumeAmmo(int nb){
+		ammo.rmAmmo(nb);
+	}
+	
 	protected abstract float getShotPerSec();
+
+	protected abstract Ammo initAmmo();
+	
+	protected abstract int getAmmoConsumed(float dt);
+	
 	protected abstract boolean fire();
 	
 	public boolean isReloaded() {
-		return reloadTime >= reloadTimer;
+		return fireTime >= fireTimer;
+	}
+	
+	public boolean canFire() {
+		return isReloaded() && ammo.getAmmo() > 0;
 	}
 
 	public void setContinuousFire(boolean continuousFire) {

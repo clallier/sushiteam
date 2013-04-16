@@ -1,6 +1,8 @@
 package game.behavior.weapon;
 
 import engine.behavior.Box2DRenderer;
+import game.Ammo;
+import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -40,7 +42,7 @@ public class Shotgun extends Weapon{
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);
 		}
-		
+
 		return bullets;
 	}
 
@@ -67,6 +69,18 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected float getShotPerSec() {
+		return 1;
+	}
+
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Shell,16,4);
+		a.addCharger(16);
+		return a;
+	}
+
+	@Override
+	protected int getAmmoConsumed(float dt) {
 		return 1;
 	}
 

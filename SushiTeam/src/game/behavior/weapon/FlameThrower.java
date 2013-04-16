@@ -1,9 +1,11 @@
 package game.behavior.weapon;
 
 import engine.behavior.Box2DRenderer;
+import game.Ammo;
+import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
-import game.entity.Flame;
+import game.state.Flame;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -20,7 +22,7 @@ public class FlameThrower extends Weapon{
 	
 	@Override
 	protected float getShotPerSec() {
-		return 0;
+		return 20;
 	}
 
 	private Array<Flame> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
@@ -29,7 +31,6 @@ public class FlameThrower extends Weapon{
 		float d = 0;
 		Vector2 ent = mEntity.getBody().getPosition();
 		float ma = mEntity.getBody().getAngle();
-
 		for (int i = 0;i < nbFrag;i++) {
 			a = MathUtils.random(angle)-angle/2;
 			d = MathUtils.random(maxDist); //Distance from origin
@@ -53,7 +54,6 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		System.out.println(mEntity.getBody().getPosition());
 		try {
 			for (Bullet b  : getFiredBullet()) {
 				Temporary t = b.createBehavior(Temporary.class.getName());
@@ -74,7 +74,23 @@ public class FlameThrower extends Weapon{
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		super.onUpdateWhileToggled(dt);
-		fire();
+		if(canFire()){
+			fire();
+			cooldown();
+			consumeAmmo(getAmmoConsumed(dt));
+		}
+	}
+
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Oil,150,2);
+		a.addCharger(150);
+		return a;
+	}
+
+	@Override
+	protected int getAmmoConsumed(float dt) {
+		return 1;
 	}
 	
 }

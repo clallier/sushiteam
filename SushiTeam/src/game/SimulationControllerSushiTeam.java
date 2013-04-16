@@ -4,10 +4,11 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.ContactListenerImpl;
 import engine.SimulationController;
-import game.entity.Boss;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Wall;
+import game.trigger.surpriseTrigger;
+import game.trigger.surpriseTrigger2;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
@@ -38,8 +39,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		setPlayer(player);
 		createEntity(Mob.class.getName(), 30, 30);
 		
-		createEntity(Boss.class.getName(), 10, 10);
-		//createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
+//		createEntity(Boss.class.getName(), 10, 10);
+		createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
+		createTrigger(surpriseTrigger2.class.getName(), 0, 1, 1);
 	}
 
 

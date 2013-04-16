@@ -1,5 +1,7 @@
 package game.behavior.weapon;
 
+import game.Ammo;
+import game.Ammo.AmmoType;
 import game.entity.Mine;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -9,7 +11,7 @@ public class MineLauncher extends Weapon{
 
 	@Override
 	protected float getShotPerSec() {
-		return 2;
+		return 10;
 	}
 
 	@Override
@@ -32,5 +34,17 @@ public class MineLauncher extends Weapon{
 		}
 		return true;
 
+	}
+
+	@Override
+	protected Ammo initAmmo() {
+		 Ammo a = new Ammo(AmmoType.Bullet, 1, 3);
+		 a.addCharger(1);
+		 return a;
+	}
+
+	@Override
+	protected int getAmmoConsumed(float dt) {
+		return 0;
 	}
 }

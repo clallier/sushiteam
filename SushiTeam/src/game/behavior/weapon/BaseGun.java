@@ -1,6 +1,8 @@
 package game.behavior.weapon;
 
 import engine.behavior.Box2DRenderer;
+import game.Ammo;
+import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -14,6 +16,7 @@ public abstract class BaseGun extends Weapon {
 	
 	@Override
 	protected boolean fire() {
+		consumeAmmo(1);
 		try {
 			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
 			bullet.setRenderer(Box2DRenderer.class.getName());
@@ -40,5 +43,15 @@ public abstract class BaseGun extends Weapon {
 		return true;
 	}
 	
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Bullet,30, 3);
+		a.addCharger(30);
+		return a;
+	}
 
+	@Override
+	protected int getAmmoConsumed(float dt) {
+		return 1;
+	}
 }

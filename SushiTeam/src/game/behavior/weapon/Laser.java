@@ -1,6 +1,8 @@
 package game.behavior.weapon;
 
 import engine.behavior.Box2DRenderer;
+import game.Ammo;
+import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Beam;
 
@@ -47,8 +49,8 @@ public class Laser extends Weapon {
 	}
 
 	@Override
-	protected void reload() {
-		super.reload();
+	protected void cooldown() {
+		super.cooldown();
 		charge = 0;
 	}
 	
@@ -61,7 +63,8 @@ public class Laser extends Weapon {
 	protected void onToggledOff() {
 		if(charge > 0 && isReloaded()){
 			fire();
-			reload();
+			consumeAmmo((int) (charge/chargeMax*10));
+			cooldown();
 		}
 	}
 
@@ -69,8 +72,10 @@ public class Laser extends Weapon {
 	public void onUpdateWhileToggled(float dt) {
 		charge+=dt;
 		if(charge > chargeMax ){
+			charge = chargeMax;
 			fire();
-			reload();
+			consumeAmmo((int) (charge/chargeMax*10));
+			cooldown();
 		}
 	}
 
@@ -78,5 +83,19 @@ public class Laser extends Weapon {
 	@Override
 	protected float getShotPerSec() {
 		return 10;
+	}
+
+
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Energy,100,4);
+		a.addCharger(100);
+		return a;
+	}
+
+
+	@Override
+	protected int getAmmoConsumed(float dt) {
+		return 0;
 	}
 }
