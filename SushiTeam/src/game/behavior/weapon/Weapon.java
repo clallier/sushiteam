@@ -16,7 +16,10 @@ public abstract class Weapon extends Behavior{
 	private float fireTime;
 	private boolean toggled;
 	private Ammo ammo;
+	boolean useAmmo = true;
 	
+
+
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -103,11 +106,19 @@ public abstract class Weapon extends Behavior{
 	}
 	
 	public boolean canFire() {
-		return isReloaded() && ammo.getAmmo() > 0;
+		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
 	}
 
 	public void setContinuousFire(boolean continuousFire) {
 		this.continuousFire = continuousFire;
+	}
+	
+	public boolean usesAmmo() {
+		return useAmmo;
+	}
+
+	public void setUseAmmo(boolean useAmmo) {
+		this.useAmmo = useAmmo;
 	}
 	
 }

@@ -12,8 +12,9 @@ import engine.fsm.FSM;
 import engine.fsm.State;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
+import game.behavior.weapon.Laser;
 import game.state.Attacking;
-import game.state.Seeking;
+import game.state.Rotate;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
 
@@ -24,10 +25,10 @@ public class Turret extends Entity{
 		CircleShape c = new CircleShape();
 		c.setRadius(1.5f);
 		getBody().createFixture(c,1);
-		PolygonShape s = createFov(20, MathUtils.PI/3);
+		PolygonShape s = createFov(32, MathUtils.PI/6);
 		getBody().createFixture(s,1).setSensor(true);
 		PolygonShape s1 = new PolygonShape();
-		s1.setAsBox(1f, 0.1f);
+		s1.setAsBox(1f, .1f);
 		getBody().createFixture(s1,0);
 		getBody().setType(BodyType.KinematicBody);
 	}
@@ -35,9 +36,9 @@ public class Turret extends Entity{
 	private PolygonShape createFov(float d,float a) {
 		PolygonShape s = new PolygonShape();
 		Vector2 o = new Vector2(0,0);
-		Vector2 v1 = new Vector2(d*MathUtils.cos(MathUtils.PI/2-a/2),d*MathUtils.sin(MathUtils.PI/2-a/2));
-		Vector2 v2 = new Vector2(-v1.x,v1.y);
-		Vector2 array[] = {o,v1,v2,o};
+		Vector2 v1 = new Vector2(d*MathUtils.cos(a),d*MathUtils.sin(a));
+		Vector2 v2 = new Vector2(v1.x,-v1.y);
+		Vector2 array[] = {o,v2,v1,o};
 		s.set(array);
 		return s;
 	}
@@ -47,11 +48,13 @@ public class Turret extends Entity{
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
-		
 		FOV fov = createBehavior(FOV.class.getName());
+		Laser l = createBehavior(Laser.class.getName());
+		l.setUseAmmo(false);
+		
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
 		FSM fsm = fsmb.getFsm();
-		State s = fsm.createState(new Seeking(this));
+		State s = fsm.createState(new Rotate(this,1.5f,1.5f));
 		State s2 = fsm.createState(new Attacking(this, fov));
 		fsm.createTransition(new TargetFound(fov), s.getId(), s2.getId());
 		fsm.createTransition(new TargetLost(fov), s2.getId(), s.getId());

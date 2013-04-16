@@ -91,7 +91,7 @@ public class Explode extends Collision{
 			} catch (ClassNotFoundException e) {
 				e.printStackTrace();
 			}
-			t.setTimer(1000f);
+			t.setTimer(400);
 		}
 
 

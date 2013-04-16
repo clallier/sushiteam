@@ -6,7 +6,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.weapon.MineLauncher;
+import game.behavior.weapon.RocketLauncher;
 
 public class Hero extends Entity{
 
@@ -33,7 +33,9 @@ public class Hero extends Entity{
 		//createBehavior( Shotgun.class.getName());
 		//createBehavior(FlameThrower.class.getName());
 		//createBehavior(MiniGun.class.getName());
-		createBehavior(MineLauncher.class.getName());
+		//createBehavior(MineLauncher.class.getName());
+		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
+		r.setUseAmmo(false);
 	}
 
 }

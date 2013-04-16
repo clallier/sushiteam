@@ -11,7 +11,7 @@ public class MineLauncher extends Weapon{
 
 	@Override
 	protected float getShotPerSec() {
-		return 10;
+		return 2;
 	}
 
 	@Override

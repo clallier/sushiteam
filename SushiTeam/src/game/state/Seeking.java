@@ -33,6 +33,7 @@ public class Seeking extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
+
 		if(timeToChange <= 0){
 			updateDirection();
 			timeToChange = MathUtils.random(500);
