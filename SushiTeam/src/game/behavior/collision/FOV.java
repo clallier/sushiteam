@@ -9,7 +9,6 @@ import game.entity.Hero;
 public class FOV extends Collision{
 
 	private Array<Integer> contacts;
-	private Entity subject;
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
@@ -25,7 +24,7 @@ public class FOV extends Collision{
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
-		if(otherId != subject.getId())
+		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
 			if(e instanceof Hero){
@@ -36,17 +35,13 @@ public class FOV extends Collision{
 	
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		if(otherId != subject.getId())
+		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
 			if(e instanceof Hero){
 				contacts.removeValue(otherId, false);
 			}
 		}		
-	}
-	
-	public void setSubject(Entity subject) {
-		this.subject = subject;
 	}
 
 	public int getFirstTarget(){

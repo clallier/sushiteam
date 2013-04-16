@@ -11,7 +11,7 @@ public class surpriseTrigger2 extends Trigger {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		for(int i=0; i<4; ++i) {
+		for(int i=0; i<1; ++i) {
 			try {
 				Vector2 p = getSpawnPos(i);
 				mSimController.createEntity(Mine.class.getName(), (int)p.x,(int) p.y);

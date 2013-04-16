@@ -23,7 +23,6 @@ public class Mob extends Entity {
 			
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FOV fov = createBehavior(FOV.class.getName());
-		fov.setSubject(this);
 			
 		FSM fsm = fsmb.getFsm();
 		Seeking s = fsm.createState(Seeking.class.getName());
