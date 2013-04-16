@@ -32,7 +32,6 @@ public class OnCooldown extends Transition{
 
 	@Override
 	public void exec(State src, State target) {
-		System.out.println(s + " on cd " );
 	}
 
 }

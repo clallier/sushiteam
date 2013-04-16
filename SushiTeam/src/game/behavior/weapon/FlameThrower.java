@@ -3,6 +3,7 @@ package game.behavior.weapon;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Temporary;
 import game.entity.Bullet;
+import game.entity.Flame;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -22,8 +23,8 @@ public class FlameThrower extends Weapon{
 		return 0;
 	}
 
-	private Array<Bullet> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
-		Array<Bullet> bullets = new Array<Bullet>();
+	private Array<Flame> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+		Array<Flame> bullets = new Array<Flame>();
 		float a = 0;
 		float d = 0;
 		Vector2 ent = mEntity.getBody().getPosition();
@@ -38,7 +39,7 @@ public class FlameThrower extends Weapon{
 			p.x = ent.x + (d+1.5f)*cos; //1.5 = size/2
 			p.y = ent.y + (d+1.5f)*sin;
 
-			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
+			Flame bullet = mSimController.createEntity(Flame.class.getName(), 0, 0);
 			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
 			b.setTransform(p, src.getAngle());

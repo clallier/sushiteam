@@ -9,7 +9,7 @@ public class MineLauncher extends Weapon{
 
 	@Override
 	protected float getShotPerSec() {
-		return 1;
+		return 2;
 	}
 
 	@Override
@@ -20,8 +20,8 @@ public class MineLauncher extends Weapon{
 			Mine m = mSimController.createEntity(Mine.class.getName(),0, 0);
 			float cos = MathUtils.cos(a);
 			float sin = MathUtils.sin(a);
-			pos.x += (1.5+ 3.2)*cos;
-			pos.y += (1.5+ 3.2)*sin;
+			pos.x += (2.7)*cos;
+			pos.y += (2.7)*sin;
 			m.getBody().setTransform(pos, a);
 		} catch (InstantiationException e) {
 			e.printStackTrace();

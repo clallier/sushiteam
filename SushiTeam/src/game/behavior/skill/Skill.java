@@ -23,7 +23,6 @@ public abstract class Skill extends Behavior{
 
 	public void exec(){
 		if(isUp()){
-			System.out.println("exec");
 			reload();
 			execute();
 		}
@@ -46,7 +45,6 @@ public abstract class Skill extends Behavior{
 		if(exec >= 0){
 			if(exec >= execTime){
 				end();
-				System.out.println("end");
 				exec = -1;
 			}
 			else{

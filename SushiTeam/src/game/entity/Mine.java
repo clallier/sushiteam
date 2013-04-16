@@ -16,7 +16,7 @@ public class Mine extends Entity{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(1f, 1f);
 		getBody().createFixture(s,1);
-		getBody().setType(BodyType.StaticBody);
+		getBody().setType(BodyType.KinematicBody);
 		CircleShape c = new CircleShape();
 		c.setRadius(4);
 	}

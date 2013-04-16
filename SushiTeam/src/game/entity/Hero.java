@@ -6,9 +6,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.MineLauncher;
-import game.behavior.weapon.MiniGun;
 
 public class Hero extends Entity{
 
