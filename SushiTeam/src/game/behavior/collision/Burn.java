@@ -2,20 +2,18 @@ package game.behavior.collision;
 
 import engine.Entity;
 import engine.SimulationController;
-import engine.Tag;
 
 public class Burn extends Collision {
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		mEntity.addTags(new Tag("Burning"));
 	}
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		if(!other.hasTag("Burning")){
+		if(!other.hasBehavior(Burning.class.getName())){
 			try {
 				other.createBehavior(Burning.class.getName());
 			} catch (InstantiationException e) {
