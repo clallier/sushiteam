@@ -8,14 +8,13 @@ import game.entity.Hero;
 
 public class FOV extends Collision{
 
-	private Array<Integer> contacts;
+	protected Array<Integer> contacts;
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		contacts = new Array<Integer>();
 	};
-	//TODO Init fov fixture in fov behaviour?
 	
 	@Override
 	public void update(float dTime) {
@@ -45,9 +44,25 @@ public class FOV extends Collision{
 	}
 
 	public int getFirstTarget(){
-		return contacts.get(0);
+		int id =  contacts.get(0);
+		if(mSimController.getEntity(id) == null)
+		{
+			cleanUp();
+		}
+		if(contacts.size > 0)
+			return contacts.get(0);
+		else
+			return -1;
 	}
 	
+	private void cleanUp() {
+		for (int id : contacts) {
+			if(mSimController.getEntity(id) == null){
+				contacts.removeValue(id, false);
+			}
+		}
+	}
+
 	public boolean hasTarget() {
 		return contacts.size > 0;
 	}

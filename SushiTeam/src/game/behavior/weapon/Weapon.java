@@ -10,14 +10,14 @@ import game.message.EmptyMessage;
 import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
-	
+
 	private boolean continuousFire = true;
 	private float fireTimer;
 	private float fireTime;
 	private boolean toggled;
 	private Ammo ammo;
 	boolean useAmmo = true;
-	
+
 
 
 	@Override
@@ -26,7 +26,7 @@ public abstract class Weapon extends Behavior{
 		fireTimer = 1000/getShotPerSec();
 		ammo = initAmmo();
 	}
-	
+
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.Fire){
@@ -35,9 +35,9 @@ public abstract class Weapon extends Behavior{
 		}
 		return false;
 	}
-	
 
-	
+
+
 	public void FireToggled(){
 		toggled = !toggled;
 		if(toggled){
@@ -48,9 +48,9 @@ public abstract class Weapon extends Behavior{
 			onToggledOff();
 			mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
 		}
-		
+
 	}
-	
+
 	public float getfireTimer() {
 		return fireTimer;
 	}
@@ -62,9 +62,9 @@ public abstract class Weapon extends Behavior{
 			onUpdateWhileToggled(dTime);
 		fireTime += dTime;
 	}
-	
 
-	
+
+
 	protected void cooldown(){
 		fireTime = 0;
 	}
@@ -76,11 +76,11 @@ public abstract class Weapon extends Behavior{
 			cooldown();
 		}
 	}
-	
+
 	protected void onToggledOff(){
-		
+
 	}
-	
+
 	public void	onUpdateWhileToggled(float dt){
 		if(continuousFire && canFire()){
 			fire();
@@ -88,23 +88,24 @@ public abstract class Weapon extends Behavior{
 			cooldown();
 		}
 	}
-	
+
 	public void consumeAmmo(int nb){
-		ammo.rmAmmo(nb);
+		if(useAmmo)
+			ammo.rmAmmo(nb);
 	}
-	
+
 	protected abstract float getShotPerSec();
 
 	protected abstract Ammo initAmmo();
-	
+
 	protected abstract int getAmmoConsumed(float dt);
-	
+
 	protected abstract boolean fire();
-	
+
 	public boolean isReloaded() {
 		return fireTime >= fireTimer;
 	}
-	
+
 	public boolean canFire() {
 		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
 	}
@@ -112,7 +113,7 @@ public abstract class Weapon extends Behavior{
 	public void setContinuousFire(boolean continuousFire) {
 		this.continuousFire = continuousFire;
 	}
-	
+
 	public boolean usesAmmo() {
 		return useAmmo;
 	}
@@ -120,5 +121,5 @@ public abstract class Weapon extends Behavior{
 	public void setUseAmmo(boolean useAmmo) {
 		this.useAmmo = useAmmo;
 	}
-	
+
 }

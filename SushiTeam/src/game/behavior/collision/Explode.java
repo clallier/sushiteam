@@ -58,13 +58,14 @@ public class Explode extends Collision{
 
 	@Override
 	public void update(float dTime) {
-		if(triggered)
+		if(triggered){
+			mSimController.removeEntity(mEntity.getId());
 			explode();
+		}
 
 	}
 
-	private void explode() {
-		mSimController.removeEntity(mEntity.getId());
+	protected void explode() {
 		float a = MathUtils.PI*2/(nbBullet-1);
 		int i = 0;
 		for (Bullet bullet : bullets) {

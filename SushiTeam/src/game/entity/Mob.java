@@ -8,6 +8,7 @@ import engine.fsm.FSM;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveRandom;
 import game.behavior.collision.FOV;
+import game.behavior.collision.PheromonFOV;
 import game.state.Following;
 import game.state.Seeking;
 import game.transition.TargetFound;
@@ -22,7 +23,7 @@ public class Mob extends Entity {
 		createBehavior(MoveRandom.class.getName());
 			
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
-		FOV fov = createBehavior(FOV.class.getName());
+		FOV fov = createBehavior(PheromonFOV.class.getName());
 			
 		FSM fsm = fsmb.getFsm();
 		Seeking s = fsm.createState(Seeking.class.getName());

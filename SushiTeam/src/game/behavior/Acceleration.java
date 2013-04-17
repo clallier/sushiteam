@@ -7,7 +7,7 @@ import engine.behavior.Behavior;
 
 public class Acceleration extends Behavior{
 
-	float acc = 4;
+	float acc = 10;
 	
 	@Override
 	public void update(float dTime) {
