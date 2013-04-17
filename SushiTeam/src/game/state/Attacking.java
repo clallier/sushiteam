@@ -25,14 +25,12 @@ public class Attacking extends EntityState{
 	public void onEnter() {
 		target = getSimulation().getEntity(fov.getFirstTarget());
 		getSimulation().sendMessage(new FireMessage(mEntity.getId()));
-
 	}
 
 	@Override
 	public void onExit() {
 		mEntity.getBody().setAngularVelocity(0);
 		getSimulation().sendMessage(new FireMessage(mEntity.getId()));
-
 	}
 
 	@Override
@@ -44,7 +42,17 @@ public class Attacking extends EntityState{
 			pos.y -= mypos.y;
 			float a = MathUtils.atan2(pos.y, pos.x);
 			float a0 = mEntity.getBody().getAngle();
-			mEntity.getBody().setAngularVelocity(MathUtils.PI2*(a-a0));
+			if(a < 0)
+				a += MathUtils.PI2;
+			float diff = a-a0;
+			if(diff > MathUtils.PI || diff < -MathUtils.PI){
+				if(diff > 0)
+					diff -= MathUtils.PI2;
+				else
+					diff = MathUtils.PI2 - diff;
+			}
+			System.out.println(a0 + " " + a + " " +diff);
+			mEntity.getBody().setAngularVelocity(MathUtils.PI2*diff);
 		}
 	}
 
