@@ -1,7 +1,6 @@
 package game.state;
 
 import engine.Entity;
-import engine.message.FireMessage;
 import game.behavior.collision.FOV;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -11,7 +10,7 @@ public class Attacking extends EntityState{
 
 	FOV fov;
 	private Entity target;
-
+	
 	public Attacking() {
 		super();
 	}
@@ -20,19 +19,15 @@ public class Attacking extends EntityState{
 		super(e);
 		this.fov = fov;
 	}
-
+	
 	@Override
 	public void onEnter() {
-		target = getSimulation().getEntity(fov.getFirstTarget());
-		getSimulation().sendMessage(new FireMessage(mEntity.getId()));
-
+		 target = getSimulation().getEntity(fov.getFirstTarget());
 	}
 
 	@Override
 	public void onExit() {
 		mEntity.getBody().setAngularVelocity(0);
-		getSimulation().sendMessage(new FireMessage(mEntity.getId()));
-
 	}
 
 	@Override
@@ -43,8 +38,7 @@ public class Attacking extends EntityState{
 			pos.x -= mypos.x;
 			pos.y -= mypos.y;
 			float a = MathUtils.atan2(pos.y, pos.x);
-			float a0 = mEntity.getBody().getAngle();
-			mEntity.getBody().setAngularVelocity(MathUtils.PI2*(a-a0));
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(), a);
 		}
 	}
 
