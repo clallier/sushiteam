@@ -9,6 +9,6 @@ public class Burning extends Burn{
 	@Override
 	public void update(float dTime) {
 		int rand = MathUtils.random(maxStack);
+		
 	}
-
 }

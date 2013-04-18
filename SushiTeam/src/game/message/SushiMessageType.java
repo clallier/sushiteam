@@ -3,5 +3,5 @@ package game.message;
 import engine.message.IMessageType;
 
 public enum SushiMessageType implements IMessageType {
-    LockRotation,Pheromone
+    LockRotation,Pheromone, Interact
 }
