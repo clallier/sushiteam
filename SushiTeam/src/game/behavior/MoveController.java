@@ -52,11 +52,11 @@ public class MoveController extends Behavior{
 		if(m.x != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (-Math.PI/2 + m.x*Math.PI/2));
 		}
+		
 	}
 
 	public void lockRotation(boolean b) {
 		rotationLocked = b;
 	}
-
 
 }

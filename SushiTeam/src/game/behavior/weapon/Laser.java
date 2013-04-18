@@ -89,7 +89,6 @@ public class Laser extends Weapon {
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Energy,100,4);
-		a.addCharger(100);
 		return a;
 	}
 

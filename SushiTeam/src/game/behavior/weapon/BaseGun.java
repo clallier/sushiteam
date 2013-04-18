@@ -16,7 +16,6 @@ public abstract class BaseGun extends Weapon {
 	
 	@Override
 	protected boolean fire() {
-		consumeAmmo(1);
 		try {
 			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
 			bullet.setRenderer(Box2DRenderer.class.getName());
@@ -46,7 +45,6 @@ public abstract class BaseGun extends Weapon {
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Bullet,30, 3);
-		a.addCharger(30);
 		return a;
 	}
 

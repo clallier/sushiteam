@@ -6,7 +6,7 @@ public class InteractionMessage extends BaseMessage{
 
 	public int from;
 
-	protected InteractionMessage(int from,int to) {
+	public InteractionMessage(int from,int to) {
 		super(to,SushiMessageType.Interact);
 		this.from = from;
 	}

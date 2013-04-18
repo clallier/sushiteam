@@ -13,7 +13,7 @@ public class Burn extends Collision {
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		if(!other.hasBehavior(Burning.class.getName())){
+		if(!other.hasBehavior(Burning.class)){
 			try {
 				other.createBehavior(Burning.class.getName());
 			} catch (InstantiationException e) {

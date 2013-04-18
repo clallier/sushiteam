@@ -75,7 +75,6 @@ public class Shotgun extends Weapon{
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Shell,16,4);
-		a.addCharger(16);
 		return a;
 	}
 

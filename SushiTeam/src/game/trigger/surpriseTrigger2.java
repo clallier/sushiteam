@@ -4,7 +4,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Trigger;
-import game.entity.Mine;
+import game.Ammo.AmmoType;
+import game.entity.boxes.AmmoBoxes;
 
 public class surpriseTrigger2 extends Trigger {
 
@@ -14,7 +15,8 @@ public class surpriseTrigger2 extends Trigger {
 		for(int i=0; i<1; ++i) {
 			try {
 				Vector2 p = getSpawnPos(i);
-				mSimController.createEntity(Mine.class.getName(), (int)p.x,(int) p.y);
+				AmmoBoxes b = mSimController.createEntity(AmmoBoxes.class.getName(), (int)p.x,(int) p.y);
+				b.setAmmo(AmmoType.Rocket);
 			} catch (InstantiationException e) {
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {

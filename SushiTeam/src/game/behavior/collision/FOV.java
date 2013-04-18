@@ -9,7 +9,6 @@ import game.entity.Hero;
 public class FOV extends Collision{
 
 	protected Array<Integer> contacts;
-	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -26,7 +25,7 @@ public class FOV extends Collision{
 		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e instanceof Hero){
+			if(e instanceof Hero){//TODO Ennemy???
 				contacts.add(otherId);
 			}
 		}		

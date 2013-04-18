@@ -20,7 +20,6 @@ public class RocketLauncher extends Weapon{
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Rocket, 1, 3);
-		a.addCharger(1);
 		return a;
 	}
 
@@ -31,7 +30,6 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		consumeAmmo(1);
 		try {
 			Rocket bullet = mSimController.createEntity(Rocket.class.getName(), 0, 0);
 			bullet.setRenderer(Box2DRenderer.class.getName());

@@ -6,37 +6,71 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
-import game.behavior.consumable.Pheromon;
+import game.behavior.collision.Interaction;
+import game.behavior.weapon.Gun;
+import game.behavior.weapon.Weapon;
 
 public class Hero extends Entity{
+
+	private Weapon primary;
+	private Weapon secondary;
 
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(1.6f,1.6f);
 		getBody().createFixture(p,1f);
-		
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.001f);
 		getBody().setType(BodyType.DynamicBody);
 
 	}
 
+
+
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
+		createBehavior(Interaction.class.getName());
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
-		//createBehavior(Gun.class.getName());
+		Gun g = createBehavior(Gun.class.getName());
+		g.setUseAmmo(false);
+		setSecondaryWeapon(g);
+
 		//createBehavior( Shotgun.class.getName());
 		//createBehavior(FlameThrower.class.getName());
 		//createBehavior(MiniGun.class.getName());
 		//createBehavior(MineLauncher.class.getName());
-		//RocketLauncher r = createBehavior(RocketLauncher.class.getName());
-		//r.setUseAmmo(false);
-		createBehavior(Pheromon.class.getName());
+		/*RocketLauncher r = createBehavior(RocketLauncher.class.getName());
+		r.setUseAmmo(false);
+		setPrimaryWeapon(r);*/
+		//createBehavior(TurretKit.class.getName());
+		//createBehavior(Pheromon.class.getName());
 	}
 
+	public void setPrimaryWeapon(Weapon w){
+		if(primary != null)
+			removeBehavior(primary.getClass().getName());
+		primary = w;
+		primary.setPrimary(true);
+	}
+
+	public void setSecondaryWeapon(Weapon w){
+		if(secondary != null)
+			removeBehavior(secondary.getClass().getName());
+		secondary = w;
+		secondary.setPrimary(false);
+	}
+
+	public Weapon getPrimary() {
+		return primary;
+	}
+
+	public Weapon getSecondary() {
+		return secondary;
+	}
+	
 }

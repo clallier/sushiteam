@@ -4,6 +4,10 @@ import com.badlogic.gdx.utils.Array;
 
 public class Ammo {
 
+	public AmmoType getType() {
+		return type;
+	}
+
 	public enum AmmoType {Bullet,Energy,Oil,Shell,Rocket};
 
 
@@ -18,6 +22,7 @@ public class Ammo {
 		this.capacity = capacity;
 		this.maxLoader = max;
 		loaders = new Array<Integer>();
+		loaders.add(capacity);
 	}
 	
 	public void nextCharger(){
@@ -56,9 +61,9 @@ public class Ammo {
 		}
 	}
 
-	public boolean addCharger(Integer nbBullets){
+	public boolean addCharger(){
 		if(loaders.size < maxLoader){
-			loaders.add(nbBullets);
+			loaders.add(capacity);
 			return true;
 		}
 		return false;

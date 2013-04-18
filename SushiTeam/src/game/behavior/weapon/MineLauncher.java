@@ -39,7 +39,6 @@ public class MineLauncher extends Weapon{
 	@Override
 	protected Ammo initAmmo() {
 		 Ammo a = new Ammo(AmmoType.Bullet, 1, 3);
-		 a.addCharger(1);
 		 return a;
 	}
 

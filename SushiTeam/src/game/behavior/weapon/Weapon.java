@@ -4,6 +4,7 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
+import engine.message.FireMessage;
 import engine.message.MessageType;
 import game.Ammo;
 import game.message.EmptyMessage;
@@ -16,9 +17,17 @@ public abstract class Weapon extends Behavior{
 	private float fireTime;
 	private boolean toggled;
 	private Ammo ammo;
-	boolean useAmmo = true;
+	private boolean useAmmo = true;
+	private boolean primary = true;
 
 
+	public boolean isPrimary() {
+		return primary;
+	}
+
+	public void setPrimary(boolean primary) {
+		this.primary = primary;
+	}
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
@@ -30,7 +39,9 @@ public abstract class Weapon extends Behavior{
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.Fire){
-			FireToggled();
+			FireMessage m = (FireMessage) msg;
+			if(m.isPrimary() == isPrimary()) //Togled primary or secondary weapon?
+				FireToggled();
 			return true;
 		}
 		return false;
@@ -108,6 +119,10 @@ public abstract class Weapon extends Behavior{
 
 	public boolean canFire() {
 		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
+	}
+
+	public Ammo getAmmo() {
+		return ammo;
 	}
 
 	public void setContinuousFire(boolean continuousFire) {
