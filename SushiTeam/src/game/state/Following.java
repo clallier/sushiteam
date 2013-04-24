@@ -1,7 +1,6 @@
 package game.state;
 
 import engine.Entity;
-import engine.message.PositionMessage;
 import game.behavior.collision.FOV;
 
 import com.badlogic.gdx.math.Vector2;
@@ -30,8 +29,7 @@ public class Following extends EntityState{
 
 	@Override
 	public void onExit() {
-		dir = Vector2.Zero;
-		getSimulation().sendMessage(new PositionMessage(getEntity().getId(),dir));
+		sendMessage(Vector2.Zero, false, false); //nothing appends
 	}
 
 	@Override
@@ -48,13 +46,13 @@ public class Following extends EntityState{
 				//Change dir to x
 				dir.x = -Math.signum(pos.x);
 				dir.y = 0;
-				getSimulation().sendMessage(new PositionMessage(getEntity().getId(),dir));
+				sendMessage(dir, false, false);
 			}else{
 				if(dir.y == 0 || pos.y/dir.y < 0){
 					//Change dir to y
 					dir.x = 0;
 					dir.y = -Math.signum(pos.y);
-					getSimulation().sendMessage(new PositionMessage(getEntity().getId(),dir));
+					sendMessage(dir, false, false);
 				}
 			}
 		}

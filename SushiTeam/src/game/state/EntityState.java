@@ -1,7 +1,10 @@
 package game.state;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.Entity;
 import engine.fsm.State;
+import engine.message.InputMessage;
 
 public abstract class EntityState extends State{
 	protected Entity mEntity;
@@ -21,6 +24,10 @@ public abstract class EntityState extends State{
 
 	public void setEntity(Entity mEntity) {
 		this.mEntity = mEntity;
+	}
+
+	protected boolean sendMessage(Vector2 dir, boolean AAction, boolean BAction) {
+		return mEntity.sendMessage(new InputMessage(mEntity.getId(), dir, AAction, BAction));
 	}
 	
 	

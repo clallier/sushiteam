@@ -4,7 +4,7 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
-import engine.message.FireMessage;
+import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Ammo;
 import game.message.EmptyMessage;
@@ -38,9 +38,9 @@ public abstract class Weapon extends Behavior{
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		if(msg.messageType == MessageType.Fire){
-			FireMessage m = (FireMessage) msg;
-			if(m.isPrimary() == isPrimary()) //Togled primary or secondary weapon?
+		if(msg.messageType == MessageType.Input){
+			InputMessage m = (InputMessage) msg;
+			if(m.mAAction == true) //Toggled primary or secondary weapon?
 				FireToggled();
 			return true;
 		}

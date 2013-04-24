@@ -37,13 +37,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		Hero player = createEntity(Hero.class.getName(), 40, 40); //scaled
 		setPlayer(player);
+		
 		createEntity(Mob.class.getName(), 30, 30);
 		
 //		createEntity(Boss.class.getName(), 10, 10);
 		//createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
-		createTrigger(surpriseTrigger2.class.getName(), 0, 1, 1);
+		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
 		//createEntity(Turret.class.getName(), 50, 30);
-		createEntity(Box.class.getName(), 20, 20);
+		//createEntity(Box.class.getName(), 20, 20);
+
 	}
 
 

@@ -1,11 +1,12 @@
 package game.behavior;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
-import engine.message.PositionMessage;
+import engine.message.InputMessage;
 
 public class MoveRandom extends Behavior {
 
@@ -14,10 +15,10 @@ public class MoveRandom extends Behavior {
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		if(msg.messageType == MessageType.SetPosition && msg.destEntityID == mEntity.getId()){
-			PositionMessage m = (PositionMessage) msg;
-			direction.x = m.delta.x;
-			direction.y = m.delta.y;
+		if(msg.messageType == MessageType.Input && msg.destEntityID == mEntity.getId()){
+			InputMessage m = (InputMessage) msg;
+			direction.x = m.mXY.x;
+			direction.y = m.mXY.y;
 			return true;
 		}
 		return false;
@@ -34,7 +35,7 @@ public class MoveRandom extends Behavior {
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (direction.y*Math.PI/2));
 		}
 		if(direction.x != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (Math.PI/2 + direction.x*Math.PI/2));
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + direction.x*MathUtils.PI/2));
 		}
 	}
 
