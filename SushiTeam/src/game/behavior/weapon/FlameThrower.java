@@ -1,11 +1,10 @@
 package game.behavior.weapon;
 
-import engine.behavior.Box2DRenderer;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
-import game.state.Flame;
+import game.entity.Flame;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -58,7 +57,6 @@ public class FlameThrower extends Weapon{
 			for (Bullet b  : getFiredBullet()) {
 				Temporary t = b.createBehavior(Temporary.class.getName());
 				t.setTimer(timeToLive);
-				b.setRenderer(Box2DRenderer.class.getName());
 			}
 
 		} catch (InstantiationException e) {

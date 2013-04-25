@@ -1,14 +1,24 @@
 package game.behavior.collision;
 
-import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.graphics.Color;
+
+import game.message.DammageMessage;
 
 public class Burning extends Burn{
 	int maxStack = 3;
 	int stack = 1; //intensity of the burn
-	
+	float time = 3000;
 	@Override
 	public void update(float dTime) {
-		int rand = MathUtils.random(maxStack);
+		time -= dTime;
+		if(time <= 0){
+			mEntity.removeBehavior(getClass());
+			mEntity.getRenderer().setColor(Color.WHITE);
+		}
+		else{
+			float d = stack/1000f;
+			mEntity.sendMessage(new DammageMessage(mEntity.getId(),d*dTime));
+		}
 		
 	}
 }

@@ -2,12 +2,11 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Acceleration;
 import game.behavior.collision.Explode;
 
-public class Rocket extends Entity{
+public class Rocket extends Projectile{
 
 	@Override
 	protected void initFixture() {
@@ -23,5 +22,10 @@ public class Rocket extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Explode.class.getName());
 		createBehavior(Acceleration.class.getName());
+	}
+
+	@Override
+	protected float getDammage() {
+		return 10;
 	}
 }

@@ -1,6 +1,7 @@
 package game.entity;
 
 import engine.Entity;
+import engine.behavior.Box2DRenderer;
 import game.behavior.collision.Dammage;
 
 public abstract class Projectile extends Entity{
@@ -10,6 +11,8 @@ public abstract class Projectile extends Entity{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
+		setRenderer(Box2DRenderer.class.getName());
+
 		try {
 			Dammage d = createBehavior(Dammage.class.getName());
 			d.setDammage(getDammage());

@@ -7,6 +7,15 @@ import game.behavior.WaveController;
 public class WavesOver extends Transition{
 	WaveController controller;
 	
+	public WavesOver(){
+		super();
+	}
+	
+	public WavesOver(WaveController controller){
+		super();
+		this.controller = controller;
+	}
+	
 	@Override
 	public boolean isVerified() {
 		return controller.areWavesOver();

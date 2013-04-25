@@ -33,7 +33,6 @@ public class Seeking extends EntityState{
 	public void onUpdate(float dTime) {
 		if(timeToChange <= 0){
 			updateDirection();
-			System.out.println(direction);
 			sendMessage(direction, false, false);
 		}
 		else{

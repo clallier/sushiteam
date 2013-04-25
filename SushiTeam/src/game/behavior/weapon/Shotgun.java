@@ -1,6 +1,5 @@
 package game.behavior.weapon;
 
-import engine.behavior.Box2DRenderer;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
@@ -53,7 +52,6 @@ public class Shotgun extends Weapon{
 			for (Bullet b  : getFiredBullet()) {
 				Temporary t = b.createBehavior(Temporary.class.getName());
 				t.setTimer(timeToLive);
-				b.setRenderer(Box2DRenderer.class.getName());
 			}
 
 		} catch (InstantiationException e) {

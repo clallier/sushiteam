@@ -8,6 +8,10 @@ import engine.behavior.Behavior;
 public class Acceleration extends Behavior{
 
 	float acc = 10;
+
+	public void setAcc(float acc){
+		this.acc =acc;
+	}
 	
 	@Override
 	public void update(float dTime) {

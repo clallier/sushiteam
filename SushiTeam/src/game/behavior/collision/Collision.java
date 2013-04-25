@@ -6,18 +6,23 @@ import engine.message.CollisionMessage;
 import engine.message.MessageType;
 
 public abstract class Collision extends Behavior{
+	protected boolean askSensor = true;
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.BeginCollision){
 			CollisionMessage c = (CollisionMessage) msg;
-			onCollisionBegin(c.getOtherEntityId());
-			return true;
+			if(!c.isSensor() || askSensor){
+				onCollisionBegin(c.getOtherEntityId());
+				return true;
+			}
 		}
 		if(msg.messageType == MessageType.EndCollision){
 			CollisionMessage c = (CollisionMessage) msg;
-			onCollisionEnd(c.getOtherEntityId());
-			return true;
+			if(!c.isSensor() || askSensor){
+				onCollisionEnd(c.getOtherEntityId());
+				return true;
+			}
 		}
 		return false;
 	}
@@ -25,5 +30,5 @@ public abstract class Collision extends Behavior{
 	protected abstract void onCollisionBegin(int otherId);
 	protected abstract void onCollisionEnd(int otherId);
 
-	
+
 }

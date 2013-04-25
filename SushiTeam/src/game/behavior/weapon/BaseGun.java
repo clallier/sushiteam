@@ -1,6 +1,5 @@
 package game.behavior.weapon;
 
-import engine.behavior.Box2DRenderer;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
@@ -18,7 +17,6 @@ public abstract class BaseGun extends Weapon {
 	protected boolean fire() {
 		try {
 			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
-			bullet.setRenderer(Box2DRenderer.class.getName());
 			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
 			Vector2 pos = src.getPosition();
