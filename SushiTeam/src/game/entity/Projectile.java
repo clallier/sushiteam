@@ -5,11 +5,12 @@ import game.behavior.collision.Dammage;
 
 public abstract class Projectile extends Entity{
 
+
 	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-X		try {
+		try {
 			Dammage d = createBehavior(Dammage.class.getName());
 			d.setDammage(getDammage());
 		} catch (InstantiationException e) {

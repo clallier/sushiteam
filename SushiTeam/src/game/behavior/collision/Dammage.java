@@ -20,6 +20,10 @@ public class Dammage extends Collision{
 	@Override
 	protected void onCollisionEnd(int otherId) {
 		// TODO Auto-generated method stub
+	}
+
+	public void setDammage(float dammage) {
+		// TODO Auto-generated method stub
 		
 	}
 
