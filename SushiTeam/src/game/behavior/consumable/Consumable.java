@@ -31,7 +31,7 @@ public abstract class Consumable extends Weapon{
 	@Override
 	protected boolean fire() {
 		use();
-		mEntity.removeBehavior(getClass().getName());
+		mEntity.removeBehavior(getClass());
 		return true;
 	}
 

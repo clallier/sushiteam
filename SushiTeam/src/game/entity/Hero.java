@@ -7,7 +7,7 @@ import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.weapon.MiniGun;
+import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Weapon;
 
 public class Hero extends Entity{
@@ -41,10 +41,11 @@ public class Hero extends Entity{
 		//setSecondaryWeapon(g);
 
 		//createBehavior( Shotgun.class.getName());
-		//createBehavior(FlameThrower.class.getName());
-		MiniGun mini =	createBehavior(MiniGun.class.getName());
-		mini.setUseAmmo(false);
-		setPrimaryWeapon(mini);
+		FlameThrower f = createBehavior(FlameThrower.class.getName());
+		f.setUseAmmo(false);
+		//MiniGun mini =	createBehavior(MiniGun.class.getName());
+		//mini.setUseAmmo(false);
+		//setPrimaryWeapon(mini);
 		//createBehavior(MineLauncher.class.getName());
 		/*RocketLauncher r = createBehavior(RocketLauncher.class.getName());
 		r.setUseAmmo(false);
@@ -55,14 +56,14 @@ public class Hero extends Entity{
 
 	public void setPrimaryWeapon(Weapon w){
 		if(primary != null)
-			removeBehavior(primary.getClass().getName());
+			removeBehavior(primary.getClass());
 		primary = w;
 		primary.setPrimary(true);
 	}
 
 	public void setSecondaryWeapon(Weapon w){
 		if(secondary != null)
-			removeBehavior(secondary.getClass().getName());
+			removeBehavior(secondary.getClass());
 		secondary = w;
 		secondary.setPrimary(false);
 	}

@@ -38,7 +38,7 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 			try {
 				Entity mob = mSimController.createEntity(spawns.get(e), x, y);
-				nbMob++;
+				nbMob--;
 			} catch (InstantiationException e1) {
 				e1.printStackTrace();
 			} catch (IllegalAccessException e1) {

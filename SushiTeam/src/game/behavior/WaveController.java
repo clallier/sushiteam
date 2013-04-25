@@ -4,24 +4,53 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.fsm.FSM;
+import game.state.ControlWaves;
+import game.state.NextWave;
+import game.state.Wait;
+import game.transition.AlwaysTrue;
+import game.transition.TimeTransition;
+import game.transition.WavesOver;
 
 public class WaveController extends Entity {
-	Array<Wave> waves;
-
+	Array<Wave> waves = new Array<Wave>();
+	int id = 0;
+	
 	@Override
 	protected void initFixture() {
 		
 	}
+	
+	public Array<Wave> getWaves() {
+		return waves;
+	}
 
+	public void clearWaves(){
+		waves.clear();
+		id++;
+	}
+	
+	public void addWave(Wave w){
+		waves.add(w);
+	}
+
+	public int getWaveId(){
+		return id;
+	}
 	
 	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
+		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
+		Wait w = (Wait) fsm.createState(new Wait());
+		NextWave n = (NextWave) fsm.createState(new NextWave(this));
 		
+		fsm.createTransition(new WavesOver(this), c.getId(),w.getId());
+		TimeTransition t = (TimeTransition) fsm.createTransition(new TimeTransition(2000),w.getId(),n.getId());
+		n.setTransition(t);
+		fsm.createTransition(new AlwaysTrue(), n.getId(), c.getId());
 	}
 
 

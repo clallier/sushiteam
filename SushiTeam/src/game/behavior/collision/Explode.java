@@ -14,7 +14,6 @@ import com.badlogic.gdx.utils.Array;
 
 public class Explode extends Collision{
 	boolean triggered = false;
-
 	int nbBullet = 50;
 	Array<Bullet> bullets;
 	float power = 30;

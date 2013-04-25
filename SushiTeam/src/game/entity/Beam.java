@@ -5,11 +5,10 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.SimulationController;
 import game.behavior.collision.Dammage;
 
-public class Beam extends Entity{
+public class Beam extends Projectile{
 
 	private float maxW = 30;
 	private float maxH = 1;
@@ -51,6 +50,11 @@ public class Beam extends Entity{
 	}
 	public float getH() {
 		return maxW*charge;
+	}
+
+	@Override
+	protected float getDammage() {
+		return charge*10;
 	}
 
 }

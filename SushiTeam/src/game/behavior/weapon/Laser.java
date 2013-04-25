@@ -1,6 +1,5 @@
 package game.behavior.weapon;
 
-import engine.behavior.Box2DRenderer;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
@@ -27,7 +26,6 @@ public class Laser extends Weapon {
 		Beam beam = null;
 		try {
 			beam = mSimController.createEntity(Beam.class.getName(), 0, 0); 
-			beam.setRenderer(Box2DRenderer.class.getName());
 			beam.setCharge(charge/chargeMax);
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();

@@ -35,7 +35,6 @@ public class Seeking extends EntityState{
 		if(timeToChange <= 0){
 			updateDirection();
 			timeToChange = MathUtils.random(1000);
-			System.out.println(direction);
 			sendMessage(direction, false, false);
 		}
 		else{

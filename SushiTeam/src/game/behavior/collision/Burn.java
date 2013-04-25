@@ -1,5 +1,7 @@
 package game.behavior.collision;
 
+import com.badlogic.gdx.graphics.Color;
+
 import engine.Entity;
 import engine.SimulationController;
 
@@ -8,6 +10,8 @@ public class Burn extends Collision {
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
+		mEntity.getRenderer().setColor(Color.RED);
+		askSensor = false;
 	}
 	
 	@Override

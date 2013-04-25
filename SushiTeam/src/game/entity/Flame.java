@@ -1,5 +1,6 @@
 package game.entity;
 
+import game.behavior.Acceleration;
 import game.behavior.collision.Burn;
 
 public class Flame extends Bullet{
@@ -9,5 +10,7 @@ public class Flame extends Bullet{
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		createBehavior(Burn.class.getName());
+		Acceleration a = createBehavior(Acceleration.class.getName());
+		a.setAcc(-1.5f);
 	}
 }

@@ -11,7 +11,6 @@ public class Bullet extends Projectile{
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-
 	}
 	
 	@Override
