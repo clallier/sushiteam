@@ -2,6 +2,8 @@ package game;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.controllers.Controller;
+import com.badlogic.gdx.controllers.Controllers;
 
 import engine.GameScreen;
 import engine.SimulationRenderer;
@@ -14,11 +16,11 @@ public class SushiGame extends Game {
 		gameScreen = new GameScreen(
 				new SimulationControllerSushiTeam(),
 				new SimulationRenderer()); 
-		
 		setScreen(gameScreen);
-		
 		Gdx.input.setInputProcessor(gameScreen.getInputProcessors());
-		
-		//Controllers.addListener(gameScreen.getListener());
+		for(Controller controller: Controllers.getControllers()) {
+			gameScreen.addListener(controller);
+		}
+
 	}
 }

@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.ContactListenerImpl;
 import engine.SimulationController;
+import engine.InputController.InputType;
 import game.behavior.Wave;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Laser;
@@ -39,10 +40,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 
 
-		Hero player = createEntity(Hero.class.getName(), 40, 40); //scaled
-		setPlayer(player);
+		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
 		
-		createEntity(Mob.class.getName(), 30, 30);
+		createPlayer(Hero.class.getName(), 70, 40,InputType.Numpad);
 		
 //		createEntity(Boss.class.getName(), 10, 10);
 	//	WaveController cont = createEntity(WaveController.class.getName(), 0, 0);

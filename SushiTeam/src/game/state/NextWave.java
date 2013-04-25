@@ -130,7 +130,7 @@ public class NextWave extends EntityState{
 		switch (d) {
 		case Ammo:
 			AmmoBox a = getSimulation().createEntity(AmmoBox.class.getName(), x, y);
-			a.setAmmo(getSimulation().getPlayer().getPrimary().getAmmo().getType());
+			//a.setAmmo(getSimulation().getPlayer().getPrimary().getAmmo().getType());
 			break;
 		case Conso:
 			ConsoBox b = getSimulation().createEntity(ConsoBox.class.getName(), x, y);
