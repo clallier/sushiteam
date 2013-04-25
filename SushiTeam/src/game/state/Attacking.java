@@ -23,13 +23,13 @@ public class Attacking extends EntityState {
 	@Override
 	public void onEnter() {
 		target = getSimulation().getEntity(fov.getFirstTarget());
-		sendMessage(Vector2.Zero, false, false); // nothing appends ...
+		sendMessage(new Vector2(), true, false); 
 	}
 
 	@Override
 	public void onExit() {
 		mEntity.getBody().setAngularVelocity(0);
-		sendMessage(Vector2.Zero, false, false);
+		sendMessage(new Vector2(), true, false);
 	}
 
 	@Override

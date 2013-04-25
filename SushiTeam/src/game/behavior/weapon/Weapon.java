@@ -40,8 +40,12 @@ public abstract class Weapon extends Behavior{
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.Input){
 			InputMessage m = (InputMessage) msg;
-			if(m.mAAction == true) //Toggled primary or secondary weapon?
+			if(m.mAAction == true && isPrimary()) //Toggled primary or secondary weapon?
 				FireToggled();
+			if(m.mBAction == true && !isPrimary()){ //Toggled primary or secondary weapon?
+				FireToggled();
+				FireToggled();
+			}
 			return true;
 		}
 		return false;

@@ -5,7 +5,7 @@ import engine.behavior.Box2DRenderer;
 import game.behavior.collision.Dammage;
 
 public abstract class Projectile extends Entity{
-
+	protected Dammage d;
 
 	@Override
 	protected void initActions() throws InstantiationException,
@@ -14,7 +14,7 @@ public abstract class Projectile extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 
 		try {
-			Dammage d = createBehavior(Dammage.class.getName());
+			 d = createBehavior(Dammage.class.getName());
 			d.setDammage(getDammage());
 		} catch (InstantiationException e) {
 			e.printStackTrace();

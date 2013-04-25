@@ -23,6 +23,7 @@ public class WeaponContainer extends Collectable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
+		System.out.println("remove " + mEntity.getId());
 		mSimController.removeEntity(mEntity.getId());
 	}
 

@@ -1,8 +1,10 @@
 package game.behavior;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
+import engine.SimulationController;
 import engine.fsm.FSM;
 import game.state.ControlWaves;
 import game.state.NextWave;
@@ -13,12 +15,19 @@ import game.transition.WavesOver;
 
 public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
+
 	int id = 0;
+	
+	@Override
+	public void init(int id, SimulationController simController, Vector2 pos) {
+		super.init(id, simController, pos);
+	}
 	
 	@Override
 	protected void initFixture() {
 		
 	}
+
 	
 	public void next() {
 	}

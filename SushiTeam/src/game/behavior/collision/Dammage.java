@@ -1,12 +1,19 @@
 package game.behavior.collision;
 
 import engine.Entity;
+import engine.SimulationController;
 import game.message.DammageMessage;
 
 public class Dammage extends Collision{
 
 	private float dammage;
 
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		askSensor = true;
+	}
+	
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
