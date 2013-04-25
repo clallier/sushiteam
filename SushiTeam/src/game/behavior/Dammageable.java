@@ -11,7 +11,7 @@ public class Dammageable extends Behavior {
 	protected float mPV;
 	protected float mRegenFactor;
 	
-	public void init(float PVMax, float regenFactor) {
+	public void setValues(float PVMax, float regenFactor) {
 		mPVMax = mPV = PVMax;
 		mRegenFactor = regenFactor;
 	}

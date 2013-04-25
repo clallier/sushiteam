@@ -21,7 +21,8 @@ public class Mob extends Entity {
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
-		createBehavior(Dammageable.class.getName());
+		Dammageable d = createBehavior(Dammageable.class.getName());
+		d.setValues(2f, 0f);
 		createBehavior(MoveRandom.class.getName());
 			
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
