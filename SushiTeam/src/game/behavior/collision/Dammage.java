@@ -5,10 +5,12 @@ import game.message.DammageMessage;
 
 public class Dammage extends Collision{
 
+	private float dammage;
+
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		e.sendMessage(new DammageMessage(e.getId(), 1.f));
+		e.sendMessage(new DammageMessage(e.getId(),dammage));
 	}
 
 	@Override
@@ -22,8 +24,7 @@ public class Dammage extends Collision{
 	}
 
 	public void setDammage(float dammage) {
-		// TODO Auto-generated method stub
-		
+		this.dammage = dammage;
 	}
 
 }

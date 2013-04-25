@@ -22,7 +22,7 @@ public class Mob extends Entity {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(2f, 0f);
+		d.setValues(10f, 0f);
 		createBehavior(MoveRandom.class.getName());
 			
 		FOV fov = createBehavior(PheromonFOV.class.getName());

@@ -10,15 +10,16 @@ import engine.Trigger;
 public class Wave extends Trigger{
 	Rectangle area;
 	Array<String> spawns;
-	float nbMob;
+	int nbMob;
 	float mobPerStep;
 	boolean init;
 	
-public void init(Rectangle area,String spawn,float mobPerStep){
+public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 		this.area = area;
 		spawns = new Array<String>();
 		spawns.add(spawn);
 		this.mobPerStep = mobPerStep;
+		this.nbMob = nbMob;
 		init = true;
 	}
 	
