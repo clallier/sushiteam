@@ -6,7 +6,7 @@ import game.behavior.collision.FOV;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
-public class Attacking extends EntityState{
+public class Attacking extends EntityState {
 
 	FOV fov;
 	private Entity target;

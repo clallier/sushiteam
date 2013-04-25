@@ -1,0 +1,36 @@
+package game.behavior.collision;
+
+import engine.Entity;
+import game.entity.HeroTAG;
+import game.message.DammageMessage;
+
+public class Bash extends Collision {
+	float cd = 3000;
+	float wait = 0;
+
+	@Override
+	protected void onCollisionBegin(int otherId) {
+		if(wait <= 0) {
+			Entity other = mSimController.getEntity(otherId);
+			if(!other.hasBehavior(HeroTAG.class)) {
+				other.sendMessage(new DammageMessage(otherId, 1));
+				wait = cd;
+			}
+		}
+	}
+
+	@Override
+	protected void onCollisionEnd(int otherId) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void update(float dTime) {
+		if(wait <= 0)
+			wait = 0;
+		else 
+			wait -= dTime;
+	}
+
+}

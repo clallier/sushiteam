@@ -12,7 +12,7 @@ import game.transition.TimeTransition;
 import game.transition.WavesOver;
 
 public class WaveController extends Entity {
-	Array<Wave> waves = new Array<Wave>();
+	Array<SpawnPoint> waves = new Array<SpawnPoint>();
 	int id = 0;
 	
 	@Override
@@ -20,7 +20,10 @@ public class WaveController extends Entity {
 		
 	}
 	
-	public Array<Wave> getWaves() {
+	public void next() {
+	}
+	
+	public Array<SpawnPoint> getWaves() {
 		return waves;
 	}
 
@@ -29,7 +32,7 @@ public class WaveController extends Entity {
 		id++;
 	}
 	
-	public void addWave(Wave w){
+	public void addWave(SpawnPoint w){
 		waves.add(w);
 	}
 
@@ -55,7 +58,7 @@ public class WaveController extends Entity {
 
 
 	public boolean areWavesOver() {
-		for (Wave w  : waves) {
+		for (SpawnPoint w  : waves) {
 			if(!w.isOVer())
 				return false;
 		}

@@ -11,7 +11,7 @@ public class Following extends EntityState{
 	private int target;
 	private Vector2 dir = new Vector2();
 	private FOV fov;
-
+	
 	public Following(){
 		super();
 	}
@@ -29,7 +29,7 @@ public class Following extends EntityState{
 
 	@Override
 	public void onExit() {
-		sendMessage(Vector2.Zero, false, false); //nothing appends
+		sendMessage(Vector2.Zero, false, false);
 	}
 
 	@Override
@@ -42,10 +42,12 @@ public class Following extends EntityState{
 			pos = pos.add(-tar.x,-tar.y);
 			float x = Math.abs(pos.x);
 			float y = Math.abs(pos.y);
+			
 			if(x >= y && (dir.x == 0 ||pos.x/dir.x <= 0)){
 				//Change dir to x
 				dir.x = -Math.signum(pos.x);
 				dir.y = 0;
+				
 				sendMessage(dir, false, false);
 			}else{
 				if(dir.y == 0 || pos.y/dir.y < 0){

@@ -10,15 +10,15 @@ import engine.message.InputMessage;
 
 public class MoveRandom extends Behavior {
 
-	private Vector2 direction = new Vector2(0,0);
-	private float speed = 10;
+	private Vector2 mDirection = new Vector2(0,0);
+	private float mSpeed = 10;
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.Input && msg.destEntityID == mEntity.getId()){
 			InputMessage m = (InputMessage) msg;
-			direction.x = m.mXY.x;
-			direction.y = m.mXY.y;
+			mDirection.x = m.mXY.x;
+			mDirection.y = m.mXY.y;
 			return true;
 		}
 		return false;
@@ -26,17 +26,21 @@ public class MoveRandom extends Behavior {
 	
 	@Override
 	public void update(float dTime) {
-		Vector2 vel = new Vector2(0,direction.y*speed );
-		if(direction.x != 0){
-			vel = new Vector2(direction.x*speed,0);
+		Vector2 vel = new Vector2(0,mDirection.y*mSpeed );
+		if(Math.abs(mDirection.x) >= Math.abs(mDirection.y)){
+			vel = new Vector2(mDirection.x*mSpeed,0);
 		}
 		mEntity.getBody().setLinearVelocity(vel);
-		if(direction.y != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (direction.y*Math.PI/2));
+		if(mDirection.y != 0 ){
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (mDirection.y*Math.PI/2));
 		}
-		if(direction.x != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + direction.x*MathUtils.PI/2));
+		if(mDirection.x != 0 ){
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + mDirection.x*MathUtils.PI/2));
 		}
+	}
+
+	public void setSpeed(float speed) {
+		mSpeed = speed;
 	}
 
 }

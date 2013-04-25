@@ -2,16 +2,23 @@ package game.state;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 
 
 public class Seeking extends EntityState{
-	Vector2 direction = new Vector2();
-	private float timeToChange = 200;
+	Vector2 mDirection;
+	private float mTimeBase, mTimeToChange, mDirX, mDirY;
+	Array<Vector2> mPath;
+	int mCurrent;
 
 	public Seeking(){
 		super();
+		mDirection = new Vector2();
+		mTimeBase = mTimeToChange = 200;
+		mPath = new Array<Vector2>();
+		mCurrent = 0;
 	}
 	
 	public Seeking(Entity e){
@@ -25,33 +32,30 @@ public class Seeking extends EntityState{
 
 	@Override
 	public void onExit() {
-		direction = Vector2.Zero;
+		mDirection = Vector2.Zero;
 		sendMessage(Vector2.Zero, false, false);
 	}
 
 	@Override
 	public void onUpdate(float dTime) {
-		if(timeToChange <= 0){
-			updateDirection();
-			sendMessage(direction, false, false);
+		if(mTimeToChange <= 0){
+			mDirection = generateDirection();
+			mTimeToChange = mTimeBase;
+			sendMessage(mDirection, false, false);
 		}
 		else{
-			timeToChange-= dTime;
+			mTimeToChange-= dTime;
 		}
 	}
-
-	private void updateDirection() {
-		direction = new Vector2(0,0);
-		boolean x = MathUtils.randomBoolean();
-		int dir = MathUtils.random(1);
-		if(dir == 0)
-			dir = -1;
-		if(x){
-			direction.x = dir;
-		}else{
-			direction.y = dir;
-		}
+	
+	protected Vector2 generateDirection() {
+			float dX = MathUtils.random(-.5f+mDirX/2f, .5f+mDirX/2f);
+			float dY = MathUtils.random(-.5f+mDirY/2f, .5f+mDirY/2f);
+			return new Vector2(dX, dY);
 	}
 
-
+	public void setOrientation(float dX, float dY) {
+		mDirX = dX;
+		mDirY = dY;
+	}
 }
