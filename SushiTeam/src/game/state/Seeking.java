@@ -8,7 +8,7 @@ import engine.Entity;
 
 public class Seeking extends EntityState{
 	Vector2 direction = new Vector2();
-	private float timeToChange = 0;
+	private float timeToChange = 200;
 
 	public Seeking(){
 		super();
@@ -31,10 +31,8 @@ public class Seeking extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-
 		if(timeToChange <= 0){
 			updateDirection();
-			timeToChange = MathUtils.random(1000);
 			System.out.println(direction);
 			sendMessage(direction, false, false);
 		}

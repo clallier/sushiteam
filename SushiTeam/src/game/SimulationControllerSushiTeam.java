@@ -41,7 +41,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 //		createEntity(Boss.class.getName(), 10, 10);
 		Wave w = createTrigger(Wave.class.getName(), 0, 2, -2);
 		Rectangle area = new Rectangle(0,2*s,1,80-4*s);
-		w.init(area, Mob.class.getName(),2);
+		w.init(area, Mob.class.getName(),2, 10);
 		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
 		//createEntity(Turret.class.getName(), 50, 30);
 		//createEntity(Box.class.getName(), 20, 20);
