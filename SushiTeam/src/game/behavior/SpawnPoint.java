@@ -54,7 +54,7 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 	protected void initMob(Entity mob) {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			b.setValues(1f, 0f, 1f);
+			b.setValues(1f, 0f, 10f);
 		}
 	}
 
