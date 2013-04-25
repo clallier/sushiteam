@@ -7,8 +7,6 @@ import engine.SimulationController;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Wall;
-import game.entity.boxes.Box;
-import game.trigger.surpriseTrigger2;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 

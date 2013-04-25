@@ -16,6 +16,7 @@ public class Ammo {
 	int maxLoader;
 	Array<Integer> loaders;
 	int current = 0;
+	float power;
 
 	public Ammo(AmmoType type,int capacity,int max) {
 		this.type= type;

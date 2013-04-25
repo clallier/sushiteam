@@ -1,15 +1,14 @@
 package game.behavior.collision;
 
 import engine.Entity;
-import game.entity.Mob;
+import game.message.DammageMessage;
 
 public class Dammage extends Collision{
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(e instanceof Mob)
-			mSimController.removeEntity(otherId);		
+		e.sendMessage(new DammageMessage(e.getId(), 1.f));
 	}
 
 	@Override

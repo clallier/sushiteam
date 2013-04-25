@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
+import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveRandom;
 import game.behavior.collision.FOV;
@@ -20,6 +21,7 @@ public class Mob extends Entity {
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
+		createBehavior(Dammageable.class.getName());
 		createBehavior(MoveRandom.class.getName());
 			
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
