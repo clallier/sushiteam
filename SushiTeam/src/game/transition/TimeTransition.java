@@ -30,7 +30,6 @@ public class TimeTransition extends Transition{
 	@Override
 	public void update(float dTime) {
 		t -= dTime;
-		System.out.println(t);
 	}
 	
 	@Override

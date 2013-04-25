@@ -8,7 +8,7 @@ import engine.behavior.Box2DRenderer;
 import game.behavior.Dammageable;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.weapon.RocketLauncher;
+import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 
 public class Hero extends Entity{
@@ -37,12 +37,12 @@ public class Hero extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(50f, 5f);
+		d.setValues(50f, 0f);
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
-//		Gun g = createBehavior(Gun.class.getName());
-//		g.setUseAmmo(false);
-//		setPrimaryWeapon(g);
+		Gun g = createBehavior(Gun.class.getName());
+		g.setUseAmmo(false);
+		setPrimaryWeapon(g);
 		//createBehavior( Shotgun.class.getName());
 //		FlameThrower f = createBehavior(FlameThrower.class.getName());
 //		f.setUseAmmo(false);
@@ -50,9 +50,9 @@ public class Hero extends Entity{
 		//mini.setUseAmmo(false);
 		//setPrimaryWeapon(mini);
 		//createBehavior(MineLauncher.class.getName());
-		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
-		r.setUseAmmo(false);
-		setPrimaryWeapon(r);
+//		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
+//		r.setUseAmmo(false);
+//		setPrimaryWeapon(r);
 		//createBehavior(TurretKit.class.getName());
 		//createBehavior(Pheromon.class.getName());
 	}

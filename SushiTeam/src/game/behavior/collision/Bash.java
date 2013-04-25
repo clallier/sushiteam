@@ -7,12 +7,16 @@ import game.message.DammageMessage;
 public class Bash extends Collision {
 	float cd = 3000;
 	float wait = 0;
+	
+	public Bash() {
+		askSensor = false;
+	}
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		if(wait <= 0) {
 			Entity other = mSimController.getEntity(otherId);
-			if(!other.hasBehavior(HeroTAG.class)) {
+			if(other.hasBehavior(HeroTAG.class)) {
 				other.sendMessage(new DammageMessage(otherId, 1));
 				wait = cd;
 			}

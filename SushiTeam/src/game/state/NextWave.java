@@ -1,5 +1,6 @@
 package game.state;
 
+import engine.Entity;
 import game.behavior.SpawnPoint;
 import game.behavior.WaveController;
 import game.behavior.consumable.Pheromon;
@@ -13,6 +14,7 @@ import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
+import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
@@ -101,12 +103,12 @@ public class NextWave extends EntityState{
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		double r = MathUtils.random.nextDouble();
 		if(i%cycle == 0){
-			if(r >= 90/100){
+			if(r >= 0.9f){
 				drop(Drop.Turret);
 			}else
 				drop(Drop.Weapon);
 		}else{
-			if(r >= 0.99){
+			if(r >= 0){
 				drop(Drop.Weapon);
 				return;
 			}
@@ -130,19 +132,21 @@ public class NextWave extends EntityState{
 		switch (d) {
 		case Ammo:
 			AmmoBox a = getSimulation().createEntity(AmmoBox.class.getName(), x, y);
-			//a.setAmmo(getSimulation().getPlayer().getPrimary().getAmmo().getType());
+			Array<Entity> players = getSimulation().getPlayers();
+			Hero h = (Hero) players.get(MathUtils.random(players.size-1));
+			a.setAmmo(h.getPrimary().getAmmo().getType());
 			break;
 		case Conso:
 			ConsoBox b = getSimulation().createEntity(ConsoBox.class.getName(), x, y);
-			b.setWeapon((Weapon) b.createBehavior(conso.get(MathUtils.random.nextInt(weapons.size))));
+			b.setWeapon((Weapon) b.createBehavior(conso.get(MathUtils.random.nextInt(conso.size))));
 			break;
 		case Weapon:
 			WeaponBox c = getSimulation().createEntity(WeaponBox.class.getName(), x, y);
-			c.setWeapon((Weapon)c.createBehavior(weapons.get(MathUtils.random.nextInt(conso.size))));
+			c.setWeapon((Weapon)c.createBehavior(weapons.get(MathUtils.random.nextInt(weapons.size))));
 			break;
 		case Turret:
 			ConsoBox t = getSimulation().createEntity(ConsoBox.class.getName(), x, y);
-			t.createBehavior(TurretKit.class.getName());
+			t.setWeapon((Weapon) t.createBehavior(TurretKit.class.getName()));
 			break;
 		default:
 			break;

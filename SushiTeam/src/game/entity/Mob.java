@@ -1,9 +1,6 @@
 package game.entity;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
-import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
@@ -11,6 +8,7 @@ import engine.fsm.FSM;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveRandom;
+import game.behavior.collision.Bash;
 import game.behavior.collision.FOV;
 import game.behavior.collision.PheromonFOV;
 import game.state.Following;
@@ -44,7 +42,7 @@ public class Mob extends Entity {
 		
 		// Damages
 		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(10f, 0f);
+		d.setValues(2f, 0f);
 		
 		//Move random
 		move = createBehavior(MoveRandom.class.getName());
@@ -65,6 +63,7 @@ public class Mob extends Entity {
 		f.setEntity(this);
 		f.setFov(fov);
 		
+		createBehavior(Bash.class.getName());
 		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), s.getId(), f.getId());
 		sf.setFov(fov);
 		TargetLost fs = fsm.createTransition(TargetLost.class.getName(), f.getId(), s.getId());
