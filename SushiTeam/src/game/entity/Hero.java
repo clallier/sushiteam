@@ -21,7 +21,7 @@ public class Hero extends Entity{
 		p.setAsBox(1.6f,1.6f);
 		getBody().createFixture(p,1f);
 		getBody().setFixedRotation(true);
-		getBody().setLinearDamping(0.001f);
+		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
 
 	}
