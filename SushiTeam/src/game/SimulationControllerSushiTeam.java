@@ -6,9 +6,9 @@ import com.badlogic.gdx.math.Vector2;
 import engine.ContactListenerImpl;
 import engine.SimulationController;
 import game.behavior.Wave;
-import game.behavior.WaveController;
 import game.entity.Hero;
 import game.entity.Mob;
+import game.entity.Turret;
 import game.entity.Wall;
 
 public class SimulationControllerSushiTeam extends SimulationController {
@@ -40,13 +40,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(Mob.class.getName(), 30, 30);
 		
 //		createEntity(Boss.class.getName(), 10, 10);
-		WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
+	//	WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
 		Wave w = createTrigger(Wave.class.getName(), 0, 2, -2);
-		cont.addWave(w);
 		Rectangle area = new Rectangle(0,2*s,1,80-4*s);
 		w.init(area, Mob.class.getName(),2, 10);
 		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
-		//createEntity(Turret.class.getName(), 50, 30);
+		createEntity(Turret.class.getName(), 50, 30);
 		//createEntity(Box.class.getName(), 20, 20);
 	}
 

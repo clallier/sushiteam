@@ -4,7 +4,7 @@ import engine.behavior.Box2DRenderer;
 import game.Ammo;
 import game.behavior.collision.collectable.AmmoContainer;
 
-public class AmmoBoxes extends Box{
+public class AmmoBox extends Box{
 	private AmmoContainer container;
 
 	@Override
