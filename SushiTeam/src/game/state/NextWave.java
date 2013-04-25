@@ -1,6 +1,6 @@
 package game.state;
 
-import game.behavior.Wave;
+import game.behavior.SpawnPoint;
 import game.behavior.WaveController;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.TurretKit;
@@ -78,9 +78,9 @@ public class NextWave extends EntityState{
 		System.out.println("NEW WAVE " + c.getWaveId());
 		int nbWave =1;
 		for(int i =0;i < nbWave;i++){
-			Wave w = null;
+			SpawnPoint w = null;
 			try {
-				w = getSimulation().createTrigger(Wave.class.getName(), 0, 1, -2);
+				w = getSimulation().createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
 			} catch (InstantiationException e) {
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {

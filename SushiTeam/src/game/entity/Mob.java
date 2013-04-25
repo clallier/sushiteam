@@ -1,6 +1,9 @@
 package game.entity;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
@@ -16,27 +19,56 @@ import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public class Mob extends Entity {
-	/*Line of sight fixture */
+	MoveRandom move;
+	Seeking s ;
+	
+	public void setValues(float dirX, float dirY, float speed ) {
+		
+		if(dirX < -1) dirX = -1;
+		if(dirX > 1 ) dirX = 1;
+		if(dirY < -1) dirY = -1;
+		if(dirY > 1 ) dirY = 1;
+		
+		if(move != null)
+			move.setSpeed(speed);
+		
+		if(s != null)
+			s.setOrientation(dirX , dirY);
+	}
+	
+	/**/
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
+		
+		// Damages
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(10f, 0f);
-		createBehavior(MoveRandom.class.getName());
-			
+		
+		//Move random
+		move = createBehavior(MoveRandom.class.getName());
+
+		// FOV
 		FOV fov = createBehavior(PheromonFOV.class.getName());
+		
+		// FSMBehvior
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
+		
+		// seeking
 		Seeking s = fsm.createState(Seeking.class.getName());
 		s.setEntity(this);
-		Following a = fsm.createState(Following.class.getName());
-		a.setEntity(this);
-		a.setFov(fov);
-		TargetFound f = fsm.createTransition(TargetFound.class.getName(), s.getId(), a.getId());
+		
+		// following (run & dodge)
+		Following f = fsm.createState(Following.class.getName());
+		f.setEntity(this);
 		f.setFov(fov);
-		TargetLost l = fsm.createTransition(TargetLost.class.getName(), a.getId(), s.getId());
-		l.setFov(fov);
+		
+		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), s.getId(), f.getId());
+		sf.setFov(fov);
+		TargetLost fs = fsm.createTransition(TargetLost.class.getName(), f.getId(), s.getId());
+		fs.setFov(fov);	
 	}
 
 	@Override
@@ -47,9 +79,8 @@ public class Mob extends Entity {
 		CircleShape circle = new CircleShape();
 		circle.setRadius(10f);
 		getBody().createFixture(circle, 0).setSensor(true);
-
-
-		
 	}
+	
+	
 
 }

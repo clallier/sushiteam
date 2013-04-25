@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
+import game.behavior.Dammageable;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.weapon.RocketLauncher;
@@ -31,9 +32,12 @@ public class Hero extends Entity{
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
+		createBehavior(HeroTAG.class.getName());
 		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
+		Dammageable d = createBehavior(Dammageable.class.getName());
+		d.setValues(50f, 5f);
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
 //		Gun g = createBehavior(Gun.class.getName());

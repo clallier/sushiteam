@@ -6,8 +6,9 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.entity.Mob;
 
-public class Wave extends Trigger{
+public class SpawnPoint extends Trigger{
 	Rectangle area;
 	Array<String> spawns;
 	int nbMob;
@@ -38,6 +39,7 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 			try {
 				Entity mob = mSimController.createEntity(spawns.get(e), x, y);
+				initMob(mob);
 				nbMob--;
 			} catch (InstantiationException e1) {
 				e1.printStackTrace();
@@ -46,6 +48,13 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 			} catch (ClassNotFoundException e1) {
 				e1.printStackTrace();
 			}
+		}
+	}
+
+	protected void initMob(Entity mob) {
+		if(mob instanceof Mob) {
+			Mob b = (Mob)mob;
+			b.setValues(1f, 0f, 10f);
 		}
 	}
 
