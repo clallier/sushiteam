@@ -42,7 +42,6 @@ public class Interaction extends Collision{
 
 	@Override
 	public void update(float dTime) {
-		System.out.println(contacts);
 	}
 
 }

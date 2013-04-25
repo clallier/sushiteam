@@ -54,7 +54,7 @@ public class Beam extends Projectile{
 
 	@Override
 	protected float getDammage() {
-		return charge*10;
+		return 10;
 	}
 
 }

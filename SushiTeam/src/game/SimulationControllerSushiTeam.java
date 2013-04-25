@@ -6,10 +6,15 @@ import com.badlogic.gdx.math.Vector2;
 import engine.ContactListenerImpl;
 import engine.SimulationController;
 import game.behavior.Wave;
+import game.behavior.consumable.TurretKit;
+import game.behavior.weapon.Laser;
+import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Turret;
 import game.entity.Wall;
+import game.entity.boxes.ConsoBox;
+import game.entity.boxes.WeaponBox;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
@@ -46,6 +51,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		w.init(area, Mob.class.getName(),2, 10);
 		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
 		createEntity(Turret.class.getName(), 50, 30);
+		ConsoBox c = createEntity(ConsoBox.class.getName(), 50, 10);
+		c.setWeapon((Weapon) c.createBehavior(TurretKit.class.getName()));
+		WeaponBox b = createEntity(WeaponBox.class.getName(),20,20);
+		b.setWeapon((Weapon) b.createBehavior(Laser.class.getName()));
 		//createEntity(Box.class.getName(), 20, 20);
 	}
 

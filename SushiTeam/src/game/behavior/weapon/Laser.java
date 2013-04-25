@@ -20,7 +20,6 @@ public class Laser extends Weapon {
 		this.chargeMax = chargeMax;
 	}
 
-
 	@Override
 	protected boolean fire() {
 		Beam beam = null;
