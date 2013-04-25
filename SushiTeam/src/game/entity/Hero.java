@@ -7,7 +7,7 @@ import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.weapon.Gun;
+import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.Weapon;
 
 public class Hero extends Entity{
@@ -36,13 +36,15 @@ public class Hero extends Entity{
 		createBehavior(Interaction.class.getName());
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
-		Gun g = createBehavior(Gun.class.getName());
-		g.setUseAmmo(false);
-		setSecondaryWeapon(g);
+		//Gun g = createBehavior(Gun.class.getName());
+		//g.setUseAmmo(false);
+		//setSecondaryWeapon(g);
 
 		//createBehavior( Shotgun.class.getName());
 		//createBehavior(FlameThrower.class.getName());
-		//createBehavior(MiniGun.class.getName());
+		MiniGun mini =	createBehavior(MiniGun.class.getName());
+		mini.setUseAmmo(false);
+		setPrimaryWeapon(mini);
 		//createBehavior(MineLauncher.class.getName());
 		/*RocketLauncher r = createBehavior(RocketLauncher.class.getName());
 		r.setUseAmmo(false);

@@ -22,9 +22,8 @@ public class Mob extends Entity {
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(MoveRandom.class.getName());
 			
-		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FOV fov = createBehavior(PheromonFOV.class.getName());
-			
+		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
 		Seeking s = fsm.createState(Seeking.class.getName());
 		s.setEntity(this);

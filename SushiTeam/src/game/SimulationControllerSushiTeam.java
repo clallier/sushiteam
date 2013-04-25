@@ -1,14 +1,14 @@
 package game;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.ContactListenerImpl;
 import engine.SimulationController;
+import game.behavior.Wave;
 import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.Wall;
-import game.entity.boxes.Box;
-import game.trigger.surpriseTrigger2;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
@@ -19,17 +19,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-		int nbW = 800/48;//48
-		int nbH = 800/48;//48
-		for(int i = 0 ; i <nbW; ++i ){
+		int s = 4;
+		int nbW = 800/(s*10);
+		int nbH = 800/(s*10);
+		for(int i = -1 ; i <nbW+1; ++i ){
 			for(int j=nbH-1; j>=0; --j) {
-				if((i==0 || i == nbW-1 || j==0 || j == nbH-1)) {
+				if((i==-1 || i == nbW || j==0 || j == nbH-1)) {
 					Wall w = createEntity(Wall.class.getName(), i, j);
 					w.getBody().setTransform(
-							new Vector2(
-									2.4f+i*4.8f,
-									2.4f+j*4.8f),
-									w.getBody().getAngle());
+							new Vector2(s/2f+i*s,s/2f+j*s),w.getBody().getAngle());
 				}
 			}
 		}
@@ -41,7 +39,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(Mob.class.getName(), 30, 30);
 		
 //		createEntity(Boss.class.getName(), 10, 10);
-		//createTrigger(surpriseTrigger.class.getName(), 0, 1, 1);
+		Wave w = createTrigger(Wave.class.getName(), 0, 2, -2);
+		Rectangle area = new Rectangle(0,2*s,1,80-4*s);
+		w.init(area, Mob.class.getName(),2);
 		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
 		//createEntity(Turret.class.getName(), 50, 30);
 		//createEntity(Box.class.getName(), 20, 20);

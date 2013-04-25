@@ -1,0 +1,58 @@
+package game.behavior;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.Array;
+
+import engine.Entity;
+import engine.Trigger;
+
+public class Wave extends Trigger{
+	Rectangle area;
+	Array<String> spawns;
+	float nbMob;
+	float mobPerStep;
+	boolean init;
+	
+public void init(Rectangle area,String spawn,float mobPerStep){
+		this.area = area;
+		spawns = new Array<String>();
+		spawns.add(spawn);
+		this.mobPerStep = mobPerStep;
+		init = true;
+	}
+	
+	@Override
+	public void run() {
+		if(!init){
+			System.err.println("Warnin : trigger not initialized, cannot spawn");
+			return;
+		}
+		float r = MathUtils.random.nextFloat()*2*mobPerStep;
+		for(int i = 0; i < r;i++){
+			if(nbMob <= 0)
+				return;
+			int e = MathUtils.random.nextInt(spawns.size);
+			int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
+			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
+			try {
+				Entity mob = mSimController.createEntity(spawns.get(e), x, y);
+				nbMob++;
+			} catch (InstantiationException e1) {
+				e1.printStackTrace();
+			} catch (IllegalAccessException e1) {
+				e1.printStackTrace();
+			} catch (ClassNotFoundException e1) {
+				e1.printStackTrace();
+			}
+		}
+	}
+
+	public boolean isOVer() {
+		return nbMob <= 0;
+	}
+	
+	
+	
+	
+}
