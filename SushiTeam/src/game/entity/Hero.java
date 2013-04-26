@@ -39,13 +39,8 @@ public class Hero extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
-<<<<<<< HEAD
-		d.setValues(50f, 5f);
-		setDammageable(d);
-		
-=======
 		d.setValues(50f, 0f);
->>>>>>> stash
+		setDammageable(d);
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
 		Gun g = createBehavior(Gun.class.getName());
