@@ -5,7 +5,7 @@ import engine.fsm.Transition;
 
 public class TimeTransition extends Transition{
 	
-	float time = 2000;
+	float time = 15000;
 	float t = time;
 	
 	public void setTime(float time){

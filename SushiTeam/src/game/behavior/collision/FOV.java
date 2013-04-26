@@ -5,15 +5,22 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationController;
 import game.entity.Hero;
+import game.entity.HeroTAG;
 
 public class FOV extends Collision{
 
 	protected Array<Integer> contacts;
+	private boolean ennemy = false;
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		contacts = new Array<Integer>();
 	};
+	
+	public void setEnnemy(boolean ennemy) {
+		this.ennemy = ennemy;
+	}
 	
 	@Override
 	public void update(float dTime) {
@@ -25,8 +32,12 @@ public class FOV extends Collision{
 		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e instanceof Hero){//TODO Ennemy???
+			if(ennemy && e.hasBehavior(HeroTAG.class)){//TODO Ennemy???
 				contacts.add(otherId);
+			}
+			if(!ennemy  && e.hasBehavior(EnnemyTAG.class)){
+				contacts.add(otherId);
+
 			}
 		}		
 	}
@@ -35,10 +46,7 @@ public class FOV extends Collision{
 	protected void onCollisionEnd(int otherId) {
 		if(otherId != mEntity.getId())
 		{
-			Entity e = mSimController.getEntity(otherId);
-			if(e instanceof Hero){
-				contacts.removeValue(otherId, false);
-			}
+			contacts.removeValue(otherId, false);
 		}		
 	}
 

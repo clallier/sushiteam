@@ -10,6 +10,7 @@ import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
+import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
 import game.behavior.weapon.Laser;
@@ -48,7 +49,11 @@ public class Turret extends Entity{
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
+		createBehavior(HeroTAG.class.getName());
+		Dammageable d = createBehavior(Dammageable.class.getName());
+		d.setValues(10, 0);
 		FOV fov = createBehavior(FOV.class.getName());
+		fov.setEnnemy(false);
 		Laser l = createBehavior(Laser.class.getName());
 		l.setUseAmmo(false);
 		

@@ -1,13 +1,36 @@
 package game.entity;
 
+
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
+import engine.message.BaseMessage;
+import game.message.DestroyWall;
+import game.message.SushiMessageType;
 
 public class Wall extends Entity {
 
+	@Override
+	public boolean sendMessage(BaseMessage msg) {
+		super.sendMessage(msg);
+		if(msg.messageType == SushiMessageType.DestroyWall){
+			DestroyWall w = (DestroyWall) msg;
+			Rectangle a = w.area;
+			Vector2 v = getBody().getPosition();
+			if(a.x < v.x && a.width+a.x > v.x){
+				if(a.y < v.y && a.height + a.y > v.y){
+					mSimController.removeEntity(getId());
+				}
+			}
+			return true;
+		}
+		return false;
+	}
+	
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();

@@ -6,5 +6,6 @@ public enum SushiMessageType implements IMessageType {
     LockRotation,
     Pheromone, 
     Interact,
+    DestroyWall,
     Damage
 }

@@ -10,10 +10,11 @@ public class Burn extends Collision {
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		mEntity.getRenderer().setColor(Color.RED);
+		if(mEntity.getRenderer() != null)
+			mEntity.getRenderer().setColor(Color.RED);
 		askSensor = false;
 	}
-	
+
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
@@ -33,13 +34,13 @@ public class Burn extends Collision {
 	@Override
 	protected void onCollisionEnd(int otherId) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void update(float dTime) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

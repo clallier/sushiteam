@@ -9,6 +9,7 @@ import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveRandom;
 import game.behavior.collision.Bash;
+import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
 import game.behavior.collision.PheromonFOV;
 import game.state.Following;
@@ -40,6 +41,8 @@ public class Mob extends Entity {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
 		
+		createBehavior(EnnemyTAG.class.getName());
+		
 		// Damages
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(2f, 0f);
@@ -49,7 +52,7 @@ public class Mob extends Entity {
 
 		// FOV
 		FOV fov = createBehavior(PheromonFOV.class.getName());
-		
+		fov.setEnnemy(true);
 		// FSMBehvior
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();

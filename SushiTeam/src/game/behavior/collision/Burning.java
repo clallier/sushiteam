@@ -13,6 +13,7 @@ public class Burning extends Burn{
 		time -= dTime;
 		if(time <= 0){
 			mEntity.removeBehavior(getClass());
+			if(mEntity.getRenderer() != null)
 			mEntity.getRenderer().setColor(Color.WHITE);
 		}
 		else{

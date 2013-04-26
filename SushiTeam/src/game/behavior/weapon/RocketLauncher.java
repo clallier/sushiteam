@@ -37,8 +37,8 @@ public class RocketLauncher extends Weapon{
 			//TODO Fire position?
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (2.5)*cos;
-			pos.y += (2.5)*sin;
+			pos.x += (mEntity.getSize()+1)*cos;
+			pos.y += (mEntity.getSize()+1)*sin;
 			b.setTransform(pos, src.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);

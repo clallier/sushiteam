@@ -5,11 +5,11 @@ import game.behavior.weapon.Laser;
 public class RotatingLaser extends Skill{
 
 	Laser laser;
-	private float omega = (float) (Math.PI/2);
+	private float omega = (float) (Math.PI/8);
 	
 	public void setLaser(Laser laser) {
 		this.laser = laser;
-		laser.setChargeMax(10);
+		laser.setChargeMax(3);
 	}
 
 	@Override

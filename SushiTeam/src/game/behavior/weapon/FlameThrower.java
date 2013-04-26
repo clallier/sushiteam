@@ -36,8 +36,8 @@ public class FlameThrower extends Weapon{
 			Vector2 p = new Vector2();
 			float cos = MathUtils.cos(ma+a);
 			float sin = MathUtils.sin(ma+a);
-			p.x = ent.x + (d+1.5f)*cos; //1.5 = size/2
-			p.y = ent.y + (d+1.5f)*sin;
+			p.x = ent.x + (d+mEntity.getSize()+1)*cos; 
+			p.y = ent.y + (d+mEntity.getSize()+1)*sin;
 
 			Flame bullet = mSimController.createEntity(Flame.class.getName(), 0, 0);
 			Body src = mEntity.getBody();

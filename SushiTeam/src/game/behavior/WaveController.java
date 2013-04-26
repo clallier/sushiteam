@@ -1,11 +1,17 @@
 package game.behavior;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
+import game.entity.Boss;
+import game.entity.Mob;
+import game.message.DestroyWall;
 import game.state.ControlWaves;
 import game.state.NextWave;
 import game.state.Wait;
@@ -15,23 +21,63 @@ import game.transition.WavesOver;
 
 public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
-
-	int id = 0;
+	Array<Rectangle> areas = new Array<Rectangle>();
+	public int getCycle() {
+		return cycle;
+	}
 	
+	int id = 0;
+	int cycle = 3;
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-	}
-	
-	@Override
-	protected void initFixture() {
-		
+		areas.add(new Rectangle(80,0,1,70));
 	}
 
-	
-	public void next() {
+	@Override
+	protected void initFixture() {
+
 	}
-	
+
+	public void next() {
+		SpawnPoint w = null;
+		clearWaves();
+		try {
+
+			if(isBoss()){
+				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
+				x /= getScaleFactor();
+				float y = 0;
+				if(MathUtils.random(1) == 0){
+					y = (Gdx.graphics.getHeight()-40)/getScaleFactor();
+				}
+				Rectangle r = new Rectangle(x,y,12,4);
+				areas.add(r);
+				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+				w.init(r, Boss.class.getName(),1, 1);
+				addWave(w);
+				mSimController.sendMessage(new DestroyWall(r));
+			}
+			int nbMob = 10 + fnBmob();
+			for (Rectangle a : areas) {
+				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+				w.init(a, Mob.class.getName(),nbMob/10, nbMob/areas.size);
+				addWave(w);
+			}
+		} catch (InstantiationException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	private int fnBmob() {
+		return id;
+	}
+
 	public Array<SpawnPoint> getWaves() {
 		return waves;
 	}
@@ -40,7 +86,7 @@ public class WaveController extends Entity {
 		waves.clear();
 		id++;
 	}
-	
+
 	public void addWave(SpawnPoint w){
 		waves.add(w);
 	}
@@ -48,17 +94,17 @@ public class WaveController extends Entity {
 	public int getWaveId(){
 		return id;
 	}
-	
+
 	@Override
 	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
 		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
 		Wait w = (Wait) fsm.createState(new Wait());
 		NextWave n = (NextWave) fsm.createState(new NextWave(this));
-		
+
 		fsm.createTransition(new WavesOver(this), c.getId(),w.getId());
 		TimeTransition t = (TimeTransition) fsm.createTransition(new TimeTransition(2000),w.getId(),n.getId());
 		n.setTransition(t);
@@ -72,6 +118,10 @@ public class WaveController extends Entity {
 				return false;
 		}
 		return true;
+	}
+
+	public boolean isBoss() {
+		return id%cycle == 0;
 	}
 
 }

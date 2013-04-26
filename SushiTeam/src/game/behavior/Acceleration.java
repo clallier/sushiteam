@@ -7,7 +7,7 @@ import engine.behavior.Behavior;
 
 public class Acceleration extends Behavior{
 
-	float acc = 10;
+	float acc = 20;
 
 	public void setAcc(float acc){
 		this.acc =acc;

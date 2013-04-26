@@ -1,7 +1,6 @@
 package game.state;
 
 import engine.Entity;
-import game.behavior.SpawnPoint;
 import game.behavior.WaveController;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.TurretKit;
@@ -15,14 +14,12 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
-import game.entity.Mob;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
 import game.entity.boxes.WeaponBox;
 import game.transition.TimeTransition;
 
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 
 public class NextWave extends EntityState{
@@ -67,7 +64,6 @@ public class NextWave extends EntityState{
 	@Override
 	public void onEnter() {
 		WaveController c = (WaveController) mEntity;
-		c.clearWaves();
 		try {
 			drop(c.getWaveId());
 		} catch (InstantiationException e1) {
@@ -78,23 +74,9 @@ public class NextWave extends EntityState{
 			e1.printStackTrace();
 		}
 		System.out.println("NEW WAVE " + c.getWaveId());
-		int nbWave =1;
-		for(int i =0;i < nbWave;i++){
-			SpawnPoint w = null;
-			try {
-				w = getSimulation().createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
-			} catch (InstantiationException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
-			Rectangle area = new Rectangle(0,2*4,1,80-4*4);
-			w.init(area, Mob.class.getName(),2, 10);
-			c.addWave(w);
-		}
-		t.setTime(3000); //Transition for this wave
+		c.next();
+
+		t.setTime(15000); //Transition for this wave
 	}
 	
 	int cycle = 10;
@@ -102,13 +84,14 @@ public class NextWave extends EntityState{
 
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		double r = MathUtils.random.nextDouble();
-		if(i%cycle == 0){
+		WaveController c = (WaveController) mEntity;
+		if(c.isBoss()){
 			if(r >= 0.9f){
 				drop(Drop.Turret);
 			}else
 				drop(Drop.Weapon);
 		}else{
-			if(r >= 0){
+			if(r >= 0.99){
 				drop(Drop.Weapon);
 				return;
 			}
@@ -116,7 +99,8 @@ public class NextWave extends EntityState{
 			if(r >= 0.95){
 				return;
 			}
-			if(r >=(0.95-cycle/100f)){
+			float s = 0.95f-2*(1.0f/c.getCycle());
+			if(r >=(s)){
 				drop(Drop.Conso);
 				return;
 			}

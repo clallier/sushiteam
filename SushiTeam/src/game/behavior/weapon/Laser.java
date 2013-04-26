@@ -29,9 +29,9 @@ public class Laser extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Fire position?
-			pos.x += (3+beam.getW())*MathUtils.cos(src.getAngle());
-			pos.y += (3+beam.getW())*MathUtils.sin(src.getAngle());
+			//TODO Fire position?4125+*/
+			pos.x += (mEntity.getSize() + 1 + beam.getW())*MathUtils.cos(src.getAngle());
+			pos.y += (mEntity.getSize() + 1 + beam.getW())*MathUtils.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);
