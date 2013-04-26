@@ -1,23 +1,14 @@
 package game;
 
-import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.ContactListenerImpl;
-import engine.SimulationController;
 import engine.InputController.InputType;
-import game.behavior.SpawnPoint;
+import engine.SimulationController;
 import game.behavior.WaveController;
-import game.behavior.consumable.TurretKit;
-import game.behavior.weapon.Laser;
-import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 import game.entity.Infos;
-import game.entity.Mob;
-import game.entity.Turret;
 import game.entity.Wall;
-import game.entity.boxes.ConsoBox;
-import game.entity.boxes.WeaponBox;
 
 public class SimulationControllerSushiTeam extends SimulationController {
 
@@ -40,24 +31,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				}
 			}
 		}
+		
+		createEntity(Infos.class.getName(), 0, 0);
 
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
-		createPlayer(Hero.class.getName(), 70, 40,InputType.Numpad);
-		
+		createPlayer(Hero.class.getName(), 30, 40,InputType.Joy1);
+
 //		createEntity(Boss.class.getName(), 10, 10);
 		WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
-		SpawnPoint w = createTrigger(SpawnPoint.class.getName(), 0, 2, -2);
-		Rectangle area = new Rectangle(0,2*s,1,80-4*s);
-		w.init(area, Mob.class.getName(),20, 5);
-		cont.addWave(w);
-		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
-	
-		
-		createEntity(Turret.class.getName(), 50, 30);
-		ConsoBox c = createEntity(ConsoBox.class.getName(), 50, 10);
-		c.setWeapon((Weapon) c.createBehavior(TurretKit.class.getName()));
-		WeaponBox b = createEntity(WeaponBox.class.getName(),20,20);
-		b.setWeapon((Weapon) b.createBehavior(Laser.class.getName()));
+
 		//createEntity(Box.class.getName(), 20, 20);
 		
 		// affichage infos

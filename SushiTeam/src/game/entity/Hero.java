@@ -6,9 +6,10 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Dammageable;
+import game.behavior.HeroTAG;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.weapon.RocketLauncher;
+import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 
 public class Hero extends Entity{
@@ -23,7 +24,7 @@ public class Hero extends Entity{
 		p.setAsBox(1.6f,1.6f);
 		getBody().createFixture(p,1f);
 		getBody().setFixedRotation(true);
-		getBody().setLinearDamping(0.001f);
+		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
 
 	}
@@ -38,14 +39,18 @@ public class Hero extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
+<<<<<<< HEAD
 		d.setValues(50f, 5f);
 		setDammageable(d);
 		
+=======
+		d.setValues(50f, 0f);
+>>>>>>> stash
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
-//		Gun g = createBehavior(Gun.class.getName());
-//		g.setUseAmmo(false);
-//		setPrimaryWeapon(g);
+		Gun g = createBehavior(Gun.class.getName());
+		g.setUseAmmo(false);
+		setPrimaryWeapon(g);
 		//createBehavior( Shotgun.class.getName());
 //		FlameThrower f = createBehavior(FlameThrower.class.getName());
 //		f.setUseAmmo(false);
@@ -53,9 +58,9 @@ public class Hero extends Entity{
 		//mini.setUseAmmo(false);
 		//setPrimaryWeapon(mini);
 		//createBehavior(MineLauncher.class.getName());
-		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
-		r.setUseAmmo(false);
-		setPrimaryWeapon(r);
+//		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
+//		r.setUseAmmo(false);
+//		setPrimaryWeapon(r);
 		//createBehavior(TurretKit.class.getName());
 		//createBehavior(Pheromon.class.getName());
 	}

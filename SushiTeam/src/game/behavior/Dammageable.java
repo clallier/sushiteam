@@ -50,7 +50,7 @@ public class Dammageable extends Behavior {
 
 	protected void hit (float hitPoints) {
 		mPV -= hitPoints;
-		
+		System.out.println("hp " + hitPoints + " " + mPV);
 		// TODO nice transition
 		if(mPV <= 0)
 			mEntity.destroy();

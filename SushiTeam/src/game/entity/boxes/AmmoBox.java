@@ -15,6 +15,7 @@ public class AmmoBox extends Box{
 	}
 	
 	public void setAmmo(Ammo.AmmoType type){
+		System.out.println("create ammo " +type);
 		container.setAmmo(type);
 	}
 }
