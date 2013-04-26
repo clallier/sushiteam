@@ -4,9 +4,9 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
+import engine.behavior.Behavior;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Dammageable;
-import game.behavior.HeroTAG;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.HeroTAG;
@@ -48,17 +48,27 @@ public class Hero extends Entity{
 		g.setUseAmmo(false);
 		g.setPrimary(false);
 		//createBehavior( Shotgun.class.getName());
-//		FlameThrower f = createBehavior(FlameThrower.class.getName());
-//		f.setUseAmmo(false);
+		//		FlameThrower f = createBehavior(FlameThrower.class.getName());
+		//		f.setUseAmmo(false);
 		//MiniGun mini =	createBehavior(MiniGun.class.getName());
 		//mini.setUseAmmo(false);
 		//setPrimaryWeapon(mini);
 		//createBehavior(MineLauncher.class.getName());
-//		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
-//		r.setUseAmmo(false);
-//		setPrimaryWeapon(r);
+		//		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
+		//		r.setUseAmmo(false);
+		//		setPrimaryWeapon(r);
 		//createBehavior(TurretKit.class.getName());
 		//createBehavior(Pheromon.class.getName());
+	}
+
+	@Override
+	public void removeBehavior(Class<? extends Behavior> c) {
+		super.removeBehavior(c);
+		if(c.isInstance(secondary)){
+			secondary = null;
+		}
+		if(c.isInstance(primary))
+			primary = null;
 	}
 
 	public void setPrimaryWeapon(Weapon w){
@@ -94,5 +104,5 @@ public class Hero extends Entity{
 	public void setDammageable(Dammageable dammageable) {
 		this.dammageable = dammageable;
 	}
-	
+
 }

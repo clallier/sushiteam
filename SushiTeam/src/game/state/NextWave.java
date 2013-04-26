@@ -1,8 +1,11 @@
 package game.state;
 
 import engine.Entity;
+import game.Ammo.AmmoType;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
+import game.behavior.consumable.MineLauncher;
+import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
@@ -33,6 +36,8 @@ public class NextWave extends EntityState{
 		initDrops();
 	}
 
+	float nWDrop = 0.01f, bWDrop = 0.9f,nCDrop,bCDrop = 0.1f;
+	
 	private void initDrops() {
 		weapons.add(DualGun.class.getName());
 		weapons.add(SMG.class.getName());
@@ -42,12 +47,13 @@ public class NextWave extends EntityState{
 		weapons.add(Laser.class.getName());
 		weapons.add(RocketLauncher.class.getName());
 
-//		conso.add(Pheromon.class.getName());
-//		conso.add(TurretKit.class.getName());
+		conso.add(Pheromon.class.getName());
+		conso.add(TurretKit.class.getName());
 		conso.add(Revive.class.getName());
 		conso.add(Barricade.class.getName());
-//		conso.add(MineLauncher.class.getName());
-		
+		conso.add(MineLauncher.class.getName());
+		WaveController c = (WaveController) mEntity;
+		bCDrop = (1f/c.getCycle());
 	}
 
 	public NextWave(WaveController control) {
@@ -81,21 +87,19 @@ public class NextWave extends EntityState{
 		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
 		if(c.isBoss()){
-			if(r >= 0.9f){
+			float drop = 1-bCDrop;
+			if(r >= drop){
 				drop(Drop.Turret);
 			}else
 				drop(Drop.Weapon);
 		}else{
-			if(r >= 0.99){
+			float drop = 1-nWDrop;
+			if(r >= drop){
 				drop(Drop.Weapon);
 				return;
 			}
-		
-			if(r >= 0.95){
-				return;
-			}
-			float s = 0;//0.95f-10*(1.0f/c.getCycle());
-			if(r >=(s)){
+			drop -= nCDrop;
+			if(r >=(drop)){
 				drop(Drop.Conso);
 				return;
 			}
@@ -113,7 +117,11 @@ public class NextWave extends EntityState{
 			AmmoBox a = getSimulation().createEntity(AmmoBox.class.getName(), x, y);
 			Array<Entity> players = getSimulation().getPlayers();
 			Hero h = (Hero) players.get(MathUtils.random(players.size-1));
-			a.setAmmo(h.getPrimary().getAmmo().getType());
+			if(h.getPrimary() != null)
+				a.setAmmo(h.getPrimary().getAmmo().getType());
+			else
+				a.setAmmo(AmmoType.Bullet);
+
 			break;
 		case Conso:
 			ConsoBox b = getSimulation().createEntity(ConsoBox.class.getName(), x, y);

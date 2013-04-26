@@ -1,7 +1,7 @@
 package game.behavior.collision;
 
 import engine.Entity;
-import game.behavior.HeroTAG;
+import game.behavior.tags.HeroTAG;
 import game.message.DammageMessage;
 
 public class Bash extends Collision {
