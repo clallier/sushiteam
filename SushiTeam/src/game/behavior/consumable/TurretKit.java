@@ -10,17 +10,16 @@ import game.entity.Turret;
 public class TurretKit extends Consumable{
 
 	@Override
-	protected void use() {
+	protected boolean use() {
 		try {
 			Entity e = mSimController.createEntity(Turret.class.getName(), 0, 0);
 			Body src = mEntity.getBody();
 			Body b = e.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Fire position?
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (3)*cos;
-			pos.y += (3)*sin;
+			pos.x += (mEntity.getSize()+1)*cos;
+			pos.y += (mEntity.getSize()+1)*sin;
 			b.setTransform(pos, src.getAngle());
 			
 		} catch (InstantiationException e) {
@@ -30,6 +29,7 @@ public class TurretKit extends Consumable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
+		return true;
 	}
 
 }

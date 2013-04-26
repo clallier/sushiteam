@@ -11,7 +11,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class Pheromon extends Consumable{
 
 	@Override
-	protected void use() {
+	protected boolean use() {
 		PheromonVial p = null;
 		try {
 			p = mSimController.createEntity(PheromonVial.class.getName(), 0, 0);
@@ -36,6 +36,7 @@ public class Pheromon extends Consumable{
 			e.printStackTrace();
 		}
 		mSimController.sendMessage(new PheromoneMessage(p.getId()));
+		return true;
 	}
 
 }

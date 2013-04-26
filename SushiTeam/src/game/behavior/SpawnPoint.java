@@ -2,6 +2,7 @@ package game.behavior;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
@@ -14,13 +15,17 @@ public class SpawnPoint extends Trigger{
 	int nbMob;
 	float mobPerStep;
 	boolean init;
+	Vector2 direction;
+	float speed;
 	
-public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
+public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 dir, float speed){
 		this.area = area;
 		spawns = new Array<String>();
 		spawns.add(spawn);
 		this.mobPerStep = mobPerStep;
 		this.nbMob = nbMob;
+		this.direction = dir;
+		this.speed = speed;
 		init = true;
 	}
 	
@@ -54,7 +59,7 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob){
 	protected void initMob(Entity mob) {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			b.setValues(1f, 0f, 10f);
+			b.setValues(direction.x,direction.y,speed);
 		}
 	}
 

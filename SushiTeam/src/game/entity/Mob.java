@@ -18,8 +18,8 @@ import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public class Mob extends Entity {
-	MoveRandom move;
-	Seeking s ;
+	protected MoveRandom move;
+	protected Seeking s ;
 	
 	public void setValues(float dirX, float dirY, float speed ) {
 		

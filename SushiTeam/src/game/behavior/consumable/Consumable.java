@@ -12,7 +12,7 @@ public abstract class Consumable extends Weapon{
 		super.init(entity, simController);
 		setUseAmmo(false);
 	}
-	
+
 	@Override
 	protected float getShotPerSec() {
 		return 1;
@@ -30,11 +30,13 @@ public abstract class Consumable extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		use();
-		mEntity.removeBehavior(getClass());
-		return true;
+		if(use()){
+			mEntity.removeBehavior(getClass());
+			return true;
+		}
+		return false;
 	}
 
-	protected abstract void use();
+	protected abstract boolean use();
 
 }

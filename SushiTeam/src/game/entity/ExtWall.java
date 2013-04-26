@@ -6,11 +6,12 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 
-public class InvisibleWall extends Entity{
+public class ExtWall extends Entity{
 	PolygonShape wall;
 	
 	public void setSize(float w,float h){
 		wall.setAsBox(w,h);
+		setSize(w);
 	}
 	
 	@Override

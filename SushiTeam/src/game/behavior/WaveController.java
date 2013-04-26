@@ -43,7 +43,6 @@ public class WaveController extends Entity {
 		SpawnPoint w = null;
 		clearWaves();
 		try {
-
 			if(isBoss()){
 				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
 				x /= getScaleFactor();
@@ -54,14 +53,22 @@ public class WaveController extends Entity {
 				Rectangle r = new Rectangle(x,y,12,4);
 				areas.add(r);
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
-				w.init(r, Boss.class.getName(),1, 1);
+				Vector2 p = new Vector2(r.x,r.y);
+				p.x -= 40;
+				p.y -= 40;
+				w.init(r, Boss.class.getName(),1,1,p,getWaveSpeed());
 				addWave(w);
 				mSimController.sendMessage(new DestroyWall(r));
 			}
 			int nbMob = 10 + fnBmob();
 			for (Rectangle a : areas) {
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
-				w.init(a, Mob.class.getName(),nbMob/10, nbMob/areas.size);
+				Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
+				p.x -= 40;
+				p.y -= 40;
+				p.x = -p.x;
+				p.y = -p.y;
+				w.init(a, Mob.class.getName(),nbMob/10, nbMob/areas.size,p,getWaveSpeed());
 				addWave(w);
 			}
 		} catch (InstantiationException e) {
@@ -72,6 +79,10 @@ public class WaveController extends Entity {
 			e.printStackTrace();
 		}
 
+	}
+
+	private float getWaveSpeed() {
+		return 10+id/5;
 	}
 
 	private int fnBmob() {

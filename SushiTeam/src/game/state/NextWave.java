@@ -2,12 +2,12 @@ package game.state;
 
 import engine.Entity;
 import game.behavior.WaveController;
-import game.behavior.consumable.Pheromon;
+import game.behavior.consumable.Barricade;
+import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Laser;
-import game.behavior.weapon.MineLauncher;
 import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
@@ -30,6 +30,10 @@ public class NextWave extends EntityState{
 
 	public NextWave(){
 		super();
+		initDrops();
+	}
+
+	private void initDrops() {
 		weapons.add(DualGun.class.getName());
 		weapons.add(SMG.class.getName());
 		weapons.add(MiniGun.class.getName());
@@ -38,26 +42,17 @@ public class NextWave extends EntityState{
 		weapons.add(Laser.class.getName());
 		weapons.add(RocketLauncher.class.getName());
 
-		conso.add(Pheromon.class.getName());
-		conso.add(MineLauncher.class.getName());
+//		conso.add(Pheromon.class.getName());
+//		conso.add(TurretKit.class.getName());
+		conso.add(Revive.class.getName());
+		conso.add(Barricade.class.getName());
+//		conso.add(MineLauncher.class.getName());
 		
-		//TODO Life, barrier,mine,revive
 	}
 
 	public NextWave(WaveController control) {
 		super(control);
-		weapons.add(DualGun.class.getName());
-		weapons.add(SMG.class.getName());
-		weapons.add(MiniGun.class.getName());
-		weapons.add(Shotgun.class.getName());
-		weapons.add(FlameThrower.class.getName());
-		weapons.add(Laser.class.getName());
-		weapons.add(RocketLauncher.class.getName());
-
-		conso.add(Pheromon.class.getName());
-		conso.add(TurretKit.class.getName());
-		//TODO Life, barrier,mine,revive
-
+		initDrops();
 	}
 
 
@@ -99,7 +94,7 @@ public class NextWave extends EntityState{
 			if(r >= 0.95){
 				return;
 			}
-			float s = 0.95f-2*(1.0f/c.getCycle());
+			float s = 0;//0.95f-10*(1.0f/c.getCycle());
 			if(r >=(s)){
 				drop(Drop.Conso);
 				return;

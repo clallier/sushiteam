@@ -8,7 +8,7 @@ import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.WaveController;
 import game.entity.Hero;
-import game.entity.InvisibleWall;
+import game.entity.ExtWall;
 import game.entity.Wall;
 
 public class SimulationControllerSushiTeam extends SimulationController {
@@ -31,19 +31,19 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				wall.getBody().setTransform(new Vector2(s/2f+i*s,78),wall.getBody().getAngle());
 		}
 		
-		InvisibleWall wall = createEntity(InvisibleWall.class.getName(), 0, 0);
+		ExtWall wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
 		
-		wall = createEntity(InvisibleWall.class.getName(), 0, 0);
+		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(w/2, 2);
 		wall.getBody().setTransform(new Vector2(w/2,h+2),wall.getBody().getAngle());
 		
-		wall = createEntity(InvisibleWall.class.getName(), 0, 0);
+		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(w+2,h/2),wall.getBody().getAngle());
 		
-		wall = createEntity(InvisibleWall.class.getName(), 0, 0);
+		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
 
