@@ -6,6 +6,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
 import game.behavior.Dammageable;
+import game.behavior.HeroTAG;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.HeroTAG;
@@ -16,6 +17,7 @@ public class Hero extends Entity{
 
 	private Weapon primary;
 	private Weapon secondary;
+	private Dammageable dammageable;
 
 	@Override
 	protected void initFixture() {
@@ -39,6 +41,7 @@ public class Hero extends Entity{
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(50f, 0f);
+		setDammageable(d);
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
 		Gun g = createBehavior(Gun.class.getName());
@@ -78,6 +81,18 @@ public class Hero extends Entity{
 
 	public Weapon getSecondary() {
 		return secondary;
+	}
+
+
+
+	public Dammageable getDammageable() {
+		return dammageable;
+	}
+
+
+
+	public void setDammageable(Dammageable dammageable) {
+		this.dammageable = dammageable;
 	}
 	
 }
