@@ -1,6 +1,7 @@
 package game.behavior.consumable;
 
 import engine.Entity;
+import game.behavior.tags.KO;
 import game.message.DammageMessage;
 
 public class Revive extends Consumable{

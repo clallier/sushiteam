@@ -18,7 +18,7 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Rocket, 1, 3);
+		Ammo a = new Ammo(AmmoType.Rocket, 3, 3);
 		return a;
 	}
 

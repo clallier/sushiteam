@@ -40,11 +40,11 @@ public abstract class Weapon extends Behavior{
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.Input){
 			InputMessage m = (InputMessage) msg;
-			if(m.mAAction == true && isPrimary()) //Toggled primary or secondary weapon?
-				FireToggled();
-			if(m.mBAction == true && !isPrimary()){ //Toggled primary or secondary weapon?
-				FireToggled();
-				FireToggled();
+			if(isPrimary()) //Toggled primary or secondary weapon?
+				FireToggled(m.mAAction);
+			else{
+				FireToggled(m.mBAction);
+				FireToggled(false);
 			}
 			return true;
 		}
@@ -53,17 +53,18 @@ public abstract class Weapon extends Behavior{
 
 
 
-	public void FireToggled(){
-		toggled = !toggled;
-		if(toggled){
-			onToggledOn();
-			mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+	public void FireToggled(boolean t){
+		if(toggled != t){
+			toggled = t;
+			if(toggled){
+				onToggledOn();
+				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+			}
+			else{
+				onToggledOff();
+				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+			}
 		}
-		else{
-			onToggledOff();
-			mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
-		}
-
 	}
 
 	public float getfireTimer() {

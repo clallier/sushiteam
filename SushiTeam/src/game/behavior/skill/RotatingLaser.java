@@ -14,13 +14,13 @@ public class RotatingLaser extends Skill{
 
 	@Override
 	public void execute() {
-		laser.FireToggled();
+		laser.FireToggled(true);
 		mEntity.getBody().setAngularVelocity(omega);
 	}
 
 	@Override
 	public void end() {
-		laser.FireToggled();
+		laser.FireToggled(false);
 		mEntity.getBody().setAngularVelocity(0);
 	}
 	

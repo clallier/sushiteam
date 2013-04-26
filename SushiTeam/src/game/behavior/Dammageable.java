@@ -2,7 +2,7 @@ package game.behavior;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
-import game.behavior.consumable.KO;
+import game.behavior.tags.KO;
 import game.entity.Hero;
 import game.message.DammageMessage;
 import game.message.SushiMessageType;

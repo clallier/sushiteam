@@ -1,21 +1,14 @@
-package game.behavior.weapon;
+package game.behavior.consumable;
 
-import game.Ammo;
-import game.Ammo.AmmoType;
 import game.entity.Mine;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
-public class MineLauncher extends Weapon{
+public class MineLauncher extends Consumable{
 
 	@Override
-	protected float getShotPerSec() {
-		return 2;
-	}
-
-	@Override
-	protected boolean fire() {
+	protected boolean use() {
 		Vector2 pos = mEntity.getBody().getPosition();
 		float a = mEntity.getBody().getAngle();
 		 try {
@@ -32,18 +25,6 @@ public class MineLauncher extends Weapon{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		return true;
-
-	}
-
-	@Override
-	protected Ammo initAmmo() {
-		 Ammo a = new Ammo(AmmoType.Bullet, 1, 3);
-		 return a;
-	}
-
-	@Override
-	protected int getAmmoConsumed(float dt) {
-		return 0;
+		return true;	
 	}
 }

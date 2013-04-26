@@ -8,6 +8,7 @@ import engine.behavior.Box2DRenderer;
 import game.behavior.Dammageable;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
+import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 
@@ -42,7 +43,7 @@ public class Hero extends Entity{
 		//createBehavior(SMG.class.getName());
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
-		setPrimaryWeapon(g);
+		g.setPrimary(false);
 		//createBehavior( Shotgun.class.getName());
 //		FlameThrower f = createBehavior(FlameThrower.class.getName());
 //		f.setUseAmmo(false);

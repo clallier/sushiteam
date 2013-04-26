@@ -13,6 +13,7 @@ import engine.fsm.State;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
+import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Laser;
 import game.state.Attacking;
 import game.state.Rotate;

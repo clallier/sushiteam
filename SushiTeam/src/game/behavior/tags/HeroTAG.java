@@ -1,4 +1,4 @@
-package game.entity;
+package game.behavior.tags;
 
 import engine.behavior.Behavior;
 

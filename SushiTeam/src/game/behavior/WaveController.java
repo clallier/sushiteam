@@ -110,7 +110,7 @@ public class WaveController extends Entity {
 	protected void initActions() throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
+		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
 		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
 		Wait w = (Wait) fsm.createState(new Wait());

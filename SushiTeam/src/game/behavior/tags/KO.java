@@ -1,4 +1,4 @@
-package game.behavior.consumable;
+package game.behavior.tags;
 
 import engine.Entity;
 import engine.SimulationController;
