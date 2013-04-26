@@ -20,7 +20,7 @@ public class Dammageable extends Behavior {
 		return mPVMax;
 	}
 
-	public float getmPV() {
+	public float getPV() {
 		return mPV;
 	}
 	

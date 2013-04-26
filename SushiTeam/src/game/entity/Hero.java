@@ -15,6 +15,7 @@ public class Hero extends Entity{
 
 	private Weapon primary;
 	private Weapon secondary;
+	private Dammageable dammageable;
 
 	@Override
 	protected void initFixture() {
@@ -38,6 +39,8 @@ public class Hero extends Entity{
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(50f, 5f);
+		setDammageable(d);
+		
 		//createBehavior(Laser.class.getName());
 		//createBehavior(SMG.class.getName());
 //		Gun g = createBehavior(Gun.class.getName());
@@ -77,6 +80,18 @@ public class Hero extends Entity{
 
 	public Weapon getSecondary() {
 		return secondary;
+	}
+
+
+
+	public Dammageable getDammageable() {
+		return dammageable;
+	}
+
+
+
+	public void setDammageable(Dammageable dammageable) {
+		this.dammageable = dammageable;
 	}
 	
 }

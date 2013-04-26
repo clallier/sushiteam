@@ -7,10 +7,12 @@ import engine.ContactListenerImpl;
 import engine.SimulationController;
 import engine.InputController.InputType;
 import game.behavior.SpawnPoint;
+import game.behavior.WaveController;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Laser;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
+import game.entity.Infos;
 import game.entity.Mob;
 import game.entity.Turret;
 import game.entity.Wall;
@@ -39,22 +41,27 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}
 
-
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
 		createPlayer(Hero.class.getName(), 70, 40,InputType.Numpad);
 		
 //		createEntity(Boss.class.getName(), 10, 10);
-	//	WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
+		WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
 		SpawnPoint w = createTrigger(SpawnPoint.class.getName(), 0, 2, -2);
 		Rectangle area = new Rectangle(0,2*s,1,80-4*s);
 		w.init(area, Mob.class.getName(),20, 5);
+		cont.addWave(w);
 		//createTrigger(surpriseTrigger2.class.getName(), 0, 1, -2);
+	
+		
 		createEntity(Turret.class.getName(), 50, 30);
 		ConsoBox c = createEntity(ConsoBox.class.getName(), 50, 10);
 		c.setWeapon((Weapon) c.createBehavior(TurretKit.class.getName()));
 		WeaponBox b = createEntity(WeaponBox.class.getName(),20,20);
 		b.setWeapon((Weapon) b.createBehavior(Laser.class.getName()));
 		//createEntity(Box.class.getName(), 20, 20);
+		
+		// affichage infos
+		createEntity(Infos.class.getName(), 0, 0);
 	}
 
 
