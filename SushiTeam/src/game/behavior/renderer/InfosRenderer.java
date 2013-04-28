@@ -5,9 +5,7 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationRenderer;
 import engine.behavior.Renderer;
-import game.behavior.Dammageable;
 import game.entity.Hero;
-import game.entity.Infos;
 
 public class InfosRenderer extends Renderer {
 	
@@ -35,13 +33,13 @@ public class InfosRenderer extends Renderer {
 			mPV.add(h.getDammageable().getPV());
 			
 			if(h.getPrimary() != null)
-				mPW.add(h.getPrimary().getClass().getSimpleName());// + "("+h.getPrimary().getAmmo().getAmmo()+")");
+				mPW.add(h.getPrimary().getClass().getSimpleName() + "("+ String.valueOf( h.getPrimary().getAmmo().getAmmo() )+")");
 			else
 				mPW.add("");
 			
 			
 			if(h.getSecondary() != null)
-				mSW.add(h.getSecondary().getClass().getSimpleName()); //+ "("+h.getSecondary().getAmmo().getAmmo()+")");
+				mSW.add(h.getSecondary().getClass().getSimpleName() + "("+ String.valueOf( h.getSecondary().getAmmo().getAmmo() )+")");
 			else 
 				mSW.add("");
 		}
