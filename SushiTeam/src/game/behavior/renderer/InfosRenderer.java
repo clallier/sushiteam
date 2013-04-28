@@ -1,4 +1,5 @@
 package game.behavior.renderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
@@ -54,7 +55,7 @@ public class InfosRenderer extends Renderer {
 	public void render(SimulationRenderer simulationRenderer) {
 		for(int i=0; i<mPV.size; ++i) {
 			status = "PV: " + mPV.get(i) + " PW: " + mPW.get(i) + " SW: " + mSW.get(i);
-			simulationRenderer.getFont().draw(simulationRenderer.getBatch(), status, 0, 320+i*15);
+			simulationRenderer.getTextBatcher().add(status, new Vector2(0, 320+i*15));
 		}
 		// + " wave: " + simulation.wave + " score: " + simulation.score;
 	}
