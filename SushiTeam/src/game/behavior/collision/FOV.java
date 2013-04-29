@@ -5,7 +5,6 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationController;
 import game.behavior.tags.HeroTAG;
-import game.entity.Hero;
 
 public class FOV extends Collision{
 

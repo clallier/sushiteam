@@ -10,6 +10,7 @@ public class Attacking extends EntityState {
 
 	FOV fov;
 	private Entity target;
+	float PI2 = MathUtils.PI * 2;
 
 	public Attacking() {
 		super();
@@ -42,15 +43,15 @@ public class Attacking extends EntityState {
 			float a = MathUtils.atan2(pos.y, pos.x);
 			float a0 = mEntity.getBody().getAngle();
 			if(a < 0)
-				a += MathUtils.PI2;
+				a += PI2;
 			float diff = a-a0;
 			if(diff > MathUtils.PI || diff < -MathUtils.PI){
 				if(diff > 0)
-					diff -= MathUtils.PI2;
+					diff -= PI2;
 				else
-					diff = MathUtils.PI2 - diff;
+					diff = PI2 - diff;
 			}
-			mEntity.getBody().setAngularVelocity(MathUtils.PI2*diff);
+			mEntity.getBody().setAngularVelocity(PI2*diff);
 		}
 	}
 
