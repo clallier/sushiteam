@@ -37,7 +37,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(Infos.class.getName(), 0, 0);
 
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
-		createPlayer(Hero.class.getName(), 30, 40,InputType.Joy1);
+		createPlayer(Hero.class.getName(), 30, 40,InputType.Numpad);
 
 		//		createEntity(Boss.class.getName(), 10, 10);
 		WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
