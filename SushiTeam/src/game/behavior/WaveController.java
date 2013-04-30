@@ -31,10 +31,9 @@ public class WaveController extends Entity {
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		//TODO score message
 		return super.sendMessage(msg);
 	}
-	
+
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
@@ -45,8 +44,6 @@ public class WaveController extends Entity {
 	protected void initFixture() {
 
 	}
-	
-	
 
 	public void next() {
 		SpawnPoint w = null;
@@ -119,7 +116,7 @@ public class WaveController extends Entity {
 	public int getWaveId(){
 		return id;
 	}
-	
+
 	public int getCycle() {
 		return cycle;
 	}
