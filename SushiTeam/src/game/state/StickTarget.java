@@ -7,16 +7,16 @@ import com.badlogic.gdx.math.Vector2;
 
 
 
-public class Following extends EntityState{
+public class StickTarget extends EntityState{
 	private int target;
 	private Vector2 dir = new Vector2();
 	private FOV fov;
 	
-	public Following(){
+	public StickTarget(){
 		super();
 	}
 
-	public Following(Entity e,int target,FOV fov) {
+	public StickTarget(Entity e,int target,FOV fov) {
 		super(e);
 		this.target = target;
 		this.fov = fov;
