@@ -1,3 +1,4 @@
+package game;
 
 public class WaveGene {
 	public String behaviour;
@@ -9,5 +10,9 @@ public class WaveGene {
 		this.cost = cost;
 	}
 	
+	@Override
+	public String toString() {
+		return behaviour;
+	}
 	
 }

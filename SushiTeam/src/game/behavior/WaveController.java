@@ -9,6 +9,8 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
+import engine.message.BaseMessage;
+import game.GeneticController;
 import game.entity.Boss;
 import game.entity.Mob;
 import game.message.DestroyWall;
@@ -22,12 +24,17 @@ import game.transition.WavesOver;
 public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
-	public int getCycle() {
-		return cycle;
-	}
-	
+	GeneticController genc = new GeneticController();
 	int id = 0;
 	int cycle = 3;
+	int score = 0;
+
+	@Override
+	public boolean sendMessage(BaseMessage msg) {
+		//TODO score message
+		return super.sendMessage(msg);
+	}
+	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
@@ -38,6 +45,8 @@ public class WaveController extends Entity {
 	protected void initFixture() {
 
 	}
+	
+	
 
 	public void next() {
 		SpawnPoint w = null;
@@ -61,6 +70,7 @@ public class WaveController extends Entity {
 				mSimController.sendMessage(new DestroyWall(r));
 			}
 			int nbMob = 10 + fnBmob();
+			genc.getWave(computeBudget(),areas.size);
 			for (Rectangle a : areas) {
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
 				Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
@@ -79,6 +89,10 @@ public class WaveController extends Entity {
 			e.printStackTrace();
 		}
 
+	}
+
+	private float computeBudget() {
+		return 10+id*2;
 	}
 
 	private float getWaveSpeed() {
@@ -104,6 +118,10 @@ public class WaveController extends Entity {
 
 	public int getWaveId(){
 		return id;
+	}
+	
+	public int getCycle() {
+		return cycle;
 	}
 
 	@Override

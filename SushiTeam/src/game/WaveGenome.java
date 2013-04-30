@@ -1,15 +1,16 @@
+package game;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
 public class WaveGenome implements Comparable<WaveGenome>{
 	public GeneticController g;
-	public int bugdet;
+	public float bugdet;
 	public Array<Array<WaveGene>> pop = new Array<Array<WaveGene>>();
 	public Array<Integer> repartition = new Array<Integer>();
-	public int score;
+	public float score;
 
-	public WaveGenome(GeneticController g, int bugdet) {
+	public WaveGenome(GeneticController g, float bugdet) {
 		super();
 		this.g = g;
 		this.bugdet = bugdet;
@@ -17,7 +18,7 @@ public class WaveGenome implements Comparable<WaveGenome>{
 		this.repartition = new Array<Integer>();
 	}
 
-	public WaveGenome(GeneticController g, int bugdet,
+	public WaveGenome(GeneticController g, float bugdet,
 			Array<Array<WaveGene>> pop, Array<Integer> repartition) {
 		super();
 		this.g = g;
@@ -76,7 +77,7 @@ public class WaveGenome implements Comparable<WaveGenome>{
 
 
 
-	public int getBugdet() {
+	public float getBugdet() {
 		return bugdet;
 	}
 
@@ -87,7 +88,31 @@ public class WaveGenome implements Comparable<WaveGenome>{
 
 	@Override
 	public int compareTo(WaveGenome o) {
-		return score - o.score;
+		if(score < o.score)
+			return -1;
+		else
+			return 1;
+	}
+	
+	@Override
+	public String toString() {
+		String s = "";
+		for (Integer i : repartition) {
+			s += i + " " ;
+		}
+		s += "\n";
+		
+		int i = 0;
+		for (Array<WaveGene> genes : pop) {
+			s += i + " : ";
+			for (WaveGene g : genes) {
+				s += g.toString();
+				s += " " ;
+			}
+			s += "\n";
+			i++;
+		}
+		return s;
 	}
 
 
