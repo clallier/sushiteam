@@ -20,3 +20,7 @@ gen
 >>>>>>> ba114d63e335cb4f05242c2fa80d118067f45424
 /SushiTeam/bin
 /SushiTeam/.settings/org.eclipse.ltk.core.refactoring.prefs
+
+/libgdx.zip
+
+/SushiTeam-ios/libs/ios/objectal/libObjectAL.jar

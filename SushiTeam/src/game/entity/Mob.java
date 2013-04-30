@@ -13,7 +13,7 @@ import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
 import game.behavior.collision.PheromonFOV;
 import game.state.ExecSkill;
-import game.state.Following;
+import game.state.StickTarget;
 import game.state.MoveState;
 import game.transition.AlwaysTrue;
 import game.transition.CooldownReady;
@@ -64,7 +64,7 @@ public class Mob extends Entity {
 		fsm.createState(mv);
 		fsm.createState(skill);
 		// following (run & dodge)
-		Following f = fsm.createState(Following.class.getName());
+		StickTarget f = fsm.createState(StickTarget.class.getName());
 		f.setEntity(this);
 		f.setFov(fov);
 		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), mv.getId(), skill.getId());
