@@ -28,6 +28,8 @@ public class Pheromon extends Consumable{
 			b.setAngularVelocity(10);
 			Vector2 vel = new Vector2((float)(8*cos),(float)(8*sin));
 			b.setLinearVelocity(vel);
+			mSimController.sendMessage(new PheromoneMessage(p.getId()));
+			return true;
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {
@@ -35,8 +37,8 @@ public class Pheromon extends Consumable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		mSimController.sendMessage(new PheromoneMessage(p.getId()));
-		return true;
+
+		return false;
 	}
 
 }

@@ -83,6 +83,8 @@ public class Explode extends Collision{
 			i++;
 			try {
 				t = bullet.createBehavior(Temporary.class.getName());
+				t.setTimer(400);
+				
 			} catch (InstantiationException e) {
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {
@@ -91,7 +93,6 @@ public class Explode extends Collision{
 			} catch (ClassNotFoundException e) {
 				e.printStackTrace();
 			}
-			t.setTimer(400);
 		}
 
 
