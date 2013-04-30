@@ -33,7 +33,6 @@ public class Boss extends Mob{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		setRenderer(Box2DRenderer.class.getName());
-		
 		Laser l = createBehavior(Laser.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(40, 0);
@@ -43,12 +42,11 @@ public class Boss extends Mob{
 		rot.setCooldown(5000);
 		rot.setExecTime(1000);
 		rot.setLaser(l);
-		
 		move = createBehavior(MoveRandom.class.getName());
 
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
 		FSM fsm = fsmb.getFsm();
-		s = (Seeking) fsm.createState(new Seeking(this));
+		Seeking s = (Seeking) fsm.createState(new Seeking(this));
 		State skill = fsm.createState(new ExecSkill(this,rot));
 		State wait = fsm.createState(new Wait());
 		fsm.createTransition(new TimeTransition(1000), wait.getId(), skill.getId());
