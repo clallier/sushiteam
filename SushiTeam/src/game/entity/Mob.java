@@ -12,27 +12,30 @@ import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
 import game.behavior.collision.PheromonFOV;
+import game.state.ExecSkill;
 import game.state.Following;
-import game.state.Seeking;
+import game.state.MoveState;
+import game.transition.AlwaysTrue;
+import game.transition.CooldownReady;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public class Mob extends Entity {
 	protected MoveRandom move;
-	protected Seeking s ;
+	private FSM fsm;
+	private FOV fov;
 	
-	public void setValues(float dirX, float dirY, float speed ) {
+	public void setValues( float speed ) {
 		
-		if(dirX < -1) dirX = -1;
+		/*if(dirX < -1) dirX = -1;
 		if(dirX > 1 ) dirX = 1;
 		if(dirY < -1) dirY = -1;
-		if(dirY > 1 ) dirY = 1;
+		if(dirY > 1 ) dirY = 1;*/
 		
 		if(move != null)
 			move.setSpeed(speed);
 		
-		if(s != null)
-			s.setOrientation(dirX , dirY);
+		
 	}
 	
 	/**/
@@ -40,37 +43,40 @@ public class Mob extends Entity {
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
-		
 		createBehavior(EnnemyTAG.class.getName());
-		
 		// Damages
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(2f, 0f);
-		
 		//Move random
 		move = createBehavior(MoveRandom.class.getName());
-
+		createBehavior(Bash.class.getName());
 		// FOV
-		FOV fov = createBehavior(PheromonFOV.class.getName());
+		fov = createBehavior(PheromonFOV.class.getName());
 		fov.setEnnemy(true);
 		// FSMBehvior
 		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
-		FSM fsm = fsmb.getFsm();
-		
+		fsm = fsmb.getFsm();
+	}
+	
+	
+	public void initFsm(MoveState mv, ExecSkill skill){
 		// seeking
-		Seeking s = fsm.createState(Seeking.class.getName());
-		s.setEntity(this);
-		
+		fsm.createState(mv);
+		fsm.createState(skill);
 		// following (run & dodge)
 		Following f = fsm.createState(Following.class.getName());
 		f.setEntity(this);
 		f.setFov(fov);
-		
-		createBehavior(Bash.class.getName());
-		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), s.getId(), f.getId());
+		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), mv.getId(), skill.getId());
+
+		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
 		sf.setFov(fov);
-		TargetLost fs = fsm.createTransition(TargetLost.class.getName(), f.getId(), s.getId());
+		
+		TargetLost fs = fsm.createTransition(TargetLost.class.getName(), skill.getId(), mv.getId());
 		fs.setFov(fov);	
+		
+		fsm.createTransition(new CooldownReady(skill.getSkill()), f.getId(), skill.getId());
+		
 	}
 
 	@Override

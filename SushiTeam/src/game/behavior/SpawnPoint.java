@@ -59,7 +59,7 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 
 	protected void initMob(Entity mob) {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			b.setValues(direction.x,direction.y,speed);
+			b.setValues(speed);
 		}
 	}
 

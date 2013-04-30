@@ -15,6 +15,10 @@ public class ExecSkill extends EntityState{
 		this.s = s;
 	}
 	
+	public Skill getSkill() {
+		return s;
+	}
+
 	public void setSkill(Skill w) {
 		this.s = w;
 	}
