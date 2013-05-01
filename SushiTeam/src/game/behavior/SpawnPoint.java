@@ -7,32 +7,44 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.behavior.skill.Skill;
 import game.entity.Mob;
+import game.genetics.SkillSet;
+import game.genetics.WaveGenome;
 
 public class SpawnPoint extends Trigger{
 	Rectangle area;
 	Array<String> spawns;
 	int nbMob;
+	int mobs;
+	int offset;
 	float mobPerStep;
 	boolean init;
 	Vector2 direction;
 	float speed;
-	
-public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 dir, float speed){
+	WaveGenome genome;
+
+	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,String spawn,float mobPerStep,Vector2 dir, float speed){
+		System.out.println("wave " + genome + " off " + offset + " nb " + nbMob);
 		this.area = area;
-		spawns = new Array<String>();
-		spawns.add(spawn);
+		this.offset = offset;
+		this.genome = genome;
+		this.spawns = new Array<String>();
+		this.spawns.add(spawn);
 		this.mobPerStep = mobPerStep;
 		this.nbMob = nbMob;
+		this.mobs = nbMob;
 		this.direction = dir;
 		this.speed = speed;
-		init = true;
+		this.init = true;
+		
 	}
 	
+
 	@Override
 	public void run() {
 		if(!init){
-			System.err.println("Warnin : trigger not initialized, cannot spawn");
+			System.err.println("Warning : trigger not initialized, cannot spawn");
 			return;
 		}
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
@@ -43,8 +55,13 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 
 			int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
 			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 			try {
-				Entity mob = mSimController.createEntity(spawns.get(e), x, y);
+				int id = mobs - nbMob;
+				Mob mob = mSimController.createEntity(spawns.get(e), x, y);
 				initMob(mob);
+				SkillSet genes = genome.pop.get(offset + id);
+				Skill s = genes.createSkill(mob);
+				genes.createBehavior(mob);
+				mob.initFsm(genes.mv,s);
 				nbMob--;
 			} catch (InstantiationException e1) {
 				e1.printStackTrace();
@@ -66,8 +83,8 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 
 	public boolean isOVer() {
 		return nbMob <= 0;
 	}
-	
-	
-	
-	
+
+
+
+
 }

@@ -10,9 +10,10 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
 import engine.message.BaseMessage;
-import game.GeneticController;
 import game.entity.Boss;
 import game.entity.Mob;
+import game.genetics.GeneticController;
+import game.genetics.WaveGenome;
 import game.message.DestroyWall;
 import game.state.ControlWaves;
 import game.state.NextWave;
@@ -25,8 +26,8 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
 	GeneticController genc = new GeneticController();
-	int id = 0;
-	int cycle = 3;
+	int id = 1;
+	int cycle = 5;
 	int score = 0;
 
 	@Override
@@ -37,7 +38,7 @@ public class WaveController extends Entity {
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		areas.add(new Rectangle(80,0,1,70));
+		areas.add(new Rectangle(79,35,1,30));
 	}
 
 	@Override
@@ -48,6 +49,7 @@ public class WaveController extends Entity {
 	public void next() {
 		SpawnPoint w = null;
 		clearWaves();
+		WaveGenome g = genc.getWave(computeBudget(), areas.size);
 		try {
 			if(isBoss()){
 				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
@@ -62,21 +64,24 @@ public class WaveController extends Entity {
 				Vector2 p = new Vector2(r.x,r.y);
 				p.x -= 40;
 				p.y -= 40;
-				w.init(r, Boss.class.getName(),1,1,p,getWaveSpeed());
+				w.init(g,1,0,r, Boss.class.getName(),1,p,getWaveSpeed());
 				addWave(w);
 				mSimController.sendMessage(new DestroyWall(r));
-			}
-			int nbMob = 10 + fnBmob();
-			genc.getWave(computeBudget(),areas.size);
-			for (Rectangle a : areas) {
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
-				Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
-				p.x -= 40;
-				p.y -= 40;
-				p.x = -p.x;
-				p.y = -p.y;
-				w.init(a, Mob.class.getName(),nbMob/10, nbMob/areas.size,p,getWaveSpeed());
-				addWave(w);
+			}else{
+				int areaid = 0;
+				int offset = 0;
+				for (Rectangle a : areas) {
+					w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+					Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
+					p.x -= 40;
+					p.y -= 40;
+					p.x = -p.x;
+					p.y = -p.y;
+					w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),10,p,getWaveSpeed());
+					offset += g.repartition.get(areaid);
+					addWave(w);
+					areaid++;
+				}
 			}
 		} catch (InstantiationException e) {
 			e.printStackTrace();
@@ -85,19 +90,15 @@ public class WaveController extends Entity {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-
+		id++;
 	}
 
 	private float computeBudget() {
-		return 10+id*2;
+		return 10+id*5;
 	}
 
 	private float getWaveSpeed() {
 		return 10+id/5;
-	}
-
-	private int fnBmob() {
-		return id;
 	}
 
 	public Array<SpawnPoint> getWaves() {
@@ -106,7 +107,6 @@ public class WaveController extends Entity {
 
 	public void clearWaves(){
 		waves.clear();
-		id++;
 	}
 
 	public void addWave(SpawnPoint w){

@@ -1,4 +1,4 @@
-package game;
+package game.genetics;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 public class WaveGenome implements Comparable<WaveGenome>{
 	public GeneticController g;
 	public float bugdet;
-	public Array<Array<WaveGene>> pop = new Array<Array<WaveGene>>();
+	public Array<SkillSet> pop = new Array<SkillSet>();
 	public Array<Integer> repartition = new Array<Integer>();
 	public float score;
 
@@ -14,12 +14,10 @@ public class WaveGenome implements Comparable<WaveGenome>{
 		super();
 		this.g = g;
 		this.bugdet = bugdet;
-		this.pop = new Array<Array<WaveGene>>();
-		this.repartition = new Array<Integer>();
 	}
 
 	public WaveGenome(GeneticController g, float bugdet,
-			Array<Array<WaveGene>> pop, Array<Integer> repartition) {
+			Array<SkillSet> pop, Array<Integer> repartition) {
 		super();
 		this.g = g;
 		this.bugdet = bugdet;
@@ -36,10 +34,7 @@ public class WaveGenome implements Comparable<WaveGenome>{
 		}
 		float cost = computeCost();
 		while(cost < bugdet){
-			Array<WaveGene> genes = g.getRandomGene();
-			for (WaveGene waveGene : genes) {
-				cost += waveGene.cost;
-			}
+			SkillSet genes = g.getRandomSkillSet();
 			pop.add(genes);
 		}
 		return this;
@@ -47,10 +42,8 @@ public class WaveGenome implements Comparable<WaveGenome>{
 
 	private float computeCost() {
 		float cost = 0;
-		for (Array<WaveGene> genes : pop) {
-			for (WaveGene waveGene : genes) {
-				cost+=waveGene.cost;
-			}
+		for (SkillSet set : pop) {
+			cost+=set.getCost();
 		}
 		return cost;
 	}
@@ -93,7 +86,7 @@ public class WaveGenome implements Comparable<WaveGenome>{
 		else
 			return 1;
 	}
-	
+
 	@Override
 	public String toString() {
 		String s = "";
@@ -101,14 +94,11 @@ public class WaveGenome implements Comparable<WaveGenome>{
 			s += i + " " ;
 		}
 		s += "\n";
-		
+
 		int i = 0;
-		for (Array<WaveGene> genes : pop) {
+		for (SkillSet set : pop) {
 			s += i + " : ";
-			for (WaveGene g : genes) {
-				s += g.toString();
-				s += " " ;
-			}
+			s += set.toString();
 			s += "\n";
 			i++;
 		}

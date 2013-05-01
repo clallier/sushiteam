@@ -22,7 +22,7 @@ public class InfosRenderer extends Renderer {
 	
 	@Override
 	public void update(float dTime) {
-		mPV .clear();
+		mPV.clear();
 		mPW.clear();
 		mSW.clear();
 		
@@ -39,7 +39,7 @@ public class InfosRenderer extends Renderer {
 			
 			
 			if(h.getSecondary() != null)
-				mSW.add(h.getSecondary().getClass().getSimpleName() + "("+ String.valueOf( h.getSecondary().getAmmo().getAmmo() )+")");
+				mSW.add(h.getSecondary().getClass().getSimpleName() );
 			else 
 				mSW.add("");
 		}

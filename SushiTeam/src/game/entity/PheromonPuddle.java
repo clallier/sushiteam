@@ -13,7 +13,7 @@ public class PheromonPuddle extends Entity {
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
-		c.setRadius(1.5f);
+		c.setRadius(0.3f);
 		getBody().createFixture(c,1);
 		getBody().setType(BodyType.StaticBody);
 	}
@@ -25,7 +25,7 @@ public class PheromonPuddle extends Entity {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
 		Temporary t = createBehavior(Temporary.class.getName());
-		t.setTimer(10000);
+		t.setTimer(3000);
 		createBehavior(PheromonBeacon.class.getName());
 	}
 }

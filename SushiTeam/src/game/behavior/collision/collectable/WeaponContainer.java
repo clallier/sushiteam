@@ -1,4 +1,4 @@
-package game.behavior.collision.collectable;
+ package game.behavior.collision.collectable;
 
 import engine.Entity;
 import game.behavior.weapon.Weapon;

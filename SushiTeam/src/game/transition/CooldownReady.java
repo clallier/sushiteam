@@ -17,6 +17,8 @@ public class CooldownReady extends Transition{
 
 	@Override
 	public boolean isVerified() {
+		if(skill == null)
+			return false;
 		return skill.isUp();
 	}
 

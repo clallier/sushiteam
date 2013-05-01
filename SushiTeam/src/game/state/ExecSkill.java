@@ -25,7 +25,8 @@ public class ExecSkill extends EntityState{
 	
 	@Override
 	public void onEnter() {
-		s.exec();
+		if(s != null)
+			s.exec();	
 	}
 
 	@Override

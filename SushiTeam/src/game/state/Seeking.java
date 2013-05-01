@@ -7,9 +7,9 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 
 
-public class Seeking extends EntityState{
+public class Seeking extends MoveState{
 	Vector2 mDirection;
-	private float mTimeBase, mTimeToChange, mDirX, mDirY;
+	private float mTimeBase, mTimeToChange;
 	Array<Vector2> mPath;
 	int mCurrent;
 
@@ -20,11 +20,11 @@ public class Seeking extends EntityState{
 		mPath = new Array<Vector2>();
 		mCurrent = 0;
 	}
-	
+
 	public Seeking(Entity e){
 		super(e);
 	}
-	
+
 	@Override
 	public void onEnter() {
 		// TODO Auto-generated method stub
@@ -47,6 +47,7 @@ public class Seeking extends EntityState{
 			mTimeToChange-= dTime;
 		}
 	}
+
 	
 	protected Vector2 generateDirection() {
 			float dX = MathUtils.random(-.5f+mDirX/2f, .5f+mDirX/2f);
@@ -54,8 +55,8 @@ public class Seeking extends EntityState{
 			return new Vector2(dX, dY);
 	}
 
-	public void setOrientation(float dX, float dY) {
-		mDirX = dX;
-		mDirY = dY;
+	@Override
+	public MoveState getClone() {
+		return new Seeking();
 	}
 }

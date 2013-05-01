@@ -5,10 +5,10 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
-import engine.message.MessageType;
 import engine.message.InputMessage;
+import engine.message.MessageType;
 
-public class MoveRandom extends Behavior {
+public class Move extends Behavior {
 
 	private Vector2 mDirection = new Vector2(0,0);
 	private float mSpeed = 10;

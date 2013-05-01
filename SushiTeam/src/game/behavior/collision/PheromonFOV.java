@@ -12,8 +12,8 @@ public class PheromonFOV extends FOV {
 		boolean b = super.sendMessage(msg);
 		if(msg.messageType == SushiMessageType.Pheromone){
 			PheromoneMessage p = (PheromoneMessage) msg;
-			if(!contacts.contains(p.pheroId, false));
-			contacts.insert(0,p.pheroId);
+			if(!ennemies.contains(p.pheroId, false));
+			ennemies.insert(0,p.pheroId);
 		}
 		return b;
 	}

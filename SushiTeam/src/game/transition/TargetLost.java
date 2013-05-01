@@ -31,8 +31,7 @@ public class TargetLost extends Transition {
 
 	@Override
 	public void exec(State src, State target) {
-		// TODO Auto-generated method stub
-		
+		System.out.println("target lost");
 	}
 
 }

@@ -3,11 +3,10 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.behavior.Box2DRenderer;
-import engine.fsm.FSM;
 import engine.fsm.State;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
-import game.behavior.MoveRandom;
+import game.behavior.Move;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.skill.RotatingLaser;
 import game.behavior.weapon.Laser;
@@ -42,10 +41,10 @@ public class Boss extends Mob{
 		rot.setCooldown(5000);
 		rot.setExecTime(1000);
 		rot.setLaser(l);
-		move = createBehavior(MoveRandom.class.getName());
+		move = createBehavior(Move.class.getName());
 
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
-		FSM fsm = fsmb.getFsm();
+		fsm = fsmb.getFsm();
 		Seeking s = (Seeking) fsm.createState(new Seeking(this));
 		State skill = fsm.createState(new ExecSkill(this,rot));
 		State wait = fsm.createState(new Wait());
