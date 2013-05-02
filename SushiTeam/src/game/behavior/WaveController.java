@@ -56,6 +56,8 @@ public class WaveController extends Entity {
 
 	}
 
+	int maxLvl = 100;
+	
 	public void next() {
 		if(SushiGame.simulate){
 			clear(); //Clear mobs after every wave for simulation!
@@ -64,12 +66,17 @@ public class WaveController extends Entity {
 			}
 			submitScore();
 			score = 0;
+			if(getWaveId() >= maxLvl)
+				id = 0;
 		}
 		SpawnPoint w = null;
 		clearWaves();
 		g = genc.getWave(computeBudget(), areas.size);
+		int timer = 1;
+		if(SushiGame.simulate)
+			timer = 0;
 		try {
-			if(isBoss()){
+			if(isBoss() && !(areas.size > 20)){
 				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
 				x /= getScaleFactor();
 				float y = 0;
@@ -78,7 +85,7 @@ public class WaveController extends Entity {
 				}
 				Rectangle r = new Rectangle(x,y,12,4);
 				areas.add(r);
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 0, -2);
 				Vector2 p = new Vector2(r.x,r.y);
 				p.x -= 40;
 				p.y -= 40;
@@ -89,12 +96,13 @@ public class WaveController extends Entity {
 				int areaid = 0;
 				int offset = 0;
 				for (Rectangle a : areas) {
-					w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+					w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 0, -2);
 					Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
 					p.x -= 40;
 					p.y -= 40;
 					p.x = -p.x;
 					p.y = -p.y;
+					
 					w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),10,p,getWaveSpeed());
 					offset += g.repartition.get(areaid);
 					addWave(w);
@@ -120,7 +128,7 @@ public class WaveController extends Entity {
 	
 	void submitScore(){
 		if(g != null)
-		genc.submitWave(g,score);
+			genc.submitWave(g,score);
 	}
 	
 	private float computeBudget() {
@@ -136,6 +144,9 @@ public class WaveController extends Entity {
 	}
 
 	public void clearWaves(){
+		for (SpawnPoint p : waves) {
+			p.cancel();
+		}
 		waves.clear();
 	}
 

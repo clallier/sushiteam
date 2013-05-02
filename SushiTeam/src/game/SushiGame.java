@@ -9,7 +9,7 @@ import engine.SimulationRenderer;
 
 public class SushiGame extends Game {
 	GameScreen gameScreen;
-	public static final boolean simulate = true;
+	public static final boolean simulate = false;
 	@Override
 	public void create() {
 		if(simulate){ //Simulates game at high speed to generate waves genomes
@@ -23,6 +23,7 @@ public class SushiGame extends Game {
 
 		}
 		setScreen(gameScreen);
+		Gdx.graphics.setVSync(false);
 		Gdx.input.setInputProcessor(gameScreen.getInputProcessors());
 
 	}

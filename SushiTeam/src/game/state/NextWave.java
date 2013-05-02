@@ -165,8 +165,6 @@ public class NextWave extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		// TODO Auto-generated method stub
-
 	}
 
 	public void setTransition(TimeTransition t) {

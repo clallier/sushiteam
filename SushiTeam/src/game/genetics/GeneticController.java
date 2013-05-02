@@ -24,7 +24,7 @@ public class GeneticController {
 	public Array<BehaviorGene> behaviors = new Array<BehaviorGene>();
 	Comparator<WaveGenome> compar;
 	public HashMap<Integer,Array<WaveGenome>> genomes = new HashMap<Integer,Array<WaveGenome>>();
-	public int max = 100;
+	public int max = 1000;
 	public static final String GenomeLibrary = "genomes";
 
 	public GeneticController() {
@@ -88,8 +88,14 @@ public class GeneticController {
 
 
 	public WaveGenome getWave(float budget,int nbSpot) {
-		if(!genomes.isEmpty()){
-			return randGenome(budget,nbSpot);
+		int idx = (int) (budget/10);
+		if(genomes.containsKey(idx) && !(genomes.get(idx).size > 0)){
+			Array<WaveGenome> gens = genomes.get(idx);
+			int randG = MathUtils.random.nextInt((int) (0.1*gens.size+1)); //Chose one genome from the top 10%
+			WaveGenome g = gens.get(randG).mutate(0.1f); //10% mutation
+			int cross = MathUtils.random.nextInt(gens.size); //Cross it with anybody
+			g = g.cross(gens.get(cross));
+			return g;
 		}else{
 			return randGenome(budget,nbSpot);
 		}
@@ -138,7 +144,10 @@ public class GeneticController {
 		Array<WaveGenome> gens = genomes.get(idx);
 		gens.add(g);
 		gens.sort(compar);
-		System.out.println(gens);
+		if(gens.size > max){
+			gens.removeIndex(max);
+		}
+		System.out.println(idx + " " + gens.size + " best : " + gens.get(0));
 	}
 
 	public void saveGenomes() {

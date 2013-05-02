@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.SushiGame;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
 import game.genetics.SkillSet;
@@ -47,6 +48,8 @@ public class SpawnPoint extends Trigger{
 			return;
 		}
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
+		if(SushiGame.simulate)
+			r = nbMob;
 		for(int i = 0; i < r;i++){
 			if(nbMob <= 0)
 				return;

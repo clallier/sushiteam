@@ -36,17 +36,24 @@ public class WaveGenome implements Comparable<WaveGenome> ,Externalizable{
 
 
 
+	public WaveGenome(WaveGenome w) {
+		for (SkillSet  s : w.pop) {
+			pop.add(new SkillSet(w.g, s.mId, s.sId, s.bId));
+		}
+	}
+
 	public WaveGenome mutate(float factor){
-		for(int i = 0 ; i < pop.size*factor;i++){
-			int k = MathUtils.random.nextInt(pop.size);
-			pop.removeIndex(k);
+		WaveGenome gen = new WaveGenome(this);
+		for(int i = 0 ; i < gen.pop.size*factor;i++){
+			int k = MathUtils.random.nextInt(gen.pop.size);
+			gen.pop.removeIndex(k);
 		}
 		float cost = computeCost();
-		while(cost < bugdet){
+		while(cost < gen.bugdet){
 			SkillSet genes = g.getRandomSkillSet();
-			pop.add(genes);
+			gen.pop.add(genes);
 		}
-		return this;
+		return gen;
 	}
 
 	private float computeCost() {
@@ -62,19 +69,27 @@ public class WaveGenome implements Comparable<WaveGenome> ,Externalizable{
 		float cost = 0;
 		WaveGenome cross = new WaveGenome(g,bugdet);
 		while(cost < bugdet){
+			int mid,sid,bid;
+			SkillSet s = null;
 			if(MathUtils.random.nextBoolean()){
 				//First genome
 				int i = MathUtils.random.nextInt(pop.size);
-				cross.pop.add(pop.get(i));
+				 s = pop.get(i);
+				
 			}else{
 				//Second genome
 				int i = MathUtils.random.nextInt(gen.pop.size);
+				s = gen.pop.get(i);
 				cross.pop.add(gen.pop.get(i));
 			}
+			mid = s.mId;
+			sid = s.sId;
+			bid = s.bId;
+			cross.pop.add(new SkillSet(g, mid, sid, bid));
 		}
 		cross.repartition = repartition; //TODO Cross repartition
 
-		return this;
+		return cross;
 	}
 
 
