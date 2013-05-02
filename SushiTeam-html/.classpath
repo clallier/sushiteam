@@ -11,6 +11,6 @@
 	<classpathentry kind="lib" path="war/WEB-INF/lib/gdx-sources.jar"/>
 	<classpathentry kind="lib" path="war/WEB-INF/lib/gdx.jar"/>
 	<classpathentry kind="lib" path="war/WEB-INF/lib/gwt-servlet.jar"/>
-	<classpathentry kind="lib" path="/SushiTeam/libs/gdx-controllers-sources.jar"/>
+	<classpathentry kind="lib" path="war/WEB-INF/lib/gdx-controllers-sources.jar"/>
 	<classpathentry kind="output" path="war/WEB-INF/classes"/>
 </classpath>
