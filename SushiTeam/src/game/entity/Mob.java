@@ -1,7 +1,5 @@
 package game.entity;
 
-import java.util.ArrayList;
-
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.utils.Array;
 
@@ -34,11 +32,13 @@ public class Mob extends Entity {
 	protected FSM fsm;
 	protected FOV fov;
 	
-	public void setValues( float speed ) {
-		/*if(dirX < -1) dirX = -1;
+	public void setValues( float speed,float dirX,float dirY ) {
+		if(dirX < -1) dirX = -1;
 		if(dirX > 1 ) dirX = 1;
 		if(dirY < -1) dirY = -1;
-		if(dirY > 1 ) dirY = 1;*/
+		if(dirY > 1 ) dirY = 1;
+		if(ms != null)
+			ms.setOrientation(dirX, dirY);
 		if(move != null)
 			move.setSpeed(speed);
 	}

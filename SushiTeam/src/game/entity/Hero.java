@@ -6,12 +6,17 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Behavior;
 import engine.behavior.Box2DRenderer;
+import engine.fsm.FSM;
+import game.SushiGame;
 import game.behavior.Dammageable;
+import game.behavior.FSMBehaviour;
+import game.behavior.Move;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
+import game.state.Charge;
 
 public class Hero extends Entity{
 
@@ -35,30 +40,27 @@ public class Hero extends Entity{
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
+		if(SushiGame.simulate){
+			Move mv = createBehavior(Move.class.getName());
+			mv.setSpeed(30);
+			FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
+			FSM fsm = fsmb.getFsm();
+			Charge s = (Charge) fsm.createState(new Charge(this));
+			s.setOrientation(0, 1);
+		}else{
+			createBehavior(MoveController.class.getName());
+		}
 		createBehavior(HeroTAG.class.getName());
-		createBehavior(MoveController.class.getName());
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(50f, 0f);
+		if(SushiGame.simulate)
+			d.setValues(1000f, 1000f); //GOD MODE!
 		setDammageable(d);
-		//createBehavior(Laser.class.getName());
-		//createBehavior(SMG.class.getName());
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);
-		//createBehavior( Shotgun.class.getName());
-		//		FlameThrower f = createBehavior(FlameThrower.class.getName());
-		//		f.setUseAmmo(false);
-		//MiniGun mini =	createBehavior(MiniGun.class.getName());
-		//mini.setUseAmmo(false);
-		//setPrimaryWeapon(mini);
-		//createBehavior(MineLauncher.class.getName());
-		//		RocketLauncher r = createBehavior(RocketLauncher.class.getName());
-		//		r.setUseAmmo(false);
-		//		setPrimaryWeapon(r);
-		//createBehavior(TurretKit.class.getName());
-		//createBehavior(Pheromon.class.getName());
 	}
 
 	@Override
@@ -93,13 +95,9 @@ public class Hero extends Entity{
 		return secondary;
 	}
 
-
-
 	public Dammageable getDammageable() {
 		return dammageable;
 	}
-
-
 
 	public void setDammageable(Dammageable dammageable) {
 		this.dammageable = dammageable;

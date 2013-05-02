@@ -32,10 +32,16 @@ public class Move extends Behavior {
 		}
 		mEntity.getBody().setLinearVelocity(vel);
 		if(mDirection.y != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (mDirection.y*Math.PI/2));
+			float y = 1;
+			if(mDirection.y < 0)
+				y = -1;
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (y*Math.PI/2));
 		}
 		if(mDirection.x != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + mDirection.x*MathUtils.PI/2));
+			float x = 1;
+			if(mDirection.x < 0)
+				x = -1;
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + x*MathUtils.PI/2));
 		}
 	}
 

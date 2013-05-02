@@ -13,23 +13,22 @@ import game.genetics.SkillSet;
 import game.genetics.WaveGenome;
 
 public class SpawnPoint extends Trigger{
-	Rectangle area;
-	Array<String> spawns;
 	int nbMob;
 	int mobs;
 	int offset;
 	float mobPerStep;
-	boolean init;
-	Vector2 direction;
 	float speed;
+	boolean init;
+	Rectangle area;
+	Vector2 direction;
+	Array<String> spawns = new Array<String>();
+	Array<Entity> spawned = new Array<Entity>();
 	WaveGenome genome;
 
 	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,String spawn,float mobPerStep,Vector2 dir, float speed){
-		System.out.println("wave " + genome + " off " + offset + " nb " + nbMob);
 		this.area = area;
 		this.offset = offset;
 		this.genome = genome;
-		this.spawns = new Array<String>();
 		this.spawns.add(spawn);
 		this.mobPerStep = mobPerStep;
 		this.nbMob = nbMob;
@@ -57,11 +56,9 @@ public class SpawnPoint extends Trigger{
 			try {
 				int id = mobs - nbMob;
 				Mob mob = mSimController.createEntity(spawns.get(e), x, y);
-				initMob(mob);
+				spawned.add(mob);	
 				SkillSet genes = genome.pop.get(offset + id);
-				Skill s = genes.createSkill(mob);
-				genes.createBehavior(mob);
-				mob.initFsm(genes.mv,s);
+				initMob(mob,genes);
 				nbMob--;
 			} catch (InstantiationException e1) {
 				e1.printStackTrace();
@@ -73,11 +70,22 @@ public class SpawnPoint extends Trigger{
 		}
 	}
 
-	protected void initMob(Entity mob) {
+	protected void initMob(Entity mob,SkillSet genes) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			b.setValues(speed);
+			Skill s = genes.createSkill(b);
+			genes.createBehavior(b);
+			b.initFsm(genes.mv,s);
+			b.setValues(speed,direction.x,direction.y);
 		}
+	}
+	
+	void clear(){
+		for (Entity e : spawned) {
+			if(e != null)
+			mSimController.removeEntity(e.getId());
+		}
+		spawned.clear();
 	}
 
 	public boolean isOVer() {

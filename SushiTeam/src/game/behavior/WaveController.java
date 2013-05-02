@@ -10,11 +10,14 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
 import engine.message.BaseMessage;
+import game.SushiGame;
 import game.entity.Boss;
 import game.entity.Mob;
 import game.genetics.GeneticController;
 import game.genetics.WaveGenome;
 import game.message.DestroyWall;
+import game.message.ScoreMessage;
+import game.message.SushiMessageType;
 import game.state.ControlWaves;
 import game.state.NextWave;
 import game.state.Wait;
@@ -29,10 +32,17 @@ public class WaveController extends Entity {
 	int id = 1;
 	int cycle = 5;
 	int score = 0;
+	private WaveGenome g;
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
+		if(msg.messageType == SushiMessageType.Score){
+			ScoreMessage m = (ScoreMessage) msg;
+			score += m.score;
+			return true;
+		}
 		return super.sendMessage(msg);
+
 	}
 
 	@Override
@@ -47,9 +57,17 @@ public class WaveController extends Entity {
 	}
 
 	public void next() {
+		if(SushiGame.simulate){
+			clear(); //Clear mobs after every wave for simulation!
+			for (Entity p : mSimController.getPlayers()) {
+				p.getBody().setTransform(10, 40, 0);
+			}
+			submitScore();
+			score = 0;
+		}
 		SpawnPoint w = null;
 		clearWaves();
-		WaveGenome g = genc.getWave(computeBudget(), areas.size);
+		g = genc.getWave(computeBudget(), areas.size);
 		try {
 			if(isBoss()){
 				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
@@ -93,8 +111,20 @@ public class WaveController extends Entity {
 		id++;
 	}
 
+	void clear(){
+		for (SpawnPoint p : waves) {
+			p.clear();
+		}
+	}
+	
+	
+	void submitScore(){
+		if(g != null)
+		genc.submitWave(g,score);
+	}
+	
 	private float computeBudget() {
-		return 10+id*5;
+		return 10*(1+id/20);
 	}
 
 	private float getWaveSpeed() {
@@ -148,6 +178,10 @@ public class WaveController extends Entity {
 
 	public boolean isBoss() {
 		return id%cycle == 0;
+	}
+
+	public void dispose() {
+		genc.saveGenomes();
 	}
 
 }

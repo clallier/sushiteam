@@ -13,7 +13,7 @@ import game.entity.Infos;
 import game.entity.Wall;
 
 public class SimulationControllerSushiTeam extends SimulationController {
-
+	private WaveController waves;
 
 	@Override
 	public void init(String file) throws InstantiationException,
@@ -37,10 +37,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(Infos.class.getName(), 0, 0);
 
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
-		createPlayer(Hero.class.getName(), 30, 40,InputType.Numpad);
+		//createPlayer(Hero.class.getName(), 30, 40,InputType.Numpad);
 
 		//		createEntity(Boss.class.getName(), 10, 10);
-		WaveController cont = createEntity(WaveController.class.getName(), 0, 0);
+		waves = createEntity(WaveController.class.getName(), 0, 0);
 
 		//createEntity(Box.class.getName(), 20, 20);
 
@@ -64,6 +64,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	}
 
+	@Override
+	public void dispose() {
+		super.dispose();
+		waves.dispose();
+	}
 
 
 }

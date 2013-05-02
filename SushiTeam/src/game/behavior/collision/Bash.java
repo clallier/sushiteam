@@ -3,6 +3,7 @@ package game.behavior.collision;
 import engine.Entity;
 import game.behavior.tags.HeroTAG;
 import game.message.DammageMessage;
+import game.message.ScoreMessage;
 
 public class Bash extends Collision {
 	float cd = 3000;
@@ -17,6 +18,8 @@ public class Bash extends Collision {
 		if(wait <= 0) {
 			Entity other = mSimController.getEntity(otherId);
 			if(other.hasBehavior(HeroTAG.class)) {
+				mSimController.
+				sendMessage(new ScoreMessage(1));
 				other.sendMessage(new DammageMessage(otherId, 1));
 				wait = cd;
 			}

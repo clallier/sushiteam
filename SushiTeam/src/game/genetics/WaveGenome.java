@@ -1,15 +1,24 @@
 package game.genetics;
+import java.io.Externalizable;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
+
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
-public class WaveGenome implements Comparable<WaveGenome>{
+public class WaveGenome implements Comparable<WaveGenome> ,Externalizable{
 	public GeneticController g;
-	public float bugdet;
 	public Array<SkillSet> pop = new Array<SkillSet>();
 	public Array<Integer> repartition = new Array<Integer>();
 	public float score;
+	public float bugdet;
 
+	public void setScore(float score) {
+		this.score = score;
+	}
+	
 	public WaveGenome(GeneticController g, float bugdet) {
 		super();
 		this.g = g;
@@ -89,20 +98,53 @@ public class WaveGenome implements Comparable<WaveGenome>{
 
 	@Override
 	public String toString() {
-		String s = "";
-		for (Integer i : repartition) {
-			s += i + " " ;
-		}
-		s += "\n";
-
-		int i = 0;
-		for (SkillSet set : pop) {
-			s += i + " : ";
-			s += set.toString();
-			s += "\n";
-			i++;
-		}
+		String s = "b " + bugdet +" s " + score;
+		
+//		for (Integer i : repartition) {
+//			s += i + " " ;
+//		}
+//		s += "\n";
+//
+//		int i = 0;
+//		for (SkillSet set : pop) {
+//			s += i + " : ";
+//			s += set.toString();
+//			s += "\n";
+//			i++;
+//		}
 		return s;
+	}
+
+	@Override
+	public void readExternal(ObjectInput in) throws IOException,
+			ClassNotFoundException {
+		score = in.readFloat();
+		bugdet = in.readFloat();
+		int nbRep = in.readInt();
+		for(int i = 0;i < nbRep;i++){
+			repartition.add(in.readInt());
+		}
+		int nbPop = in.readInt();
+		for(int i = 0; i< nbPop;i++){
+			SkillSet s = new SkillSet(g, -1, -1, -1);
+			s.readExternal(in);
+			pop.add(s);
+		}
+		
+	}
+
+	@Override
+	public void writeExternal(ObjectOutput out) throws IOException {
+		out.writeFloat(score);
+		out.writeFloat(bugdet);
+		out.writeInt(repartition.size);
+		for (Integer i : repartition) {
+			out.writeInt(i);
+		}
+		out.writeInt(pop.size);
+		for (SkillSet s : pop) {
+			s.writeExternal(out);
+		}
 	}
 
 

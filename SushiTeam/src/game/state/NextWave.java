@@ -1,6 +1,7 @@
 package game.state;
 
 import engine.Entity;
+import game.SushiGame;
 import game.Ammo.AmmoType;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
@@ -66,6 +67,7 @@ public class NextWave extends EntityState{
 	public void onEnter() {
 		WaveController c = (WaveController) mEntity;
 		try {
+			if(!SushiGame.simulate)
 			drop(c.getWaveId());
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
