@@ -7,35 +7,49 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.SushiGame;
+import game.behavior.skill.Skill;
 import game.entity.Mob;
+import game.genetics.SkillSet;
+import game.genetics.WaveGenome;
 
 public class SpawnPoint extends Trigger{
-	Rectangle area;
-	Array<String> spawns;
 	int nbMob;
+	int mobs;
+	int offset;
 	float mobPerStep;
-	boolean init;
-	Vector2 direction;
 	float speed;
-	
-public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 dir, float speed){
+	boolean init;
+	Rectangle area;
+	Vector2 direction;
+	Array<String> spawns = new Array<String>();
+	Array<Entity> spawned = new Array<Entity>();
+	WaveGenome genome;
+
+	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,String spawn,float mobPerStep,Vector2 dir, float speed){
 		this.area = area;
-		spawns = new Array<String>();
-		spawns.add(spawn);
+		this.offset = offset;
+		this.genome = genome;
+		this.spawns.add(spawn);
 		this.mobPerStep = mobPerStep;
 		this.nbMob = nbMob;
+		this.mobs = nbMob;
 		this.direction = dir;
 		this.speed = speed;
-		init = true;
+		this.init = true;
+		
 	}
 	
+
 	@Override
 	public void run() {
 		if(!init){
-			System.err.println("Warnin : trigger not initialized, cannot spawn");
+			System.err.println("Warning : trigger not initialized, cannot spawn");
 			return;
 		}
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
+		if(SushiGame.simulate)
+			r = nbMob;
 		for(int i = 0; i < r;i++){
 			if(nbMob <= 0)
 				return;
@@ -43,8 +57,11 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 
 			int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
 			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 			try {
-				Entity mob = mSimController.createEntity(spawns.get(e), x, y);
-				initMob(mob);
+				int id = mobs - nbMob;
+				Mob mob = mSimController.createEntity(spawns.get(e), x, y);
+				spawned.add(mob);	
+				SkillSet genes = genome.pop.get(offset + id);
+				initMob(mob,genes);
 				nbMob--;
 			} catch (InstantiationException e1) {
 				e1.printStackTrace();
@@ -56,18 +73,29 @@ public void init(Rectangle area,String spawn,float mobPerStep,int nbMob,Vector2 
 		}
 	}
 
-	protected void initMob(Entity mob) {
+	protected void initMob(Entity mob,SkillSet genes) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			b.setValues(speed);
+			Skill s = genes.createSkill(b);
+			genes.createBehavior(b);
+			b.initFsm(genes.mv,s);
+			b.setValues(speed,direction.x,direction.y);
 		}
+	}
+	
+	void clear(){
+		for (Entity e : spawned) {
+			if(e != null)
+			mSimController.removeEntity(e.getId());
+		}
+		spawned.clear();
 	}
 
 	public boolean isOVer() {
 		return nbMob <= 0;
 	}
-	
-	
-	
-	
+
+
+
+
 }

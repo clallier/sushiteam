@@ -2,6 +2,8 @@ package game.state;
 
 import engine.Entity;
 import game.behavior.collision.FOV;
+import game.behavior.tags.HeroTAG;
+import game.message.ScoreMessage;
 
 import com.badlogic.gdx.math.Vector2;
 
@@ -9,6 +11,14 @@ import com.badlogic.gdx.math.Vector2;
 
 public class StickTarget extends EntityState{
 	private int target;
+	public int getTarget() {
+		return target;
+	}
+
+	public void setTarget(int target) {
+		this.target = target;
+	}
+
 	private Vector2 dir = new Vector2();
 	private FOV fov;
 	
@@ -25,6 +35,9 @@ public class StickTarget extends EntityState{
 	@Override
 	public void onEnter() {
 		target = fov.getFirstTarget();
+		if(target != -1 && getSimulation().getEntity(target).hasBehavior(HeroTAG.class)){
+			getSimulation().sendMessage(new ScoreMessage(1));
+		}
 	}
 
 	@Override
@@ -66,6 +79,11 @@ public class StickTarget extends EntityState{
 
 	public void setFov(FOV fov) {
 		this.fov = fov;
+	}
+
+	public boolean targetHero() {
+	Entity e = getSimulation().getEntity(target);
+		return e != null && e.hasBehavior(HeroTAG.class);
 	}
 
 }

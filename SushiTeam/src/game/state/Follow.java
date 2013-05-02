@@ -1,23 +1,39 @@
 package game.state;
 
-public class Follow extends EntityState{
+import game.entity.Mob;
 
+import com.badlogic.gdx.math.Vector2;
+
+public class Follow extends Seeking{
 	@Override
 	public void onEnter() {
-		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
 	public void onExit() {
-		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
 	public void onUpdate(float dTime) {
-		// TODO Auto-generated method stub
-		
+		leader = (Mob) getSimulation().getEntity(fov.getFirstAlly());
+		if(leader != null){
+			Vector2 diff = leader.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy();
+			diff = diff.nor();
+			float d = leader.getBody().getPosition().dst(mEntity.getBody().getPosition());
+			if(d >= 4*mEntity.getSize()+2*leader.getSize()){
+				sendMessage(diff, false, false);
+			}else
+				super.onUpdate(dTime);
+		}else{
+			super.onUpdate(dTime);
+		}
+	}
+
+	@Override
+	public MoveState getClone() {
+		return new Follow();
 	}
 
 }

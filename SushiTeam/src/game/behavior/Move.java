@@ -5,10 +5,10 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
-import engine.message.MessageType;
 import engine.message.InputMessage;
+import engine.message.MessageType;
 
-public class MoveRandom extends Behavior {
+public class Move extends Behavior {
 
 	private Vector2 mDirection = new Vector2(0,0);
 	private float mSpeed = 10;
@@ -32,10 +32,16 @@ public class MoveRandom extends Behavior {
 		}
 		mEntity.getBody().setLinearVelocity(vel);
 		if(mDirection.y != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (mDirection.y*Math.PI/2));
+			float y = 1;
+			if(mDirection.y < 0)
+				y = -1;
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (y*Math.PI/2));
 		}
 		if(mDirection.x != 0 ){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + mDirection.x*MathUtils.PI/2));
+			float x = 1;
+			if(mDirection.x < 0)
+				x = -1;
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + x*MathUtils.PI/2));
 		}
 	}
 

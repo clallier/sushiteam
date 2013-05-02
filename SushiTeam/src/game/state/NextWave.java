@@ -1,6 +1,7 @@
 package game.state;
 
 import engine.Entity;
+import game.SushiGame;
 import game.Ammo.AmmoType;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
@@ -37,7 +38,7 @@ public class NextWave extends EntityState{
 	}
 
 	float nWDrop = 0.01f, bWDrop = 0.9f,nCDrop,bCDrop = 0.1f;
-	
+
 	private void initDrops() {
 		weapons.add(DualGun.class.getName());
 		weapons.add(SMG.class.getName());
@@ -66,6 +67,7 @@ public class NextWave extends EntityState{
 	public void onEnter() {
 		WaveController c = (WaveController) mEntity;
 		try {
+			if(!SushiGame.simulate)
 			drop(c.getWaveId());
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
@@ -79,13 +81,28 @@ public class NextWave extends EntityState{
 
 		t.setTime(15000); //Transition for this wave
 	}
-	
+
 	int cycle = 10;
 	public enum Drop {Ammo,Conso,Turret,Weapon};
 
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
+		switch (c.getWaveId()){
+		case 0:		
+			drop(Drop.Weapon);
+			break;
+		case 1:
+			drop(Drop.Conso);
+			break;
+		case 2:
+			drop(Drop.Conso);
+			break;
+		case 3:
+			drop(Drop.Weapon);
+			break;
+		}
+
 		if(c.isBoss()){
 			float drop = 1-bCDrop;
 			if(r >= drop){
@@ -148,8 +165,6 @@ public class NextWave extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		// TODO Auto-generated method stub
-
 	}
 
 	public void setTransition(TimeTransition t) {

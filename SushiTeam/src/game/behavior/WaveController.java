@@ -10,10 +10,14 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
 import engine.message.BaseMessage;
-import game.GeneticController;
+import game.SushiGame;
 import game.entity.Boss;
 import game.entity.Mob;
+import game.genetics.GeneticController;
+import game.genetics.WaveGenome;
 import game.message.DestroyWall;
+import game.message.ScoreMessage;
+import game.message.SushiMessageType;
 import game.state.ControlWaves;
 import game.state.NextWave;
 import game.state.Wait;
@@ -25,19 +29,26 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
 	GeneticController genc = new GeneticController();
-	int id = 0;
-	int cycle = 3;
+	int id = 1;
+	int cycle = 5;
 	int score = 0;
+	private WaveGenome g;
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
+		if(msg.messageType == SushiMessageType.Score){
+			ScoreMessage m = (ScoreMessage) msg;
+			score += m.score;
+			return true;
+		}
 		return super.sendMessage(msg);
+
 	}
 
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		areas.add(new Rectangle(80,0,1,70));
+		areas.add(new Rectangle(79,35,1,30));
 	}
 
 	@Override
@@ -45,11 +56,27 @@ public class WaveController extends Entity {
 
 	}
 
+	int maxLvl = 100;
+	
 	public void next() {
+		if(SushiGame.simulate){
+			clear(); //Clear mobs after every wave for simulation!
+			for (Entity p : mSimController.getPlayers()) {
+				p.getBody().setTransform(10, 40, 0);
+			}
+			submitScore();
+			score = 0;
+			if(getWaveId() >= maxLvl)
+				id = 0;
+		}
 		SpawnPoint w = null;
 		clearWaves();
+		g = genc.getWave(computeBudget(), areas.size);
+		int timer = 1;
+		if(SushiGame.simulate)
+			timer = 0;
 		try {
-			if(isBoss()){
+			if(isBoss() && !(areas.size > 20)){
 				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
 				x /= getScaleFactor();
 				float y = 0;
@@ -58,25 +85,29 @@ public class WaveController extends Entity {
 				}
 				Rectangle r = new Rectangle(x,y,12,4);
 				areas.add(r);
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
+				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 0, -2);
 				Vector2 p = new Vector2(r.x,r.y);
 				p.x -= 40;
 				p.y -= 40;
-				w.init(r, Boss.class.getName(),1,1,p,getWaveSpeed());
+				w.init(g,1,0,r, Boss.class.getName(),1,p,getWaveSpeed());
 				addWave(w);
 				mSimController.sendMessage(new DestroyWall(r));
-			}
-			int nbMob = 10 + fnBmob();
-			genc.getWave(computeBudget(),areas.size);
-			for (Rectangle a : areas) {
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 1, -2);
-				Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
-				p.x -= 40;
-				p.y -= 40;
-				p.x = -p.x;
-				p.y = -p.y;
-				w.init(a, Mob.class.getName(),nbMob/10, nbMob/areas.size,p,getWaveSpeed());
-				addWave(w);
+			}else{
+				int areaid = 0;
+				int offset = 0;
+				for (Rectangle a : areas) {
+					w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, 0, -2);
+					Vector2 p = new Vector2(a.x+a.width/2,a.y+a.height/2);
+					p.x -= 40;
+					p.y -= 40;
+					p.x = -p.x;
+					p.y = -p.y;
+					
+					w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),10,p,getWaveSpeed());
+					offset += g.repartition.get(areaid);
+					addWave(w);
+					areaid++;
+				}
 			}
 		} catch (InstantiationException e) {
 			e.printStackTrace();
@@ -85,19 +116,27 @@ public class WaveController extends Entity {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-
+		id++;
 	}
 
+	void clear(){
+		for (SpawnPoint p : waves) {
+			p.clear();
+		}
+	}
+	
+	
+	void submitScore(){
+		if(g != null)
+			genc.submitWave(g,score);
+	}
+	
 	private float computeBudget() {
-		return 10+id*2;
+		return 10*(1+id/20);
 	}
 
 	private float getWaveSpeed() {
 		return 10+id/5;
-	}
-
-	private int fnBmob() {
-		return id;
 	}
 
 	public Array<SpawnPoint> getWaves() {
@@ -105,8 +144,10 @@ public class WaveController extends Entity {
 	}
 
 	public void clearWaves(){
+		for (SpawnPoint p : waves) {
+			p.cancel();
+		}
 		waves.clear();
-		id++;
 	}
 
 	public void addWave(SpawnPoint w){
@@ -148,6 +189,10 @@ public class WaveController extends Entity {
 
 	public boolean isBoss() {
 		return id%cycle == 0;
+	}
+
+	public void dispose() {
+		genc.saveGenomes();
 	}
 
 }

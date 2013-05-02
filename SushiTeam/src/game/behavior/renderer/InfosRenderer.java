@@ -14,8 +14,7 @@ public class InfosRenderer extends Renderer {
 	Array<String> mSW; //secondary weapons
 	Array<Float> mPV; 
 	
-	public InfosRenderer(SimulationRenderer simRenderer) {
-		super(simRenderer);
+	public InfosRenderer() {
 		mPV = new Array<Float>();
 		mPW = new Array<String>();
 		mSW = new Array<String>();
@@ -40,7 +39,7 @@ public class InfosRenderer extends Renderer {
 			
 			
 			if(h.getSecondary() != null)
-				mSW.add(h.getSecondary().getClass().getSimpleName() + "("+ String.valueOf( h.getSecondary().getAmmo().getAmmo() )+")");
+				mSW.add(h.getSecondary().getClass().getSimpleName() );
 			else 
 				mSW.add("");
 		}
