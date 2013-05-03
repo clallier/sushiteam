@@ -133,8 +133,14 @@ public class GeneticController {
 			c.getWave(10, 2);
 		}
 	}
-
+	int cnt = 0;
 	public void submitWave(WaveGenome g, int score) {
+		if(cnt > 100){
+			saveGenomes();
+		cnt = 0;
+		}
+		else
+			cnt++;
 		System.out.println("=====" + score +"=====");
 		int idx = (int) (g.bugdet/10);
 		g.setScore(score/g.bugdet);
