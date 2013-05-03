@@ -50,10 +50,10 @@ public class InfosRenderer extends Renderer {
 	}
 
 	@Override
-	public void render(SimulationRenderer simulationRenderer) {
+	public void render() {
 		for(int i=0; i<mPV.size; ++i) {
 			status = "PV: " + mPV.get(i) + " PW: " + mPW.get(i) + " SW: " + mSW.get(i);
-			simulationRenderer.getTextBatcher().add(status, new Vector2(0, 320+i*15));
+			mSimRenderer.getTextBatcher().add(status, new Vector2(0, 320+i*15));
 		}
 		// + " wave: " + simulation.wave + " score: " + simulation.score;
 	}

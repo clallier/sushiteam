@@ -24,3 +24,7 @@ gen
 /libgdx.zip
 
 /SushiTeam-ios/libs/ios/objectal/libObjectAL.jar
+
+/SushiTeam-html/war/assets
+/SushiTeam-html/gwt-unitCache
+/SushiTeam-html/war/game.GwtDefinition
