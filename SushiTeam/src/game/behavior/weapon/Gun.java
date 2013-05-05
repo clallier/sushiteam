@@ -13,8 +13,9 @@ public class Gun extends BaseGun {
 			InputMessage m = (InputMessage) msg;
 			if(mEntity instanceof Hero){
 				Hero h = (Hero)mEntity;
-				if(m.mAAction && (isPrimary() || h.getPrimary() == null || h.getPrimary().getAmmo().isEmpty())){
+				if(m.mAAction && (isPrimary() || h.getPrimary() == null || (h.getPrimary().getAmmo().isEmpty())&& h.getPrimary().isReloaded())){
 					FireToggled(m.mAAction);
+				}else{
 					FireToggled(false);
 				}
 			}

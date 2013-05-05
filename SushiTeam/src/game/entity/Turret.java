@@ -14,7 +14,7 @@ import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
 import game.behavior.tags.HeroTAG;
-import game.behavior.weapon.Laser;
+import game.behavior.weapon.FlameThrower;
 import game.state.Attacking;
 import game.state.Rotate;
 import game.transition.TargetFound;
@@ -25,6 +25,8 @@ public class Turret extends Entity{
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
+		setSize(1.5f
+				);
 		c.setRadius(1.5f);
 		getBody().createFixture(c,1);
 		PolygonShape s = createFov(32, MathUtils.PI/6);
@@ -40,7 +42,7 @@ public class Turret extends Entity{
 		Vector2 o = new Vector2(0,0);
 		Vector2 v1 = new Vector2(d*MathUtils.cos(a),d*MathUtils.sin(a));
 		Vector2 v2 = new Vector2(v1.x,-v1.y);
-		Vector2 array[] = {o,v2,v1,o};
+		Vector2 array[] = {o,v2,v1};
 		s.set(array);
 		return s;
 	}
@@ -49,13 +51,14 @@ public class Turret extends Entity{
 	protected void initActions() throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
+		Box2DRenderer render = setRenderer(Box2DRenderer.class.getName());
+		render.setDrawSensor(true);
 		createBehavior(HeroTAG.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(10, 0);
+		d.setValues(1000, 1000);
 		FOV fov = createBehavior(FOV.class.getName());
 		fov.setEnnemy(false);
-		Laser l = createBehavior(Laser.class.getName());
+		FlameThrower l = createBehavior(FlameThrower.class.getName());
 		l.setUseAmmo(false);
 		
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());

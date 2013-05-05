@@ -17,5 +17,12 @@ public class Revive extends Consumable{
 		}
 		return false;
 	}
+	
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		if(mEntity.hasBehavior(KO.class))
+			use();
+	}
 
 }

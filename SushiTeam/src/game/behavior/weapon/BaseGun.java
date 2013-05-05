@@ -12,7 +12,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 public abstract class BaseGun extends Weapon {
 
 	int power = 30;
-	
+	int range = 12500;
 	@Override
 	protected boolean fire() {
 		try {
@@ -29,7 +29,7 @@ public abstract class BaseGun extends Weapon {
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			Temporary t = bullet.createBehavior(Temporary.class.getName());
-			t.setTimer(3000f);
+			t.setTimer(range/power);
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {

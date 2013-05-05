@@ -30,7 +30,7 @@ public class Attacking extends EntityState {
 	@Override
 	public void onExit() {
 		mEntity.getBody().setAngularVelocity(0);
-		sendMessage(new Vector2(), true, false);
+		sendMessage(new Vector2(), false, false);
 	}
 
 	@Override

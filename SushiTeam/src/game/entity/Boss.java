@@ -1,21 +1,18 @@
 package game.entity;
 
-import com.badlogic.gdx.physics.box2d.CircleShape;
-
-import engine.behavior.Box2DRenderer;
 import engine.fsm.State;
-import game.behavior.Dammageable;
-import game.behavior.FSMBehaviour;
 import game.behavior.Move;
-import game.behavior.collision.EnnemyTAG;
 import game.behavior.skill.RotatingLaser;
+import game.behavior.skill.Skill;
 import game.behavior.weapon.Laser;
+import game.genetics.MoveGene;
 import game.state.ExecSkill;
-import game.state.Seeking;
 import game.state.Wait;
 import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TimeTransition;
+
+import com.badlogic.gdx.physics.box2d.CircleShape;
 
 public class Boss extends Mob{
 
@@ -31,11 +28,14 @@ public class Boss extends Mob{
 	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
-		setRenderer(Box2DRenderer.class.getName());
+
+		super.initActions();
+		dammage.setValues(40, 0);
+	}
+	public void initFsm(MoveGene mv, Skill s) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+		super.initFsm(mv, s);
+
 		Laser l = createBehavior(Laser.class.getName());
-		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(40, 0);
-		createBehavior(EnnemyTAG.class.getName());
 		
 		RotatingLaser rot = createBehavior(RotatingLaser.class.getName());
 		rot.setCooldown(5000);
@@ -43,14 +43,11 @@ public class Boss extends Mob{
 		rot.setLaser(l);
 		move = createBehavior(Move.class.getName());
 
-		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
-		fsm = fsmb.getFsm();
-		Seeking s = (Seeking) fsm.createState(new Seeking(this));
 		State skill = fsm.createState(new ExecSkill(this,rot));
 		State wait = fsm.createState(new Wait());
 		fsm.createTransition(new TimeTransition(1000), wait.getId(), skill.getId());
-		fsm.createTransition(new CooldownReady(rot), s.getId(), wait.getId());
-		fsm.createTransition(new OnCooldown(rot), skill.getId(), s.getId());
+		fsm.createTransition(new CooldownReady(rot), ms.getId(), wait.getId());
+		fsm.createTransition(new OnCooldown(rot), skill.getId(), ms.getId());
+		
 	}
-
 }

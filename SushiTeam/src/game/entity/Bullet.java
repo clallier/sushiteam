@@ -22,7 +22,7 @@ public class Bullet extends Projectile{
 
 	@Override
 	protected float getDammage() {
-		return 2;
+		return 1;
 	}
 
 }

@@ -1,10 +1,11 @@
 package game.genetics;
+import game.SushiGame;
 import game.behavior.skill.Dodge;
 import game.behavior.skill.Rally;
 import game.behavior.tags.Leader;
 import game.state.Charge;
 import game.state.Follow;
-import game.state.Seeking;
+import game.state.RandomMotion;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -22,13 +23,20 @@ public class GeneticController {
 	public Array<MoveGene> moves = new Array<MoveGene>();
 	public Array<SkillGene> skills = new Array<SkillGene>();
 	public Array<BehaviorGene> behaviors = new Array<BehaviorGene>();
-	Comparator<WaveGenome> compar;
 	public HashMap<Integer,Array<WaveGenome>> genomes = new HashMap<Integer,Array<WaveGenome>>();
+	public Array<WaveGenome> currentPop = new Array<WaveGenome>();
+	
+	public int budgetSlice = 10;
+	public Comparator<WaveGenome> compar;
+	int popSize = 250;
 	public int max = 1000;
+	private float randomProp = 0.5f;
+	float pressure = 0.2f;
+	float mutation = 0.1f;
 	public static final String GenomeLibrary = "genomes";
 
 	public GeneticController() {
-		moves.add(new MoveGene(new Seeking(), 1));
+		moves.add(new MoveGene(new RandomMotion(), 1));
 		moves.add(new MoveGene(new Follow(),2));
 		moves.add(new MoveGene(new Charge(), 4));
 
@@ -40,9 +48,10 @@ public class GeneticController {
 
 			@Override
 			public int compare(WaveGenome o1, WaveGenome o2) {
-				if(o1.score >= o2.score)
+				if(o1.score > o2.score)
 					return -1;
-
+				if(o1.score == o2.score)
+					return 0;
 				return 1;
 			}
 		};
@@ -85,21 +94,67 @@ public class GeneticController {
 		return s;
 	}
 
-
+	private void nextGen() {
+		System.out.println("===== NEXT GENERATION ====");
+		if(genomes.size() == 0){
+			System.out.println("init random pop");
+			for(int i = 0; i < popSize;i++){
+				int lvl = MathUtils.random(9)+1;
+				int spot = MathUtils.random(9)+1;
+				currentPop.add(randGenome(lvl*budgetSlice,spot));		
+			}
+		}else{
+			int i = 0;
+			for(i = 0;i < popSize*randomProp ;i++){
+				int lvl = MathUtils.random(9)+1;
+				int spot = MathUtils.random(9)+1;
+				currentPop.add(randGenome(lvl*budgetSlice,spot));
+			}
+			for(;i < popSize;i++){
+				System.out.println(i);
+				int lvl = MathUtils.random(9)+1;
+				int spot = MathUtils.random(9)+1;
+				if(genomes.containsKey(lvl) && genomes.get(lvl).size > 10){
+					Array<WaveGenome> gens = genomes.get(lvl);
+					int g1 = MathUtils.random.nextInt((int) (gens.size*pressure));
+					int g2 = MathUtils.random.nextInt((int) (gens.size*pressure));
+					WaveGenome g = gens.get(g1);
+					WaveGenome c = gens.get(g2);
+					WaveGenome n = g.cross(c);
+					System.out.println("crossed");
+					n = n.mutate(mutation);
+					System.out.println("mut");
+					currentPop.add(n);
+				}else{
+					currentPop.add(randGenome(lvl,spot));
+				}
+			}
+		}
+		System.out.println(currentPop.size + " " + currentPop);
+	}
 
 	public WaveGenome getWave(float budget,int nbSpot) {
+		if(SushiGame.simulate){
+			if(currentPop.size == 0){
+				nextGen();
+			}
+			WaveGenome g = currentPop.removeIndex(0);
+			g.fill(nbSpot);
+			return g;
+		}
 		int idx = (int) (budget/10);
 		if(genomes.containsKey(idx) && !(genomes.get(idx).size > 0)){
 			Array<WaveGenome> gens = genomes.get(idx);
 			int randG = MathUtils.random.nextInt((int) (0.1*gens.size+1)); //Chose one genome from the top 10%
-			WaveGenome g = gens.get(randG).mutate(0.1f); //10% mutation
-			int cross = MathUtils.random.nextInt(gens.size); //Cross it with anybody
-			g = g.cross(gens.get(cross));
+			WaveGenome g = gens.get(randG);
+			WaveGenome m = new WaveGenome(g);
+			m.fill(nbSpot);
 			return g;
 		}else{
 			return randGenome(budget,nbSpot);
 		}
 	}
+
 
 	private WaveGenome randGenome(float budget,int nbSpot) {
 		WaveGenome g = new WaveGenome(this, budget);
@@ -112,11 +167,13 @@ public class GeneticController {
 		return g;
 	}
 
-	private Array<Integer> randRepartition(int nbSpot, int size) {
+	public Array<Integer> randRepartition(int nbSpot, int size) {
 		Array<Integer> pop = new Array<Integer>();
 		int cnt = 0;
 		for(int i = 0;i < nbSpot-1;i++){
-			int nb = MathUtils.random.nextInt(size-cnt);
+			int nb = 0;
+			if(size - cnt > 0)
+				nb = MathUtils.random.nextInt(size-cnt);
 			pop.add(nb);
 			cnt += nb;
 		}
@@ -137,10 +194,11 @@ public class GeneticController {
 	public void submitWave(WaveGenome g, int score) {
 		if(cnt > 100){
 			saveGenomes();
-		cnt = 0;
+			cnt = 0;
 		}
 		else
 			cnt++;
+		
 		System.out.println("=====" + score +"=====");
 		int idx = (int) (g.bugdet/10);
 		g.setScore(score/g.bugdet);
@@ -202,7 +260,7 @@ public class GeneticController {
 			in.close();
 
 		} catch (IOException e) {
-			
+
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}	
@@ -210,22 +268,28 @@ public class GeneticController {
 
 
 	public BehaviorGene getBehavior(int bid) {
-		if(bid == -1 || bid >= behaviors.size)
+		if(bid == -1 )
 			return null;
+		if(bid >= behaviors.size)
+			return behaviors.get(0);
 		return behaviors.get(bid);
 	}
 
 
 	public SkillGene getSkill(int sid) {
-		if(sid == -1 ||sid >= skills.size)
+		if(sid == -1) 
 			return null;
+		if(sid >= skills.size)
+			return skills.get(0);
 		return skills.get(sid);
 	}
 
 
 	public MoveGene getMove(int mid) {
-		if(mid == -1 || mid >= moves.size)
+		if(mid == -1 )
 			return null;
+		if(mid >= moves.size)
+			return moves.get(0);
 		return moves.get(mid);
 	}
 

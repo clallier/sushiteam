@@ -7,13 +7,13 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 
 
-public class Seeking extends MoveState{
+public class RandomMotion extends MoveState{
 	Vector2 mDirection;
 	private float mTimeBase, mTimeToChange;
 	Array<Vector2> mPath;
 	int mCurrent;
 
-	public Seeking(){
+	public RandomMotion(){
 		super();
 		mDirection = new Vector2();
 		mTimeBase = mTimeToChange = 200;
@@ -21,7 +21,7 @@ public class Seeking extends MoveState{
 		mCurrent = 0;
 	}
 
-	public Seeking(Entity e){
+	public RandomMotion(Entity e){
 		super(e);
 	}
 
@@ -57,6 +57,6 @@ public class Seeking extends MoveState{
 
 	@Override
 	public MoveState getClone() {
-		return new Seeking();
+		return new RandomMotion();
 	}
 }

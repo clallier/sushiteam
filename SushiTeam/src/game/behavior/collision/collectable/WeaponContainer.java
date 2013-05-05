@@ -11,6 +11,11 @@ public class WeaponContainer extends Collectable{
 	public void interact(Entity from) {
 		Hero h = (Hero) from; //TODO Nop
 		try {
+			if(weapon.getClass().isInstance(h.getPrimary())){
+				h.getPrimary().getAmmo().addCharger();
+				mSimController.removeEntity(mEntity.getId());
+				return;
+			}
 			Weapon w = h.createBehavior(weapon.getClass().getName());
 			if(primary)
 				h.setPrimaryWeapon(w);
@@ -23,7 +28,6 @@ public class WeaponContainer extends Collectable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		System.out.println("remove " + mEntity.getId());
 		mSimController.removeEntity(mEntity.getId());
 	}
 
