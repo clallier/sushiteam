@@ -9,7 +9,7 @@ public class RotatingLaser extends Skill{
 	
 	public void setLaser(Laser laser) {
 		this.laser = laser;
-		laser.setChargeMax(3);
+		laser.setChargeMax(200);
 	}
 
 	@Override

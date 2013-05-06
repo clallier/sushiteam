@@ -1,6 +1,5 @@
 package game.transition;
 
-import engine.fsm.State;
 import engine.fsm.Transition;
 import game.behavior.collision.FOV;
 
@@ -29,8 +28,6 @@ public class TargetLost extends Transition {
 		this.fov = fov;
 	}
 
-	@Override
-	public void exec(State src, State target) {
-	}
+
 
 }

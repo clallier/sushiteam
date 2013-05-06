@@ -5,9 +5,15 @@ import engine.SimulationController;
 import game.message.DammageMessage;
 
 public class Dammage extends Collision{
-
 	private float dammage;
-
+	public String sound = "";
+	boolean hasSound = false;
+	boolean destroyedOnCollision = false;
+	
+	public void setDestroyedOnCollision(boolean destroyedOnCollision) {
+		this.destroyedOnCollision = destroyedOnCollision;
+	}
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -17,7 +23,11 @@ public class Dammage extends Collision{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
+		if(hasSound)
+			mSimController.playSound(sound);
 		e.sendMessage(new DammageMessage(e.getId(),dammage));
+		if(destroyedOnCollision)
+			mSimController.removeEntity(mEntity.getId());
 	}
 
 	@Override
@@ -30,6 +40,14 @@ public class Dammage extends Collision{
 		// TODO Auto-generated method stub
 	}
 
+	public void setSound(String sound) {
+		this.sound = sound;
+		if(sound != null)
+			hasSound = true;
+		else
+			hasSound = false;
+	}
+	
 	public void setDammage(float dammage) {
 		this.dammage = dammage;
 	}

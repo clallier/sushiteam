@@ -14,7 +14,7 @@ public abstract class Projectile extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 
 		try {
-			 d = createBehavior(Dammage.class.getName());
+			d = createBehavior(Dammage.class.getName());
 			d.setDammage(getDammage());
 		} catch (InstantiationException e) {
 			e.printStackTrace();

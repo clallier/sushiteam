@@ -1,6 +1,7 @@
  package game.behavior.collision.collectable;
 
 import engine.Entity;
+import game.Sounds;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 
@@ -9,9 +10,9 @@ public class WeaponContainer extends Collectable{
 	boolean primary = true;
 	@Override
 	public void interact(Entity from) {
-		Hero h = (Hero) from; //TODO Nop
+		Hero h = (Hero) from; 
 		try {
-			if(weapon.getClass().isInstance(h.getPrimary())){
+			if(weapon.getClass().isInstance(h.getPrimary())){ //Add a charger if the hero already has this weapon
 				h.getPrimary().getAmmo().addCharger();
 				mSimController.removeEntity(mEntity.getId());
 				return;
@@ -28,6 +29,8 @@ public class WeaponContainer extends Collectable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
+		mSimController.playSound(Sounds.take);
+		System.out.println("take " + weapon.getClass().getSimpleName());
 		mSimController.removeEntity(mEntity.getId());
 	}
 

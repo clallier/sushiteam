@@ -5,6 +5,8 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationController;
 import engine.message.BaseMessage;
+import engine.message.DeletedMessage;
+import engine.message.MessageType;
 import game.behavior.tags.HeroTAG;
 import game.behavior.tags.Leader;
 import game.message.RallyingMessage;
@@ -29,6 +31,19 @@ public class FOV extends Collision{
 			if(ennemy)
 				ennemies.insert(ennemies.size, m.rallyPoint);
 			return true;
+		}
+		if(msg.messageType == MessageType.delete){
+			DeletedMessage d = (DeletedMessage) msg;
+			int id = d.getId();
+			while(ennemies.contains(d.getId(), false)){
+				ennemies.removeValue(id, false);
+			}
+			while(allied.contains(d.getId(), false)){
+				allied.removeValue(id, false);
+			}
+			while(leaders.contains(d.getId(), false)){
+				leaders.removeValue(id, false);
+			}
 		}
 		return super.sendMessage(msg);
 	}
@@ -64,14 +79,21 @@ public class FOV extends Collision{
 					}else
 						allied.insert(allied.size, otherId);
 				}else{
+					System.out.println("add " + otherId);
+					System.out.println(ennemies + " " + ennemies.contains(otherId, true) + " " + ennemies.contains(otherId, false));
 					ennemies.insert(ennemies.size, otherId);
 				}
 			}
 		}		
+
 	}
 	
 	@Override
 	protected void onCollisionEnd(int otherId) {
+		if(mEntity.hasBehavior(HeroTAG.class)){
+			if(ennemies.contains(otherId, false))
+			System.out.println(ennemies + "rm " + otherId);
+		}
 		allied.removeValue(otherId, false);
 		leaders.removeValue(otherId, false);
 		ennemies.removeValue(otherId,false);

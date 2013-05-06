@@ -22,7 +22,7 @@ public class Revive extends Consumable{
 	public void update(float dTime) {
 		super.update(dTime);
 		if(mEntity.hasBehavior(KO.class))
-			use();
+			fire();
 	}
 
 }

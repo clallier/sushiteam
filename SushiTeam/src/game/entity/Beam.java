@@ -10,7 +10,7 @@ import game.behavior.collision.Dammage;
 
 public class Beam extends Projectile{
 
-	private float maxW = 15;
+	private float maxW = 7.5f;
 	private float maxH = 1;
 	Fixture beam;
 	private float charge;
@@ -20,6 +20,7 @@ public class Beam extends Projectile{
 		super.init(id, simController, pos);
 		try {
 			createBehavior(Dammage.class.getName());
+			getRenderer().setDrawSensor(true);
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {
@@ -42,6 +43,7 @@ public class Beam extends Projectile{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(maxW, 0.1f);
 		beam = getBody().createFixture(s,1.0f);
+		beam.setSensor(true);
 		getBody().setType(BodyType.StaticBody);
 	}
 

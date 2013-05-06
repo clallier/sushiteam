@@ -12,14 +12,14 @@ import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TimeTransition;
 
-import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 public class Boss extends Mob{
 
 	@Override
 	protected void initFixture() {
-		CircleShape c = new CircleShape();
-		c.setRadius(3);
+		PolygonShape c = new PolygonShape();
+		c.setAsBox(3, 3);
 		getBody().createFixture(c,1);
 		getBody().setFixedRotation(true);
 		setSize(3);

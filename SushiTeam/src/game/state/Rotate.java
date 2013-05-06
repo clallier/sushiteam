@@ -16,6 +16,7 @@ public class Rotate extends EntityState{
 	
 	@Override
 	public void onEnter() {
+		super.onEnter();
 		mEntity.getBody().setAngularVelocity(-w);
 	}
 

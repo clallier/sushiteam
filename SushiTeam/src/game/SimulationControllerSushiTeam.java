@@ -61,7 +61,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
-
+		playSound(0,Sounds.theme,true);
 	}
 
 	@Override

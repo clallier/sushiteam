@@ -75,14 +75,18 @@ public class Hero extends Entity{
 
 	public void setPrimaryWeapon(Weapon w){
 		if(primary != null)
-			removeBehavior(primary.getClass());
+			removeBehavior(primary);
 		primary = w;
 		primary.setPrimary(true);
 	}
 
+
+
+
+
 	public void setSecondaryWeapon(Weapon w){
 		if(secondary != null)
-			removeBehavior(secondary.getClass());
+			removeBehavior(secondary);
 		secondary = w;
 		secondary.setPrimary(false);
 	}

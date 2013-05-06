@@ -60,7 +60,6 @@ public class StickTarget extends EntityState{
 				//Change dir to x
 				dir.x = -Math.signum(pos.x);
 				dir.y = 0;
-				
 				sendMessage(dir, false, false);
 			}else{
 				if(dir.y == 0 || pos.y/dir.y < 0){

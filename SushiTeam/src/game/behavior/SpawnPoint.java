@@ -34,9 +34,9 @@ public class SpawnPoint extends Trigger{
 		this.mobPerStep = mobPerStep;
 		this.nbMob = nbMob;
 		this.mobs = nbMob;
-		this.direction = dir;
+		this.direction = dir.cpy();
 		this.speed = speed;
-		this.init = true;
+		this.init =  true;
 		
 	}
 	

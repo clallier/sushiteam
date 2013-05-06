@@ -78,7 +78,6 @@ public class Mob extends Entity {
 		f.setEntity(this);
 		f.setFov(fov);
 		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), move.getId(), f.getId());
-
 		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
 		sf.setFov(fov);
 		

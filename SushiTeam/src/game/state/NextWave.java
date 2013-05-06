@@ -2,6 +2,7 @@ package game.state;
 
 import engine.Entity;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.SushiGame;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
@@ -43,10 +44,10 @@ public class NextWave extends EntityState{
 		weapons.add(DualGun.class.getName());
 		weapons.add(SMG.class.getName());
 		weapons.add(MiniGun.class.getName());
-		weapons.add(Shotgun.class.getName());
 		weapons.add(FlameThrower.class.getName());
 		weapons.add(Laser.class.getName());
 		weapons.add(RocketLauncher.class.getName());
+		weapons.add(Shotgun.class.getName());
 		conso.add(TurretKit.class.getName());
 
 		conso.add(Pheromon.class.getName());
@@ -88,13 +89,12 @@ public class NextWave extends EntityState{
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
-		drop(Drop.Turret);
 		switch (c.getWaveId()){
 		case 1:		
-			drop(Drop.Turret);
+			drop(Drop.Weapon);
 			return;
 		case 2:
-			drop(Drop.Turret);
+			drop(Drop.Conso);
 			return;
 		case 3:
 			drop(Drop.Conso);
@@ -156,6 +156,7 @@ public class NextWave extends EntityState{
 		default:
 			break;
 		}
+		getSimulation().playSound(Sounds.drop);
 	}
 
 
