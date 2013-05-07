@@ -29,7 +29,7 @@ project_name = "SushiTeam"
 loc_dir = tempfile.mkdtemp()
 
 print ("\r\n downloading");
-urllib.urlretrieve(rem_file, loc_file, dlProgress)
+#urllib.urlretrieve(rem_file, loc_file, dlProgress)
 print ("\r\n downloading done");
 
 print ("\r\n decompressing")
@@ -42,8 +42,10 @@ print ("\r\n copying")
 root            = loc_dir+"/"
 sources         = loc_dir+"/sources/"
 controllers     = loc_dir+"/extensions/gdx-controllers/"
-controllers_src = loc_dir+"/extensions/gdx-controllers/sources/"
+controllers_src = controllers + "sources/"
 ios             = loc_dir+"/ios/"
+tools           = loc_dir+"/extensions/gdx-tools/"
+tools_src       = tools + "sources/"
 
 # base project
 libs = project_name+"/libs/"
@@ -63,6 +65,8 @@ cp(controllers,     libs, "gdx-controllers-desktop-natives.jar")
 cp(controllers_src, libs, "gdx-controllers-desktop-sources.jar")
 cp(controllers,     libs, "gdx-controllers-desktop.jar")
 cp(root,            libs, "gdx-natives.jar")
+cp(tools,           libs, "gdx-tools.jar")
+cp(tools_src,       libs, "gdx-tools-sources.jar")
 
 # android project
 libs = project_name+"-android/libs/"
