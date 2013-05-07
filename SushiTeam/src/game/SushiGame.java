@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
@@ -22,11 +23,21 @@ public class SushiGame extends Game {
 	public void create() {
 		mAssets = new Assets();
 		Map<String, Class<?>> toLoad = new HashMap<String, Class<?>>();
-		toLoad.put("data/music/bullet.wav", Sound.class);
-		toLoad.put("data/music/laser.wav", Sound.class);
-		toLoad.put("data/music/rocket.wav", Sound.class);
-		toLoad.put("data/music/rocket2.wav", Sound.class);
-		toLoad.put("data/font/default.fnt", BitmapFont.class);
+		toLoad.put("data/snd/bullet.wav", 		Sound.class);
+		toLoad.put("data/snd/laser.wav", 		Sound.class);
+		toLoad.put("data/snd/rocketWave2.wav", 	Sound.class);
+		toLoad.put("data/snd/RocketHit.wav", 	Sound.class);
+		toLoad.put("data/snd/hit.wav", 			Sound.class);
+		toLoad.put("data/snd/bash.wav", 		Sound.class);
+		toLoad.put("data/snd/take.wav", 		Sound.class);
+		toLoad.put("data/snd/drop.wav", 		Sound.class);
+		toLoad.put("data/snd/flame.wav", 		Sound.class);
+		toLoad.put("data/snd/zombi.wav", 		Sound.class);
+		toLoad.put("data/snd/scan.wav", 		Sound.class);
+		toLoad.put("data/snd/targetLost.wav", 	Sound.class);
+		toLoad.put("data/snd/shotgun.wav", 		Sound.class);
+		toLoad.put("data/snd/mainTheme.mp3", 	Music.class);
+		toLoad.put("data/font/default.fnt", 	BitmapFont.class);
 		mAssets.loadAll(toLoad, true);
 		
 		if(simulate){ //Simulates game at high speed to generate waves genomes

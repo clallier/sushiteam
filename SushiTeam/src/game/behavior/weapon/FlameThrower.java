@@ -1,7 +1,8 @@
 package game.behavior.weapon;
 
+import engine.message.SoundMessage;
+import engine.message.SoundMessage.Order;
 import game.Ammo;
-import game.Sounds;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -72,13 +73,13 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected void onToggledOn() {
 		super.onToggledOn();
-		mSimController.playSound(mEntity.getId(),Sounds.flameThrower, true);
+		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), true));
 	}
 
 	@Override
 	protected void onToggledOff() {
 		super.onToggledOff();
-		mSimController.stopSound(mEntity.getId(),Sounds.flameThrower, true);
+		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), Order.stop));
 	}
 	
 	@Override
@@ -105,7 +106,7 @@ public class FlameThrower extends Weapon{
 	@Override
 	public void dispose() {
 		super.dispose();
-		mSimController.stopSound(mEntity.getId(), Sounds.flameThrower, true);
+		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), Order.stop));
 	}
 	
 }

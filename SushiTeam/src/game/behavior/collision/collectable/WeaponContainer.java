@@ -1,7 +1,7 @@
  package game.behavior.collision.collectable;
 
 import engine.Entity;
-import game.Sounds;
+import engine.message.SoundMessage;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 
@@ -29,7 +29,7 @@ public class WeaponContainer extends Collectable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		mSimController.playSound(Sounds.take);
+		mSimController.sendMessage(new SoundMessage("take.wav"));
 		System.out.println("take " + weapon.getClass().getSimpleName());
 		mSimController.removeEntity(mEntity.getId());
 	}
