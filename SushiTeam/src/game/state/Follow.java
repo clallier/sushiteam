@@ -4,7 +4,7 @@ import game.entity.Mob;
 
 import com.badlogic.gdx.math.Vector2;
 
-public class Follow extends Seeking{
+public class Follow extends RandomMotion{
 	@Override
 	public void onEnter() {
 		

@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -54,7 +55,7 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected boolean fire() {
 		try {
-			for (Bullet b  : getFiredBullet()) {
+			for (Bullet b  : getFiredBullet()) { //todo Particle pool
 				Temporary t = b.createBehavior(Temporary.class.getName());
 				t.setTimer(timeToLive);
 			}
@@ -68,7 +69,18 @@ public class FlameThrower extends Weapon{
 		}
 		return true;
 	}
+	@Override
+	protected void onToggledOn() {
+		super.onToggledOn();
+		mSimController.playSound(mEntity.getId(),Sounds.flameThrower, true);
+	}
 
+	@Override
+	protected void onToggledOff() {
+		super.onToggledOff();
+		mSimController.stopSound(mEntity.getId(),Sounds.flameThrower, true);
+	}
+	
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		super.onUpdateWhileToggled(dt);
@@ -88,6 +100,12 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected int getAmmoConsumed(float dt) {
 		return 1;
+	}
+	
+	@Override
+	public void dispose() {
+		super.dispose();
+		mSimController.stopSound(mEntity.getId(), Sounds.flameThrower, true);
 	}
 	
 }

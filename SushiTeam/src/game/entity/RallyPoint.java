@@ -25,7 +25,7 @@ public class RallyPoint extends Entity {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
 		Temporary t = createBehavior(Temporary.class.getName());
-		t.setTimer(100);
+		t.setTimer(1000);
 		mSimController.sendMessage(new RallyingMessage(getId()));
 	}
 }

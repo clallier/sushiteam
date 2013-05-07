@@ -1,8 +1,9 @@
 package game.state;
 
 import engine.Entity;
-import game.SushiGame;
 import game.Ammo.AmmoType;
+import game.Sounds;
+import game.SushiGame;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
@@ -43,13 +44,13 @@ public class NextWave extends EntityState{
 		weapons.add(DualGun.class.getName());
 		weapons.add(SMG.class.getName());
 		weapons.add(MiniGun.class.getName());
-		weapons.add(Shotgun.class.getName());
 		weapons.add(FlameThrower.class.getName());
 		weapons.add(Laser.class.getName());
 		weapons.add(RocketLauncher.class.getName());
+		weapons.add(Shotgun.class.getName());
+		conso.add(TurretKit.class.getName());
 
 		conso.add(Pheromon.class.getName());
-		conso.add(TurretKit.class.getName());
 		conso.add(Revive.class.getName());
 		conso.add(Barricade.class.getName());
 		conso.add(MineLauncher.class.getName());
@@ -89,18 +90,18 @@ public class NextWave extends EntityState{
 		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
 		switch (c.getWaveId()){
-		case 0:		
+		case 1:		
 			drop(Drop.Weapon);
-			break;
-		case 1:
-			drop(Drop.Conso);
-			break;
+			return;
 		case 2:
 			drop(Drop.Conso);
-			break;
+			return;
 		case 3:
-			drop(Drop.Weapon);
-			break;
+			drop(Drop.Conso);
+			return;
+		case 4:
+			drop(Drop.Conso);
+			return;
 		}
 
 		if(c.isBoss()){
@@ -155,6 +156,7 @@ public class NextWave extends EntityState{
 		default:
 			break;
 		}
+		getSimulation().playSound(Sounds.drop);
 	}
 
 

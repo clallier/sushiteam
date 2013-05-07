@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Beam;
@@ -29,12 +30,12 @@ public class Laser extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Fire position?4125+*/
 			pos.x += (mEntity.getSize() + 1.5 + beam.getW())*MathUtils.cos(src.getAngle());
 			pos.y += (mEntity.getSize() + 1.5 + beam.getW())*MathUtils.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);
+			mSimController.playSound(Sounds.laser);
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
 		} catch (IllegalAccessException e1) {

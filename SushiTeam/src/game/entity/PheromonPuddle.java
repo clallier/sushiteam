@@ -25,7 +25,7 @@ public class PheromonPuddle extends Entity {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
 		Temporary t = createBehavior(Temporary.class.getName());
-		t.setTimer(3000);
+		t.setTimer(6000);
 		createBehavior(PheromonBeacon.class.getName());
 	}
 }

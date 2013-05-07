@@ -38,6 +38,8 @@ public class SkillSet implements Externalizable{
 		float cost = mv.cost;
 		if(sk != null)
 			cost += sk.cost;
+		if(b != null)
+			cost += b.cost;
 		return cost;
 	}
 

@@ -55,7 +55,6 @@ public class Dammageable extends Behavior {
 
 	protected void hit (float hitPoints) {
 		mPV -= hitPoints;
-		// TODO nice transition
 		if(mPV <= 0){
 			mPV = 0;
 			try {

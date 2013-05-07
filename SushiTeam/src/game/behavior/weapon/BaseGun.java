@@ -2,6 +2,7 @@ package game.behavior.weapon;
 
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -12,7 +13,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 public abstract class BaseGun extends Weapon {
 
 	int power = 30;
-	
+	int range = 12500;
 	@Override
 	protected boolean fire() {
 		try {
@@ -20,7 +21,6 @@ public abstract class BaseGun extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Fire position?
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
 			pos.x += (mEntity.getSize() +1)*cos;
@@ -29,7 +29,8 @@ public abstract class BaseGun extends Weapon {
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			Temporary t = bullet.createBehavior(Temporary.class.getName());
-			t.setTimer(3000f);
+			mSimController.playSound(Sounds.bullet);
+			t.setTimer(range/power);
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {

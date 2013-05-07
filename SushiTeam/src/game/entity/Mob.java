@@ -31,6 +31,7 @@ public class Mob extends Entity {
 	protected MoveState ms;
 	protected FSM fsm;
 	protected FOV fov;
+	protected Dammageable dammage;
 	
 	public void setValues( float speed,float dirX,float dirY ) {
 		if(dirX < -1) dirX = -1;
@@ -50,8 +51,8 @@ public class Mob extends Entity {
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(EnnemyTAG.class.getName());
 		// Damages
-		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(2f, 0f);
+		dammage = createBehavior(Dammageable.class.getName());
+		dammage.setValues(2f, 0f);
 		//Move random
 		move = createBehavior(Move.class.getName());
 		createBehavior(Bash.class.getName());
@@ -77,7 +78,6 @@ public class Mob extends Entity {
 		f.setEntity(this);
 		f.setFov(fov);
 		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), move.getId(), f.getId());
-
 		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
 		sf.setFov(fov);
 		
