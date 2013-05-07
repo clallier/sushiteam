@@ -1,5 +1,5 @@
 package game;
-
+/*
 public class Sounds {
 	public static final String bullet = "bullet.wav";
 	public static final String laser = "laser.wav";
@@ -17,3 +17,4 @@ public class Sounds {
 	public static final String theme = "mainTheme.mp3";
 
 }
+*/

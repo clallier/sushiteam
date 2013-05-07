@@ -6,6 +6,8 @@ import com.badlogic.gdx.math.Vector2;
 import engine.ContactListenerImpl;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.message.SoundMessage;
+import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
 import game.entity.ExtWall;
 import game.entity.Hero;
@@ -38,7 +40,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		createEntity(Infos.class.getName(), 0, 0);
 
-		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard); //scaled
+		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard);
 		//createPlayer(Hero.class.getName(), 30, 40,InputType.Numpad);
 
 		//		createEntity(Boss.class.getName(), 10, 10);
@@ -63,7 +65,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
-		playSound(0,Sounds.theme,true);
+		sendMessage(new SoundMessage("mainTheme.mp3",-1, true, false, Order.play));
 	}
 
 	@Override
@@ -72,5 +74,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		waves.dispose();
 	}
 
+	
 
 }

@@ -1,7 +1,5 @@
 package game.entity;
 
-import game.Sounds;
-
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 
@@ -18,7 +16,7 @@ public class Bullet extends Projectile{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		d.setSound(Sounds.bulletHit);
+		d.setSound("bullet.wav");
 	}
 
 	@Override

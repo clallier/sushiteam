@@ -3,7 +3,7 @@ package game.behavior.collision;
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Box2DRenderer;
-import game.Sounds;
+import engine.message.SoundMessage;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -95,7 +95,7 @@ public class Explode extends Collision{
 				e.printStackTrace();
 			}
 		}
-		mSimController.playSound(Sounds.rocketBlast);
+		mSimController.sendMessage(new SoundMessage("rocket.wav"));
 
 	}
 

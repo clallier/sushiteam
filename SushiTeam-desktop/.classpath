@@ -12,5 +12,7 @@
 	<classpathentry exported="true" kind="lib" path="libs/gdx-controllers-desktop.jar"/>
 	<classpathentry exported="true" kind="lib" path="libs/gdx-natives.jar"/>
 	<classpathentry exported="true" kind="lib" path="/SushiTeam/libs/gdx.jar" sourcepath="/SushiTeam/libs/gdx-sources.jar"/>
+	<classpathentry kind="lib" path="libs/gdx-tools-sources.jar"/>
+	<classpathentry kind="lib" path="libs/gdx-tools.jar" sourcepath="libs/gdx-tools-sources.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

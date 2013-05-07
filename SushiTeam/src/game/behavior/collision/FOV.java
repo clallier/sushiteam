@@ -32,7 +32,7 @@ public class FOV extends Collision{
 				ennemies.insert(ennemies.size, m.rallyPoint);
 			return true;
 		}
-		if(msg.messageType == MessageType.delete){
+		if(msg.messageType == MessageType.Delete){
 			DeletedMessage d = (DeletedMessage) msg;
 			int id = d.getId();
 			while(ennemies.contains(d.getId(), false)){

@@ -3,7 +3,6 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.Box2DRenderer;
-import game.Sounds;
 import game.behavior.Acceleration;
 import game.behavior.collision.Explode;
 
@@ -23,7 +22,7 @@ public class Rocket extends Projectile{
 		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Explode.class.getName());
 		createBehavior(Acceleration.class.getName());
-		d.setSound(Sounds.rocketHit);
+		d.setSound("rocketHit.wav");
 	}
 
 	@Override

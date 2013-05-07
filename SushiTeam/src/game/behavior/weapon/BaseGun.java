@@ -1,8 +1,8 @@
 package game.behavior.weapon;
 
+import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Sounds;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -29,7 +29,7 @@ public abstract class BaseGun extends Weapon {
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			Temporary t = bullet.createBehavior(Temporary.class.getName());
-			mSimController.playSound(Sounds.bullet);
+			mSimController.sendMessage(new SoundMessage("bullet.wav"));
 			t.setTimer(range/power);
 		} catch (InstantiationException e) {
 			e.printStackTrace();

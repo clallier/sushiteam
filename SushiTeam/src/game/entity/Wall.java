@@ -8,6 +8,8 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
+import engine.behavior.Renderer;
+import engine.behavior.TextureRenderer;
 import engine.message.BaseMessage;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
@@ -43,10 +45,12 @@ public class Wall extends Entity {
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		/*TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
-		renderer.setTexture("building.png", 64, 128);*/
+		//*
+		TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
+		renderer.setTexture("building2", 40, 40);
+		/*/
 		setRenderer(Box2DRenderer.class.getName()); 
-
+		//*/
 	}
 
 }
