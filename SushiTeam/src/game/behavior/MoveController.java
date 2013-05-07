@@ -6,6 +6,7 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
 import engine.message.InputMessage;
+import game.message.LockRotMessage;
 import game.message.SushiMessageType;
 
 public class MoveController extends Behavior{
@@ -33,7 +34,8 @@ public class MoveController extends Behavior{
 			return true;
 		}
 		if(msg.messageType == SushiMessageType.LockRotation){
-			lockRotation(!rotationLocked);
+			LockRotMessage m = (LockRotMessage) msg;
+			lockRotation(m.lock);
 			return true;
 		}
 

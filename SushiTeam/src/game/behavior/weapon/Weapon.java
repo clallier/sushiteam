@@ -8,6 +8,7 @@ import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Ammo;
 import game.message.EmptyMessage;
+import game.message.LockRotMessage;
 import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
@@ -58,11 +59,11 @@ public abstract class Weapon extends Behavior{
 			toggled = t;
 			if(toggled){
 				onToggledOn();
-				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 			}
 			else{
 				onToggledOff();
-				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
 			}
 		}
 	}

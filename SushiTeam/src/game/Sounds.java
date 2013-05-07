@@ -4,7 +4,7 @@ public class Sounds {
 	public static final String bullet = "bullet.wav";
 	public static final String laser = "laser.wav";
 	public static final String rocketBlast = "rocketWave2.wav";
-	public static final String rocketHit = "RocketHit.wav";
+	public static final String rocketHit = "rocketHit.wav";
 	public static final String bulletHit = "hit.wav";
 	public static final String bashHit = "bash.wav";
 	public static final String drop = "take.wav";

@@ -32,7 +32,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			wall = createEntity(Wall.class.getName(), i, 80);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,78),wall.getBody().getAngle());
 		}
-
+		if(SushiGame.simulate){
+			mSimPlayer.setVolume(0);
+		}
 
 		createEntity(Infos.class.getName(), 0, 0);
 

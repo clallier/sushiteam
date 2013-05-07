@@ -87,7 +87,6 @@ public class NextWave extends EntityState{
 	public enum Drop {Ammo,Conso,Turret,Weapon};
 
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
 		switch (c.getWaveId()){
 		case 1:		
@@ -103,7 +102,7 @@ public class NextWave extends EntityState{
 			drop(Drop.Conso);
 			return;
 		}
-
+		double r = MathUtils.random.nextDouble();
 		if(c.isBoss()){
 			float drop = 1-bCDrop;
 			if(r >= drop){
