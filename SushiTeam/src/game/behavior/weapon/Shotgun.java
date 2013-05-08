@@ -2,6 +2,7 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 //import game.Sounds;
 import game.behavior.Temporary;
@@ -43,7 +44,7 @@ public class Shotgun extends Weapon{
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);
 		}
-		mSimController.sendMessage( new SoundMessage("shotgun.wav"));
+		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
 		return bullets;
 	}
 

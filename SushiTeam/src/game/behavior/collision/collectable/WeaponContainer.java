@@ -2,6 +2,7 @@
 
 import engine.Entity;
 import engine.message.SoundMessage;
+import game.Sounds;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 
@@ -29,7 +30,7 @@ public class WeaponContainer extends Collectable{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		mSimController.sendMessage(new SoundMessage("take.wav"));
+		mSimController.sendMessage(new SoundMessage(Sounds.take));
 		System.out.println("take " + weapon.getClass().getSimpleName());
 		mSimController.removeEntity(mEntity.getId());
 	}

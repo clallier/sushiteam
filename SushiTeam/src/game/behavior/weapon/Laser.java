@@ -2,6 +2,7 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Beam;
@@ -35,7 +36,7 @@ public class Laser extends Weapon {
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);
-			mSimController.sendMessage(new SoundMessage("laser.wav"));
+			mSimController.sendMessage(new SoundMessage(Sounds.laser));
 		} catch (InstantiationException e1) {
 			e1.printStackTrace();
 		} catch (IllegalAccessException e1) {

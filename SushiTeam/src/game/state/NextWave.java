@@ -3,6 +3,7 @@ package game.state;
 import engine.Entity;
 import engine.message.SoundMessage;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.SushiGame;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
@@ -155,7 +156,7 @@ public class NextWave extends EntityState{
 		default:
 			break;
 		}
-		getSimulation().sendMessage(new SoundMessage("drop.wav"));
+		getSimulation().sendMessage(new SoundMessage(Sounds.drop));
 	}
 
 

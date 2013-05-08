@@ -2,6 +2,7 @@ package game.behavior.collision;
 
 import engine.Entity;
 import engine.message.SoundMessage;
+import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
@@ -22,7 +23,7 @@ public class Bash extends Collision {
 				mSimController.
 				sendMessage(new ScoreMessage(1));
 				other.sendMessage(new DammageMessage(otherId, 1));
-				mSimController.sendMessage(new SoundMessage("bash.wav"));
+				mSimController.sendMessage(new SoundMessage(Sounds.bashHit));
 				wait = cd;
 			}
 		}
