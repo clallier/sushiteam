@@ -18,6 +18,11 @@ public class Laser extends Weapon {
 	private float chargeMax = 1000;
 	private float beamTimer = 50;
 
+	public Laser(){
+		super();
+		weaponTexture = "laserRifle";
+	}
+	
 	public void setChargeMax(float chargeMax) {
 		this.chargeMax = chargeMax;
 	}

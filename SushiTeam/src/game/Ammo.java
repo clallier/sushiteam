@@ -74,4 +74,8 @@ public class Ammo {
 	public String toString() {
 		return type.toString() + " " + getAmmo() + " | " + loaders.size + " / " + maxLoader;
 	}
+
+	public int getLoaders() {
+		return loaders.size;
+	}
 }

@@ -1,17 +1,13 @@
 package game.entity;
 
-import javax.xml.ws.handler.MessageContext.Scope;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
-import com.esotericsoftware.tablelayout.Cell;
 
 import engine.Entity;
 import engine.behavior.Box2DRenderer;
@@ -61,7 +57,6 @@ public class Mob extends Entity {
 		super.initGUI();
 		TextureRegion life = new TextureRegion(new Texture(Gdx.files.internal("data/texture/valid.png")));
 		lifebar = new Image(life);
-		float w = getSize()*getScaleFactor()*dammage.getRatio()*2;
 		lifebar.setScaling(Scaling.stretch);
 		layout.add(lifebar).height(5);
 	}
@@ -70,7 +65,6 @@ public class Mob extends Entity {
 	protected void updateGUI() {
 		super.updateGUI();
 		float w = getSize()*getScaleFactor()*dammage.getRatio()*2;
-		System.out.println(w);
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
 		Vector2 v = getBody().getPosition();

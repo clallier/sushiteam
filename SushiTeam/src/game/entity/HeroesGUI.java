@@ -18,11 +18,12 @@ public class HeroesGUI extends Entity{
 		super.initGUI();
 		for (Entity e : mSimController.getPlayers()) {
 			Hero h = (Hero)e;
-			HeroInfo i = new HeroInfo(h);
+			HeroInfo i = new HeroInfo(h,mSimController);
 			layout.add(i).pad(10);
+			layout.row();
 			infos.add(i);
 		}
-		layout.setPosition(400, 700);
+		layout.setPosition(100, 700);
 	}
 
 	@Override

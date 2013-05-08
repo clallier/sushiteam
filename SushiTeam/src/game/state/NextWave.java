@@ -52,9 +52,9 @@ public class NextWave extends EntityState{
 		conso.add(TurretKit.class.getName());
 
 		conso.add(Pheromon.class.getName());
-		conso.add(Revive.class.getName());
-		conso.add(Barricade.class.getName());
-		conso.add(MineLauncher.class.getName());
+//		conso.add(Revive.class.getName());
+//		conso.add(Barricade.class.getName());
+//		conso.add(MineLauncher.class.getName());
 		WaveController c = (WaveController) mEntity;
 		bCDrop = (1f/c.getCycle());
 	}

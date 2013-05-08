@@ -13,6 +13,11 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 public abstract class BaseGun extends Weapon {
 
+	public BaseGun(){
+		super();
+		weaponTexture = "smg";
+	}
+	
 	int power = 30;
 	int range = 12500;
 	@Override

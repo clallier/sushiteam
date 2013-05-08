@@ -11,6 +11,11 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class RocketLauncher extends Weapon{
 	float power = 10;
 	
+	public RocketLauncher(){
+		super();
+		weaponTexture = "launcher";
+	}
+	
 	@Override
 	protected float getShotPerSec() {
 		return 1;

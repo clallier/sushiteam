@@ -22,6 +22,11 @@ public class FlameThrower extends Weapon{
 	public float timeToLive = 500;
 	public float power = 30;
 	
+	public FlameThrower(){
+		super();
+		weaponTexture = "flameThrower";
+	}
+	
 	@Override
 	protected float getShotPerSec() {
 		return 20;
