@@ -1,5 +1,6 @@
 package game.entity;
 
+
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
@@ -20,9 +21,10 @@ import game.state.Charge;
 
 public class Hero extends Entity{
 
-	private Weapon primary;
-	private Weapon secondary;
-	private Dammageable dammageable;
+	public Weapon primary;
+	public Weapon secondary;
+	public Dammageable dammageable;
+
 
 	@Override
 	protected void initFixture() {
@@ -34,8 +36,6 @@ public class Hero extends Entity{
 		getBody().setType(BodyType.DynamicBody);
 		setSize(1.6f);
 	}
-
-
 
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
@@ -106,5 +106,7 @@ public class Hero extends Entity{
 	public void setDammageable(Dammageable dammageable) {
 		this.dammageable = dammageable;
 	}
+
+
 
 }

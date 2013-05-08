@@ -47,16 +47,6 @@ public class SushiGame extends Game {
 
 		}
 		setScreen(gameScreen);
-		Skin s = new Skin();
-		s.add("test", new Texture("data/texture/button.png"));
-		s.add("test1", new Texture("data/texture/valid.png"));
-		Table t = new Table();
-		t.add(new ImageButton(s.getDrawable("test"),s.getDrawable("test1")));
-		t.row();
-		t.add(new ImageButton(s.getDrawable("test"),s.getDrawable("test1")));
-		t.row();
-		t.setPosition(20, 700);
-		gameScreen.getSim().mSimulationRenderer.addActor(t);
 
 		Gdx.input.setInputProcessor(gameScreen.getInputProcessors());
 

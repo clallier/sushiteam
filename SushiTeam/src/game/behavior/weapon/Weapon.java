@@ -7,9 +7,7 @@ import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Ammo;
-import game.message.EmptyMessage;
 import game.message.LockRotMessage;
-import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
 
@@ -122,7 +120,7 @@ public abstract class Weapon extends Behavior{
 	public boolean isReloaded() {
 		return fireTime >= fireTimer;
 	}
-
+			
 	public boolean canFire() {
 		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
 	}
@@ -143,4 +141,15 @@ public abstract class Weapon extends Behavior{
 		this.useAmmo = useAmmo;
 	}
 
+	@Override
+	public String toString() {
+		String s = getClass().getSimpleName();
+		if(usesAmmo()){
+			s += " " + ammo.toString();
+		}else{
+			s += "\236";
+		}
+		return s;
+	}
+	
 }

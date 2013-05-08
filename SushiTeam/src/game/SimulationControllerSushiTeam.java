@@ -7,11 +7,10 @@ import engine.ContactListenerImpl;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.message.SoundMessage;
-import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
 import game.entity.ExtWall;
 import game.entity.Hero;
-import game.entity.Infos;
+import game.entity.HeroesGUI;
 import game.entity.Wall;
 
 public class SimulationControllerSushiTeam extends SimulationController {
@@ -38,14 +37,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			sendMessage(new SoundMessage(0));
 		}
 
-		createEntity(Infos.class.getName(), 0, 0);
 
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard);
+		createPlayer(Hero.class.getName(), 20, 40,InputType.Numpad);
+
 		waves = createEntity(WaveController.class.getName(), 0, 0);
 
 		// affichage infos
-		createEntity(Infos.class.getName(), 0, 0);
 		ExtWall wall = createEntity(ExtWall.class.getName(), 0, 0);
+		
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
 
@@ -60,6 +60,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		wall = createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
+		
+		createEntity(HeroesGUI.class.getName(), 0, 0);
+		
 		//sendMessage(new SoundMessage("mainTheme.mp3",-1, true, false, Order.play));
 	}
 
