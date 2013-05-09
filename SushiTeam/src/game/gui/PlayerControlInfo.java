@@ -1,4 +1,4 @@
-package game.gui;
+	package game.gui;
 
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
@@ -29,10 +29,32 @@ public class PlayerControlInfo extends Table{
 	Array<Label> bindsText = new Array<Label>();
 	TextButton readyButton;
 	TextButton reset;
-	boolean ready = false;
+	boolean ready = true;
+	boolean rebind = false;
+	int focus = -1;
+	
+	public void bind(int key){
+		if(key < 0)
+			return;
+		if(rebind){
+			if(data.bindKey(data.getAction(focus),key))
+				focus++;
+		}
+		
+		if(focus >= data.actions.size)
+			rebind = false;
+	}
+	
+	public InputData getData() {
+		return data;
+	}
 	
 	public boolean isReady() {
 		return ready;
+	}
+	
+	public boolean isRebind() {
+		return rebind;
 	}
 	
 	public PlayerControlInfo(InputData d,ControlGUI controler,SimulationController sim){
@@ -48,12 +70,12 @@ public class PlayerControlInfo extends Table{
 			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
 			binds.setVisible(false);
 			buttons.setVisible(false);
+			ready = true;
 		}else{
+			ready = false;
 			setBackground((Drawable)null);
 			binds.setVisible(true);
 			buttons.setVisible(true);
-			updateInputs();
-
 		}
 	}
 
@@ -61,13 +83,16 @@ public class PlayerControlInfo extends Table{
 		int i = 0;
 		for (Entry<Action, Integer> e : data.binds.entries()) {
 			Label l = bindsText.get(i);
+			if(i == focus){
+				l.setColor(Color.BLACK);
+			}else
+				l.setColor(Color.WHITE);
 			l.setText(e.key.name() + " : " + e.value);
 			i++;
 		}
 		for(;i < bindsText.size;i++){
 			bindsText.get(i).setVisible(false);
 		}
-		
 	}
 
 	public void createPlayerGUI(){
@@ -82,7 +107,6 @@ public class PlayerControlInfo extends Table{
 
 	public void toggleReady(){
 		ready = !ready;
-		System.out.println(ready);
 	}
 	
 	private Actor createButtons() {
@@ -107,6 +131,8 @@ public class PlayerControlInfo extends Table{
 			@Override
 			public void changed(ChangeEvent event, Actor actor) {
 				controler.resetInput(data);
+				rebind = true;
+				focus = 0;
 			}
 		});
 		buttons.add(reset).width(64);
@@ -129,7 +155,8 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void updateGUI(float dt){
-
+		if(data != null)
+			updateInputs();
 	}
 
 }

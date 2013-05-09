@@ -14,6 +14,7 @@ import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
+import game.SimulationControllerSushiTeam;
 import game.gui.PlayerControlInfo;
 
 
@@ -30,13 +31,23 @@ public class ControlGUI extends Entity{
 
 	public class InputData{
 		public ArrayMap<Action, Integer> binds;
+		public Array<Action> actions = new Array<Action>();
 		public InputType type;
 		public int playerId;
 
 		public InputData(int id,InputType t,ArrayMap<Action, Integer> bind) {
 			this.binds = bind;
+			for (Action a  : bind.keys()) {
+				actions.add(a);
+			}
 			this.type = t;
 			this.playerId = id;
+		}
+		
+		public void clearBinds(){
+			for (Action a : binds.keys()) {
+				binds.put(a, -1);
+			}
 		}
 
 		public boolean bindKey(Action a,Integer k){
@@ -45,6 +56,12 @@ public class ControlGUI extends Entity{
 				return true;
 			}
 			return false;
+		}
+
+		public Action getAction(int focus) {
+			if(actions.size <= focus)
+				return null;
+			return actions.get(focus);
 		}
 	}
 
@@ -77,7 +94,7 @@ public class ControlGUI extends Entity{
 	public void initGUI() {
 		super.initGUI();
 		for(int i = 0;i < slots.length;i++){
-			PlayerControlInfo info = new PlayerControlInfo(null, mSimController);
+			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
 			layout.add(new Label(""+i, new LabelStyle(new BitmapFont(), Color.WHITE)));
 			layout.add(info).width(400).height(150);
@@ -92,22 +109,45 @@ public class ControlGUI extends Entity{
 		checkNewPlayer(dt);
 		startCheck();
 		setBind();
+		for (PlayerControlInfo inf : infos) {
+			inf.updateGUI(dt);
+		}
 	}
 
 	private void setBind() {
-		// TODO Auto-generated method stub
+		for (PlayerControlInfo inf : infos) {
+			if(inf.isRebind()){
+				int k = in.getFirstKeyDown(inf.getData().type);
+				inf.bind(k);
+			}
+		}
 	}
 
 	private void startCheck() {
+		if(nbPlayer == 0)
+			return;
+		
 		for (PlayerControlInfo info : infos) {
-			if(!info.isReady())
+			if(!info.isReady()){
 				return;
+			}
 		}
-		//TODO init player and start game;
+		System.out.println("launching game");
+		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
+		try {
+			s.removeEntity(getId());
+			s.createGameScreen(infos);
+		} catch (InstantiationException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	public void resetInput(InputData data){
-		
+		data.clearBinds();
 	}
 
 	private void checkNewPlayer(float dt) {
@@ -169,15 +209,6 @@ public class ControlGUI extends Entity{
 				binds.put(Action.Interact,2);
 				break;
 			case Keyboard:
-				binds.put(Action.Up,Keys.NUM_8);
-				binds.put(Action.Down,Keys.NUM_5);
-				binds.put(Action.Left,Keys.NUM_4);
-				binds.put(Action.Right,Keys.NUM_6);
-				binds.put(Action.A,Keys.NUM_7);
-				binds.put(Action.B,Keys.NUM_9);
-				binds.put(Action.Interact,Keys.NUM_0);
-				break;
-			case Numpad:
 				binds.put(Action.Up,Keys.Z);
 				binds.put(Action.Down,Keys.S);
 				binds.put(Action.Left,Keys.Q);
@@ -185,6 +216,17 @@ public class ControlGUI extends Entity{
 				binds.put(Action.A,Keys.A);
 				binds.put(Action.B,Keys.E);
 				binds.put(Action.Interact,Keys.SPACE);
+
+				break;
+			case Numpad:
+				binds.put(Action.Up,Keys.NUM_8);
+				binds.put(Action.Down,Keys.NUM_5);
+				binds.put(Action.Left,Keys.NUM_4);
+				binds.put(Action.Right,Keys.NUM_6);
+				binds.put(Action.A,Keys.NUM_7);
+				binds.put(Action.B,Keys.NUM_9);
+				binds.put(Action.Interact,Keys.NUM_0);
+
 				break;
 			default:
 				break;
