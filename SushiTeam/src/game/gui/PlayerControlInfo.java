@@ -2,8 +2,7 @@
 
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
-import game.entity.ControlGUI;
-import game.entity.ControlGUI.InputData;
+import game.gui.ControlGUI.InputData;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;

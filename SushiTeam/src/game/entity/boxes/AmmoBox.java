@@ -1,6 +1,6 @@
 package game.entity.boxes;
 
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 import game.Ammo;
 import game.behavior.collision.collectable.AmmoContainer;
 
@@ -11,7 +11,20 @@ public class AmmoBox extends Box{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 			container = createBehavior(AmmoContainer.class.getName());
-			setRenderer(Box2DRenderer.class.getName());
+			
+			String textureName = "crate_ammo";
+			if(container.getAmmoType() == Ammo.AmmoType.Energy)
+				textureName = "crate_cell";
+			else if(container.getAmmoType() == Ammo.AmmoType.Oil)
+				textureName = "crate_oil";
+			else if(container.getAmmoType() == Ammo.AmmoType.Rocket)
+				textureName = "crate_rocket";
+			else if(container.getAmmoType() == Ammo.AmmoType.Shell)
+				textureName = "crate_shell";
+			
+			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+			r.setTexture(textureName, 32, 32);
+			
 	}
 	
 	public void setAmmo(Ammo.AmmoType type){

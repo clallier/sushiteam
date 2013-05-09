@@ -20,15 +20,11 @@ public class ExtWall extends Entity{
 		s.setAsBox(1, 1);
 		getBody().setType(BodyType.KinematicBody);
 		wall = (PolygonShape) getBody().createFixture(s , 10).getShape();
-		try {
-			setRenderer(Box2DRenderer.class.getName());
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+	}
+	
+	@Override
+	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
+		setRenderer(Box2DRenderer.class.getName());
 	}
 
 }

@@ -1,0 +1,69 @@
+package game.entity;
+
+import com.badlogic.gdx.math.Vector2;
+
+import engine.Entity;
+import engine.behavior.TextureRenderer;
+
+public class SimulationMap extends Entity {
+
+	@Override
+	protected void initFixture() {
+	}
+	
+	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setSize(80);
+	}
+	
+	@Override
+	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
+		int s = 4;
+		float w = mSize;
+		float h = mSize;
+
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture("ground", mSize*mScaleFactor, mSize*mScaleFactor);
+		System.out.println("gen i:" + getId() + " i'm the map" );
+		
+		generateLimits(w, h);
+		generateBuildings(s, w, h);
+	}
+
+	protected void generateLimits(float w, float h)
+			throws InstantiationException, IllegalAccessException,
+			ClassNotFoundException {
+		ExtWall wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
+		wall.setSize(w/2, 2);
+
+		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall.setSize(w/2, 2);
+		wall.getBody().setTransform(new Vector2(w/2,h+2),wall.getBody().getAngle());
+
+		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall.setSize(2, h/2);
+		wall.getBody().setTransform(new Vector2(w+2,h/2),wall.getBody().getAngle());
+
+		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall.setSize(2, h/2);
+		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
+	}
+
+	protected void generateBuildings(int s, float w, float h)
+			throws InstantiationException, IllegalAccessException,
+			ClassNotFoundException {
+		int nbW = (int) (w/s);
+		for(int i = -1 ; i <nbW+1; ++i ){
+
+			Wall wall = mSimController.createEntity(Wall.class.getName(), i, 0);
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,2),wall.getBody().getAngle());
+			
+			wall = mSimController.createEntity(Wall.class.getName(), i, 80);
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,78),wall.getBody().getAngle());
+		}
+	}
+
+
+}

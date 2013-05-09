@@ -30,7 +30,7 @@ public class Boss extends Mob{
 			IllegalAccessException, ClassNotFoundException {
 
 		super.initActions();
-		dammage.setValues(40, 0);
+		getDammage().setValues(40, 0);
 	}
 	public void initFsm(MoveGene mv, Skill s) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		super.initFsm(mv, s);
