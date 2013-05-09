@@ -1,0 +1,135 @@
+package game.gui;
+
+import engine.SimulationController;
+import engine.input.KeyInputProcessor.Action;
+import game.entity.ControlGUI;
+import game.entity.ControlGUI.InputData;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
+
+public class PlayerControlInfo extends Table{
+	InputData data;
+	ControlGUI controler;
+	SimulationController sim;
+	Table binds;
+	Table buttons;
+	Array<Label> bindsText = new Array<Label>();
+	TextButton readyButton;
+	TextButton reset;
+	boolean ready = false;
+	
+	public boolean isReady() {
+		return ready;
+	}
+	
+	public PlayerControlInfo(InputData d,ControlGUI controler,SimulationController sim){
+		this.data = d;
+		this.sim = sim;
+		this.controler = controler;
+		createPlayerGUI();
+	}
+
+	public void setData(InputData d){
+		this.data = d;
+		if(data == null){
+			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+			binds.setVisible(false);
+			buttons.setVisible(false);
+		}else{
+			setBackground((Drawable)null);
+			binds.setVisible(true);
+			buttons.setVisible(true);
+			updateInputs();
+
+		}
+	}
+
+	private void updateInputs() {
+		int i = 0;
+		for (Entry<Action, Integer> e : data.binds.entries()) {
+			Label l = bindsText.get(i);
+			l.setText(e.key.name() + " : " + e.value);
+			i++;
+		}
+		for(;i < bindsText.size;i++){
+			bindsText.get(i).setVisible(false);
+		}
+		
+	}
+
+	public void createPlayerGUI(){
+		align(Align.left);
+		add(createBindView()).width(300);
+		add(createButtons());
+		setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		binds.setVisible(false);
+		buttons.setVisible(false);
+
+	}
+
+	public void toggleReady(){
+		ready = !ready;
+		System.out.println(ready);
+	}
+	
+	private Actor createButtons() {
+		buttons = new Table();
+		TextureRegionDrawable up = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("valid"));
+		TextureRegionDrawable down = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("button"));
+		TextButtonStyle check = new TextButtonStyle(up,down,down);
+		TextButtonStyle s = new TextButtonStyle(up,down,up);
+		s.font = new BitmapFont();
+		check.font = s.font;
+		readyButton = new TextButton("ready",check);
+		readyButton.addListener(new ChangeListener() {
+			@Override
+			public void changed(ChangeEvent event, Actor actor) {
+				toggleReady();
+			}
+		});
+		buttons.add(readyButton).width(64);
+		buttons.row();
+		reset = new TextButton("rebind",s);
+		reset.addListener(new ChangeListener() {
+			@Override
+			public void changed(ChangeEvent event, Actor actor) {
+				controler.resetInput(data);
+			}
+		});
+		buttons.add(reset).width(64);
+		return buttons;
+	}
+
+	private Actor createBindView() {
+		binds = new Table();
+		binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		LabelStyle s = new LabelStyle(new BitmapFont(),Color.WHITE);
+		for(int i = 0;i < 8;i++){
+			if(i%2 == 0)
+				binds.row();
+			Label l = new Label(""+i, s);
+			bindsText.add(l);
+			binds.add(l).width(128);
+		}
+
+		return binds;
+	}
+
+	public void updateGUI(float dt){
+
+	}
+
+}

@@ -62,8 +62,8 @@ public class Mob extends Entity {
 	}
 	
 	@Override
-	protected void updateGUI() {
-		super.updateGUI();
+	protected void updateGUI(float dt) {
+		super.updateGUI(dt);
 		float w = getSize()*getScaleFactor()*dammage.getRatio()*2;
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
