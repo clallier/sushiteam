@@ -6,6 +6,7 @@ import engine.SimulationController;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
+import game.entity.ControlGUI;
 import game.entity.Hero;
 import game.entity.HeroesGUI;
 import game.entity.Infos;
@@ -21,7 +22,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-
 		// map
 		createEntity(SimulationMap.class.getName(), 0, 0);
 
@@ -32,7 +32,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		// affichage infos
 		createEntity(Infos.class.getName(), 0, 0);
-		
+
 		createEntity(HeroesGUI.class.getName(), 0, 0);
 		
 
@@ -43,9 +43,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void dispose() {
 		super.dispose();
-		waves.dispose();
+		if(waves != null)
+			waves.dispose();
 	}
 
-	
+
 
 }

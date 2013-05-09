@@ -27,8 +27,8 @@ public class HeroesGUI extends Entity{
 	}
 
 	@Override
-	protected void updateGUI() {
-		super.updateGUI();
+	protected void updateGUI(float dt) {
+		super.updateGUI(dt);
 		for (HeroInfo i : infos) {
 			i.update();
 		}
