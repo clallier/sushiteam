@@ -1,15 +1,17 @@
 package game;
 
+import com.badlogic.gdx.utils.Array;
+
 import engine.ContactListenerImpl;
-import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
-import game.entity.Hero;
 import game.entity.ControlConfigurator;
+import game.entity.Hero;
 import game.entity.SimulationMap;
-import game.gui.ControlGUI;
+import game.gui.ControlGUI.InputData;
+import game.gui.PlayerControlInfo;
 
 
 public class SimulationControllerSushiTeam extends SimulationController {
@@ -32,14 +34,16 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		// affichage infos
 		createEntity(ControlConfigurator.class.getName(), 0, 0);
 	}
-	
-	public void createGameScreen() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+
+	public void createGameScreen(Array<PlayerControlInfo> infos) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		// map
 		createEntity(SimulationMap.class.getName(), 0, 0);
 
-		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard);
-		createPlayer(Hero.class.getName(), 20, 40,InputType.Numpad);
-
+		for (PlayerControlInfo info : infos) {
+			InputData d = info.getData();
+			if(d != null)
+				createPlayer(Hero.class.getName(), 40, 40, d);
+		}
 		waves = createEntity(WaveController.class.getName(), 0, 0);
 
 		if(!SushiGame.simulate)
