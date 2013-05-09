@@ -80,5 +80,10 @@ public class Dammageable extends Behavior {
 			mPV += lifePoints;
 	}
 
+	public float getRatio() {
+	
+		return mPV/mPVMax;
+	}
+
 
 }

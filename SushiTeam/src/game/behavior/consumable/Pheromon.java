@@ -10,6 +10,11 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 public class Pheromon extends Consumable{
 
+	public Pheromon(){
+		super();
+		weaponTexture = "pheromon";
+	}
+	
 	@Override
 	protected boolean use() {
 		PheromonVial p = null;
@@ -27,7 +32,7 @@ public class Pheromon extends Consumable{
 			b.setTransform(pos, src.getAngle());
 			b.setAngularVelocity(10);
 			Vector2 vel = new Vector2((float)(8*cos),(float)(8*sin));
-			b.setLinearVelocity(vel);
+			b.setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));
 			mSimController.sendMessage(new PheromoneMessage(p.getId()));
 			return true;
 		} catch (InstantiationException e) {

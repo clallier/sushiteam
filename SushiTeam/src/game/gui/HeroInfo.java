@@ -1,0 +1,107 @@
+package game.gui;
+
+import engine.SimulationController;
+import game.entity.Hero;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Scaling;
+
+public class HeroInfo extends Table{
+	public Hero h;
+	public Label life;
+	public Actor primary;
+	public Actor secondary;
+	private Label ammo;
+	private Label loaders;
+	SimulationController sim;
+	private Image ammoImg;
+	private Image weapon;
+	private Image loader;
+	private Image secWeapon;
+	
+	public HeroInfo(Hero h,SimulationController sim){
+		this.sim = sim;
+		this.h = h;
+		setFillParent(true);
+		Skin skin = new Skin();
+		skin.add("default", new BitmapFont());
+		LabelStyle s = new LabelStyle();
+		s.font = skin.getFont("default");
+		skin.add("default", s);
+		life = new Label(h.dammageable.getPV() + " / " + h.dammageable.getmPVMax(),skin);
+		add(life);
+		row();
+		primary = createPrimary(); 
+		add(primary);
+		row().pad(32);
+		secondary =  createSecondary();
+		add(secondary);
+		row();	
+	}
+
+	private Actor createSecondary() {
+		Table t = new Table();
+		t.align(Align.left);
+		t.setFillParent(true);
+		secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+		secWeapon.setScaling(Scaling.stretch);
+		t.add(secWeapon).width(32).height(32);
+		return t;
+	}
+
+	private Actor createPrimary() {
+		Table t = new Table();
+		t.setFillParent(true);
+		weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+		ammo = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
+		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+		loaders = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
+		loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
+		weapon.setScaling(Scaling.stretch);
+		loader.setScaling(Scaling.stretch);
+		ammoImg.setScaling(Scaling.stretch);
+		t.add(weapon).width(32).height(32);
+		t.add(ammo);
+		t.add(ammoImg).width(32).height(32);
+		t.row();
+		t.add(loaders);
+		t.add(loader).width(32).height(32);
+		t.align(Align.left);
+		return t;
+	}
+
+	private void  refreshPrimary(){
+		weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
+		ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
+		loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
+	}
+	
+	private void  refreshSecondary(){
+		secWeapon.setDrawable(new TextureRegionDrawable( sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+	}
+
+	void refreshWeapons(){
+		if(h.primary != null)
+			refreshPrimary();
+		if(h.secondary != null)
+			refreshSecondary();
+	}
+
+	public void update(){
+		life.setText(h.dammageable.getPV() + " / " + h.dammageable.getmPVMax());
+		refreshWeapons();
+		if(h.primary != null){
+			ammo.setText(""+h.primary.getAmmo().getAmmo());
+			loaders.setText(""+h.primary.getAmmo().getLoaders());
+		}
+	}
+}

@@ -69,4 +69,13 @@ public class Ammo {
 		}
 		return false;
 	}
+	
+	@Override
+	public String toString() {
+		return type.toString() + " " + getAmmo() + " | " + loaders.size + " / " + maxLoader;
+	}
+
+	public int getLoaders() {
+		return loaders.size;
+	}
 }

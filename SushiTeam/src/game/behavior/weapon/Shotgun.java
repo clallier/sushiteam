@@ -2,6 +2,7 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 //import game.Sounds;
 import game.behavior.Temporary;
@@ -19,6 +20,11 @@ public class Shotgun extends Weapon{
 	public float timeToLive = 280;
 	public float power = 30;
 
+	public Shotgun() {
+		super();
+		weaponTexture = "shotgun";
+	}
+	
 	private Array<Bullet> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		Array<Bullet> bullets = new Array<Bullet>();
 		float a = 0;
@@ -43,7 +49,7 @@ public class Shotgun extends Weapon{
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);
 		}
-		mSimController.sendMessage( new SoundMessage("shotgun.wav"));
+		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
 		return bullets;
 	}
 
@@ -74,7 +80,7 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Shell,16,4);
+		Ammo a = new Ammo(AmmoType.Shell,8,4);
 		return a;
 	}
 

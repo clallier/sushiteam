@@ -3,6 +3,7 @@ package game.state;
 import engine.Entity;
 import engine.message.SoundMessage;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.SushiGame;
 import game.behavior.WaveController;
 import game.behavior.consumable.Barricade;
@@ -51,9 +52,9 @@ public class NextWave extends EntityState{
 		conso.add(TurretKit.class.getName());
 
 		conso.add(Pheromon.class.getName());
-		conso.add(Revive.class.getName());
-		conso.add(Barricade.class.getName());
-		conso.add(MineLauncher.class.getName());
+//		conso.add(Revive.class.getName());
+//		conso.add(Barricade.class.getName());
+//		conso.add(MineLauncher.class.getName());
 		WaveController c = (WaveController) mEntity;
 		bCDrop = (1f/c.getCycle());
 	}
@@ -87,7 +88,6 @@ public class NextWave extends EntityState{
 	public enum Drop {Ammo,Conso,Turret,Weapon};
 
 	private void drop(int i) throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		double r = MathUtils.random.nextDouble();
 		WaveController c = (WaveController) mEntity;
 		switch (c.getWaveId()){
 		case 1:		
@@ -103,7 +103,7 @@ public class NextWave extends EntityState{
 			drop(Drop.Conso);
 			return;
 		}
-
+		double r = MathUtils.random.nextDouble();
 		if(c.isBoss()){
 			float drop = 1-bCDrop;
 			if(r >= drop){
@@ -156,7 +156,7 @@ public class NextWave extends EntityState{
 		default:
 			break;
 		}
-		getSimulation().sendMessage(new SoundMessage("drop.wav"));
+		getSimulation().sendMessage(new SoundMessage(Sounds.drop));
 	}
 
 

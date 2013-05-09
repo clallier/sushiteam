@@ -7,8 +7,7 @@ import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Ammo;
-import game.message.EmptyMessage;
-import game.message.SushiMessageType;
+import game.message.LockRotMessage;
 
 public abstract class Weapon extends Behavior{
 
@@ -19,7 +18,7 @@ public abstract class Weapon extends Behavior{
 	private Ammo ammo;
 	private boolean useAmmo = true;
 	private boolean primary = true;
-
+	protected String weaponTexture = "default";
 
 	public boolean isPrimary() {
 		return primary;
@@ -58,11 +57,11 @@ public abstract class Weapon extends Behavior{
 			toggled = t;
 			if(toggled){
 				onToggledOn();
-				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 			}
 			else{
 				onToggledOff();
-				mSimController.sendMessage(new EmptyMessage(mEntity.getId(),SushiMessageType.LockRotation));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
 			}
 		}
 	}
@@ -121,7 +120,7 @@ public abstract class Weapon extends Behavior{
 	public boolean isReloaded() {
 		return fireTime >= fireTimer;
 	}
-
+			
 	public boolean canFire() {
 		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
 	}
@@ -142,4 +141,65 @@ public abstract class Weapon extends Behavior{
 		this.useAmmo = useAmmo;
 	}
 
+	public String getTexture(){
+		return weaponTexture;
+	}
+	
+	public String getAmmoTexture(){
+		switch (ammo.getType()) {
+		case Bullet:
+			return "bullet";
+		case Energy:
+			return "laser";
+		case Oil:
+			return "oil";
+		case Rocket:
+			return "rockets";
+		case Shell:
+			return "default";
+		default:
+			break;
+		}
+		return "default";
+	}
+	
+	public String getLoaderTexture(){
+		switch (ammo.getType()) {
+		case Bullet:
+			return "bulletLoader";
+		case Energy:
+			return "energy";
+		case Oil:
+			return "oil";
+		case Rocket:
+			return "rockets";
+		case Shell:
+			break;
+		default:
+			break;
+		}
+		return "default";
+	}
+	
+	@Override
+	public String toString() {
+		String s = getClass().getSimpleName();
+		if(usesAmmo()){
+			s += " " + ammo.toString();
+		}else{
+			s += "\236";
+		}
+		return s;
+	}
+
+	public String getWeaponTexture() {
+		return weaponTexture;
+	}
+
+	public void setWeaponTexture(String weaponTexture) {
+		this.weaponTexture = weaponTexture;
+	}
+
+	
+	
 }

@@ -3,6 +3,7 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -20,6 +21,11 @@ public class FlameThrower extends Weapon{
 	public float maxDist = 5;
 	public float timeToLive = 500;
 	public float power = 30;
+	
+	public FlameThrower(){
+		super();
+		weaponTexture = "flameThrower";
+	}
 	
 	@Override
 	protected float getShotPerSec() {
@@ -60,7 +66,6 @@ public class FlameThrower extends Weapon{
 				Temporary t = b.createBehavior(Temporary.class.getName());
 				t.setTimer(timeToLive);
 			}
-
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {
@@ -73,13 +78,13 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected void onToggledOn() {
 		super.onToggledOn();
-		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), true));
+		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), true));
 	}
 
 	@Override
 	protected void onToggledOff() {
 		super.onToggledOff();
-		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), Order.stop));
+		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 	
 	@Override
@@ -106,7 +111,7 @@ public class FlameThrower extends Weapon{
 	@Override
 	public void dispose() {
 		super.dispose();
-		mSimController.sendMessage(new SoundMessage("flame.wav", mEntity.getId(), Order.stop));
+		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 	
 }

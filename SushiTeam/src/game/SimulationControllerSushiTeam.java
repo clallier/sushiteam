@@ -4,10 +4,9 @@ import engine.ContactListenerImpl;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.message.SoundMessage;
-import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
 import game.entity.Hero;
-import game.entity.Infos;
+import game.entity.HeroesGUI;
 import game.entity.SimulationMap;
 
 
@@ -20,17 +19,22 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
+
 		// map
 		createEntity(SimulationMap.class.getName(), 0, 0);
+		if(SushiGame.simulate){
+			sendMessage(new SoundMessage(0));
+		}
 		createPlayer(Hero.class.getName(), 40, 40,InputType.Keyboard);
-		//createPlayer(Hero.class.getName(), 30, 40,InputType.Numpad);
+		createPlayer(Hero.class.getName(), 20, 40,InputType.Numpad);
 
 		waves = createEntity(WaveController.class.getName(), 0, 0);
 
 		// affichage infos
 		createEntity(Infos.class.getName(), 0, 0);
 		
-		sendMessage(new SoundMessage("mainTheme.mp3",-1, true, false, Order.play));
+		
+		createEntity(HeroesGUI.class.getName(), 0, 0);
 	}
 
 	@Override
