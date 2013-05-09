@@ -52,7 +52,7 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.align(Align.left);
 		t.setFillParent(true);
-		secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTextureRegion("default")));
+		secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		secWeapon.setScaling(Scaling.stretch);
 		t.add(secWeapon).width(32).height(32);
 		return t;
@@ -61,11 +61,11 @@ public class HeroInfo extends Table{
 	private Actor createPrimary() {
 		Table t = new Table();
 		t.setFillParent(true);
-		weapon = new Image((sim.mSimulationRenderer.mAssets.getTextureRegion("default")));
+		weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		ammo = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
-		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTextureRegion("default")));
+		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		loaders = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
-		loader = new Image(sim.mSimulationRenderer.mAssets.getTextureRegion("default"));
+		loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
@@ -80,13 +80,13 @@ public class HeroInfo extends Table{
 	}
 
 	private void  refreshPrimary(){
-		weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTextureRegion(h.primary.getWeaponTexture())));
-		ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTextureRegion(h.primary.getAmmoTexture())));
-		loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTextureRegion(h.primary.getLoaderTexture())));
+		weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
+		ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
+		loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
 	}
 	
 	private void  refreshSecondary(){
-		secWeapon.setDrawable(new TextureRegionDrawable( sim.mSimulationRenderer.mAssets.getTextureRegion(h.secondary.getWeaponTexture())));
+		secWeapon.setDrawable(new TextureRegionDrawable( sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
 	}
 
 	void refreshWeapons(){

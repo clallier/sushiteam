@@ -1,9 +1,8 @@
-package game.entity;
+package game.gui;
 
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.utils.Array;
@@ -12,12 +11,12 @@ import com.badlogic.gdx.utils.ArrayMap;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.behavior.LayoutBehavior;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
-import game.gui.PlayerControlInfo;
 
 
-public class ControlGUI extends Entity{
+public class ControlGUI extends LayoutBehavior{
 	int nbPlayer = 0;
 	int currentSlot = 0;
 	AllKeyListener in;
@@ -59,14 +58,16 @@ public class ControlGUI extends Entity{
 		}
 	}
 
+	/*
 	@Override
 	protected void initFixture() {
 		mSimController.toggleEntity(getId(), false);
 	}
+	*/
 
 	@Override
-	public void init(int id, SimulationController simController, Vector2 pos) {
-		super.init(id, simController, pos);
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
 		in = mSimController.getInputs().getGlobal();
 		for (InputType t : InputType.values()) {
 			timer.insert(t.ordinal(), time);
@@ -74,10 +75,9 @@ public class ControlGUI extends Entity{
 	}
 
 	@Override
-	public void initGUI() {
-		super.initGUI();
+	protected void initGUI() {
 		for(int i = 0;i < slots.length;i++){
-			PlayerControlInfo info = new PlayerControlInfo(null, mSimController);
+			PlayerControlInfo info = new PlayerControlInfo(null, this, mSimController);
 			infos.add(info);
 			layout.add(new Label(""+i, new LabelStyle(new BitmapFont(), Color.WHITE)));
 			layout.add(info).width(400).height(150);
@@ -88,7 +88,6 @@ public class ControlGUI extends Entity{
 
 	@Override
 	protected void updateGUI(float dt) {
-		super.updateGUI(dt);
 		checkNewPlayer(dt);
 		startCheck();
 		setBind();

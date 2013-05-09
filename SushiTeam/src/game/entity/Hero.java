@@ -6,7 +6,6 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.Behavior;
-import engine.behavior.Box2DRenderer;
 import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import game.SushiGame;
@@ -18,6 +17,7 @@ import game.behavior.collision.Interaction;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
+import game.gui.HeroesGUI;
 import game.state.Charge;
 
 public class Hero extends Entity{
@@ -61,6 +61,8 @@ public class Hero extends Entity{
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);
+		
+		createBehavior(HeroesGUI.class.getName());
 		
 		// rendering
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());

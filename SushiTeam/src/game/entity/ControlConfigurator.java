@@ -1,9 +1,9 @@
 package game.entity;
 
 import engine.Entity;
-import game.behavior.renderer.InfosRenderer;
+import game.gui.ControlGUI;
 
-public class Infos extends Entity { 
+public class ControlConfigurator extends Entity { 
 	
 	@Override
 	protected void initFixture() {
@@ -11,7 +11,7 @@ public class Infos extends Entity {
 	
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		setRenderer(InfosRenderer.class.getName());
+		createBehavior(ControlGUI.class.getName());
 	}
 
 }
