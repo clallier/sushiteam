@@ -11,6 +11,10 @@ public class AmmoContainer extends Collectable{
 	public void setAmmo(Ammo.AmmoType type){
 		this.type = type;
 	}
+	
+	public Ammo.AmmoType getAmmoType(){
+		return this.type;
+	}
 
 	@Override
 	public void interact(Entity from) {

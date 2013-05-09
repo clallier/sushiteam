@@ -7,8 +7,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
-import engine.behavior.Renderer;
 import engine.behavior.TextureRenderer;
 import engine.message.BaseMessage;
 import game.message.DestroyWall;
