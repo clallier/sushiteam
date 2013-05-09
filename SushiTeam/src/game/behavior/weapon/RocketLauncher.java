@@ -1,6 +1,8 @@
 package game.behavior.weapon;
 
 import game.Ammo;
+import game.Models;
+import game.Textures;
 import game.Ammo.AmmoType;
 import game.entity.Rocket;
 
@@ -13,7 +15,8 @@ public class RocketLauncher extends Weapon{
 	
 	public RocketLauncher(){
 		super();
-		weaponTexture = "launcher";
+		weaponTexture = Textures.GUIlauncher;
+		oriented = Models.rocketLauncher;
 	}
 	
 	@Override

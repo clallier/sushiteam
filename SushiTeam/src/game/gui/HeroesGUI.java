@@ -13,10 +13,10 @@ public class HeroesGUI extends LayoutBehavior {
 	protected void initGUI() {
 		for (Entity e : mSimController.getPlayers()) {
 			Hero h = (Hero)e;
-			HeroInfo infos = new HeroInfo(h,mSimController);
-			layout.add(infos).pad(10);
+			HeroInfo info = new HeroInfo(h,mSimController);
+			layout.add(info);
 			layout.row();
-			layout.add(infos);
+			infos.add(info);
 		}
 		layout.setPosition(100, 700);
 	}

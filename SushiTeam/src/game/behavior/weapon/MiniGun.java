@@ -1,10 +1,14 @@
 package game.behavior.weapon;
 
+import game.Models;
+import game.Textures;
+
 public class MiniGun extends BaseGun{
 
 	public MiniGun(){
 		super();
-		weaponTexture = "minigun";
+		weaponTexture = Textures.GUIminigun;
+		oriented = Models.minigun;
 	}
 	
 	@Override

@@ -3,6 +3,8 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Sounds;
+import game.Models;
+import game.Textures;
 import game.Ammo.AmmoType;
 //import game.Sounds;
 import game.behavior.Temporary;
@@ -22,7 +24,8 @@ public class Shotgun extends Weapon{
 
 	public Shotgun() {
 		super();
-		weaponTexture = "shotgun";
+		weaponTexture = Textures.GUIshotgun;
+		oriented = Models.shotgun;
 	}
 	
 	private Array<Bullet> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{

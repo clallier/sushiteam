@@ -8,6 +8,7 @@ import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
 import game.entity.ControlConfigurator;
+import game.entity.GUI;
 import game.entity.Hero;
 import game.entity.SimulationMap;
 import game.gui.ControlGUI.InputData;
@@ -20,7 +21,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void init(String file) throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
-
+		Models.load();
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		//*
@@ -44,6 +45,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			if(d != null)
 				createPlayer(Hero.class.getName(), 40, 40, d);
 		}
+		createEntity(GUI.class.getName(), 0, 0);
 		waves = createEntity(WaveController.class.getName(), 0, 0);
 
 		if(!SushiGame.simulate)
