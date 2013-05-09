@@ -23,8 +23,8 @@ public class SimulationMap extends Entity {
 		float w = mSize;
 		float h = mSize;
 
-		//TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-		//r.setTextureRegion("ground", mSize*mScaleFactor, mSize*mScaleFactor);
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture("ground", mSize*mScaleFactor, mSize*mScaleFactor);
 		System.out.println("gen i:" + getId() + " i'm the map" );
 		
 		generateLimits(w, h);

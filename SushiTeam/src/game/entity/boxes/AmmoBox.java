@@ -23,7 +23,7 @@ public class AmmoBox extends Box{
 				textureName = "crate_shell";
 			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-			r.setTexture(textureName, 24, 24);
+			r.setTexture(textureName, 32, 32);
 			
 	}
 	

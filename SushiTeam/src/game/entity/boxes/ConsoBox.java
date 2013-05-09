@@ -35,9 +35,8 @@ public class ConsoBox extends Box{
 	protected void createTexture(Weapon w){
 		try {
 			String textureName = "crate_gun";
-			if(w instanceof DualGun)
-				textureName = "crate_dual";
-			else if(w instanceof FlameThrower)
+			/*
+			if(w instanceof FlameThrower)
 				textureName = "crate_flamethrower";
 			else if(w instanceof Laser)
 				textureName = "crate_laser";
@@ -59,9 +58,9 @@ public class ConsoBox extends Box{
 				textureName = "crate_defib";
 			else if(w instanceof TurretKit)
 				textureName = "crate_turret";
-
+			//*/
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-			r.setTexture(textureName, 40, 40);
+			r.setTexture(textureName, 32, 32);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

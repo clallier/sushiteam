@@ -7,6 +7,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Behavior;
 import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import game.SushiGame;
 import game.behavior.Dammageable;
@@ -51,7 +52,6 @@ public class Hero extends Entity{
 			createBehavior(MoveController.class.getName());
 		}
 		createBehavior(HeroTAG.class.getName());
-		setRenderer(Box2DRenderer.class.getName());
 		createBehavior(Interaction.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(50f, 0f);
@@ -61,6 +61,10 @@ public class Hero extends Entity{
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);
+		
+		// rendering
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture("bikini_right0", 52, 80);
 	}
 
 	@Override
