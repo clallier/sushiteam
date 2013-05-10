@@ -16,6 +16,7 @@ import game.behavior.FSMBehaviour;
 import game.behavior.Move;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
+import game.behavior.renderer.HeroesRenderer;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
@@ -26,7 +27,7 @@ public class Hero extends Entity{
 	public Weapon primary;
 	public Weapon secondary;
 	public Dammageable dammageable;
-	private OrientedTexture texture;
+	protected HeroesRenderer renderer;
 
 
 	@Override
@@ -65,11 +66,7 @@ public class Hero extends Entity{
 		g.setPrimary(false);
 		
 		// rendering
-		OrientedTextureRenderer r = setRenderer(OrientedTextureRenderer.class.getName());
-		//r.setTexture("bikini_right0", 52, 80);
-		texture = new OrientedTexture(Models.hero);
-		texture.setTextureMod("weapon", new OrientedTexture(Models.gun));
-		r.setOrientedTexture(texture,52,80);
+		renderer = setRenderer(HeroesRenderer.class.getName());
 	}
 
 	@Override
@@ -87,7 +84,7 @@ public class Hero extends Entity{
 			removeBehavior(primary);
 		primary = w;
 		primary.setPrimary(true);
-		texture.setTextureMod("weapon", primary.getOrientedTexture());
+		renderer.setTextureMod("weapon", primary.getOrientedTexture());
 	}
 
 

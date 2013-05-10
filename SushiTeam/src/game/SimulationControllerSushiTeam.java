@@ -27,7 +27,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		//*
 		createControlScreen();
 		/*/
-		createGameScreen();
+		createGameScreen(infos);
 		//*/
 	}
 
