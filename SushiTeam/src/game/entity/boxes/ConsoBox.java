@@ -60,7 +60,7 @@ public class ConsoBox extends Box{
 				textureName = Textures.def;
 			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-			r.setTexture(textureName, 32, 32);
+			r.setTexture(textureName);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

@@ -1,15 +1,14 @@
 package game.entity;
 
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.OrientedTexture;
 import engine.behavior.Behavior;
-import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
-import game.Models;
+import game.Constants;
 import game.SushiGame;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -28,39 +27,44 @@ public class Hero extends Entity{
 	public Weapon secondary;
 	public Dammageable dammageable;
 	protected HeroesRenderer renderer;
-
+	
 
 	@Override
 	protected void initFixture() {
-		PolygonShape p = new PolygonShape();
-		p.setAsBox(1.6f,1.6f);
-		getBody().createFixture(p,1f);
+		PolygonShape s = new PolygonShape();
+		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
+		getBody().createFixture(s,1f);
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
-		setSize(1.6f);
 	}
 
 	@Override
+	protected Vector2 initSize() {
+		return new Vector2(Constants.heroSize.x,Constants.heroSize.y);
+	}
+	
+	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
+		Dammageable d = createBehavior(Dammageable.class.getName());
 		if(SushiGame.simulate){
 			Move mv = createBehavior(Move.class.getName());
 			mv.setSpeed(30);
 			FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
 			FSM fsm = fsmb.getFsm();
 			Charge s = (Charge) fsm.createState(new Charge(this));
+			d.setValues(1000f, 1000f); //GOD MODE!
 			s.setOrientation(0, 1);
 		}else{
 			createBehavior(MoveController.class.getName());
+			d.setValues(50f, 0f);
 		}
+		setDammageable(d);
+		
 		createBehavior(HeroTAG.class.getName());
 		createBehavior(Interaction.class.getName());
-		Dammageable d = createBehavior(Dammageable.class.getName());
-		d.setValues(50f, 0f);
-		if(SushiGame.simulate)
-			d.setValues(1000f, 1000f); //GOD MODE!
-		setDammageable(d);
+		
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);

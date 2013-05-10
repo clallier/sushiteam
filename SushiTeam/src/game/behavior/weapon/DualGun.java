@@ -1,15 +1,15 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-
 import engine.message.SoundMessage;
 import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
 import game.entity.Bullet;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
 
 public class DualGun extends BaseGun{
 
@@ -32,8 +32,8 @@ public class DualGun extends BaseGun{
 			Vector2 pos = src.getPosition();
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize() +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
-			pos.y += (mEntity.getSize() +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
+			pos.x += (mEntity.getSize().x +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
+			pos.y += (mEntity.getSize().y +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
 			gun*=-1;
 			b.setTransform(pos, src.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
@@ -48,8 +48,8 @@ public class DualGun extends BaseGun{
 				pos = src.getPosition();
 				cos = MathUtils.cos(src.getAngle());
 				sin = MathUtils.sin(src.getAngle());
-				pos.x += (mEntity.getSize() +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
-				pos.y += (mEntity.getSize() +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
+				pos.x += (mEntity.getSize().x +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
+				pos.y += (mEntity.getSize().y +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
 				gun*=-1;
 				b.setTransform(pos, src.getAngle());
 				vel = new Vector2((float)(power*cos),(float)(power*sin));

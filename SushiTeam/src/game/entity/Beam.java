@@ -20,7 +20,6 @@ public class Beam extends Projectile{
 		super.init(id, simController, pos);
 		try {
 			createBehavior(Dammage.class.getName());
-			getRenderer().setDrawSensor(true);
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {
@@ -36,6 +35,7 @@ public class Beam extends Projectile{
 			charge = 1;
 		PolygonShape s = (PolygonShape) beam.getShape();
 		s.setAsBox(maxW, charge*maxH);
+		setSize(maxW, charge*maxH);
 	}
 	
 	@Override
@@ -56,7 +56,7 @@ public class Beam extends Projectile{
 
 	@Override
 	protected float getDammage() {
-		return 10;
+		return 5;
 	}
 
 }

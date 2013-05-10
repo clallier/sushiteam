@@ -1,5 +1,6 @@
 package game.entity.boxes;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
@@ -21,7 +22,11 @@ public class Box extends Entity {
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		setRenderer(Box2DRenderer.class.getName());
-
 	}
 
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(1,1);
+	}
+	
 }

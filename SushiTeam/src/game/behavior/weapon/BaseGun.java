@@ -2,9 +2,9 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Ammo.AmmoType;
 import game.Sounds;
 import game.Textures;
-import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -30,8 +30,8 @@ public abstract class BaseGun extends Weapon {
 			Vector2 pos = src.getPosition();
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize() +1)*cos+MathUtils.random.nextDouble()*2*sin;
-			pos.y += (mEntity.getSize() +1)*sin+MathUtils.random.nextDouble()*2*cos;
+			pos.x += (mEntity.getSize().x +1)*cos+MathUtils.random.nextDouble()*2*sin;
+			pos.y += (mEntity.getSize().y +1)*sin+MathUtils.random.nextDouble()*2*cos;
 			b.setTransform(pos, src.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);

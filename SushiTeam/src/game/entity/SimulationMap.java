@@ -14,17 +14,21 @@ public class SimulationMap extends Entity {
 	@Override
 	protected void initBody(Vector2 pos) {
 		super.initBody(pos);
-		setSize(80);
+	}
+
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(80,80);
 	}
 	
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		int s = 4;
-		float w = mSize;
-		float h = mSize;
+		float w = getSize().x;
+		float h = getSize().y;
 
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-		r.setTexture("ground", mSize*mScaleFactor, mSize*mScaleFactor);
+		r.setTexture("ground");
 		System.out.println("gen i:" + getId() + " i'm the map" );
 		
 		generateLimits(w, h);

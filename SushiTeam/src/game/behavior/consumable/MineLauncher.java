@@ -15,8 +15,8 @@ public class MineLauncher extends Consumable{
 			Mine m = mSimController.createEntity(Mine.class.getName(),0, 0);
 			float cos = MathUtils.cos(a);
 			float sin = MathUtils.sin(a);
-			pos.x += (2.7)*cos;
-			pos.y += (2.7)*sin;
+			pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
+			pos.y += (mEntity.getSize().y+ 5 + m.getSize().y)*sin;
 			m.getBody().setTransform(pos, a);
 		} catch (InstantiationException e) {
 			e.printStackTrace();

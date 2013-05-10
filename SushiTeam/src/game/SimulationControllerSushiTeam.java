@@ -4,8 +4,6 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
 import engine.SimulationController;
-import engine.message.SoundMessage;
-import engine.message.SoundMessage.Order;
 import game.behavior.WaveController;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
@@ -48,8 +46,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(GUI.class.getName(), 0, 0);
 		waves = createEntity(WaveController.class.getName(), 0, 0);
 
-		if(!SushiGame.simulate)
-			sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
+	//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
 	@Override

@@ -4,8 +4,8 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
-import engine.message.MessageType;
 import engine.message.InputMessage;
+import engine.message.MessageType;
 import game.message.LockRotMessage;
 import game.message.SushiMessageType;
 

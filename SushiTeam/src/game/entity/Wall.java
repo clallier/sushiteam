@@ -7,7 +7,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.ImageBehavior;
 import engine.behavior.TextureRenderer;
 import engine.message.BaseMessage;
 import game.message.DestroyWall;
@@ -46,10 +45,15 @@ public class Wall extends Entity {
 		super.initActions();
 		//*
 		TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
-		renderer.setTexture("building2", 40, 40);
+		renderer.setTexture("building2");
 		/*/
 		setRenderer(Box2DRenderer.class.getName()); 
 		//*/
 	}
 
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(2,2);
+	}
+	
 }

@@ -18,8 +18,8 @@ public class TurretKit extends Consumable{
 			Vector2 pos = src.getPosition();
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize()+1)*cos;
-			pos.y += (mEntity.getSize()+1)*sin;
+			pos.x += (mEntity.getSize().x+1)*cos;
+			pos.y += (mEntity.getSize().x+1)*sin;
 			b.setTransform(pos, src.getAngle());
 			
 		} catch (InstantiationException e) {

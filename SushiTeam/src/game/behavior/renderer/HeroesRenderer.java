@@ -16,7 +16,7 @@ public class HeroesRenderer extends OrientedTextureRenderer{
 		super.init(entity, simController);
 		texture = new OrientedTexture(Models.hero);
 		texture.setTextureMod("weapon", new OrientedTexture(Models.gun));
-		setOrientedTexture(texture,52,80);
+		setOrientedTexture(texture);
 	}
 
 	public void setTextureMod(String string, OrientedTexture orientedTexture) {

@@ -3,10 +3,10 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
-import game.Sounds;
-import game.Models;
-import game.Textures;
 import game.Ammo.AmmoType;
+import game.Models;
+import game.Sounds;
+import game.Textures;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 import game.entity.Flame;
@@ -47,8 +47,8 @@ public class FlameThrower extends Weapon{
 			Vector2 p = new Vector2();
 			float cos = MathUtils.cos(ma+a);
 			float sin = MathUtils.sin(ma+a);
-			p.x = ent.x + (d+mEntity.getSize()+1)*cos; 
-			p.y = ent.y + (d+mEntity.getSize()+1)*sin;
+			p.x = ent.x + (d+mEntity.getSize().x+1)*cos; 
+			p.y = ent.y + (d+mEntity.getSize().y+1)*sin;
 
 			Flame bullet = mSimController.createEntity(Flame.class.getName(), 0, 0);
 			Body src = mEntity.getBody();

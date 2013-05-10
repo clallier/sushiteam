@@ -1,8 +1,8 @@
 package game.behavior.collision;
 
-import com.badlogic.gdx.graphics.Color;
-
 import game.message.DammageMessage;
+
+import com.badlogic.gdx.graphics.Color;
 
 public class Burning extends Burn{
 	int maxStack = 3;

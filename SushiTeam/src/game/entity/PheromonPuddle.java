@@ -19,6 +19,7 @@ public class PheromonPuddle extends Entity {
 	}
 
 	
+	
 	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {

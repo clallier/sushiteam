@@ -1,12 +1,15 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
+import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.Move;
@@ -49,7 +52,8 @@ public class Mob extends Entity {
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture(Textures.def);
 		createBehavior(EnnemyTAG.class.getName());
 		// Damages
 		dammage = createBehavior(Dammageable.class.getName());
@@ -104,10 +108,10 @@ public class Mob extends Entity {
 
 	@Override
 	protected void initFixture() {
-		CircleShape p = new CircleShape();
-		p.setRadius(1f);
+		getBody().setFixedRotation(true);
+		PolygonShape p = new PolygonShape();
+		p.setAsBox(1f,1f);
 		getBody().createFixture(p,1f);
-		setSize(1);
 		CircleShape circle = new CircleShape();
 		circle.setRadius(10f);
 		getBody().createFixture(circle, 0).setSensor(true);
@@ -118,5 +122,10 @@ public class Mob extends Entity {
 	 */
 	public Dammageable getDammage() {
 		return dammage;
+	}
+
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(1,1);
 	}
 }

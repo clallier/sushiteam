@@ -28,7 +28,7 @@ public class Models {
 		minigun = new OrientedTexture("","",Textures.minigun,"");
 		dualgun = new OrientedTexture("","",Textures.dualgun,"");
 
-		Vector2 p = new Vector2(26,30);
+		Vector2 p = new Vector2(19,10);
 		hero.addMod("weapon", new HotPoint(p,p,p,p));
 	}
 	

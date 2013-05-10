@@ -13,7 +13,7 @@ public class AmmoBox extends Box{
 			IllegalAccessException, ClassNotFoundException {
 			container = createBehavior(AmmoContainer.class.getName());
 			
-			String textureName = "crate_ammo";
+			String textureName = Textures.bulletCrate;
 			if(container.getAmmoType() == Ammo.AmmoType.Energy)
 				textureName = Textures.laserCrate;
 			else if(container.getAmmoType() == Ammo.AmmoType.Oil)
@@ -24,7 +24,7 @@ public class AmmoBox extends Box{
 				textureName = Textures.shellCrate;
 			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-			r.setTexture(textureName, 32, 32);
+			r.setTexture(textureName);
 	}
 	
 	public void setAmmo(Ammo.AmmoType type){

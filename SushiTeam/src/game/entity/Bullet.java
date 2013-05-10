@@ -9,7 +9,7 @@ public class Bullet extends Projectile{
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
-		c.setRadius(.1f);
+		c.setRadius(.2f);
 		getBody().createFixture(c,1f);
 	}
 	

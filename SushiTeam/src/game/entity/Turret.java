@@ -6,9 +6,10 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
+import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
@@ -24,7 +25,6 @@ public class Turret extends Entity{
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
-		setSize(1.5f);
 		c.setAsBox(1.5f, 1.5f);
 		getBody().createFixture(c,1);
 		PolygonShape s = createFov(16, MathUtils.PI/6);
@@ -34,6 +34,11 @@ public class Turret extends Entity{
 		s1.setAsBox(1f, .1f);
 		getBody().createFixture(s1,0);
 		getBody().setType(BodyType.KinematicBody);
+	}
+	
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(1.5f,1.5f);
 	}
 
 	private PolygonShape createFov(float d,float a) {
@@ -50,8 +55,8 @@ public class Turret extends Entity{
 	protected void initActions() throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		Box2DRenderer render = setRenderer(Box2DRenderer.class.getName());
-		render.setDrawSensor(true);
+		TextureRenderer render = setRenderer(TextureRenderer.class.getName());
+		render.setTexture(Textures.def);
 		createBehavior(HeroTAG.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(10, 0);

@@ -2,9 +2,9 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Ammo.AmmoType;
 import game.Sounds;
 import game.Textures;
-import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Beam;
 
@@ -37,8 +37,8 @@ public class Laser extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
-			pos.x += (mEntity.getSize() + 1.5 + beam.getW())*MathUtils.cos(src.getAngle());
-			pos.y += (mEntity.getSize() + 1.5 + beam.getW())*MathUtils.sin(src.getAngle());
+			pos.x += (mEntity.getSize().x + 1.5 + beam.getW())*MathUtils.cos(src.getAngle());
+			pos.y += (mEntity.getSize().y + 1.5 + beam.getW())*MathUtils.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);
@@ -87,7 +87,7 @@ public class Laser extends Weapon {
 
 	@Override
 	protected float getShotPerSec() {
-		return 10;
+		return 5;
 	}
 
 
@@ -100,6 +100,6 @@ public class Laser extends Weapon {
 
 	@Override
 	protected int getAmmoConsumed(float dt) {
-		return 0;
+		return 10;
 	}
 }

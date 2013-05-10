@@ -2,11 +2,10 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
-import game.Sounds;
-import game.Models;
-import game.Textures;
 import game.Ammo.AmmoType;
-//import game.Sounds;
+import game.Models;
+import game.Sounds;
+import game.Textures;
 import game.behavior.Temporary;
 import game.entity.Bullet;
 
@@ -14,6 +13,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
+//import game.Sounds;
 
 public class Shotgun extends Weapon{
 	public float angle = MathUtils.PI/6;
@@ -41,8 +41,8 @@ public class Shotgun extends Weapon{
 			Vector2 p = new Vector2();
 			float cos = MathUtils.cos(ma+a);
 			float sin = MathUtils.sin(ma+a);
-			p.x = ent.x + (d+mEntity.getSize()+1)*cos; //1.5 = size/2
-			p.y = ent.y + (d+mEntity.getSize()+1)*sin;
+			p.x = ent.x + (d+mEntity.getSize().x+1)*cos; //1.5 = size/2
+			p.y = ent.y + (d+mEntity.getSize().y+1)*sin;
 
 			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
 			Body src = mEntity.getBody();

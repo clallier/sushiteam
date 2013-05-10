@@ -2,7 +2,7 @@ package game.behavior.collision.collectable;
 
 import engine.Entity;
 import engine.message.SoundMessage;
-import game.Ammo; 
+import game.Ammo;
 import game.Sounds;
 import game.entity.Hero;
 

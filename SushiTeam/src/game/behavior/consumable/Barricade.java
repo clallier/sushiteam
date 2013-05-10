@@ -18,8 +18,8 @@ public class Barricade extends Consumable{
 			Vector2 pos = src.getPosition();
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize()+ 1 + e.getSize())*cos;
-			pos.y += (mEntity.getSize()+1+ e.getSize())*sin;
+			pos.x += (mEntity.getSize().x+ 1 + e.getSize().x)*cos;
+			pos.y += (mEntity.getSize().y+1+ e.getSize().y)*sin;
 			b.setTransform(pos, src.getAngle()+MathUtils.PI/2);
 
 		} catch (InstantiationException e) {

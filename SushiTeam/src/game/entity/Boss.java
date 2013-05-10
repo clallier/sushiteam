@@ -12,6 +12,7 @@ import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TimeTransition;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 public class Boss extends Mob{
@@ -22,7 +23,6 @@ public class Boss extends Mob{
 		c.setAsBox(3, 3);
 		getBody().createFixture(c,1);
 		getBody().setFixedRotation(true);
-		setSize(3);
 	}
 	
 	@Override
@@ -50,4 +50,10 @@ public class Boss extends Mob{
 		fsm.createTransition(new OnCooldown(rot), skill.getId(), ms.getId());
 		
 	}
+	
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(3,3);
+	}
+	
 }

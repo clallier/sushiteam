@@ -1,7 +1,10 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
+import game.Textures;
 import game.behavior.collision.Dammage;
 
 public abstract class Projectile extends Entity{
@@ -11,8 +14,8 @@ public abstract class Projectile extends Entity{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
-
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture(Textures.def);
 		try {
 			d = createBehavior(Dammage.class.getName());
 			d.setDammage(getDammage());
@@ -23,6 +26,11 @@ public abstract class Projectile extends Entity{
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
+	}
+	
+	@Override
+	protected Vector2 initSize() {
+		return new Vector2(0.2f,0.2f);
 	}
 
 	protected abstract float getDammage();	

@@ -22,7 +22,7 @@ public class Follow extends RandomMotion{
 			Vector2 diff = leader.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy();
 			diff = diff.nor();
 			float d = leader.getBody().getPosition().dst(mEntity.getBody().getPosition());
-			if(d >= 4*mEntity.getSize()+2*leader.getSize()){
+			if(d >= 4*mEntity.getSize().x+2*leader.getSize().x){
 				sendMessage(diff, false, false);
 			}else
 				super.onUpdate(dTime);

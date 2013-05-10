@@ -10,8 +10,8 @@ public class ExtWall extends Entity{
 	PolygonShape wall;
 	
 	public void setSize(float w,float h){
+		super.setSize(w, h);
 		wall.setAsBox(w,h);
-		setSize(w);
 	}
 	
 	@Override
@@ -27,4 +27,6 @@ public class ExtWall extends Entity{
 		setRenderer(Box2DRenderer.class.getName());
 	}
 
+	
+	
 }
