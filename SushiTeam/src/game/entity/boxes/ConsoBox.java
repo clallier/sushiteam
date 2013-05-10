@@ -34,7 +34,8 @@ public class ConsoBox extends Box{
 
 	protected void createTexture(Weapon w){
 		try {
-			String textureName = "crate_gun";
+			//String textureName = "crate_gun";
+			String textureName = "crate_flamethrower";
 			/*
 			if(w instanceof FlameThrower)
 				textureName = "crate_flamethrower";

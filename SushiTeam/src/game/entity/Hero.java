@@ -14,6 +14,7 @@ import game.behavior.FSMBehaviour;
 import game.behavior.Move;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
+import game.behavior.renderer.HeroesRenderer;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
@@ -63,10 +64,13 @@ public class Hero extends Entity{
 		g.setPrimary(false);
 		
 		createBehavior(HeroesGUI.class.getName());
+		createBehavior(HeroesRenderer.class.getName());
 		
 		// rendering
+		/*
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
 		r.setTexture("bikini_right0", 52, 80);
+		*/
 	}
 
 	@Override
