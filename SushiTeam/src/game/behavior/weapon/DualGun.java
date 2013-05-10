@@ -1,71 +1,50 @@
 package game.behavior.weapon;
 
-import engine.message.SoundMessage;
 import game.Models;
-import game.Sounds;
 import game.Textures;
-import game.behavior.Temporary;
-import game.entity.Bullet;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Array;
 
 public class DualGun extends BaseGun{
 
 	public DualGun(){
 		super();
 		range*=2;
+		dev = 0;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
+		setUseAmmo(false);
 	}
 
 	float gun = 1;
 	float doubleShotRate = 0.2f;
+	float space = 0.4f;
+	
 	@Override
-	protected boolean fire() {
-
-		try {
-			Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
-			Body src = mEntity.getBody();
-			Body b = bullet.getBody();
-			Vector2 pos = src.getPosition();
-			double cos = MathUtils.cos(src.getAngle());
-			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize().x +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
-			pos.y += (mEntity.getSize().y +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
+	public Array<Vector2> getFirePosition() {
+		Array<Vector2> poss = new Array<Vector2>();
+		Vector2 pos = getGunPos();
+		poss.add(pos);
+		gun*=-1;
+		if(MathUtils.random.nextDouble() > 1-doubleShotRate){
+			poss.add(getGunPos());
 			gun*=-1;
-			b.setTransform(pos, src.getAngle());
-			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-			b.setLinearVelocity(vel);
-			Temporary t = bullet.createBehavior(Temporary.class.getName());
-			mSimController.sendMessage(new SoundMessage(Sounds.bullet));
-			t.setTimer(range/power);
-			if(MathUtils.random.nextDouble() > 1-doubleShotRate){
-				bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
-				src = mEntity.getBody();
-				b = bullet.getBody();
-				pos = src.getPosition();
-				cos = MathUtils.cos(src.getAngle());
-				sin = MathUtils.sin(src.getAngle());
-				pos.x += (mEntity.getSize().x +1)*cos+(gun*MathUtils.random.nextDouble()*2)*sin;
-				pos.y += (mEntity.getSize().y +1)*sin+(gun*MathUtils.random.nextDouble()*2)*cos;
-				gun*=-1;
-				b.setTransform(pos, src.getAngle());
-				vel = new Vector2((float)(power*cos),(float)(power*sin));
-				b.setLinearVelocity(vel);
-				t = bullet.createBehavior(Temporary.class.getName());
-				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
-				t.setTimer(range/power);
-			}
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
 		}
-		return true;		
+		return poss;
+	}
+	
+	private Vector2 getGunPos() {
+		Body src = mEntity.getBody();
+		Vector2 pos = src.getPosition().cpy();
+		double cos = MathUtils.cos(src.getAngle());
+		double sin = MathUtils.sin(src.getAngle());
+		float oscilation = (float) (MathUtils.random.nextDouble()*oscil);
+		pos.x += (mEntity.getSize().x +1)*cos+(oscilation+space*gun)*sin;
+		pos.y += (mEntity.getSize().y +1)*sin+(oscilation+space*gun)*cos;
+		return pos;
 	}
 
 	@Override

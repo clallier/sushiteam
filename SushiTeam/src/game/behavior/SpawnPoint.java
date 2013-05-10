@@ -37,7 +37,6 @@ public class SpawnPoint extends Trigger{
 		this.direction = dir.cpy();
 		this.speed = speed;
 		this.init =  true;
-		
 	}
 	
 
@@ -50,6 +49,7 @@ public class SpawnPoint extends Trigger{
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
 		if(SushiGame.simulate)
 			r = nbMob;
+		System.out.println(r + " " + nbMob);
 		for(int i = 0; i < r;i++){
 			if(nbMob <= 0)
 				return;

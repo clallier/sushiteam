@@ -131,11 +131,11 @@ public class WaveController extends Entity {
 	}
 
 	private float computeBudget() {
-		return 30*(1+id/cycle);
+		return 60+30*(id/cycle);
 	}
 
 	private float getWaveSpeed() {
-		return 10+id/5;
+		return 9+id/5;
 	}
 
 	public Array<SpawnPoint> getWaves() {
