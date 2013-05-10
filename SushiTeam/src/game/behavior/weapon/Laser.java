@@ -16,7 +16,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class Laser extends Weapon {
 
 	private float charge;
-	private float chargeMax = 1000;
+	private float chargeMax = 333;
 	private float beamTimer = 50;
 
 	public Laser(){

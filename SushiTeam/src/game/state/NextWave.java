@@ -9,12 +9,6 @@ import game.behavior.WaveController;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
-import game.behavior.weapon.FlameThrower;
-import game.behavior.weapon.Laser;
-import game.behavior.weapon.MiniGun;
-import game.behavior.weapon.RocketLauncher;
-import game.behavior.weapon.SMG;
-import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 import game.entity.boxes.AmmoBox;
@@ -30,7 +24,7 @@ public class NextWave extends EntityState{
 	Array<String> weapons = new Array<String>();
 	Array<String> conso = new Array<String>();
 	TimeTransition t;
-
+	
 	public NextWave(){
 		super();
 		initDrops();
@@ -40,14 +34,14 @@ public class NextWave extends EntityState{
 
 	private void initDrops() {
 		weapons.add(DualGun.class.getName());
-		weapons.add(SMG.class.getName());
-		weapons.add(MiniGun.class.getName());
-		weapons.add(FlameThrower.class.getName());
-		weapons.add(Laser.class.getName());
-		weapons.add(RocketLauncher.class.getName());
-		weapons.add(Shotgun.class.getName());
+//		weapons.add(SMG.class.getName());
+//		weapons.add(MiniGun.class.getName());
+//		weapons.add(FlameThrower.class.getName());
+//		weapons.add(Laser.class.getName());
+//		weapons.add(RocketLauncher.class.getName());
+//		weapons.add(Shotgun.class.getName());
+		
 		conso.add(TurretKit.class.getName());
-
 		conso.add(Pheromon.class.getName());
 //		conso.add(Revive.class.getName());
 //		conso.add(Barricade.class.getName());

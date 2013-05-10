@@ -30,8 +30,8 @@ public abstract class BaseGun extends Weapon {
 			Vector2 pos = src.getPosition();
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
-			pos.x += (mEntity.getSize() +1)*cos;
-			pos.y += (mEntity.getSize() +1)*sin;
+			pos.x += (mEntity.getSize() +1)*cos+MathUtils.random.nextDouble()*2*sin;
+			pos.y += (mEntity.getSize() +1)*sin+MathUtils.random.nextDouble()*2*cos;
 			b.setTransform(pos, src.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);

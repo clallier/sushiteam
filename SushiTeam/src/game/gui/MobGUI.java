@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
 
 import engine.Entity;
@@ -28,7 +29,7 @@ public class MobGUI extends LayoutBehavior{
 		TextureRegion life = new TextureRegion(new Texture(Gdx.files.internal("data/texture/valid.png")));
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
-		layout.add(lifebar).height(5);
+		layout.add(lifebar).height(5).align(Align.left);
 	}
 	
 	@Override

@@ -1,4 +1,4 @@
-	package game.gui;
+package game.gui;
 
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
@@ -31,7 +31,7 @@ public class PlayerControlInfo extends Table{
 	boolean ready = true;
 	boolean rebind = false;
 	int focus = -1;
-	
+
 	public void bind(int key){
 		if(key < 0)
 			return;
@@ -39,23 +39,23 @@ public class PlayerControlInfo extends Table{
 			if(data.bindKey(data.getAction(focus),key))
 				focus++;
 		}
-		
+
 		if(focus >= data.actions.size)
 			rebind = false;
 	}
-	
+
 	public InputData getData() {
 		return data;
 	}
-	
+
 	public boolean isReady() {
 		return ready;
 	}
-	
+
 	public boolean isRebind() {
 		return rebind;
 	}
-	
+
 	public PlayerControlInfo(InputData d,ControlGUI controler,SimulationController sim){
 		this.data = d;
 		this.sim = sim;
@@ -107,7 +107,7 @@ public class PlayerControlInfo extends Table{
 	public void toggleReady(){
 		ready = !ready;
 	}
-	
+
 	private Actor createButtons() {
 		buttons = new Table();
 		TextureRegionDrawable up = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("valid"));
@@ -129,9 +129,11 @@ public class PlayerControlInfo extends Table{
 		reset.addListener(new ChangeListener() {
 			@Override
 			public void changed(ChangeEvent event, Actor actor) {
-				controler.resetInput(data);
-				rebind = true;
-				focus = 0;
+				if(!ready){
+					controler.resetInput(data);
+					rebind = true;
+					focus = 0;
+				}
 			}
 		});
 		buttons.add(reset).width(64);

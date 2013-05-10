@@ -7,6 +7,7 @@ public class MiniGun extends BaseGun{
 
 	public MiniGun(){
 		super();
+		range*=1.5;
 		weaponTexture = Textures.GUIminigun;
 		oriented = Models.minigun;
 	}
