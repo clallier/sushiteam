@@ -2,6 +2,7 @@ package game.entity.boxes;
 
 import engine.behavior.TextureRenderer;
 import game.Ammo;
+import game.Textures;
 import game.behavior.collision.collectable.AmmoContainer;
 
 public class AmmoBox extends Box{
@@ -14,21 +15,19 @@ public class AmmoBox extends Box{
 			
 			String textureName = "crate_ammo";
 			if(container.getAmmoType() == Ammo.AmmoType.Energy)
-				textureName = "crate_cell";
+				textureName = Textures.laserCrate;
 			else if(container.getAmmoType() == Ammo.AmmoType.Oil)
-				textureName = "crate_oil";
+				textureName = Textures.oilCrate;
 			else if(container.getAmmoType() == Ammo.AmmoType.Rocket)
-				textureName = "crate_rocket";
+				textureName = Textures.rocketCrate;
 			else if(container.getAmmoType() == Ammo.AmmoType.Shell)
-				textureName = "crate_shell";
+				textureName = Textures.shellCrate;
 			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
 			r.setTexture(textureName, 32, 32);
-			
 	}
 	
 	public void setAmmo(Ammo.AmmoType type){
-		System.out.println("create ammo " +type);
 		container.setAmmo(type);
 	}
 }

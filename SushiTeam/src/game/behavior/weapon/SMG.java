@@ -1,11 +1,13 @@
 package game.behavior.weapon;
 
+import game.Textures;
+
 
 public class SMG extends BaseGun {
 
 	public SMG(){
 		super();
-		weaponTexture = "smg";
+		weaponTexture = Textures.GUIsmg;
 	}
 	
 	@Override

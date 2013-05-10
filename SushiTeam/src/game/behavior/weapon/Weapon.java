@@ -1,12 +1,15 @@
 package game.behavior.weapon;
 
 import engine.Entity;
+import engine.OrientedTexture;
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Ammo;
+import game.Models;
+import game.Textures;
 import game.message.LockRotMessage;
 
 public abstract class Weapon extends Behavior{
@@ -18,7 +21,8 @@ public abstract class Weapon extends Behavior{
 	private Ammo ammo;
 	private boolean useAmmo = true;
 	private boolean primary = true;
-	protected String weaponTexture = "default";
+	protected String weaponTexture = Textures.def;
+	protected OrientedTexture oriented = Models.gun;
 
 	public boolean isPrimary() {
 		return primary;
@@ -145,18 +149,22 @@ public abstract class Weapon extends Behavior{
 		return weaponTexture;
 	}
 	
+	public OrientedTexture getOrientedTexture(){
+		return oriented;
+	}
+	
 	public String getAmmoTexture(){
 		switch (ammo.getType()) {
 		case Bullet:
-			return "bullet";
+			return Textures.bullet;
 		case Energy:
-			return "laser";
+			return Textures.laser;
 		case Oil:
-			return "oil";
+			return Textures.oil;
 		case Rocket:
-			return "rockets";
+			return Textures.rocket;
 		case Shell:
-			return "default";
+			return Textures.shell;
 		default:
 			break;
 		}
@@ -166,15 +174,15 @@ public abstract class Weapon extends Behavior{
 	public String getLoaderTexture(){
 		switch (ammo.getType()) {
 		case Bullet:
-			return "bulletLoader";
+			return Textures.bulletLoader;
 		case Energy:
-			return "energy";
+			return Textures.laserLoader;
 		case Oil:
-			return "oil";
+			return Textures.oilLoader;
 		case Rocket:
-			return "rockets";
+			return Textures.rocketLoader;
 		case Shell:
-			break;
+			return Textures.shellLoader;
 		default:
 			break;
 		}

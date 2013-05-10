@@ -4,6 +4,8 @@ import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
 import game.Sounds;
+import game.Models;
+import game.Textures;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -24,7 +26,8 @@ public class FlameThrower extends Weapon{
 	
 	public FlameThrower(){
 		super();
-		weaponTexture = "flameThrower";
+		weaponTexture = Textures.GUIflameThrower;
+		oriented = Models.flameThrower;
 	}
 	
 	@Override

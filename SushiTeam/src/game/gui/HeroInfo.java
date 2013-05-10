@@ -86,7 +86,7 @@ public class HeroInfo extends Table{
 	}
 	
 	private void  refreshSecondary(){
-		secWeapon.setDrawable(new TextureRegionDrawable( sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+		secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
 	}
 
 	void refreshWeapons(){
@@ -102,6 +102,14 @@ public class HeroInfo extends Table{
 		if(h.primary != null){
 			ammo.setText(""+h.primary.getAmmo().getAmmo());
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
+			primary.setVisible(true);
+		}else{
+			primary.setVisible(false);
+		}
+		if(h.secondary == null)
+			secondary.setVisible(false);
+		else{
+			secondary.setVisible(true);
 		}
 	}
 }

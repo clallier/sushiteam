@@ -3,6 +3,7 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Sounds;
+import game.Textures;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -15,7 +16,7 @@ public abstract class BaseGun extends Weapon {
 
 	public BaseGun(){
 		super();
-		weaponTexture = "smg";
+		weaponTexture = Textures.GUIgun;
 	}
 	
 	int power = 30;

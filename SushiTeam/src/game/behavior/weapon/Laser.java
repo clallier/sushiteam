@@ -3,6 +3,7 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Sounds;
+import game.Textures;
 import game.Ammo.AmmoType;
 import game.behavior.Temporary;
 import game.entity.Beam;
@@ -20,7 +21,7 @@ public class Laser extends Weapon {
 
 	public Laser(){
 		super();
-		weaponTexture = "laserRifle";
+		weaponTexture = Textures.GUIlaserRifle;
 	}
 	
 	public void setChargeMax(float chargeMax) {

@@ -1,6 +1,7 @@
 package game.behavior.consumable;
 
 import engine.behavior.Box2DRenderer;
+import game.Textures;
 import game.entity.PheromonVial;
 import game.message.PheromoneMessage;
 
@@ -12,7 +13,7 @@ public class Pheromon extends Consumable{
 
 	public Pheromon(){
 		super();
-		weaponTexture = "pheromon";
+		weaponTexture = Textures.GUIpheromon;
 	}
 	
 	@Override

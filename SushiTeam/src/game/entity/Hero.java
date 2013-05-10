@@ -5,9 +5,11 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
+import engine.OrientedTexture;
 import engine.behavior.Behavior;
-import engine.behavior.TextureRenderer;
+import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
+import game.Models;
 import game.SushiGame;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -18,7 +20,6 @@ import game.behavior.renderer.HeroesRenderer;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
-import game.gui.HeroesGUI;
 import game.state.Charge;
 
 public class Hero extends Entity{
@@ -26,6 +27,7 @@ public class Hero extends Entity{
 	public Weapon primary;
 	public Weapon secondary;
 	public Dammageable dammageable;
+	private OrientedTexture texture;
 
 
 	@Override
@@ -63,14 +65,12 @@ public class Hero extends Entity{
 		g.setUseAmmo(false);
 		g.setPrimary(false);
 		
-		createBehavior(HeroesGUI.class.getName());
-		createBehavior(HeroesRenderer.class.getName());
-		
 		// rendering
-		/*
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-		r.setTexture("bikini_right0", 52, 80);
-		*/
+		OrientedTextureRenderer r = setRenderer(OrientedTextureRenderer.class.getName());
+		//r.setTexture("bikini_right0", 52, 80);
+		texture = new OrientedTexture(Models.hero);
+		texture.setTextureMod("weapon", new OrientedTexture(Models.gun));
+		r.setOrientedTexture(texture,52,80);
 	}
 
 	@Override
@@ -88,6 +88,7 @@ public class Hero extends Entity{
 			removeBehavior(primary);
 		primary = w;
 		primary.setPrimary(true);
+		texture.setTextureMod("weapon", primary.getOrientedTexture());
 	}
 
 

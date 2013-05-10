@@ -1,13 +1,13 @@
 package game.entity.boxes;
 
 import engine.behavior.TextureRenderer;
+import game.Textures;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
-import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Laser;
 import game.behavior.weapon.MiniGun;
@@ -34,32 +34,31 @@ public class ConsoBox extends Box{
 
 	protected void createTexture(Weapon w){
 		try {
-			//String textureName = "crate_gun";
-			String textureName = "crate_flamethrower";
-			/*
+			String textureName = Textures.gunCrate;
+			
 			if(w instanceof FlameThrower)
-				textureName = "crate_flamethrower";
+				textureName = Textures.gunCrate;
 			else if(w instanceof Laser)
-				textureName = "crate_laser";
+				textureName = Textures.laserCrate;
 			else if(w instanceof MiniGun)
-				textureName = "crate_gatling";
+				textureName = Textures.minigunCrate;
 			else if(w instanceof RocketLauncher)
-				textureName = "crate_rocketlauncher";
+				textureName = Textures.launcherCrate;
 			else if(w instanceof Shotgun)
-				textureName = "crate_shotgun";
+				textureName = Textures.shotgunCrate;
 			else if(w instanceof SMG)
-				textureName = "crate_riffle";
+				textureName = Textures.smgCrate;
 			else if(w instanceof Barricade)
-				textureName = "crate_barricade";
+				textureName = Textures.def;
 			else if(w instanceof MineLauncher)
-				textureName = "crate_minelauncher";
+				textureName = Textures.def;
 			else if(w instanceof Pheromon)
-				textureName = "crate_pheromon";
+				textureName = Textures.def;
 			else if(w instanceof Revive)
-				textureName = "crate_defib";
+				textureName = Textures.def;
 			else if(w instanceof TurretKit)
-				textureName = "crate_turret";
-			//*/
+				textureName = Textures.def;
+			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
 			r.setTexture(textureName, 32, 32);
 		} catch (Exception e) {

@@ -1,7 +1,9 @@
 package game.behavior.collision.collectable;
 
 import engine.Entity;
+import engine.message.SoundMessage;
 import game.Ammo; 
+import game.Sounds;
 import game.entity.Hero;
 
 public class AmmoContainer extends Collectable{
@@ -25,6 +27,7 @@ public class AmmoContainer extends Collectable{
 				if(type == a.getType()){
 					a.addCharger();
 					mSimController.removeEntity(mEntity.getId());
+					mSimController.sendMessage(new SoundMessage(Sounds.take));
 				}
 			}
 		}
