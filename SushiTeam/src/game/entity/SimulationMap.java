@@ -4,7 +4,6 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
 import engine.behavior.TextureRenderer;
-import game.Constants;
 
 public class SimulationMap extends Entity {
 
@@ -24,7 +23,7 @@ public class SimulationMap extends Entity {
 	
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		float s = Constants.buildinSize.x*2;
+		int s = 4;
 		float w = getSize().x;
 		float h = getSize().y;
 
@@ -39,10 +38,11 @@ public class SimulationMap extends Entity {
 	protected void generateLimits(float w, float h)
 			throws InstantiationException, IllegalAccessException,
 			ClassNotFoundException {
+		getBody().setTransform(new Vector2(40,40), 0);
 		ExtWall wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
-
+		
 		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
 		wall.setSize(w/2, 2);
 		wall.getBody().setTransform(new Vector2(w/2,h+2),wall.getBody().getAngle());
@@ -56,7 +56,7 @@ public class SimulationMap extends Entity {
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
 	}
 
-	protected void generateBuildings(float s, float w, float h)
+	protected void generateBuildings(int s, float w, float h)
 			throws InstantiationException, IllegalAccessException,
 			ClassNotFoundException {
 		int nbW = (int) (w/s);
