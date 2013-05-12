@@ -66,7 +66,7 @@ public class Laser extends Weapon {
 
 	@Override
 	protected void onToggledOff() {
-		if(charge > 0 && isReloaded() && canFire()){
+		if(charge > 0 && isUp() && canFire()){
 			fire();
 			consumeAmmo((int) (getAmmoConsumed(0)));
 			cooldown();

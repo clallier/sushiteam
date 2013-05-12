@@ -107,6 +107,11 @@ public class SpawnPoint extends Trigger{
 	}
 
 
+	public int getRemaining() {
+		return spawned.size;
+	}
+
+
 
 
 }

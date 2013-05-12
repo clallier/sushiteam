@@ -16,7 +16,6 @@ public class DualGun extends BaseGun{
 		maxDeviation = 0.1f;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
-		setUseAmmo(false);
 	}
 
 	float gun = 1;

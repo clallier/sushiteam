@@ -22,6 +22,9 @@ public class Constants {
 	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
 
 	/*Graphics*/
+	public static final int screenw = 800;
+	public static final int screenh = 800;
+
 	public static final int w = 80;
 	public static final int h = 80;
 
@@ -31,21 +34,33 @@ public class Constants {
 	public static final int BossIncBudget = 20;
 	public static final int BossBaseBudget = 40;
 	public static final int waveTransition = 5000;
-	public static final int waveTimeLimit = 30000;
+	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
-
+	
 	public static Array<String> weapons = new Array<String>();
+
+	public static Array<Array<String>> weaponsTiers = new Array<Array<String>>();
 	public static Array<String> conso = new Array<String>();
 
 	public static void load() {
-		weapons.add(DualGun.class.getName());
-		weapons.add(SMG.class.getName());
-		weapons.add(MiniGun.class.getName());
-		weapons.add(FlameThrower.class.getName());
-		weapons.add(Laser.class.getName());
-		weapons.add(RocketLauncher.class.getName());
-		weapons.add(Shotgun.class.getName());
+		Array<String> t1 = new Array<String>();
+		Array<String> t2 = new Array<String>();
+		Array<String> t3 = new Array<String>();
+		weaponsTiers.add(t1);
+		weaponsTiers.add(t2);
+		weaponsTiers.add(t3);
+		t1.add(DualGun.class.getName());
+		t2.add(SMG.class.getName());
+		t3.add(MiniGun.class.getName());
+		t2.add(FlameThrower.class.getName());
+		t3.add(Laser.class.getName());
+		t3.add(RocketLauncher.class.getName());
+		t2.add(Shotgun.class.getName());
+		
+		weapons.addAll(t1);
+		weapons.addAll(t2);
+		weapons.addAll(t3);
 		
 		conso.add(TurretKit.class.getName());
 		conso.add(Pheromon.class.getName());

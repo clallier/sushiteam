@@ -1,22 +1,8 @@
 package game.state;
 
-import engine.Entity;
-import engine.message.SoundMessage;
-import game.Ammo.AmmoType;
 import game.Constants;
-import game.Sounds;
-import game.SushiGame;
 import game.behavior.WaveController;
-import game.behavior.consumable.TurretKit;
-import game.behavior.weapon.Weapon;
-import game.entity.Hero;
-import game.entity.boxes.AmmoBox;
-import game.entity.boxes.ConsoBox;
-import game.entity.boxes.WeaponBox;
 import game.transition.TimeTransition;
-
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
 
 public class NextWave extends EntityState{
 
