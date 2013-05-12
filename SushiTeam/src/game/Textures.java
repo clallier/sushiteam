@@ -2,31 +2,31 @@ package game;
 
 public class Textures {
 	//Weapons gui
-	public static String GUIgun = "weapon/gun";
-	public static String GUIflameThrower = "weapon/flameThrower";
-	public static String GUIlauncher = "weapon/launcher";
-	public static String GUIlaserRifle = "weapon/laserRifle";
-	public static String GUIsmg = "weapon/smg";
-	public static String GUIminigun = "weapon/minigun";
-	public static String GUIshotgun = "weapon/shotgun";
-	public static String GUIdualgun = "weapon/dualgun";
-	public static String GUIpheromon = "weapon/pheromon";
+	public static String GUIgun 			= "weapon/gun";
+	public static String GUIflameThrower 	= "weapon/flameThrower";
+	public static String GUIlauncher		= "weapon/launcher";
+	public static String GUIlaserRifle 		= "weapon/laserRifle";
+	public static String GUIsmg 			= "weapon/smg";
+	public static String GUIminigun 		= "weapon/minigun";
+	public static String GUIshotgun 		= "weapon/shotgun";
+	public static String GUIdualgun 		= "weapon/dualgun";
+	public static String GUIpheromon 		= "weapon/pheromon";
 
 	//Weapons ig
-	public static String gun = "weapon/gun";
-	public static String flameThrower = "weapon/flameThrower";
-	public static String launcher = "weapon/launcher";
-	public static String laserRifle = "weapon/laserRifle";
-	public static String smg = "weapon/smg";
-	public static String minigun = "weapon/minigun";
-	public static String shotgun = "weapon/shotgun";
-	public static String dualgun = "weapon/dualgun";
+	public static String gun 			= "weapon/gun";
+	public static String flameThrower 	= "weapon/flameThrower";
+	public static String launcher 		= "weapon/launcher";
+	public static String laserRifle 	= "weapon/laserRifle";
+	public static String smg 			= "weapon/smg";
+	public static String minigun 		= "weapon/minigun";
+	public static String shotgun		= "weapon/shotgun";
+	public static String dualgun 		= "weapon/dualgun";
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
-	public static String oil = "default";
+	public static String oil = "ammo/bullet";
 	public static String rocket = "ammo/rockets";
 	public static String laser = "ammo/laser";
-	public static String shell = "default";
+	public static String shell = "ammo/bullet";
 	//Loader gui
 	public static String bulletLoader = "ammo/bulletLoader";
 	public static String oilLoader = "ammo/oil";

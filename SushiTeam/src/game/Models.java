@@ -19,14 +19,14 @@ public class Models {
 
 	
 	public static void load(){
-		hero = new OrientedTexture("", "", Textures.bikiniR, "");
-		gun = new OrientedTexture("","",Textures.gun,"");
-		smg = new OrientedTexture("","",Textures.smg,"");
-		shotgun = new OrientedTexture("","",Textures.shotgun,"");
-		rocketLauncher = new OrientedTexture("","",Textures.launcher,"");
-		flameThrower = new OrientedTexture("","",Textures.flameThrower,"");
-		minigun = new OrientedTexture("","",Textures.minigun,"");
-		dualgun = new OrientedTexture("","",Textures.dualgun,"");
+		hero 			= new OrientedTexture("","",Textures.bikiniR,"");
+		gun 			= new OrientedTexture("","",Textures.gun,"");
+		smg 			= new OrientedTexture("","",Textures.smg,"");
+		shotgun 		= new OrientedTexture("","",Textures.shotgun,"");
+		rocketLauncher 	= new OrientedTexture("","",Textures.launcher,"");
+		flameThrower 	= new OrientedTexture("","",Textures.flameThrower,"");
+		minigun 		= new OrientedTexture("","",Textures.minigun,"");
+		dualgun 		= new OrientedTexture("","",Textures.dualgun,"");
 
 		Vector2 p = new Vector2(19,10);
 		hero.addMod("weapon", new HotPoint(p,p,p,p));
