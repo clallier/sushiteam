@@ -8,6 +8,8 @@ public class SMG extends BaseGun {
 	public SMG(){
 		super();
 		weaponTexture = Textures.GUIsmg;
+		oscil = 1;
+		maxDeviation = 0.3f;
 	}
 	
 	@Override

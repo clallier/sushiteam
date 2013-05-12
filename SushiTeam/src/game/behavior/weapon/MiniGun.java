@@ -10,8 +10,9 @@ public class MiniGun extends BaseGun{
 	public MiniGun(){
 		super();
 		range*=1.5;
-		oscil*=1.5;
-		dev = 0.5f;
+		oscil=2.3f;
+		maxDeviation = 1f;
+		power*=2;
 		weaponTexture = Textures.GUIminigun;
 		oriented = Models.minigun;
 	}

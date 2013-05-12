@@ -9,6 +9,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import engine.message.BaseMessage;
+import game.Constants;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
@@ -34,11 +35,11 @@ public class Wall extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(2f, 2f);
+		p.setAsBox(Constants.boxSize.x, Constants.boxSize.y);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 	}
-
+	
 	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
@@ -53,7 +54,7 @@ public class Wall extends Entity {
 
 	@Override
 	protected Vector2 initSize() {
-		return new Vector2(2,2);
+		return Constants.boxSize.cpy();
 	}
 	
 }

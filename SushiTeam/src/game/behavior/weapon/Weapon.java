@@ -1,5 +1,9 @@
 package game.behavior.weapon;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+
 import engine.Entity;
 import engine.OrientedTexture;
 import engine.SimulationController;
@@ -7,9 +11,12 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
+import engine.message.SoundMessage;
 import game.Ammo;
 import game.Models;
+import game.Sounds;
 import game.Textures;
+import game.behavior.Temporary;
 import game.message.LockRotMessage;
 
 public abstract class Weapon extends Behavior{
@@ -24,6 +31,20 @@ public abstract class Weapon extends Behavior{
 	protected String weaponTexture = Textures.def;
 	protected OrientedTexture oriented = Models.gun;
 
+	public Entity createProjectile(Vector2 pos,String type,float power,float range,float deviation) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+		Entity bullet = mSimController.createEntity(type, 0, 0);
+		Body b = bullet.getBody();
+		b.setTransform(pos, mEntity.getBody().getAngle());
+		float cos = MathUtils.cos(mEntity.getBody().getAngle()+deviation);
+		float sin = MathUtils.sin(mEntity.getBody().getAngle()+deviation);
+		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
+		b.setLinearVelocity(vel);
+		Temporary t = bullet.createBehavior(Temporary.class.getName());
+		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+		t.setTimer(range/power);
+		return bullet;
+	}
+	
 	public boolean isPrimary() {
 		return primary;
 	}

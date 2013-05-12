@@ -66,9 +66,9 @@ public class Laser extends Weapon {
 
 	@Override
 	protected void onToggledOff() {
-		if(charge > 0 && isReloaded()){
+		if(charge > 0 && isReloaded() && canFire()){
 			fire();
-			consumeAmmo((int) (charge/chargeMax*10));
+			consumeAmmo((int) (getAmmoConsumed(0)));
 			cooldown();
 		}
 	}
@@ -76,10 +76,10 @@ public class Laser extends Weapon {
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		charge+=dt;
-		if(charge > chargeMax ){
+		if(charge > chargeMax && canFire() ){
 			charge = chargeMax;
 			fire();
-			consumeAmmo((int) (charge/chargeMax*10));
+			consumeAmmo((int) (getAmmoConsumed(dt)));
 			cooldown();
 		}
 	}

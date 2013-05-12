@@ -23,16 +23,16 @@ public class Textures {
 	public static String dualgun = "weapon/dualgun";
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
-	public static String oil = "default";
+	public static String oil = "ammo/bullet";
 	public static String rocket = "ammo/rockets";
 	public static String laser = "ammo/laser";
-	public static String shell = "default";
+	public static String shell = "ammo/bullet";
 	//Loader gui
 	public static String bulletLoader = "ammo/bulletLoader";
 	public static String oilLoader = "ammo/oil";
-	public static String rocketLoader = "default";
+	public static String rocketLoader = "ammo/bullet";
 	public static String laserLoader = "ammo/energy";
-	public static String shellLoader = "default";
+	public static String shellLoader = "ammo/bullet";
 	//Crates
 	public static String bulletCrate = "crates/crate_ammo";
 	public static String oilCrate = "crates/crate_oil";
@@ -41,12 +41,12 @@ public class Textures {
 	public static String shellCrate = "crates/crate_shell";
 	
 	public static String gunCrate = "crates/crate_gun";
-	public static String flameThrowerCrate = "default";
-	public static String launcherCrate = "default";
+	public static String flameThrowerCrate = "ammo/bullet";
+	public static String launcherCrate = "ammo/bullet";
 	public static String laserRifleCrate = "crates/crate_riffle";
-	public static String smgCrate = "default";
+	public static String smgCrate = "ammo/bullet";
 	public static String minigunCrate = "crates/crate_gatling";
-	public static String shotgunCrate = "default";
+	public static String shotgunCrate = "ammo/bullet";
 	public static String dualgunCrate = "crates/crate_dual";
 
 	//Char
@@ -57,5 +57,5 @@ public class Textures {
 	//UI
 	public static String valid = "valid";
 	public static String pressed = "button";
-	public static String def = "default";
+	public static String def = "ammo/bullet";
 }

@@ -18,7 +18,7 @@ public class Explode extends Collision{
 	boolean triggered = false;
 	int nbBullet = 50;
 	Array<Bullet> bullets;
-	float power = 30;
+	float power = 50;
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		triggered = true;
@@ -34,11 +34,20 @@ public class Explode extends Collision{
 
 	private void createBullets() {
 		try {
+			float a = MathUtils.PI*2/(nbBullet);
 			for(int i = 0;i < nbBullet;i++){
 				Bullet bullet = mSimController.createEntity(Bullet.class.getName(), 0, 0);
 				bullet.setRenderer(Box2DRenderer.class.getName());
 				bullet.getBody().setActive(false);
-
+				Body b = bullet.getBody();
+				Vector2 pos = new Vector2();
+				float cos = MathUtils.cos(a*i);
+				float sin = MathUtils.sin(a*i);
+				pos.x += (0.1)*cos;
+				pos.y += (0.1)*sin;
+				Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
+				b.setLinearVelocity(vel);
+				b.setTransform(pos, a);
 				bullets.add(bullet);
 			} 
 		}		
@@ -67,22 +76,14 @@ public class Explode extends Collision{
 	}
 
 	protected void explode() {
-		float a = MathUtils.PI*2/(nbBullet-1);
-		int i = 0;
 		for (Bullet bullet : bullets) {
  			bullet.getBody().setActive(true);
-			float cos = MathUtils.cos(a*i);
-			float sin = MathUtils.sin(a*i);
-			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
+			Body src = mEntity.getBody();
 			Vector2 pos = src.getPosition();
-			pos.x += (0.1)*cos;
-			pos.y += (0.1)*sin;
+			pos.add(b.getPosition());
 			b.setTransform(pos, src.getAngle());
-			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-			b.setLinearVelocity(vel);
 			Temporary t = null;
-			i++;
 			try {
 				t = bullet.createBehavior(Temporary.class.getName());
 				t.setTimer(400);

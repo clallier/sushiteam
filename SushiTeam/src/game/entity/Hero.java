@@ -1,6 +1,8 @@
 package game.entity;
 
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -27,7 +29,7 @@ public class Hero extends Entity{
 	public Weapon secondary;
 	public Dammageable dammageable;
 	protected HeroesRenderer renderer;
-	
+
 
 	@Override
 	protected void initFixture() {
@@ -43,7 +45,7 @@ public class Hero extends Entity{
 	protected Vector2 initSize() {
 		return new Vector2(Constants.heroSize.x,Constants.heroSize.y);
 	}
-	
+
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
@@ -61,14 +63,14 @@ public class Hero extends Entity{
 			d.setValues(50f, 0f);
 		}
 		setDammageable(d);
-		
+
 		createBehavior(HeroTAG.class.getName());
 		createBehavior(Interaction.class.getName());
-		
+
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);
-		
+
 		// rendering
 		renderer = setRenderer(HeroesRenderer.class.getName());
 	}
@@ -91,7 +93,54 @@ public class Hero extends Entity{
 		renderer.setTextureMod("weapon", primary.getOrientedTexture());
 	}
 
-
+	int cw = 0;
+	int cc = 0;
+	boolean cwp = false;
+	boolean ccp = false;
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		if(Gdx.input.isKeyPressed(Keys.H)){
+			if(!cwp){
+				cw ++;
+				cwp = true;
+				if(cw >= Constants.weapons.size)
+					cw = 0;
+				try {
+					System.out.println("equip " + Constants.weapons.get(cw));
+					setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
+					getPrimary().setUseAmmo(false);
+				} catch (InstantiationException e) {
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					e.printStackTrace();
+				} catch (ClassNotFoundException e) {
+					e.printStackTrace();
+				}
+			}
+		}else{
+			cwp = false;
+		}
+		if(Gdx.input.isKeyPressed(Keys.G)){
+			if(!ccp){
+				ccp = true;
+				cc ++;
+				if(cc >= Constants.conso.size)
+					cc = 0;
+				try {
+					System.out.println("equip " + Constants.conso.get(cc));
+					setSecondaryWeapon((Weapon) createBehavior(Constants.conso.get(cc)));
+				} catch (InstantiationException e) {
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					e.printStackTrace();
+				} catch (ClassNotFoundException e) {
+					e.printStackTrace();
+				}
+			}
+		}else
+			ccp = false;
+	}
 
 
 

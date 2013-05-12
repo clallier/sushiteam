@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
 import engine.behavior.TextureRenderer;
+import game.Constants;
 
 public class SimulationMap extends Entity {
 
@@ -23,7 +24,7 @@ public class SimulationMap extends Entity {
 	
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		int s = 4;
+		float s = Constants.buildinSize.x*2;
 		float w = getSize().x;
 		float h = getSize().y;
 
@@ -55,7 +56,7 @@ public class SimulationMap extends Entity {
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
 	}
 
-	protected void generateBuildings(int s, float w, float h)
+	protected void generateBuildings(float s, float w, float h)
 			throws InstantiationException, IllegalAccessException,
 			ClassNotFoundException {
 		int nbW = (int) (w/s);
