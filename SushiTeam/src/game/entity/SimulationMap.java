@@ -15,6 +15,7 @@ public class SimulationMap extends Entity {
 	@Override
 	protected void initBody(Vector2 pos) {
 		super.initBody(pos);
+		setmScale(Constants.baseScale);
 	}
 
 	@Override
@@ -29,7 +30,7 @@ public class SimulationMap extends Entity {
 		float h = getSize().y;
 
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-		r.setTexture("ground");		
+		r.setTexture("ground");	
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
 	}

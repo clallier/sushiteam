@@ -20,6 +20,9 @@ public class Constants {
 	public static final Vector2 heroSize = new Vector2(1.3f,2.0f);
 	public static final Vector2 boxSize = new Vector2(2f,2f);
 	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
+	
+	// scales
+	public static final Vector2 baseScale = new Vector2(2f,2f);
 
 	/*Graphics*/
 	public static final int w = 80;

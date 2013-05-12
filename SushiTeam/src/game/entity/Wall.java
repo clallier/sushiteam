@@ -33,6 +33,12 @@ public class Wall extends Entity {
 	}
 	
 	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
+	}
+	
+	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.boxSize.x, Constants.boxSize.y);

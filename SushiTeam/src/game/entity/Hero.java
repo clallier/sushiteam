@@ -30,6 +30,11 @@ public class Hero extends Entity{
 	public Dammageable dammageable;
 	protected HeroesRenderer renderer;
 
+	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
+	}
 
 	@Override
 	protected void initFixture() {
