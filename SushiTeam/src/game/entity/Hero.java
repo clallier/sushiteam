@@ -2,7 +2,7 @@ package game.entity;
 
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -17,16 +17,9 @@ import game.behavior.FSMBehaviour;
 import game.behavior.Move;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.consumable.MineLauncher;
 import game.behavior.renderer.HeroesRenderer;
 import game.behavior.tags.HeroTAG;
-import game.behavior.weapon.DualGun;
-import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Gun;
-import game.behavior.weapon.MiniGun;
-import game.behavior.weapon.RocketLauncher;
-import game.behavior.weapon.SMG;
-import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
 import game.state.Charge;
 
@@ -52,7 +45,7 @@ public class Hero extends Entity{
 	protected Vector2 initSize() {
 		return new Vector2(Constants.heroSize.x,Constants.heroSize.y);
 	}
-	
+
 	@Override
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
@@ -70,14 +63,14 @@ public class Hero extends Entity{
 			d.setValues(50f, 0f);
 		}
 		setDammageable(d);
-		
+
 		createBehavior(HeroTAG.class.getName());
 		createBehavior(Interaction.class.getName());
-		
+
 		Gun g = createBehavior(Gun.class.getName());
 		g.setUseAmmo(false);
 		g.setPrimary(false);
-		
+
 		// rendering
 		renderer = setRenderer(HeroesRenderer.class.getName());
 	}
@@ -100,7 +93,54 @@ public class Hero extends Entity{
 		renderer.setTextureMod("weapon", primary.getOrientedTexture());
 	}
 
-
+	int cw = 0;
+	int cc = 0;
+	boolean cwp = false;
+	boolean ccp = false;
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		if(Gdx.input.isKeyPressed(Keys.H)){
+			if(!cwp){
+				cw ++;
+				cwp = true;
+				if(cw >= Constants.weapons.size)
+					cw = 0;
+				try {
+					System.out.println("equip " + Constants.weapons.get(cw));
+					setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
+					getPrimary().setUseAmmo(false);
+				} catch (InstantiationException e) {
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					e.printStackTrace();
+				} catch (ClassNotFoundException e) {
+					e.printStackTrace();
+				}
+			}
+		}else{
+			cwp = false;
+		}
+		if(Gdx.input.isKeyPressed(Keys.G)){
+			if(!ccp){
+				ccp = true;
+				cc ++;
+				if(cc >= Constants.conso.size)
+					cc = 0;
+				try {
+					System.out.println("equip " + Constants.conso.get(cc));
+					setSecondaryWeapon((Weapon) createBehavior(Constants.conso.get(cc)));
+				} catch (InstantiationException e) {
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					e.printStackTrace();
+				} catch (ClassNotFoundException e) {
+					e.printStackTrace();
+				}
+			}
+		}else
+			ccp = false;
+	}
 
 
 
@@ -127,47 +167,6 @@ public class Hero extends Entity{
 		this.dammageable = dammageable;
 	}
 
-	/**************************************************************************
-	 * 
-	 */
-	int mWeaponDebug = 0;//TODO @suppr
-	
-	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-		
-		if(Gdx.input.isKeyPressed(Input.Keys.SPACE)) {
-			++mWeaponDebug;
-			mWeaponDebug=3;
-			try {
-				if(mWeaponDebug == 0)
-					setPrimaryWeapon((Weapon) createBehavior(Gun.class.getName()));
-				else if(mWeaponDebug == 1)
-					setPrimaryWeapon((Weapon) createBehavior(DualGun.class.getName()));
-				else if(mWeaponDebug == 2)
-					setPrimaryWeapon((Weapon) createBehavior(Shotgun.class.getName()));
-				else if(mWeaponDebug == 3)
-					setPrimaryWeapon((Weapon) createBehavior(SMG.class.getName()));
-				else if(mWeaponDebug == 4)
-					setPrimaryWeapon((Weapon) createBehavior(MiniGun.class.getName()));
-				else if(mWeaponDebug == 5)
-					setPrimaryWeapon((Weapon) createBehavior(FlameThrower.class.getName()));
-				//else if(mWeaponDebug == 6)
-				//	setPrimaryWeapon((Weapon) createBehavior(MineLauncher.class.getName()));
-				else if(mWeaponDebug == 6)
-					setPrimaryWeapon((Weapon) createBehavior(RocketLauncher.class.getName()));
-				else
-					mWeaponDebug = 0;
-			} catch (InstantiationException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-	}
+
+
 }

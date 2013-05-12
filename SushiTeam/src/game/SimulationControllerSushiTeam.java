@@ -20,6 +20,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public void init(String file) throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
 		Models.load();
+		Constants.load();
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		//*
@@ -44,7 +45,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				createPlayer(Hero.class.getName(), 40, 40, d);
 		}
 		createEntity(GUI.class.getName(), 0, 0);
-		waves = createEntity(WaveController.class.getName(), 0, 0);
+		//waves = createEntity(WaveController.class.getName(), 0, 0);
 
 	//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}

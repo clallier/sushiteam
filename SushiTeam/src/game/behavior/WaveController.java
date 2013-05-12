@@ -1,6 +1,5 @@
 package game.behavior;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -10,9 +9,19 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.fsm.FSM;
 import engine.message.BaseMessage;
+import engine.message.SoundMessage;
+import game.Ammo.AmmoType;
+import game.Constants;
+import game.Sounds;
 import game.SushiGame;
+import game.behavior.consumable.TurretKit;
+import game.behavior.weapon.Weapon;
 import game.entity.Boss;
+import game.entity.Hero;
 import game.entity.Mob;
+import game.entity.boxes.AmmoBox;
+import game.entity.boxes.ConsoBox;
+import game.entity.boxes.WeaponBox;
 import game.genetics.GeneticController;
 import game.genetics.WaveGenome;
 import game.message.DestroyWall;
@@ -32,6 +41,9 @@ public class WaveController extends Entity {
 	int id = 1;
 	int cycle = 5;
 	int score = 0;
+	int maxLvl = 100;
+	float timeLimit = Constants.waveTimeLimit;
+	float consoDrop = Constants.consoPerCycle/cycle;
 	private WaveGenome g;
 
 	@Override
@@ -46,17 +58,37 @@ public class WaveController extends Entity {
 	}
 
 	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		timeLimit -= dTime;
+	}
+
+	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
 		areas.add(new Rectangle(79,35,1,30));
 	}
 
 	@Override
+	protected void initActions() throws InstantiationException,
+	IllegalAccessException, ClassNotFoundException {
+		super.initActions();
+		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
+		FSM fsm = fsmb.getFsm();
+		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
+		Wait w = (Wait) fsm.createState(new Wait());
+		NextWave n = (NextWave) fsm.createState(new NextWave(this));
+
+		fsm.createTransition(new WavesOver(this), c.getId(),w.getId());
+		TimeTransition t = (TimeTransition) fsm.createTransition(new TimeTransition(2000),w.getId(),n.getId());
+		n.setTransition(t);
+		fsm.createTransition(new AlwaysTrue(), n.getId(), c.getId());
+	}
+
+	@Override
 	protected void initFixture() {
 
 	}
-
-	int maxLvl = 100;
 
 	public void next() {
 		if(SushiGame.simulate){
@@ -68,7 +100,10 @@ public class WaveController extends Entity {
 			score = 0;
 			if(getWaveId() >= maxLvl)
 				id = 0;
+		}else{
+			drop();
 		}
+		timeLimit = Constants.waveTimeLimit;
 		SpawnPoint w = null;
 		clearWaves();
 		int timer = 1;
@@ -77,16 +112,15 @@ public class WaveController extends Entity {
 		try {
 			if(isBoss() && !(areas.size > 20) && !SushiGame.simulate){
 				g = genc.getWave(computeBudget(), 1);
-				float x = MathUtils.random(Gdx.graphics.getWidth()/2) + Gdx.graphics.getWidth()/4;
-				x /= getScaleFactor();
+				float x = MathUtils.random(Constants.w/2) + Constants.w/4;
 				float y = 0;
 				if(MathUtils.random(1) == 0){
-					y = (Gdx.graphics.getHeight()-40)/getScaleFactor();
+					y = (Constants.h-Constants.h/2);
 				}
 				Rectangle r = new Rectangle(x,y,12,4);
 				areas.add(r);
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, timer, -2);
-				Vector2 p = new Vector2(40,40);
+				Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 				p.x -= r.x;
 				p.y -= r.y;
 				w.init(g,0,1,r, Boss.class.getName(),1,p,getWaveSpeed());
@@ -98,12 +132,12 @@ public class WaveController extends Entity {
 			int offset = 0;
 			for (Rectangle a : areas) {
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, timer, -2);
-				Vector2 p = new Vector2(40,40);
-				p.x = 40;
-				p.y = 40;
+				Vector2 p = new Vector2(0,0);
+				p.x = Constants.w/2;
+				p.y = Constants.h/2;
 				p.x -= a.x+a.width/2;
 				p.y -= a.y+a.height/2;
-				w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),10,p,getWaveSpeed());
+				w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),3,p,getWaveSpeed());
 				offset += g.repartition.get(areaid);
 				addWave(w);
 				areaid++;
@@ -118,20 +152,105 @@ public class WaveController extends Entity {
 		id++;
 	}
 
-	void clear(){
-		for (SpawnPoint p : waves) {
-			p.clear();
+	public enum Drop {Ammo,Conso,Turret,Weapon};
+
+	public void drop()  {
+		switch (getWaveId()){
+		case 1:		
+			drop(Drop.Conso);
+			return;
+		case 2:
+			drop(Drop.Weapon);
+			return;
+		case 3:
+			drop(Drop.Conso);
+			return;
+		case 4:
+			drop(Drop.Ammo);
+			return;
+		}
+
+		double r = MathUtils.random.nextDouble();
+		if(isBoss()){
+			float drop = 1-Constants.bossConsoDrop;
+			if(r >= drop){
+				drop(Drop.Turret);
+			}else
+				drop(Drop.Weapon);
+		}else{
+			float drop = 1-Constants.weaponDrop;
+			if(r >= drop){
+				drop(Drop.Weapon);
+				return;
+			}
+			drop -= consoDrop;
+			if(r >=(drop)){
+				drop(Drop.Conso);
+				return;
+			}
+			drop(Drop.Ammo);
+			return;
 		}
 	}
 
+
+	public void drop(Drop d) {
+		int x = MathUtils.random.nextInt(Constants.w);
+		int y = MathUtils.random(Constants.h-10)+5;
+		try {
+
+			switch (d) {
+			case Ammo:
+				AmmoBox a;
+				a = mSimController.createEntity(AmmoBox.class.getName(), x, y);
+				Array<Entity> players = mSimController.getPlayers();
+				Hero h = (Hero) players.get(MathUtils.random(players.size-1));
+				if(h.getPrimary() != null)
+					a.setAmmo(h.getPrimary().getAmmo().getType());
+				else
+					a.setAmmo(AmmoType.Bullet);
+				break;
+			case Conso:
+				ConsoBox b = mSimController.createEntity(ConsoBox.class.getName(), x, y);
+				b.setWeapon((Weapon) b.createBehavior(Constants.conso.get(MathUtils.random.nextInt(Constants.conso.size))));
+				break;
+			case Weapon:
+				WeaponBox c = mSimController.createEntity(WeaponBox.class.getName(), x, y);
+				c.setWeapon((Weapon)c.createBehavior(Constants.weapons.get(MathUtils.random.nextInt(Constants.weapons.size))));
+				break;
+			case Turret:
+				ConsoBox t = mSimController.createEntity(ConsoBox.class.getName(), x, y);
+				t.setWeapon((Weapon) t.createBehavior(TurretKit.class.getName()));
+				break;
+			default:
+				break;
+			}
+		} catch (InstantiationException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+		mSimController.sendMessage(new SoundMessage(Sounds.drop));
+	}
 
 	void submitScore(){
 		if(g != null)
 			genc.submitWave(g,score);
 	}
 
+	void clear(){
+		for (SpawnPoint p : waves) {
+			p.clear();
+		}
+	}
+
 	private float computeBudget() {
-		return 60+30*(id/cycle);
+		if(isBoss()){
+			return Constants.BossBaseBudget+Constants.BossIncBudget*(id/cycle);
+		}
+		return Constants.BaseBudget+Constants.IncBudget*(id/cycle);
 	}
 
 	private float getWaveSpeed() {
@@ -161,26 +280,12 @@ public class WaveController extends Entity {
 		return cycle;
 	}
 
-	@Override
-	protected void initActions() throws InstantiationException,
-	IllegalAccessException, ClassNotFoundException {
-		super.initActions();
-		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
-		FSM fsm = fsmb.getFsm();
-		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
-		Wait w = (Wait) fsm.createState(new Wait());
-		NextWave n = (NextWave) fsm.createState(new NextWave(this));
-
-		fsm.createTransition(new WavesOver(this), c.getId(),w.getId());
-		TimeTransition t = (TimeTransition) fsm.createTransition(new TimeTransition(2000),w.getId(),n.getId());
-		n.setTransition(t);
-		fsm.createTransition(new AlwaysTrue(), n.getId(), c.getId());
-	}
-
-
 	public boolean areWavesOver() {
+		if(timeLimit < 0 ){
+			return true;
+		}
 		for (SpawnPoint w  : waves) {
-			if(!w.isOVer())
+			if(!w.isOver() )
 				return false;
 		}
 		return true;

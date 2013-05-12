@@ -11,12 +11,16 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 public class RocketLauncher extends Weapon{
-	float power = 10;
 	
+	private int power;
+	private int range;
+
 	public RocketLauncher(){
 		super();
 		weaponTexture = Textures.GUIlauncher;
 		oriented = Models.rocketLauncher;
+		power = 20;
+		range = 100000;
 	}
 	
 	@Override
@@ -38,18 +42,13 @@ public class RocketLauncher extends Weapon{
 	@Override
 	protected boolean fire() {
 		try {
-			Rocket bullet = mSimController.createEntity(Rocket.class.getName(), 0, 0);
 			Body src = mEntity.getBody();
-			Body b = bullet.getBody();
 			Vector2 pos = src.getPosition();
-			//TODO Fire position?
 			double cos = MathUtils.cos(src.getAngle());
 			double sin = MathUtils.sin(src.getAngle());
 			pos.x += (mEntity.getSize().x+1)*cos;
 			pos.y += (mEntity.getSize().y+1)*sin;
-			b.setTransform(pos, src.getAngle());
-			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-			b.setLinearVelocity(vel);
+			createProjectile(pos, Rocket.class.getName(), power, range, 0);
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {

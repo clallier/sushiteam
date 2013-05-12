@@ -1,5 +1,7 @@
 package game.behavior;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -42,6 +44,16 @@ public class SpawnPoint extends Trigger{
 
 	@Override
 	public void run() {
+		Iterator<Entity> it = spawned.iterator();
+		while(it.hasNext()) {
+			Entity n = it.next();
+			if(n == null || n.isDead()){
+				it.remove();
+			}
+		}
+		
+		System.out.println("currently spawned " + spawned.size);
+		
 		if(!init){
 			System.err.println("Warning : trigger not initialized, cannot spawn");
 			return;
@@ -49,7 +61,6 @@ public class SpawnPoint extends Trigger{
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
 		if(SushiGame.simulate)
 			r = nbMob;
-		System.out.println(r + " " + nbMob);
 		for(int i = 0; i < r;i++){
 			if(nbMob <= 0)
 				return;
@@ -91,8 +102,8 @@ public class SpawnPoint extends Trigger{
 		spawned.clear();
 	}
 
-	public boolean isOVer() {
-		return nbMob <= 0;
+	public boolean isOver() {
+		return nbMob <= 0 && spawned.size == 0;
 	}
 
 

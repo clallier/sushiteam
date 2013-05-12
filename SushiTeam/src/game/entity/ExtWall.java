@@ -4,7 +4,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 
 public class ExtWall extends Entity{
 	PolygonShape wall;
@@ -24,7 +24,7 @@ public class ExtWall extends Entity{
 	
 	@Override
 	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
-		setRenderer(Box2DRenderer.class.getName());
+		setRenderer(TextureRenderer.class.getName());
 	}
 
 	

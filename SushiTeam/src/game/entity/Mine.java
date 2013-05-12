@@ -1,11 +1,12 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import engine.behavior.TextureRenderer;
 import game.behavior.collision.Explode;
 
 
@@ -22,11 +23,16 @@ public class Mine extends Entity{
 	}
 	
 	@Override
+	protected Vector2 initSize() {
+		return new Vector2(1,1);
+	}
+	
+	@Override
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
+		setRenderer(TextureRenderer.class.getName());
 		createBehavior(Explode.class.getName());
 	}
 

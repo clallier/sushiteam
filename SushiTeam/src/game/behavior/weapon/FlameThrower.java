@@ -21,7 +21,7 @@ public class FlameThrower extends Weapon{
 	public float angle = MathUtils.PI/6;
 	public int nbFrag = 5;
 	public float maxDist = 5;
-	public float timeToLive = 500;
+	public float timeToLive = 100;
 	public float power = 30;
 	
 	public FlameThrower(){
