@@ -114,7 +114,6 @@ public class Hero extends Entity{
 				try {
 					System.out.println("equip " + Constants.weapons.get(cw));
 					setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
-					getPrimary().setUseAmmo(false);
 				} catch (InstantiationException e) {
 					e.printStackTrace();
 				} catch (IllegalAccessException e) {
@@ -126,6 +125,10 @@ public class Hero extends Entity{
 		}else{
 			cwp = false;
 		}
+		if(Gdx.input.isKeyPressed(Keys.F)){
+			getPrimary().getAmmo().addCharger();
+		}
+		
 		if(Gdx.input.isKeyPressed(Keys.G)){
 			if(!ccp){
 				ccp = true;

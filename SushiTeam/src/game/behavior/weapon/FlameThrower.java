@@ -80,7 +80,7 @@ public class FlameThrower extends Weapon{
 	}
 	@Override
 	protected void onToggledOn() {
-		if(isReloaded() && canFire())
+		if(isUp() && canFire())
 			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), true));
 		super.onToggledOn();
 	}

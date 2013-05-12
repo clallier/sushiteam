@@ -15,7 +15,6 @@ public class Ammo {
 	int capacity;
 	int maxLoader;
 	Array<Integer> loaders;
-	int current = 0;
 	float power;
 
 	public Ammo(AmmoType type,int capacity,int max) {
@@ -25,19 +24,17 @@ public class Ammo {
 		loaders = new Array<Integer>();
 		loaders.add(capacity);
 	}
-	
+
 	public void nextCharger(){
 		if(!isEmpty()){
-			current++;
-			if(current >= loaders.size)
-				current = 0;
+			loaders.removeIndex(0);
 		}
 	}
 
 	public int getAmmo(){
 		if(isEmpty())
 			return 0;
-		return loaders.get(current);
+		return loaders.get(0);
 	}
 
 	public boolean isEmpty(){
@@ -46,18 +43,15 @@ public class Ammo {
 
 	public void rmAmmo(int nb){
 		if(!isEmpty()){
-			Integer a = loaders.get(current);
+			Integer a = loaders.get(0);
 			a -= nb;
-			if(a <= 0)
-				removeCharger();
-			else
-				loaders.set(current, a);
+			loaders.set(0, a);
 		}
 	}
 
 	public void removeCharger(){
 		if(!isEmpty()){
-			loaders.removeIndex(current);
+			loaders.removeIndex(0);
 			nextCharger();
 		}
 	}
@@ -69,7 +63,7 @@ public class Ammo {
 		}
 		return false;
 	}
-	
+
 	@Override
 	public String toString() {
 		return type.toString() + " " + getAmmo() + " | " + loaders.size + " / " + maxLoader;

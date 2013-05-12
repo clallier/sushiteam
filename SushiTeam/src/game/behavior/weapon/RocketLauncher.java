@@ -1,8 +1,10 @@
 package game.behavior.weapon;
 
+import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Models;
+import game.Sounds;
 import game.Textures;
 import game.entity.Rocket;
 
@@ -49,6 +51,7 @@ public class RocketLauncher extends Weapon{
 			pos.x += (mEntity.getSize().x+1)*cos;
 			pos.y += (mEntity.getSize().y+1)*sin;
 			createProjectile(pos, Rocket.class.getName(), power, range, 0);
+			mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 		} catch (InstantiationException e) {
 			e.printStackTrace();
 		} catch (IllegalAccessException e) {

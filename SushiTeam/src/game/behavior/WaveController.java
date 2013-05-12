@@ -24,6 +24,7 @@ import game.entity.boxes.ConsoBox;
 import game.entity.boxes.WeaponBox;
 import game.genetics.GeneticController;
 import game.genetics.WaveGenome;
+import game.gui.WaveGUI;
 import game.message.DestroyWall;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
@@ -42,7 +43,7 @@ public class WaveController extends Entity {
 	int cycle = 5;
 	int score = 0;
 	int maxLvl = 100;
-	float timeLimit = Constants.waveTimeLimit;
+	public float timeLimit = Constants.waveTimeLimit;
 	float consoDrop = Constants.consoPerCycle/cycle;
 	private WaveGenome g;
 
@@ -73,6 +74,8 @@ public class WaveController extends Entity {
 	protected void initActions() throws InstantiationException,
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
+		createBehavior(WaveGUI.class.getName());
+		
 		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
 		FSM fsm = fsmb.getFsm();
 		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
@@ -215,8 +218,11 @@ public class WaveController extends Entity {
 				b.setWeapon((Weapon) b.createBehavior(Constants.conso.get(MathUtils.random.nextInt(Constants.conso.size))));
 				break;
 			case Weapon:
+				int wid = id/cycle;
+				wid = Math.min(wid, Constants.weaponsTiers.size);
 				WeaponBox c = mSimController.createEntity(WeaponBox.class.getName(), x, y);
-				c.setWeapon((Weapon)c.createBehavior(Constants.weapons.get(MathUtils.random.nextInt(Constants.weapons.size))));
+				Array<String> we = Constants.weaponsTiers.get(wid);
+				c.setWeapon((Weapon)c.createBehavior(we.get(MathUtils.random.nextInt(we.size))));
 				break;
 			case Turret:
 				ConsoBox t = mSimController.createEntity(ConsoBox.class.getName(), x, y);
@@ -297,6 +303,14 @@ public class WaveController extends Entity {
 
 	public void dispose() {
 		genc.saveGenomes();
+	}
+
+	public int getRemaining() {
+		int cnt = 0;
+		for (SpawnPoint p : waves) {
+			cnt += p.getRemaining();
+		}
+		return cnt;
 	}
 
 

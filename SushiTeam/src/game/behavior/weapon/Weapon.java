@@ -24,13 +24,18 @@ public abstract class Weapon extends Behavior{
 	private boolean continuousFire = true;
 	private float fireTimer;
 	private float fireTime;
+	private float reloadTimer = 2000;
+	private float reloadTime = 0;
+
+	
 	private boolean toggled;
 	private Ammo ammo;
 	private boolean useAmmo = true;
 	private boolean primary = true;
 	protected String weaponTexture = Textures.def;
 	protected OrientedTexture oriented = Models.gun;
-
+	protected String reloadSound = Sounds.bullet;
+	
 	public Entity createProjectile(Vector2 pos,String type,float power,float range,float deviation) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		Entity bullet = mSimController.createEntity(type, 0, 0);
 		Body b = bullet.getBody();
@@ -40,7 +45,6 @@ public abstract class Weapon extends Behavior{
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		b.setLinearVelocity(vel);
 		Temporary t = bullet.createBehavior(Temporary.class.getName());
-		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 		t.setTimer(range/power);
 		return bullet;
 	}
@@ -98,6 +102,8 @@ public abstract class Weapon extends Behavior{
 
 	@Override
 	public void update(float dTime) {
+		if(reloadTime > 0)
+			reloadTime -= dTime;
 		if(toggled)
 			onUpdateWhileToggled(dTime);
 		fireTime += dTime;
@@ -110,11 +116,22 @@ public abstract class Weapon extends Behavior{
 	}
 
 	protected void onToggledOn(){
-		if(isReloaded() && canFire()){
+		System.out.println(canFire());
+		if(isUp() && canFire()){
 			fire();
 			consumeAmmo(getAmmoConsumed(0));
 			cooldown();
+		}else{
+			if(!ammo.isEmpty() && ammo.getAmmo() == 0 && reloadTime <= 0){
+				reload();
+			}
 		}
+	}
+
+	private void reload() {
+		reloadTime = reloadTimer;
+		getAmmo().nextCharger();
+		mSimController.sendMessage(new SoundMessage(reloadSound)); 
 	}
 
 	protected void onToggledOff(){
@@ -142,12 +159,12 @@ public abstract class Weapon extends Behavior{
 
 	protected abstract boolean fire();
 
-	public boolean isReloaded() {
+	public boolean isUp() {
 		return fireTime >= fireTimer;
 	}
 			
 	public boolean canFire() {
-		return isReloaded() &&(!usesAmmo() || ammo.getAmmo() > 0);
+		return isUp() &&(!usesAmmo() || ammo.getAmmo() > 0) && reloadTime <= 0;
 	}
 
 	public Ammo getAmmo() {

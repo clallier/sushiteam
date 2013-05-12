@@ -2,29 +2,42 @@ package game.gui;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 import engine.behavior.LayoutBehavior;
+import game.Constants;
 import game.behavior.WaveController;
 
 public class WaveGUI extends LayoutBehavior{
 	WaveController w;
-	Actor timer;
-	Actor remaining;
-	Actor id;
+	Label timer;
+	Label remaining;
+	Label id;
 	@Override
 	protected void initGUI() {
 		w = (WaveController) mEntity;
 		LabelStyle s = new LabelStyle(new BitmapFont(),Color.WHITE);
+		layout.setPosition(Constants.screenw/2, Constants.screenh-30);
 		timer = new Label(" " ,s);
+		id = new Label(" ", s);
+		remaining = new Label(" ", s);
+		layout.add(id);
+		
+		layout.row();
 		layout.add(timer);
+		layout.row();
+		layout.add(remaining);
+		layout.setBackground(new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("default")));
 	}
 
 	@Override
 	protected void updateGUI(float dt) {
-		// TODO Auto-generated method stub
+		timer.setText((int)(w.timeLimit/1000)+"s ");
+		id.setText("wave " + (w.getWaveId()-1));
+		
+		remaining.setText(w.getRemaining() + " mobs remaining");
 	}
 
 }
