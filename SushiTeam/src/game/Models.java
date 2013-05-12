@@ -12,24 +12,38 @@ public class Models {
 	public static OrientedTexture smg;
 
 	public static OrientedTexture shotgun ;
-	public static OrientedTexture rocketLauncher ;
+	public static OrientedTexture rocketLauncher;
 	public static OrientedTexture flameThrower ;
 	public static OrientedTexture minigun ;
 	public static OrientedTexture dualgun;
-
+	public static OrientedTexture laserRiffle;
 	
 	public static void load(){
 		hero = new OrientedTexture("", "", Textures.bikiniR, "");
 		
-		Vector2 v = new Vector2(0,0);
+		Vector2 v = new Vector2(-1,0);
 		gun = new OrientedTexture("","",Textures.gun,"",new HotPoint(v,v,v,v));
 		
-		smg = new OrientedTexture("","",Textures.smg,"");
-		shotgun = new OrientedTexture("","",Textures.shotgun,"");
-		rocketLauncher = new OrientedTexture("","",Textures.launcher,"");
-		flameThrower = new OrientedTexture("","",Textures.flameThrower,"");
-		minigun = new OrientedTexture("","",Textures.minigun,"");
-		dualgun = new OrientedTexture("","",Textures.dualgun,"");
+		v = new Vector2(-3,2);
+		smg = new OrientedTexture("","",Textures.smg,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(-1,1);
+		shotgun = new OrientedTexture("","",Textures.shotgun,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(-2,2);
+		rocketLauncher = new OrientedTexture("","",Textures.launcher,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(0,6);
+		flameThrower = new OrientedTexture("","",Textures.flameThrower,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(0,6);
+		minigun = new OrientedTexture("","",Textures.minigun,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(-1,0);
+		dualgun = new OrientedTexture("","",Textures.dualgun,"",new HotPoint(v,v,v,v));
+		
+		v = new Vector2(-2,-1);
+		laserRiffle = new OrientedTexture("","",Textures.laserRifle,"",new HotPoint(v,v,v,v));
 
 		Vector2 p = new Vector2(18,19);
 		hero.addMod("weapon", new HotPoint(p,p,p,p));
