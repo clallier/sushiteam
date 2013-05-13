@@ -1,11 +1,16 @@
 package game.behavior.consumable;
 
 import engine.Entity;
+import game.Textures;
 import game.behavior.tags.KO;
 import game.message.DammageMessage;
 
 public class Revive extends Consumable{
 
+	public Revive() {
+		weaponTexture = Textures.GUIrevive;
+	}
+	
 	@Override
 	protected boolean use() {
 		for (Entity e : mSimController.getPlayers()) {

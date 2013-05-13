@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.TextureRenderer;
+import game.Textures;
 
 public class ExtWall extends Entity{
 	PolygonShape wall;
@@ -24,7 +25,8 @@ public class ExtWall extends Entity{
 	
 	@Override
 	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
-		setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r =  setRenderer(TextureRenderer.class.getName());
+		r.setTexture(Textures.barricade);
 	}
 
 	

@@ -9,6 +9,7 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
+import game.Constants;
 import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -53,7 +54,7 @@ public class Mob extends Entity {
 	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-		r.setTexture(Textures.def);
+		r.setTexture(Textures.mobL);
 		createBehavior(EnnemyTAG.class.getName());
 		// Damages
 		dammage = createBehavior(Dammageable.class.getName());
@@ -127,5 +128,11 @@ public class Mob extends Entity {
 	@Override
 	protected Vector2 initSize() {
 		return new Vector2(1,1);
+	}
+	
+	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
 	}
 }

@@ -122,7 +122,7 @@ public abstract class Weapon extends Behavior{
 			consumeAmmo(getAmmoConsumed(0));
 			cooldown();
 		}else{
-			if(!ammo.isEmpty() && ammo.getAmmo() == 0 && reloadTime <= 0){
+			if(ammo != null && !ammo.isEmpty() && ammo.getAmmo() == 0 && reloadTime <= 0){
 				reload();
 			}
 		}

@@ -11,6 +11,8 @@ public class Textures {
 	public static String GUIshotgun 		= "weapon/shotgun";
 	public static String GUIdualgun 		= "weapon/dualgun";
 	public static String GUIpheromon 		= "weapon/pheromon";
+	public static String GUIrevive 			= "weapon/defib_ico";
+	public static String GUIbarricade		= "weapon/barricade_ico";
 
 	//Weapons ig
 	public static String gun 			= "weapon/gun";
@@ -21,6 +23,9 @@ public class Textures {
 	public static String minigun 		= "weapon/minigun";
 	public static String shotgun		= "weapon/shotgun";
 	public static String dualgun 		= "weapon/dualgun";
+	public static String turret			= "weapon/turret";
+	public static String pheromon 		= "weapon/pheromon";
+	public static String barricade 		= "weapon/barricade_ico";
 	
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
@@ -37,13 +42,12 @@ public class Textures {
 	public static String shellLoader = "ammo/bullet";
 	
 	//Crates
-	public static String bulletCrate = "crates/crate_ammo";
-	public static String oilCrate = "crates/crate_oil";
-	public static String rocketCrate = "crates/crate_rocket";
-	public static String laserCrate = "crates/crate_cell";
-	public static String shellCrate = "crates/crate_shell";
-	
-	public static String gunCrate = "crates/crate_gun";
+	public static String bulletCrate 	= "crates/crate_ammo";
+	public static String oilCrate 		= "crates/crate_oil";
+	public static String rocketCrate 	= "crates/crate_rocket";
+	public static String laserCrate 	= "crates/crate_cell";
+	public static String shellCrate 	= "crates/crate_shell";
+	public static String gunCrate 		= "crates/crate_gun";
 	public static String flameThrowerCrate = "ammo/bullet";
 	public static String launcherCrate = "ammo/bullet";
 	public static String laserRifleCrate = "crates/crate_riffle";
@@ -53,12 +57,14 @@ public class Textures {
 	public static String dualgunCrate = "crates/crate_dual";
 
 	//Char
-	public static String bikiniR = "bikini_right0";
-	public static String building = "building2";
-	public static String ground = "ground";
+	public static String bikiniR 	= "bikini_right0";
+	public static String building 	= "building2";
+	public static String ground 	= "ground";
+	public static String mobL  		= "mob";
 	
 	//UI
 	public static String valid = "valid";
 	public static String pressed = "button";
 	public static String def = "ammo/bullet";
+
 }

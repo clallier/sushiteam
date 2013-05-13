@@ -1,5 +1,6 @@
 package game.behavior.consumable;
 
+import game.Textures;
 import game.entity.ExtWall;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -7,7 +8,11 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 public class Barricade extends Consumable{
-
+	
+	public Barricade() {
+		weaponTexture = Textures.GUIbarricade;
+	}
+	
 	@Override
 	protected boolean use() {
 		try {

@@ -9,6 +9,7 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
+import game.Constants;
 import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -21,7 +22,7 @@ import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public class Turret extends Entity{
-
+	
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
@@ -35,6 +36,12 @@ public class Turret extends Entity{
 		getBody().createFixture(s1,0);
 		getBody().setType(BodyType.KinematicBody);
 	}
+	
+	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
+	};
 	
 	@Override
 	protected Vector2 initSize() {
@@ -56,7 +63,8 @@ public class Turret extends Entity{
 	IllegalAccessException, ClassNotFoundException {
 		super.initActions();
 		TextureRenderer render = setRenderer(TextureRenderer.class.getName());
-		render.setTexture(Textures.def);
+		render.setTexture(Textures.turret);
+		
 		createBehavior(HeroTAG.class.getName());
 		Dammageable d = createBehavior(Dammageable.class.getName());
 		d.setValues(10, 0);
