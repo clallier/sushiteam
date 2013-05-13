@@ -20,16 +20,21 @@ public class Constants {
 	public static final Vector2 heroSize = new Vector2(1.3f,2.0f);
 	public static final Vector2 boxSize = new Vector2(2f,2f);
 	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
-	
+
 	// scales
 	public static final Vector2 baseScale = new Vector2(2f,2f);
 
 	/*Graphics*/
-	public static final int screenw = 800;
-	public static final int screenh = 800;
+	public static int screenw = 1200;
+	public static int screenh = 1000;
+	public static int w = screenw/10;
+	public static int h = screenh/10;
 
-	public static final int w = 80;
-	public static final int h = 80;
+	public static int worldw = 80;
+	public static int worldh = 80;
+	public static int wallSize = 4;
+
+	
 
 
 	public static final int IncBudget = 50;
@@ -40,7 +45,7 @@ public class Constants {
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
-	
+
 	public static Array<String> weapons = new Array<String>();
 
 	public static Array<Array<String>> weaponsTiers = new Array<Array<String>>();
@@ -60,11 +65,11 @@ public class Constants {
 		t3.add(Laser.class.getName());
 		t3.add(RocketLauncher.class.getName());
 		t2.add(Shotgun.class.getName());
-		
+
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);
-		
+
 		conso.add(TurretKit.class.getName());
 		conso.add(Pheromon.class.getName());
 		conso.add(Revive.class.getName());

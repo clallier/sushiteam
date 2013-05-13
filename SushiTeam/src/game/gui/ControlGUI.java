@@ -14,6 +14,7 @@ import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
+import game.Constants;
 import game.SimulationControllerSushiTeam;
 
 
@@ -28,7 +29,7 @@ public class ControlGUI extends LayoutBehavior{
 	boolean taken[];
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
 
-	public class InputData{
+	public static class InputData{
 		public ArrayMap<Action, Integer> binds;
 		public Array<Action> actions = new Array<Action>();
 		public InputType type;
@@ -37,6 +38,15 @@ public class ControlGUI extends LayoutBehavior{
 		public InputData(int id,InputType t,ArrayMap<Action, Integer> bind) {
 			this.binds = bind;
 			for (Action a  : bind.keys()) {
+				actions.add(a);
+			}
+			this.type = t;
+			this.playerId = id;
+		}
+		
+		public InputData(int id,InputType t) {
+			this.binds = getBind(t);
+			for (Action a  : binds.keys()) {
 				actions.add(a);
 			}
 			this.type = t;
@@ -90,10 +100,10 @@ public class ControlGUI extends LayoutBehavior{
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
 			layout.add(new Label(""+i, new LabelStyle(new BitmapFont(), Color.WHITE)));
-			layout.add(info).width(400).height(150);
+			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
 			layout.row();
 		}
-		layout.setPosition(400, 400);
+		layout.setPosition(Constants.screenw/2, Constants.screenh/2);
 	}
 
 	@Override
@@ -174,7 +184,7 @@ public class ControlGUI extends LayoutBehavior{
 		}
 	}
 
-	private ArrayMap<Action, Integer> getBind(InputType t) {
+	public static ArrayMap<Action, Integer> getBind(InputType t) {
 		ArrayMap<Action, Integer> binds = null;
 		binds = getBindPref(t);
 		if(binds == null){
@@ -227,7 +237,7 @@ public class ControlGUI extends LayoutBehavior{
 		return binds;
 	}
 
-	private ArrayMap<Action, Integer> getBindPref(InputType t) {
+	private static ArrayMap<Action, Integer> getBindPref(InputType t) {
 		return null; //TODO Save user pref
 	}
 
