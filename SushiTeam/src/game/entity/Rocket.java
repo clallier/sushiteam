@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import game.Sounds;
+import game.Textures;
 import game.behavior.Acceleration;
 import game.behavior.collision.Explode;
 
@@ -26,7 +27,8 @@ public class Rocket extends Projectile{
 	protected void initActions() throws InstantiationException,
 			IllegalAccessException, ClassNotFoundException {
 		super.initActions();
-		setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture(Textures.rocket);
 		createBehavior(Explode.class.getName());
 		createBehavior(Acceleration.class.getName());
 		d.setSound(Sounds.rocketHit);

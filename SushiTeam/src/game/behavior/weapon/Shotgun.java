@@ -7,6 +7,7 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.entity.Bullet;
+import game.entity.ShellBullet;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -41,7 +42,7 @@ public class Shotgun extends Weapon{
 			float sin = MathUtils.sin(ma+a);
 			p.x = ent.x + (d+mEntity.getSize().x+1)*cos; //1.5 = size/2
 			p.y = ent.y + (d+mEntity.getSize().y+1)*sin;
-			createProjectile(p, Bullet.class.getName(), power, range, a);
+			createProjectile(p, ShellBullet.class.getName(), power, range, a);
 		}
 		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
 		return bullets;
