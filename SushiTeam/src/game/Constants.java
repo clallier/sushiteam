@@ -25,8 +25,8 @@ public class Constants {
 	public static final Vector2 baseScale = new Vector2(2f,2f);
 
 	/*Graphics*/
-	public static int screenw = 1200;
-	public static int screenh = 1000;
+	public static int screenw = 800;
+	public static int screenh = 800;
 	public static int w = screenw/10;
 	public static int h = screenh/10;
 

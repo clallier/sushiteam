@@ -1,6 +1,7 @@
 package game.behavior.consumable;
 
 import engine.Entity;
+import engine.HotPoint;
 import engine.SimulationController;
 import game.Ammo;
 import game.behavior.weapon.Weapon;
@@ -11,6 +12,11 @@ public abstract class Consumable extends Weapon{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		setUseAmmo(false);
+	}
+	
+	@Override
+	protected HotPoint initFirePoint() {
+		return new HotPoint(null,null,null,null);
 	}
 
 	@Override

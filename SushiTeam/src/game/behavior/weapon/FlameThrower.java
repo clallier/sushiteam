@@ -1,5 +1,6 @@
 package game.behavior.weapon;
 
+import engine.HotPoint;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
@@ -24,6 +25,19 @@ public class FlameThrower extends Weapon{
 	public float timeToLive = 100;
 	public float power = 30;
 	
+	@Override
+	protected HotPoint initFirePoint() {
+		float width = mEntity.getSize().x;
+		float height = mEntity.getSize().y;
+		float weaponW = 4.3f;
+		float weaponH = 0.4f;
+		Vector2 e = new Vector2(width+weaponW,height+weaponH);
+		Vector2 w = new Vector2(0,0);
+		Vector2 n = new Vector2(0,0);
+		Vector2 s = new Vector2(0,0);
+		return new HotPoint(n,s,e,w);
+	}
+	
 	public FlameThrower(){
 		super();
 		weaponTexture = Textures.GUIflameThrower;
@@ -47,8 +61,8 @@ public class FlameThrower extends Weapon{
 			Vector2 p = new Vector2();
 			float cos = MathUtils.cos(ma+a);
 			float sin = MathUtils.sin(ma+a);
-			p.x = ent.x + (d+mEntity.getSize().x+1)*cos; 
-			p.y = ent.y + (d+mEntity.getSize().y+1)*sin;
+			p.x = ent.x + firePoint.getPoint(mEntity.getOrient()).x+d*cos; 
+			p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 
 			Flame bullet = mSimController.createEntity(Flame.class.getName(), 0, 0);
 			Body src = mEntity.getBody();
@@ -99,6 +113,9 @@ public class FlameThrower extends Weapon{
 			cooldown();
 			consumeAmmo(getAmmoConsumed(dt));
 		}
+		if(getAmmo().isEmpty())
+			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
+
 	}
 
 	@Override

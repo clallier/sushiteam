@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.Entity;
+import engine.HotPoint;
 import engine.OrientedTexture;
 import engine.SimulationController;
 import engine.behavior.Behavior;
@@ -25,17 +26,18 @@ public abstract class Weapon extends Behavior{
 	private float fireTimer;
 	private float fireTime;
 	private float reloadTimer = 2000;
-	private float reloadTime = 0;
+	protected float reloadTime = 0;
+	public HotPoint firePoint;
 
-	
 	private boolean toggled;
 	private Ammo ammo;
+	public boolean disabled = false;
 	private boolean useAmmo = true;
 	private boolean primary = true;
 	protected String weaponTexture = Textures.def;
 	protected OrientedTexture oriented = Models.gun;
 	protected String reloadSound = Sounds.bullet;
-	
+
 	public Entity createProjectile(Vector2 pos,String type,float power,float range,float deviation) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		Entity bullet = mSimController.createEntity(type, 0, 0);
 		Body b = bullet.getBody();
@@ -48,7 +50,7 @@ public abstract class Weapon extends Behavior{
 		t.setTimer(range/power);
 		return bullet;
 	}
-	
+
 	public boolean isPrimary() {
 		return primary;
 	}
@@ -61,11 +63,16 @@ public abstract class Weapon extends Behavior{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		fireTimer = 1000/getShotPerSec();
+		firePoint = initFirePoint();
 		ammo = initAmmo();
 	}
 
+	protected abstract HotPoint initFirePoint() ;
+
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
+		if(disabled)
+			return false;
 		if(msg.messageType == MessageType.Input){
 			InputMessage m = (InputMessage) msg;
 			if(isPrimary()) //Toggled primary or secondary weapon?
@@ -82,6 +89,8 @@ public abstract class Weapon extends Behavior{
 
 
 	public void FireToggled(boolean t){
+		if(disabled)
+			return;
 		if(toggled != t){
 			toggled = t;
 			if(toggled){
@@ -102,6 +111,9 @@ public abstract class Weapon extends Behavior{
 
 	@Override
 	public void update(float dTime) {
+		if(disabled)
+			return;
+
 		if(reloadTime > 0)
 			reloadTime -= dTime;
 		if(toggled)
@@ -116,7 +128,6 @@ public abstract class Weapon extends Behavior{
 	}
 
 	protected void onToggledOn(){
-		System.out.println(canFire());
 		if(isUp() && canFire()){
 			fire();
 			consumeAmmo(getAmmoConsumed(0));
@@ -128,7 +139,7 @@ public abstract class Weapon extends Behavior{
 		}
 	}
 
-	private void reload() {
+	protected void reload() {
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
 		mSimController.sendMessage(new SoundMessage(reloadSound)); 
@@ -162,7 +173,7 @@ public abstract class Weapon extends Behavior{
 	public boolean isUp() {
 		return fireTime >= fireTimer;
 	}
-			
+
 	public boolean canFire() {
 		return isUp() &&(!usesAmmo() || ammo.getAmmo() > 0) && reloadTime <= 0;
 	}
@@ -186,11 +197,11 @@ public abstract class Weapon extends Behavior{
 	public String getTexture(){
 		return weaponTexture;
 	}
-	
+
 	public OrientedTexture getOrientedTexture(){
 		return oriented;
 	}
-	
+
 	public String getAmmoTexture(){
 		switch (ammo.getType()) {
 		case Bullet:
@@ -208,7 +219,7 @@ public abstract class Weapon extends Behavior{
 		}
 		return "default";
 	}
-	
+
 	public String getLoaderTexture(){
 		switch (ammo.getType()) {
 		case Bullet:
@@ -226,7 +237,7 @@ public abstract class Weapon extends Behavior{
 		}
 		return "default";
 	}
-	
+
 	@Override
 	public String toString() {
 		String s = getClass().getSimpleName();
@@ -246,6 +257,6 @@ public abstract class Weapon extends Behavior{
 		this.weaponTexture = weaponTexture;
 	}
 
-	
-	
+
+
 }

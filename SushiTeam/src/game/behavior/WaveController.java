@@ -67,7 +67,7 @@ public class WaveController extends Entity {
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		areas.add(new Rectangle(Constants.worldw-1,Constants.worldh/2,1,Constants.worldh/2));
+		areas.add(new Rectangle(Constants.worldw-1,Constants.worldh/2-Constants.worldh/4,1,Constants.worldh/2));
 	}
 
 	@Override

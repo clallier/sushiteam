@@ -1,5 +1,6 @@
 package game.behavior.weapon;
 
+import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -19,7 +20,20 @@ public class Laser extends Weapon {
 	private float charge;
 	private float chargeMax = 333;
 	private float beamTimer = 50;
-
+	
+	@Override
+	protected HotPoint initFirePoint() {
+		float width = mEntity.getSize().x;
+		float height = mEntity.getSize().y;
+		float weaponW = 4.3f;
+		float weaponH = 0.4f;
+		Vector2 e = new Vector2(width+weaponW,height+weaponH);
+		Vector2 w = new Vector2(0,0);
+		Vector2 n = new Vector2(0,0);
+		Vector2 s = new Vector2(0,0);
+		return new HotPoint(n,s,e,w);
+	}
+	
 	public Laser(){
 		super();
 		weaponTexture = Textures.GUIlaserRifle;
@@ -39,8 +53,8 @@ public class Laser extends Weapon {
 			Body src = mEntity.getBody();
 			Body b = beam.getBody();
 			Vector2 pos = src.getPosition();
-			pos.x += (mEntity.getSize().x + 1.5 + beam.getW())*MathUtils.cos(src.getAngle());
-			pos.y += (mEntity.getSize().y + 1.5 + beam.getW())*MathUtils.sin(src.getAngle());
+			pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
+			pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
 			b.setTransform(pos, src.getAngle());
 			Temporary t = beam.createBehavior(Temporary.class.getName());
 			t.setTimer(beamTimer);
@@ -63,7 +77,9 @@ public class Laser extends Weapon {
 	
 	@Override
 	protected void onToggledOn() {
-
+		if(usesAmmo() && getAmmo() != null && !getAmmo().isEmpty() && getAmmo().getAmmo() == 0 && reloadTime <= 0){
+			reload();
+		}
 	}
 
 	@Override

@@ -38,7 +38,7 @@ public class Beam extends Projectile{
 		PolygonShape s = (PolygonShape) beam.getShape();
 		s.setAsBox(maxW, charge*maxH);
 		setSize(maxW, charge*maxH);
-		setmScale(new Vector2(maxW*4, charge*maxH*2));
+		setmScale(new Vector2(maxW*getScaleFactor(),  charge*maxH*getScaleFactor()));
 	}
 	
 	@Override

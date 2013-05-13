@@ -27,6 +27,7 @@ public class Hero extends Entity{
 
 	public Weapon primary;
 	public Weapon secondary;
+	public Weapon backup; 
 	public Dammageable dammageable;
 	protected HeroesRenderer renderer;
 
@@ -41,6 +42,7 @@ public class Hero extends Entity{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
 		getBody().createFixture(s,1f);
+		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
 	}
@@ -71,10 +73,9 @@ public class Hero extends Entity{
 		createBehavior(HeroTAG.class.getName());
 		createBehavior(Interaction.class.getName());
 
-		Gun g = createBehavior(Gun.class.getName());
-		g.setUseAmmo(false);
-		g.setPrimary(false);
-
+		backup = createBehavior(Gun.class.getName());
+		backup.setUseAmmo(false);
+		backup.setPrimary(true);
 		// rendering
 		renderer = setRenderer(HeroesRenderer.class.getName());
 	}
@@ -101,9 +102,11 @@ public class Hero extends Entity{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		checkForBackupWeapon();
 		if(Gdx.input.isKeyPressed(Keys.H)){
 			if(!cwp){
 				cw ++;
@@ -151,6 +154,31 @@ public class Hero extends Entity{
 	}
 
 
+
+	private void checkForBackupWeapon() {
+		if(backup.disabled){
+			if(primary == null){
+				useBackup(true);
+			}else{
+				if(primary.getAmmo().isEmpty()){
+					useBackup(true);	
+				}
+			}
+		}else{
+			if(primary != null && !primary.getAmmo().isEmpty()){
+				useBackup(false);
+			}
+		}
+	}
+
+	private void useBackup(boolean b) {
+		if(b){
+			renderer.setTextureMod("weapon", backup.getOrientedTexture());
+		}else{
+			renderer.setTextureMod("weapon", primary.getOrientedTexture());
+		}
+		backup.disabled = !b;
+	}
 
 	public void setSecondaryWeapon(Weapon w){
 		if(secondary != null)

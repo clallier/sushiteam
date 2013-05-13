@@ -56,9 +56,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(Hero.class.getName(), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
-			//agetPlayers().get(0).createBehavior(FollowCam.class.getName());
+			getPlayers().get(0).createBehavior(FollowCam.class.getName());
 			createEntity(GUI.class.getName(), 0, 0);
-			waves = createEntity(WaveController.class.getName(), 0, 0);
+			//waves = createEntity(WaveController.class.getName(), 0, 0);
 			//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 		}
 

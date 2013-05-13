@@ -16,9 +16,9 @@ public abstract class BaseGun extends Weapon {
 
 	protected int power = 30;
 	protected int range = 12500;
-	protected float maxDeviation = 0.3f; //max
+	protected float maxDeviation = 0.01f; //max
 	private float deviation = 0; //current value
-	protected float oscil = 1.3f;
+	protected float oscil = 0f;
 
 	public BaseGun(){
 		super();
@@ -33,8 +33,8 @@ public abstract class BaseGun extends Weapon {
 		double cos = MathUtils.cos(src.getAngle());
 		double sin = MathUtils.sin(src.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()-0.5)*oscil;
-		pos.x += (mEntity.getSize().x +1)*cos+oscilation*sin;
-		pos.y += (mEntity.getSize().y +1)*sin+oscilation*cos;
+		pos.x += (firePoint.getPoint(mEntity.getOrient()).x)+oscilation*sin;
+		pos.y += (firePoint.getPoint(mEntity.getOrient()).y)+oscilation*cos;
 		Array<Vector2> poss = new Array<Vector2>();
 		poss.add(pos);
 		return poss;
