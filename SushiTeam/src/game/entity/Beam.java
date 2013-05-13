@@ -6,6 +6,8 @@ import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.SimulationController;
+import engine.behavior.TextureRenderer;
+import game.Textures;
 import game.behavior.collision.Dammage;
 
 public class Beam extends Projectile{
@@ -36,6 +38,7 @@ public class Beam extends Projectile{
 		PolygonShape s = (PolygonShape) beam.getShape();
 		s.setAsBox(maxW, charge*maxH);
 		setSize(maxW, charge*maxH);
+		setmScale(new Vector2(maxW*4, charge*maxH*2));
 	}
 	
 	@Override
@@ -59,4 +62,11 @@ public class Beam extends Projectile{
 		return 5;
 	}
 
+	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
+		super.initActions();
+		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		r.setTexture(Textures.laser);
+		
+	};
+	
 }

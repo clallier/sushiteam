@@ -21,18 +21,21 @@ public class Textures {
 	public static String minigun 		= "weapon/minigun";
 	public static String shotgun		= "weapon/shotgun";
 	public static String dualgun 		= "weapon/dualgun";
+	
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
-	public static String oil = "ammo/bullet";
+	public static String oil 	= "ammo/oil";
 	public static String rocket = "ammo/rockets";
-	public static String laser = "ammo/laser";
-	public static String shell = "ammo/bullet";
+	public static String laser 	= "ammo/laser";
+	public static String shell 	= "ammo/shell";
+	
 	//Loader gui
 	public static String bulletLoader = "ammo/bulletLoader";
 	public static String oilLoader = "ammo/oil";
 	public static String rocketLoader = "ammo/bullet";
 	public static String laserLoader = "ammo/energy";
 	public static String shellLoader = "ammo/bullet";
+	
 	//Crates
 	public static String bulletCrate = "crates/crate_ammo";
 	public static String oilCrate = "crates/crate_oil";
