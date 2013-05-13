@@ -2,6 +2,7 @@ package game.gui;
 
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
+import game.Constants;
 import game.gui.ControlGUI.InputData;
 
 import com.badlogic.gdx.graphics.Color;
@@ -96,7 +97,7 @@ public class PlayerControlInfo extends Table{
 
 	public void createPlayerGUI(){
 		align(Align.left);
-		add(createBindView()).width(300);
+		add(createBindView()).width(Constants.screenw/2);
 		add(createButtons());
 		setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
 		binds.setVisible(false);
@@ -123,7 +124,7 @@ public class PlayerControlInfo extends Table{
 				toggleReady();
 			}
 		});
-		buttons.add(readyButton).width(64);
+		buttons.add(readyButton).width(Constants.screenw/8);
 		buttons.row();
 		reset = new TextButton("rebind",s);
 		reset.addListener(new ChangeListener() {
@@ -136,7 +137,7 @@ public class PlayerControlInfo extends Table{
 				}
 			}
 		});
-		buttons.add(reset).width(64);
+		buttons.add(reset).width(Constants.screenw/8);
 		return buttons;
 	}
 
@@ -149,7 +150,7 @@ public class PlayerControlInfo extends Table{
 				binds.row();
 			Label l = new Label(""+i, s);
 			bindsText.add(l);
-			binds.add(l).width(128);
+			binds.add(l).width(Constants.screenw/5);
 		}
 
 		return binds;

@@ -67,7 +67,7 @@ public class WaveController extends Entity {
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		areas.add(new Rectangle(79,35,1,30));
+		areas.add(new Rectangle(Constants.worldw-1,Constants.worldh/2,1,Constants.worldh/2));
 	}
 
 	@Override
@@ -97,7 +97,7 @@ public class WaveController extends Entity {
 		if(SushiGame.simulate){
 			clear(); //Clear mobs after every wave for simulation!
 			for (Entity p : mSimController.getPlayers()) {
-				p.getBody().setTransform(10, 40, 0);
+				p.getBody().setTransform(10, Constants.worldh/2, 0);
 			}
 			submitScore();
 			score = 0;
@@ -120,7 +120,7 @@ public class WaveController extends Entity {
 				if(MathUtils.random(1) == 0){
 					y = (Constants.h-Constants.h/2);
 				}
-				Rectangle r = new Rectangle(x,y,12,4);
+				Rectangle r = new Rectangle(x,y,3*Constants.wallSize,Constants.wallSize);
 				areas.add(r);
 				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, timer, -2);
 				Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
@@ -198,8 +198,8 @@ public class WaveController extends Entity {
 
 
 	public void drop(Drop d) {
-		int x = MathUtils.random.nextInt(Constants.w);
-		int y = MathUtils.random(Constants.h-10)+5;
+		int x = MathUtils.random.nextInt(Constants.worldw);
+		int y = MathUtils.random(Constants.worldh-10)+5;
 		try {
 
 			switch (d) {

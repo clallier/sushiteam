@@ -20,7 +20,7 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected Vector2 initSize() {
-		return new Vector2(80,80);
+		return new Vector2(Constants.worldw,Constants.worldh);
 	}
 	
 	@Override
@@ -28,7 +28,7 @@ public class SimulationMap extends Entity {
 		int s = 4;
 		float w = getSize().x;
 		float h = getSize().y;
-
+		getBody().setTransform(new Vector2(w/2,h/2), 0);
 		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
 		r.setTexture("ground");	
 		generateLimits(w, h);
@@ -38,7 +38,6 @@ public class SimulationMap extends Entity {
 	protected void generateLimits(float w, float h)
 			throws InstantiationException, IllegalAccessException,
 			ClassNotFoundException {
-		getBody().setTransform(new Vector2(40,40), 0);
 		ExtWall wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
@@ -63,10 +62,10 @@ public class SimulationMap extends Entity {
 		for(int i = -1 ; i <nbW+1; ++i ){
 
 			Wall wall = mSimController.createEntity(Wall.class.getName(), i, 0);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,2),wall.getBody().getAngle());
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),wall.getBody().getAngle());
 			
-			wall = mSimController.createEntity(Wall.class.getName(), i, 80);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,78),wall.getBody().getAngle());
+			wall = mSimController.createEntity(Wall.class.getName(), i, 0);
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),wall.getBody().getAngle());
 		}
 	}
 

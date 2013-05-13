@@ -41,7 +41,6 @@ public class Hero extends Entity{
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
 		getBody().createFixture(s,1f);
-		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
 	}
@@ -126,6 +125,7 @@ public class Hero extends Entity{
 			cwp = false;
 		}
 		if(Gdx.input.isKeyPressed(Keys.F)){
+			if(primary != null)
 			getPrimary().getAmmo().addCharger();
 		}
 		

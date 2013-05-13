@@ -8,8 +8,8 @@ public class Main {
 		LwjglApplicationConfiguration cfg = new LwjglApplicationConfiguration();
 		cfg.title = "SushiTeam";
 		cfg.useGL20 = false;
-		cfg.width = 800;
-		cfg.height = 800;
+		cfg.width = Constants.screenw;
+		cfg.height = Constants.screenh;
 		
 		//TODO only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
 		//TODO take a list of images and give "game.atlas" texture atlas 
