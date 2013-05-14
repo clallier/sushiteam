@@ -26,21 +26,17 @@ public class Shotgun extends Weapon{
 		weaponTexture = Textures.GUIshotgun;
 		oriented = Models.shotgun;
 	}
-	
+
 	@Override
 	protected HotPoint initFirePoint() {
-		float width = mEntity.getSize().x;
-		float height = mEntity.getSize().y;
-		float weaponW = 3.f;
-		float weaponH = 0.4f;
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
-		Vector2 w = new Vector2(0,0);
-		Vector2 n = new Vector2(0,0);
-		Vector2 s = new Vector2(0,0);
-		return new HotPoint(n,s,e,w);
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
+		weaponW = 3.f;
+		weaponH = 0.4f;
+		return super.initFirePoint();
 	}
 
-	
+
 	private Array<Bullet> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
 		Array<Bullet> bullets = new Array<Bullet>();
 		float a = 0;

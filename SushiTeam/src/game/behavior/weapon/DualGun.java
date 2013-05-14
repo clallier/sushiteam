@@ -18,18 +18,14 @@ public class DualGun extends BaseGun{
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
 	}
-	
+
 	@Override
 	protected HotPoint initFirePoint() {
-		float width = mEntity.getSize().x;
-		float height = mEntity.getSize().y;
-		float weaponW = 3.f;
-		float weaponH = 0.3f;
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
-		Vector2 w = new Vector2(0,0);
-		Vector2 n = new Vector2(0,0);
-		Vector2 s = new Vector2(0,0);
-		return new HotPoint(n,s,e,w);
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
+		weaponW = 3.f;
+		weaponH = 0.3f;
+		return super.initFirePoint();
 	}
 
 	float gun = 1;
@@ -62,7 +58,7 @@ public class DualGun extends BaseGun{
 		pos.y += (oscilation+space*gun)*cos;
 		return pos;
 	}
-	
+
 
 	@Override
 	protected float getShotPerSec() {

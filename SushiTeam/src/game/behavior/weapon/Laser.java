@@ -1,5 +1,9 @@
 package game.behavior.weapon;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+
 import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
@@ -10,36 +14,28 @@ import game.Textures;
 import game.behavior.Temporary;
 import game.entity.Beam;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-
 
 public class Laser extends Weapon {
 
 	private float charge;
 	private float chargeMax = 333;
 	private float beamTimer = 50;
-	
+
 	@Override
 	protected HotPoint initFirePoint() {
-		float width = mEntity.getSize().x;
-		float height = mEntity.getSize().y;
-		float weaponW = 4.3f;
-		float weaponH = 0.4f;
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
-		Vector2 w = new Vector2(0,0);
-		Vector2 n = new Vector2(0,0);
-		Vector2 s = new Vector2(0,0);
-		return new HotPoint(n,s,e,w);
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
+		weaponW = 4.3f;
+		weaponH = 0.4f;
+		return super.initFirePoint();
 	}
-	
+
 	public Laser(){
 		super();
 		weaponTexture = Textures.GUIlaserRifle;
 		oriented = Models.laserRiffle;
 	}
-	
+
 	public void setChargeMax(float chargeMax) {
 		this.chargeMax = chargeMax;
 	}
@@ -74,7 +70,7 @@ public class Laser extends Weapon {
 		super.cooldown();
 		charge = 0;
 	}
-	
+
 	@Override
 	protected void onToggledOn() {
 		if(usesAmmo() && getAmmo() != null && !getAmmo().isEmpty() && getAmmo().getAmmo() == 0 && reloadTime <= 0){

@@ -14,23 +14,19 @@ import game.Textures;
 import game.entity.Rocket;
 
 public class RocketLauncher extends Weapon{
-	
+
 	private int power;
 	private int range;
 
 	@Override
 	protected HotPoint initFirePoint() {
-		float width = mEntity.getSize().x;
-		float height = mEntity.getSize().y;
-		float weaponW = 4.3f;
-		float weaponH = 0.4f;
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
-		Vector2 w = new Vector2(0,0);
-		Vector2 n = new Vector2(0,0);
-		Vector2 s = new Vector2(0,0);
-		return new HotPoint(n,s,e,w);
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
+		weaponW = 4.3f;
+		weaponH = 0.4f;
+		return super.initFirePoint();
 	}
-	
+
 	public RocketLauncher(){
 		super();
 		weaponTexture = Textures.GUIlauncher;
@@ -38,7 +34,7 @@ public class RocketLauncher extends Weapon{
 		power = 20;
 		range = 100000;
 	}
-	
+
 	@Override
 	protected float getShotPerSec() {
 		return 1;

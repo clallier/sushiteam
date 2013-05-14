@@ -1,12 +1,21 @@
 package game;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Touchpad;
+import com.badlogic.gdx.scenes.scene2d.ui.Touchpad.TouchpadStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ArrayMap;
 
+import engine.Assets;
 import engine.ContactListenerImpl;
 import engine.InputController.InputType;
 import engine.SimulationController;
-import engine.input.KeyInputProcessor.Action;
 import game.behavior.FollowCam;
 import game.behavior.WaveController;
 import game.entity.ControlConfigurator;
@@ -28,7 +37,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		mSimulationRenderer.setViewport(Constants.worldw*10/2,Constants.screenh/2);
-
+	
 
 		//createControlScreen();
 
