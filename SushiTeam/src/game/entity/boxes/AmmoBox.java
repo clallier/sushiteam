@@ -1,12 +1,22 @@
 package game.entity.boxes;
 
+import com.badlogic.gdx.math.Vector2;
+import com.sun.xml.internal.bind.v2.runtime.reflect.opt.Const;
+
 import engine.behavior.TextureRenderer;
 import game.Ammo;
+import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.AmmoContainer;
 
 public class AmmoBox extends Box{
 	private AmmoContainer container;
+	
+	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
+	}
 
 	@Override
 	protected void initActions() throws InstantiationException,
