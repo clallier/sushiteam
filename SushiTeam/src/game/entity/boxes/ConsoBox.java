@@ -1,6 +1,9 @@
 package game.entity.boxes;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.behavior.TextureRenderer;
+import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
@@ -21,6 +24,12 @@ public class ConsoBox extends Box{
 	WeaponContainer container;
 	
 	@Override
+	protected void initBody(Vector2 pos) {
+		super.initBody(pos);
+		setmScale(Constants.baseScale);
+	}
+	
+	@Override
 	protected void initFixture() {
 		super.initFixture();
 	}
@@ -37,7 +46,7 @@ public class ConsoBox extends Box{
 			String textureName = Textures.gunCrate;
 			
 			if(w instanceof FlameThrower)
-				textureName = Textures.gunCrate;
+				textureName = Textures.flameThrowerCrate;
 			else if(w instanceof Laser)
 				textureName = Textures.laserCrate;
 			else if(w instanceof MiniGun)
@@ -49,15 +58,15 @@ public class ConsoBox extends Box{
 			else if(w instanceof SMG)
 				textureName = Textures.smgCrate;
 			else if(w instanceof Barricade)
-				textureName = Textures.def;
+				textureName = Textures.barricadeCrate;
 			else if(w instanceof MineLauncher)
-				textureName = Textures.def;
+				textureName = Textures.mineCrate;
 			else if(w instanceof Pheromon)
-				textureName = Textures.def;
+				textureName = Textures.pheromonCrate;
 			else if(w instanceof Revive)
-				textureName = Textures.def;
+				textureName = Textures.defibCrate;
 			else if(w instanceof TurretKit)
-				textureName = Textures.def;
+				textureName = Textures.turretkitCrate;
 			
 			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
 			r.setTexture(textureName);

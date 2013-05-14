@@ -1,5 +1,11 @@
 package game;
 
+import game.behavior.consumable.Barricade;
+import game.behavior.consumable.MineLauncher;
+import game.behavior.consumable.Pheromon;
+import game.behavior.consumable.Revive;
+import game.behavior.consumable.TurretKit;
+
 public class Textures {
 	//Weapons gui
 	public static String GUIgun 			= "weapon/gun";
@@ -13,7 +19,8 @@ public class Textures {
 	public static String GUIpheromon 		= "weapon/pheromon";
 	public static String GUIrevive 			= "weapon/defib_ico";
 	public static String GUIbarricade		= "weapon/barricade_ico";
-
+	public static String GUImine			= "weapon/mine_ico";
+	
 	//Weapons ig
 	public static String gun 			= "weapon/gun";
 	public static String flameThrower 	= "weapon/flameThrower";
@@ -26,6 +33,7 @@ public class Textures {
 	public static String turret			= "weapon/turret";
 	public static String pheromon 		= "weapon/pheromon";
 	public static String barricade 		= "weapon/barricade_ico";
+	public static String mine 			= "weapon/mine_ico";
 	
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
@@ -42,19 +50,24 @@ public class Textures {
 	public static String shellLoader = "ammo/bullet";
 	
 	//Crates
-	public static String bulletCrate 	= "crates/crate_ammo";
-	public static String oilCrate 		= "crates/crate_oil";
-	public static String rocketCrate 	= "crates/crate_rocket";
-	public static String laserCrate 	= "crates/crate_cell";
-	public static String shellCrate 	= "crates/crate_shell";
-	public static String gunCrate 		= "crates/crate_gun";
-	public static String flameThrowerCrate = "ammo/bullet";
-	public static String launcherCrate = "ammo/bullet";
-	public static String laserRifleCrate = "crates/crate_riffle";
-	public static String smgCrate = "ammo/bullet";
-	public static String minigunCrate = "crates/crate_gatling";
-	public static String shotgunCrate = "ammo/bullet";
-	public static String dualgunCrate = "crates/crate_dual";
+	public static String bulletCrate 		= "crates/crate_ammo";
+	public static String oilCrate 			= "crates/crate_oil";
+	public static String rocketCrate 		= "crates/crate_rocket";
+	public static String laserCrate 		= "crates/crate_cell";
+	public static String shellCrate 		= "crates/crate_shell";
+	public static String gunCrate 			= "crates/crate_gun";
+	public static String flameThrowerCrate 	= "crates/crate_flamethrower";
+	public static String launcherCrate 		= "crates/crate_launcher";
+	public static String laserRifleCrate 	= "crates/crate_riffle";
+	public static String smgCrate 			= "crates/crate_smg";
+	public static String minigunCrate 		= "crates/crate_gatling";
+	public static String shotgunCrate 		= "crates/crate_shotgun";
+	public static String dualgunCrate 		= "crates/crate_gun";
+	public static String barricadeCrate		= "crates/crate_barricade";
+	public static String mineCrate			= "crates/crate_minelauncher";
+	public static String pheromonCrate		= "crates/crate_pheromon";
+	public static String defibCrate			= "crates/crate_defib";									
+	public static String turretkitCrate		= "crates/crate_turretkit";
 
 	//Char
 	public static String bikiniR 	= "bikini_right0";
