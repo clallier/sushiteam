@@ -15,8 +15,6 @@ public class MainActivity extends AndroidApplication {
         
         AndroidApplicationConfiguration cfg = new AndroidApplicationConfiguration();
         cfg.useGL20 = false;
-        Constants.screenh = Gdx.graphics.getHeight();
-        Constants.screenw = Gdx.graphics.getWidth();
         initialize(new SushiGame(), cfg);
     }
 }
