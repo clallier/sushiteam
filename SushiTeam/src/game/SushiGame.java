@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -21,6 +22,13 @@ public class SushiGame extends Game {
 	@Override
 	public void create() {
 		mAssets = new Assets();
+		
+		if(Gdx.app.getType() == ApplicationType.Android){
+			//Full screen
+			Constants.screenh = Gdx.graphics.getHeight();
+			Constants.screenw = Gdx.graphics.getWidth();
+		}
+		
 		Map<String, Class<?>> toLoad = new HashMap<String, Class<?>>();
 		for (String s : Sounds.sounds) {
 			toLoad.put(Sounds.soundDir+s, Sound.class);
@@ -30,6 +38,8 @@ public class SushiGame extends Game {
 		}
 		toLoad.put("data/font/default.fnt", 	BitmapFont.class);
 		mAssets.loadAll(toLoad, true);
+		
+
 
 		if(simulate){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(

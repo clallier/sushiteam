@@ -1,22 +1,14 @@
 package game;
 
-import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.scenes.scene2d.ui.Button;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.Touchpad;
-import com.badlogic.gdx.scenes.scene2d.ui.Touchpad.TouchpadStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 
-import engine.Assets;
 import engine.ContactListenerImpl;
+import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
+import game.behavior.TouchpadGUI;
 import game.behavior.WaveController;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
@@ -36,7 +28,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		mSimulationRenderer.setViewport(Constants.worldw*10/2,Constants.screenh/2);
-	
+
 
 		//createControlScreen();
 
@@ -51,7 +43,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
 		// mapfe
-		createEntity(new SimulationMap(), 0, 0);
+		SimulationMap map = (SimulationMap) createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
 			createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2,
@@ -64,26 +56,30 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
-			getPlayers().get(0).createBehavior(new FollowCam());
-			createEntity(new GUI(), 0, 0);
-			//waves = createEntity(WaveController(), 0, 0);
-			//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
-		}
-
-		@Override
-		public void resize(int width, int height) {
-			super.resize(width, height);
-			//		Constants.screenh = height;
-			//		Constants.screenw = width;
-		}
-
-		@Override
-		public void dispose() {
-			super.dispose();
-			if(waves != null)
-				waves.dispose();
-		}
+		map.createBehavior(new TouchpadGUI(map));
+		map.createBehavior(new ButtonsGUI(map));
 
 
-
+		getPlayers().get(0).createBehavior(new FollowCam());
+		createEntity(new GUI(), 0, 0);
+		//waves = createEntity(WaveController(), 0, 0);
+		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
+
+	@Override
+	public void resize(int width, int height) {
+		super.resize(width, height);
+		//		Constants.screenh = height;
+		//		Constants.screenw = width;
+	}
+
+	@Override
+	public void dispose() {
+		super.dispose();
+		if(waves != null)
+			waves.dispose();
+	}
+
+
+
+}
