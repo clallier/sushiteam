@@ -71,12 +71,11 @@ public class WaveController extends Entity {
 	}
 
 	@Override
-	protected void initActions() throws InstantiationException,
-	IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		createBehavior(WaveGUI.class.getName());
+		createBehavior(new WaveGUI());
 		
-		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
+		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
 		FSM fsm = fsmb.getFsm();
 		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
 		Wait w = (Wait) fsm.createState(new Wait());
@@ -112,7 +111,6 @@ public class WaveController extends Entity {
 		int timer = 1;
 		if(SushiGame.simulate)
 			timer = 0;
-		try {
 			if(isBoss() && !(areas.size > 20) && !SushiGame.simulate){
 				g = genc.getWave(computeBudget(), 1);
 				float x = MathUtils.random(Constants.w/2) + Constants.w/4;
@@ -122,11 +120,11 @@ public class WaveController extends Entity {
 				}
 				Rectangle r = new Rectangle(x,y,3*Constants.wallSize,Constants.wallSize);
 				areas.add(r);
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, timer, -2);
+				w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
 				Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 				p.x -= r.x;
 				p.y -= r.y;
-				w.init(g,0,1,r, Boss.class.getName(),1,p,getWaveSpeed());
+				w.init(g,0,1,r, new Boss(),1,p,getWaveSpeed());
 				addWave(w);
 				mSimController.sendMessage(new DestroyWall(r));
 			}
@@ -134,24 +132,17 @@ public class WaveController extends Entity {
 			int areaid = 0;
 			int offset = 0;
 			for (Rectangle a : areas) {
-				w = mSimController.createTrigger(SpawnPoint.class.getName(), 0, timer, -2);
+				w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
 				Vector2 p = new Vector2(0,0);
 				p.x = Constants.w/2;
 				p.y = Constants.h/2;
 				p.x -= a.x+a.width/2;
 				p.y -= a.y+a.height/2;
-				w.init(g,offset,g.repartition.get(areaid),a, Mob.class.getName(),3,p,getWaveSpeed());
+				w.init(g,offset,g.repartition.get(areaid),a, new Mob(),3,p,getWaveSpeed());
 				offset += g.repartition.get(areaid);
 				addWave(w);
 				areaid++;
 			}
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
 		id++;
 	}
 
@@ -200,43 +191,34 @@ public class WaveController extends Entity {
 	public void drop(Drop d) {
 		int x = MathUtils.random.nextInt(Constants.worldw);
 		int y = MathUtils.random(Constants.worldh-10)+5;
-		try {
 
-			switch (d) {
-			case Ammo:
-				AmmoBox a;
-				a = mSimController.createEntity(AmmoBox.class.getName(), x, y);
-				Array<Entity> players = mSimController.getPlayers();
-				Hero h = (Hero) players.get(MathUtils.random(players.size-1));
-				if(h.getPrimary() != null)
-					a.setAmmo(h.getPrimary().getAmmo().getType());
-				else
-					a.setAmmo(AmmoType.Bullet);
-				break;
-			case Conso:
-				ConsoBox b = mSimController.createEntity(ConsoBox.class.getName(), x, y);
-				b.setWeapon((Weapon) b.createBehavior(Constants.conso.get(MathUtils.random.nextInt(Constants.conso.size))));
-				break;
-			case Weapon:
-				int wid = id/cycle;
-				wid = Math.min(wid, Constants.weaponsTiers.size);
-				WeaponBox c = mSimController.createEntity(WeaponBox.class.getName(), x, y);
-				Array<String> we = Constants.weaponsTiers.get(wid);
-				c.setWeapon((Weapon)c.createBehavior(we.get(MathUtils.random.nextInt(we.size))));
-				break;
-			case Turret:
-				ConsoBox t = mSimController.createEntity(ConsoBox.class.getName(), x, y);
-				t.setWeapon((Weapon) t.createBehavior(TurretKit.class.getName()));
-				break;
-			default:
-				break;
-			}
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
+		switch (d) {
+		case Ammo:
+			AmmoBox a = (AmmoBox) mSimController.createEntity(new AmmoBox(), x, y);
+			Array<Entity> players = mSimController.getPlayers();
+			Hero h = (Hero) players.get(MathUtils.random(players.size-1));
+			if(h.getPrimary() != null)
+				a.setAmmo(h.getPrimary().getAmmo().getType());
+			else
+				a.setAmmo(AmmoType.Bullet);
+			break;
+		case Conso:
+			ConsoBox b = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			b.setWeapon((Weapon) b.createBehavior(Constants.conso.get(MathUtils.random.nextInt(Constants.conso.size))));
+			break;
+		case Weapon:
+			int wid = id/cycle;
+			wid = Math.min(wid, Constants.weaponsTiers.size);
+			WeaponBox c = (WeaponBox) mSimController.createEntity(new WeaponBox(), x, y);
+			Array<Weapon> we = Constants.weaponsTiers.get(wid);
+			c.setWeapon((Weapon)c.createBehavior(we.get(MathUtils.random.nextInt(we.size))));
+			break;
+		case Turret:
+			ConsoBox t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			t.setWeapon((Weapon) t.createBehavior(new TurretKit()));
+			break;
+		default:
+			break;
 		}
 		mSimController.sendMessage(new SoundMessage(Sounds.drop));
 	}

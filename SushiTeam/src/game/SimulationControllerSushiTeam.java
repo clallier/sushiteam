@@ -30,8 +30,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	private WaveController waves;
 
 	@Override
-	public void init(String file) throws InstantiationException,
-	IllegalAccessException, ClassNotFoundException {
+	public void init(String file) {
 		Models.load();
 		Constants.load();
 		ContactListenerImpl l = new ContactListenerImpl();
@@ -45,29 +44,29 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	}
 
-	public void createControlScreen() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	public void createControlScreen() {
 		// affichage infos
-		createEntity(ControlConfigurator.class.getName(), 0, 0);
+		createEntity(new ControlConfigurator(), 0, 0);
 	}
 
-	public void createGameScreen(Array<PlayerControlInfo> infos) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	public void createGameScreen(Array<PlayerControlInfo> infos){
 		// mapfe
-		createEntity(SimulationMap.class.getName(), 0, 0);
+		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
-			createPlayer(Hero.class.getName(), Constants.worldw/2, Constants.worldh/2,
+			createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
 
 		}else{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();
 				if(d != null)
-					createPlayer(Hero.class.getName(), Constants.worldw/2, Constants.worldh/2, d);
+					createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
-			getPlayers().get(0).createBehavior(FollowCam.class.getName());
-			createEntity(GUI.class.getName(), 0, 0);
-			waves = createEntity(WaveController.class.getName(), 0, 0);
+			getPlayers().get(0).createBehavior(new FollowCam());
+			createEntity(new GUI(), 0, 0);
+			//waves = createEntity(WaveController(), 0, 0);
 			//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 		}
 

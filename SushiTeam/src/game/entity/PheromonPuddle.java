@@ -21,12 +21,11 @@ public class PheromonPuddle extends Entity {
 	
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
-		Temporary t = createBehavior(Temporary.class.getName());
+		setRenderer(new Box2DRenderer());
+		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(6000);
-		createBehavior(PheromonBeacon.class.getName());
+		createBehavior(new PheromonBeacon());
 	}
 }

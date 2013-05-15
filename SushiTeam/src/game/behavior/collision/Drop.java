@@ -7,32 +7,24 @@ import engine.SimulationController;
 
 public class Drop extends Explode{
 
-	Array<String> entitiesToDrop;
+	Array<Entity> entitiesToDrop;
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		entitiesToDrop = new Array<String>();
+		entitiesToDrop = new Array<Entity>();
 	}
 
 	
 	@Override
 	protected void explode() {
-		try {
-			for (String s : entitiesToDrop) {
-				Entity e = mSimController.createEntity(s, 0, 0);
-				e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getBody().getAngle());
-			}
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
+		for (Entity s : entitiesToDrop) {
+			Entity e = mSimController.createEntity(s, 0, 0);
+			e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getBody().getAngle());
 		}
 	}
 
-	public void addDrop(String name) {
+	public void addDrop(Entity name) {
 		entitiesToDrop.add(name);
 	}
 

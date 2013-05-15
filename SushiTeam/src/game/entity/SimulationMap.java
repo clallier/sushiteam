@@ -25,48 +25,44 @@ public class SimulationMap extends Entity {
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		int s = 4;
 		float w = getSize().x;
 		float h = getSize().y;
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
 		createBehavior(TouchpadGUI.class.getName());
 	}
 
-	protected void generateLimits(float w, float h)
-			throws InstantiationException, IllegalAccessException,
-			ClassNotFoundException {
-		ExtWall wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+	protected void generateLimits(float w, float h) {
+		ExtWall wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
 		
-		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.setSize(w/2, 2);
 		wall.getBody().setTransform(new Vector2(w/2,h+2),wall.getBody().getAngle());
 
-		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(w+2,h/2),wall.getBody().getAngle());
 
-		wall = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.setSize(2, h/2);
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
 	}
 
-	protected void generateBuildings(int s, float w, float h)
-			throws InstantiationException, IllegalAccessException,
-			ClassNotFoundException {
+	protected void generateBuildings(int s, float w, float h) {
 		int nbW = (int) (w/s);
 		for(int i = -1 ; i <nbW+1; ++i ){
 
-			Wall wall = mSimController.createEntity(Wall.class.getName(), i, 0);
+			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),wall.getBody().getAngle());
 			
-			wall = mSimController.createEntity(Wall.class.getName(), i, 0);
+			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),wall.getBody().getAngle());
 		}
 	}

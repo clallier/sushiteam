@@ -20,11 +20,10 @@ public class RallyPoint extends Entity {
 
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
-		Temporary t = createBehavior(Temporary.class.getName());
+		setRenderer(new Box2DRenderer());
+		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(1000);
 		mSimController.sendMessage(new RallyingMessage(getId()));
 	}

@@ -1,6 +1,5 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
@@ -53,22 +52,15 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		try {
-			Body src = mEntity.getBody();
-			Vector2 pos = src.getPosition();
-			double cos = MathUtils.cos(src.getAngle());
-			double sin = MathUtils.sin(src.getAngle());
-			pos.x += firePoint.getPoint(mEntity.getOrient()).x;
-			pos.y += firePoint.getPoint(mEntity.getOrient()).y;
-			createProjectile(pos, Rocket.class.getName(), power, range, 0);
-			mSimController.sendMessage(new SoundMessage(Sounds.bullet));
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+
+		Body src = mEntity.getBody();
+		Vector2 pos = src.getPosition();
+		//double cos = MathUtils.cos(src.getAngle());
+		//double sin = MathUtils.sin(src.getAngle());
+		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
+		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
+		createProjectile(pos, new Rocket(), power, range, 0);
+		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 		return true;
 	}
 

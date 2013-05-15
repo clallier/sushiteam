@@ -31,14 +31,13 @@ public class PheromonVial extends Entity{
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.pheromon);
-		createBehavior(PheromonBeacon.class.getName());
-		Drop d = createBehavior(Drop.class.getName());
-		d.addDrop(PheromonPuddle.class.getName());
+		createBehavior(new PheromonBeacon());
+		Drop d = (Drop) createBehavior(new Drop());
+		d.addDrop(new PheromonPuddle());
 	}
 
 	

@@ -1,10 +1,5 @@
 package game;
 
-import game.behavior.consumable.Barricade;
-import game.behavior.consumable.MineLauncher;
-import game.behavior.consumable.Pheromon;
-import game.behavior.consumable.Revive;
-import game.behavior.consumable.TurretKit;
 
 public class Textures {
 	//Weapons gui

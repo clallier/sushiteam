@@ -10,18 +10,9 @@ public class surpriseTrigger extends Trigger {
 
 	@Override
 	public void run() {
-		// TODO Auto-generated method stub
 		for(int i=0; i<1; ++i) {
-			try {
-				Vector2 p = getSpawnPos(i);
-				mSimController.createEntity(Mob.class.getName(), (int)p.x,(int) p.y);
-			} catch (InstantiationException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
+			Vector2 p = getSpawnPos(i);
+			mSimController.createEntity(new Mob(), (int)p.x,(int) p.y);
 		}
 	}
 

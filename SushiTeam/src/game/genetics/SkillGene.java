@@ -1,11 +1,13 @@
 package game.genetics;
 
+import engine.behavior.Behavior;
+
 
 public class SkillGene {
-	public String behaviour;
+	public Behavior behaviour;
 	public float cost;
 	
-	public SkillGene(String behaviour, float cost) {
+	public SkillGene(Behavior behaviour, float cost) {
 		super();
 		this.behaviour = behaviour;
 		this.cost = cost;
@@ -18,7 +20,7 @@ public class SkillGene {
 
 	@Override
 	public String toString() {
-		return behaviour;
+		return behaviour.toString();
 	}
 	
 }

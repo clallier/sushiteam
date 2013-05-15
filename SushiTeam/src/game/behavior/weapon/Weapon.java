@@ -43,7 +43,7 @@ public abstract class Weapon extends Behavior{
 	protected float height;
 	protected float weaponH;
 
-	public Entity createProjectile(Vector2 pos,String type,float power,float range,float deviation) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, 0, 0);
 		Body b = bullet.getBody();
 		b.setTransform(pos, mEntity.getBody().getAngle());
@@ -51,7 +51,7 @@ public abstract class Weapon extends Behavior{
 		float sin = MathUtils.sin(mEntity.getBody().getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		b.setLinearVelocity(vel);
-		Temporary t = bullet.createBehavior(Temporary.class.getName());
+		Temporary t = (Temporary) bullet.createBehavior(new Temporary());
 		t.setTimer(range/power);
 		return bullet;
 	}
@@ -251,8 +251,8 @@ public abstract class Weapon extends Behavior{
 
 	@Override
 	public String toString() {
-		String s = getClass().getSimpleName();
-		if(usesAmmo()){
+		String s = getClass().getName();
+		if(usesAmmo() && ammo != null){
 			s += " " + ammo.toString();
 		}else{
 			s += "\236";

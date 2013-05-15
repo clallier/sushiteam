@@ -12,6 +12,7 @@ import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
+import game.behavior.weapon.Weapon;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -46,34 +47,34 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
 
-	public static Array<String> weapons = new Array<String>();
+	public static Array<Weapon> weapons = new Array<Weapon>();
 
-	public static Array<Array<String>> weaponsTiers = new Array<Array<String>>();
-	public static Array<String> conso = new Array<String>();
+	public static Array<Array<Weapon>> weaponsTiers = new Array<Array<Weapon>>();
+	public static Array<Weapon> conso = new Array<Weapon>();
 
 	public static void load() {
-		Array<String> t1 = new Array<String>();
-		Array<String> t2 = new Array<String>();
-		Array<String> t3 = new Array<String>();
+		Array<Weapon> t1 = new Array<Weapon>();
+		Array<Weapon> t2 = new Array<Weapon>();
+		Array<Weapon> t3 = new Array<Weapon>();
 		weaponsTiers.add(t1);
 		weaponsTiers.add(t2);
 		weaponsTiers.add(t3);
-		t1.add(DualGun.class.getName());
-		t2.add(SMG.class.getName());
-		t3.add(MiniGun.class.getName());
-		t2.add(FlameThrower.class.getName());
-		t3.add(Laser.class.getName());
-		t3.add(RocketLauncher.class.getName());
-		t2.add(Shotgun.class.getName());
+		t1.add(new DualGun());
+		t2.add(new SMG());
+		t3.add(new MiniGun());
+		t2.add(new FlameThrower());
+		t3.add(new Laser());
+		t3.add(new RocketLauncher());
+		t2.add(new Shotgun());
 
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);
 
-		conso.add(TurretKit.class.getName());
-		conso.add(Pheromon.class.getName());
-		conso.add(Revive.class.getName());
-		conso.add(Barricade.class.getName());
-		conso.add(MineLauncher.class.getName());
+		conso.add(new TurretKit());
+		conso.add(new Pheromon());
+		conso.add(new Revive());
+		conso.add(new Barricade());
+		conso.add(new MineLauncher());
 	}
 }

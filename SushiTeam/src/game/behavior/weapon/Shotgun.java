@@ -37,7 +37,7 @@ public class Shotgun extends Weapon{
 	}
 
 
-	private Array<Bullet> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	private Array<Bullet> getFiredBullet() {
 		Array<Bullet> bullets = new Array<Bullet>();
 		float a = 0;
 		float d = 0;
@@ -52,7 +52,7 @@ public class Shotgun extends Weapon{
 			float sin = MathUtils.sin(ma+a);
 			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x+ (d)*cos;
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y+ (d)*sin;
-			createProjectile(p, ShellBullet.class.getName(), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+			createProjectile(p, new ShellBullet(), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 		}
 		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
 		return bullets;
@@ -60,16 +60,7 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		try {
-			getFiredBullet();
-
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		getFiredBullet();
 		return true;
 	}
 

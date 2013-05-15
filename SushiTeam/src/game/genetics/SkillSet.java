@@ -54,31 +54,16 @@ public class SkillSet implements Externalizable{
 
 	public Skill createSkill(Mob mob) {
 		if(sk != null)
-			try {
-				return mob.createBehavior(sk.behaviour);
-			} catch (InstantiationException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
+			return (Skill) mob.createBehavior(sk.behaviour);
 		return null;
 	}
 
 	public Behavior createBehavior(Mob mob) {
 		if(b != null)
-			try {
-				return mob.createBehavior(b.behaviour);
-			} catch (InstantiationException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
+			return mob.createBehavior(b.behaviour);
 		return null;
 	}
+	
 	@Override
 	public void readExternal(ObjectInput in) throws IOException,
 	ClassNotFoundException {

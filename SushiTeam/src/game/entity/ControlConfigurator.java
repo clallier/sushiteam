@@ -10,8 +10,8 @@ public class ControlConfigurator extends Entity {
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-		createBehavior(ControlGUI.class.getName());
+	protected void initActions() {
+		createBehavior(new ControlGUI());
 	}
 
 }

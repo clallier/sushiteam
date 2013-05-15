@@ -43,25 +43,17 @@ public class Laser extends Weapon {
 	@Override
 	protected boolean fire() {
 		Beam beam = null;
-		try {
-			beam = mSimController.createEntity(Beam.class.getName(), 0, 0); 
-			beam.setCharge(charge/chargeMax);
-			Body src = mEntity.getBody();
-			Body b = beam.getBody();
-			Vector2 pos = src.getPosition();
-			pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
-			pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
-			b.setTransform(pos, src.getAngle());
-			Temporary t = beam.createBehavior(Temporary.class.getName());
-			t.setTimer(beamTimer);
-			mSimController.sendMessage(new SoundMessage(Sounds.laser));
-		} catch (InstantiationException e1) {
-			e1.printStackTrace();
-		} catch (IllegalAccessException e1) {
-			e1.printStackTrace();
-		} catch (ClassNotFoundException e1) {
-			e1.printStackTrace();
-		}
+		beam = (Beam) mSimController.createEntity(new Beam(), 0, 0); 
+		beam.setCharge(charge/chargeMax);
+		Body src = mEntity.getBody();
+		Body b = beam.getBody();
+		Vector2 pos = src.getPosition();
+		pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
+		pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
+		b.setTransform(pos, src.getAngle());
+		Temporary t = (Temporary) beam.createBehavior(new Temporary());
+		t.setTimer(beamTimer);
+		mSimController.sendMessage(new SoundMessage(Sounds.laser));
 		return true;
 	}
 

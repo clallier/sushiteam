@@ -24,8 +24,8 @@ public class ExtWall extends Entity{
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
-		TextureRenderer r =  setRenderer(TextureRenderer.class.getName());
+	protected void initActions() {
+		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
 	}
 

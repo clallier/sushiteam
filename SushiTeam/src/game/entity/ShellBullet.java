@@ -6,10 +6,9 @@ import game.Textures;
 public class ShellBullet extends Bullet {
 
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.shell);
 	}
 }

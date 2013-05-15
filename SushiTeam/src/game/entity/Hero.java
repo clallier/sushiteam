@@ -53,40 +53,40 @@ public class Hero extends Entity{
 	}
 
 	@Override
-	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		Dammageable d = createBehavior(Dammageable.class.getName());
+		Dammageable d = (Dammageable) createBehavior(new Dammageable());
 		if(SushiGame.simulate){
-			Move mv = createBehavior(Move.class.getName());
+			Move mv = (Move) createBehavior(new Move());
 			mv.setSpeed(30);
-			FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());		
+			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
 			FSM fsm = fsmb.getFsm();
 			Charge s = (Charge) fsm.createState(new Charge(this));
 			d.setValues(1000f, 1000f); //GOD MODE!
 			s.setOrientation(0, 1);
 		}else{
-			createBehavior(MoveController.class.getName());
+			createBehavior(new MoveController());
 			d.setValues(50f, 0f);
 		}
 		setDammageable(d);
 
-		createBehavior(HeroTAG.class.getName());
-		createBehavior(Interaction.class.getName());
+		createBehavior(new HeroTAG());
+		createBehavior(new Interaction());
 
-		backup = createBehavior(Gun.class.getName());
+		backup = (Weapon) createBehavior(new Gun());
 		backup.setUseAmmo(false);
 		backup.setPrimary(true);
 		// rendering
-		renderer = setRenderer(HeroesRenderer.class.getName());
+		renderer = (HeroesRenderer) setRenderer(new HeroesRenderer());
 	}
 
 	@Override
 	public void removeBehavior(Class<? extends Behavior> c) {
 		super.removeBehavior(c);
-		if(c.isInstance(secondary)){
+		if(secondary.getClass() == c){
 			secondary = null;
 		}
-		if(c.isInstance(primary))
+		if(primary.getClass() == c)
 			primary = null;
 	}
 
@@ -102,7 +102,7 @@ public class Hero extends Entity{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
-	
+
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -113,41 +113,26 @@ public class Hero extends Entity{
 				cwp = true;
 				if(cw >= Constants.weapons.size)
 					cw = 0;
-				try {
-					System.out.println("equip " + Constants.weapons.get(cw));
-					setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
-				} catch (InstantiationException e) {
-					e.printStackTrace();
-				} catch (IllegalAccessException e) {
-					e.printStackTrace();
-				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
-				}
+				System.out.println("equip " + Constants.weapons.get(cw));
+				setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
 			}
 		}else{
 			cwp = false;
 		}
 		if(Gdx.input.isKeyPressed(Keys.F)){
 			if(primary != null)
-			getPrimary().getAmmo().addCharger();
+				getPrimary().getAmmo().addCharger();
 		}
-		
+
 		if(Gdx.input.isKeyPressed(Keys.G)){
 			if(!ccp){
 				ccp = true;
 				cc ++;
 				if(cc >= Constants.conso.size)
 					cc = 0;
-				try {
-					System.out.println("equip " + Constants.conso.get(cc));
-					setSecondaryWeapon((Weapon) createBehavior(Constants.conso.get(cc)));
-				} catch (InstantiationException e) {
-					e.printStackTrace();
-				} catch (IllegalAccessException e) {
-					e.printStackTrace();
-				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
-				}
+				System.out.println("equip " + Constants.conso.get(cc));
+				setSecondaryWeapon((Weapon) createBehavior(Constants.conso.get(cc)));
+
 			}
 		}else
 			ccp = false;

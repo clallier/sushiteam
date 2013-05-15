@@ -20,15 +20,7 @@ public class Beam extends Projectile{
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		try {
-			createBehavior(Dammage.class.getName());
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		createBehavior(new Dammage());
 	}
 	
 	public void setCharge(float charge) {
@@ -62,9 +54,9 @@ public class Beam extends Projectile{
 		return 5;
 	}
 
-	protected void initActions() throws InstantiationException ,IllegalAccessException ,ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.laser);
 		
 	};

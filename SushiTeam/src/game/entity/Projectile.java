@@ -12,21 +12,12 @@ public abstract class Projectile extends Entity{
 	protected Dammage d;
 
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.def);
-		try {
-			d = createBehavior(Dammage.class.getName());
-			d.setDammage(getDammage());
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		d = (Dammage) createBehavior(new Dammage());
+		d.setDammage(getDammage());
 	}
 	
 	@Override

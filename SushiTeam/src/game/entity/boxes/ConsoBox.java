@@ -35,44 +35,38 @@ public class ConsoBox extends Box{
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
-		//super.initActions();
-		container = createBehavior(WeaponContainer.class.getName());
+	protected void initActions() {
+		container = (WeaponContainer) createBehavior(new WeaponContainer());
 	}
 
 	protected void createTexture(Weapon w){
-		try {
-			String textureName = Textures.gunCrate;
-			
-			if(w instanceof FlameThrower)
-				textureName = Textures.flameThrowerCrate;
-			else if(w instanceof Laser)
-				textureName = Textures.laserCrate;
-			else if(w instanceof MiniGun)
-				textureName = Textures.minigunCrate;
-			else if(w instanceof RocketLauncher)
-				textureName = Textures.launcherCrate;
-			else if(w instanceof Shotgun)
-				textureName = Textures.shotgunCrate;
-			else if(w instanceof SMG)
-				textureName = Textures.smgCrate;
-			else if(w instanceof Barricade)
-				textureName = Textures.barricadeCrate;
-			else if(w instanceof MineLauncher)
-				textureName = Textures.mineCrate;
-			else if(w instanceof Pheromon)
-				textureName = Textures.pheromonCrate;
-			else if(w instanceof Revive)
-				textureName = Textures.defibCrate;
-			else if(w instanceof TurretKit)
-				textureName = Textures.turretkitCrate;
-			
-			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
-			r.setTexture(textureName);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		String textureName = Textures.gunCrate;
+
+		if(w instanceof FlameThrower)
+			textureName = Textures.flameThrowerCrate;
+		else if(w instanceof Laser)
+			textureName = Textures.laserCrate;
+		else if(w instanceof MiniGun)
+			textureName = Textures.minigunCrate;
+		else if(w instanceof RocketLauncher)
+			textureName = Textures.launcherCrate;
+		else if(w instanceof Shotgun)
+			textureName = Textures.shotgunCrate;
+		else if(w instanceof SMG)
+			textureName = Textures.smgCrate;
+		else if(w instanceof Barricade)
+			textureName = Textures.barricadeCrate;
+		else if(w instanceof MineLauncher)
+			textureName = Textures.mineCrate;
+		else if(w instanceof Pheromon)
+			textureName = Textures.pheromonCrate;
+		else if(w instanceof Revive)
+			textureName = Textures.defibCrate;
+		else if(w instanceof TurretKit)
+			textureName = Textures.turretkitCrate;
+
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r.setTexture(textureName);
 	}
 	
 	public void setWeapon(Weapon w){
