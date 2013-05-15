@@ -1,5 +1,10 @@
 package game.behavior.weapon;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Array;
+
 import engine.HotPoint;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
@@ -12,11 +17,6 @@ import game.behavior.Temporary;
 import game.entity.Bullet;
 import game.entity.Flame;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-import com.badlogic.gdx.utils.Array;
-
 public class FlameThrower extends Weapon{
 
 	public float angle = MathUtils.PI/6;
@@ -24,26 +24,22 @@ public class FlameThrower extends Weapon{
 	public float maxDist = 5;
 	public float timeToLive = 100;
 	public float power = 30;
-	
+
 	@Override
 	protected HotPoint initFirePoint() {
-		float width = mEntity.getSize().x;
-		float height = mEntity.getSize().y;
-		float weaponW = 4.3f;
-		float weaponH = 0.4f;
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
-		Vector2 w = new Vector2(0,0);
-		Vector2 n = new Vector2(0,0);
-		Vector2 s = new Vector2(0,0);
-		return new HotPoint(n,s,e,w);
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
+		weaponW = 4.3f;
+		weaponH = 0.4f;
+		return super.initFirePoint();
 	}
-	
+
 	public FlameThrower(){
 		super();
 		weaponTexture = Textures.GUIflameThrower;
 		oriented = Models.flameThrower;
 	}
-	
+
 	@Override
 	protected float getShotPerSec() {
 		return 20;
@@ -72,7 +68,7 @@ public class FlameThrower extends Weapon{
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);
 		}
-		
+
 		return bullets;
 	}
 
@@ -95,9 +91,9 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected void onToggledOff() {
 		super.onToggledOff();
-			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
-	
+
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		super.onUpdateWhileToggled(dt);
@@ -121,11 +117,11 @@ public class FlameThrower extends Weapon{
 	protected int getAmmoConsumed(float dt) {
 		return 1;
 	}
-	
+
 	@Override
 	public void dispose() {
 		super.dispose();
 		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
-	
+
 }

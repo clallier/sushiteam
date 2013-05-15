@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Constants;
+import game.behavior.TouchpadGUI;
 
 public class SimulationMap extends Entity {
 
@@ -33,6 +34,7 @@ public class SimulationMap extends Entity {
 		r.setTexture("ground");	
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
+		createBehavior(TouchpadGUI.class.getName());
 	}
 
 	protected void generateLimits(float w, float h) {

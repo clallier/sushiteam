@@ -37,6 +37,11 @@ public abstract class Weapon extends Behavior{
 	protected String weaponTexture = Textures.def;
 	protected OrientedTexture oriented = Models.gun;
 	protected String reloadSound = Sounds.bullet;
+	
+	protected float width;
+	protected float weaponW;
+	protected float height;
+	protected float weaponH;
 
 	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, 0, 0);
@@ -67,7 +72,13 @@ public abstract class Weapon extends Behavior{
 		ammo = initAmmo();
 	}
 
-	protected abstract HotPoint initFirePoint() ;
+	protected  HotPoint initFirePoint(){
+		Vector2 e = new Vector2(width+weaponW,height+weaponH);
+		Vector2 w = e.cpy().mul(-1,1);
+		Vector2 n = new Vector2(e.y,e.x);
+		Vector2 s = n.cpy().mul(1,-1);
+		return new HotPoint(n,s,e,w);
+	}
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {

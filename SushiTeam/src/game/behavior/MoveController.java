@@ -29,8 +29,8 @@ public class MoveController extends Behavior{
 
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
-			m.x += me.mXY.x;
-			m.y += me.mXY.y;
+			m.x = me.mXY.x;
+			m.y = me.mXY.y;
 			return true;
 		}
 		if(msg.messageType == SushiMessageType.LockRotation){
@@ -58,6 +58,8 @@ public class MoveController extends Behavior{
 		if(m.x != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (-Math.PI/2 + m.x*Math.PI/2));
 		}
+		mEntity.updateOrient();
+
 		
 	}
 

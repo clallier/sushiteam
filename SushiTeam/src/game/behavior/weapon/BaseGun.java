@@ -2,8 +2,8 @@ package game.behavior.weapon;
 
 import engine.message.SoundMessage;
 import game.Ammo;
-import game.Sounds;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.Textures;
 import game.entity.Bullet;
 
