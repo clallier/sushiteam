@@ -57,142 +57,114 @@ game2.png
 format: RGBA8888
 filter: Nearest,Nearest
 repeat: none
-game2
-  rotate: false
-  xy: 1, 511
-  size: 512, 512
-  orig: 512, 512
-  offset: 0, 0
-  index: -1
 ground
   rotate: false
-  xy: 1, 109
+  xy: 1, 111
   size: 400, 400
   orig: 400, 400
   offset: 0, 0
   index: -1
 button
   rotate: false
-  xy: 515, 991
+  xy: 1, 77
   size: 256, 32
   orig: 256, 32
   offset: 0, 0
   index: -1
 default
   rotate: false
-  xy: 1, 75
+  xy: 1, 43
   size: 256, 32
   orig: 256, 32
   offset: 0, 0
   index: -1
 valid
   rotate: false
-  xy: 1, 75
+  xy: 1, 43
   size: 256, 32
   orig: 256, 32
   offset: 0, 0
   index: -1
 knob
   rotate: false
-  xy: 1, 1
+  xy: 403, 439
   size: 72, 72
   orig: 72, 72
   offset: 0, 0
   index: -1
-game3
-  rotate: false
-  xy: 403, 381
-  size: 64, 128
-  orig: 64, 128
-  offset: 0, 0
-  index: -1
-game4
-  rotate: false
-  xy: 515, 957
-  size: 128, 32
-  orig: 128, 32
-  offset: 0, 0
-  index: -1
-game
-  rotate: false
-  xy: 773, 991
-  size: 64, 32
-  orig: 64, 32
-  offset: 0, 0
-  index: -1
-mob
-  rotate: false
-  xy: 75, 17
-  size: 30, 56
-  orig: 30, 56
-  offset: 0, 0
-  index: -1
-building
-  rotate: false
-  xy: 403, 331
-  size: 24, 48
-  orig: 24, 48
-  offset: 0, 0
-  index: -1
 bikini_right0
   rotate: false
-  xy: 469, 469
+  xy: 1, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right1
   rotate: false
-  xy: 515, 915
+  xy: 29, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right2
   rotate: false
-  xy: 107, 33
+  xy: 57, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right3
   rotate: false
-  xy: 429, 339
+  xy: 85, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right4
   rotate: false
-  xy: 469, 427
+  xy: 113, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right5
   rotate: false
-  xy: 515, 873
+  xy: 141, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right6
   rotate: false
-  xy: 543, 915
+  xy: 169, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right7
   rotate: false
-  xy: 135, 33
+  xy: 197, 1
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
+mob
+  rotate: false
+  xy: 259, 53
+  size: 30, 56
+  orig: 30, 56
+  offset: 0, 0
+  index: -1
+building
+  rotate: false
+  xy: 403, 389
+  size: 24, 48
+  orig: 24, 48
+  offset: 0, 0
+  index: -1
 building2
   rotate: false
-  xy: 259, 83
+  xy: 477, 487
   size: 24, 24
   orig: 24, 24
   offset: 0, 0
@@ -286,51 +258,58 @@ crates/crate_oil
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_pheromon
+crates/crate_palette
   rotate: false
   xy: 1, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_riffle
+crates/crate_pheromon
   rotate: false
   xy: 19, 37
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_rocket
+crates/crate_riffle
   rotate: false
   xy: 37, 55
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_shell
+crates/crate_rocket
   rotate: false
   xy: 1, 1
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_shotgun
+crates/crate_shell
   rotate: false
   xy: 19, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_smg
+crates/crate_shotgun
   rotate: false
   xy: 37, 37
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_turretkit
+crates/crate_smg
   rotate: false
   xy: 19, 1
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_turretkit
+  rotate: false
+  xy: 37, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
