@@ -92,13 +92,6 @@ valid
   orig: 256, 32
   offset: 0, 0
   index: -1
-game3
-  rotate: false
-  xy: 515, 957
-  size: 256, 32
-  orig: 256, 32
-  offset: 0, 0
-  index: -1
 knob
   rotate: false
   xy: 1, 1
@@ -106,86 +99,93 @@ knob
   orig: 72, 72
   offset: 0, 0
   index: -1
+game3
+  rotate: false
+  xy: 403, 381
+  size: 64, 128
+  orig: 64, 128
+  offset: 0, 0
+  index: -1
 game4
   rotate: false
-  xy: 773, 991
+  xy: 515, 957
   size: 128, 32
   orig: 128, 32
   offset: 0, 0
   index: -1
 game
   rotate: false
-  xy: 403, 477
+  xy: 773, 991
   size: 64, 32
   orig: 64, 32
   offset: 0, 0
   index: -1
 mob
   rotate: false
-  xy: 515, 899
+  xy: 75, 17
   size: 30, 56
   orig: 30, 56
   offset: 0, 0
   index: -1
 building
   rotate: false
-  xy: 75, 25
+  xy: 403, 331
   size: 24, 48
   orig: 24, 48
   offset: 0, 0
   index: -1
 bikini_right0
   rotate: false
-  xy: 403, 435
+  xy: 469, 469
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right1
   rotate: false
-  xy: 515, 857
+  xy: 515, 915
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right2
   rotate: false
-  xy: 547, 915
+  xy: 107, 33
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right3
   rotate: false
-  xy: 101, 33
+  xy: 429, 339
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right4
   rotate: false
-  xy: 403, 393
+  xy: 469, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right5
   rotate: false
-  xy: 431, 435
+  xy: 515, 873
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right6
   rotate: false
-  xy: 515, 815
+  xy: 543, 915
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right7
   rotate: false
-  xy: 575, 915
+  xy: 135, 33
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
@@ -204,91 +204,133 @@ filter: Nearest,Nearest
 repeat: none
 crates/crate_ammo
   rotate: false
-  xy: 1, 1
+  xy: 1, 109
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_barricade
+  rotate: false
+  xy: 1, 91
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_cell
   rotate: false
-  xy: 19, 1
+  xy: 19, 109
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_defib
   rotate: false
-  xy: 37, 1
+  xy: 1, 73
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_empty
   rotate: false
-  xy: 55, 1
+  xy: 19, 91
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_flamethrower
   rotate: false
-  xy: 73, 1
+  xy: 37, 109
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_gatling
   rotate: false
-  xy: 91, 1
+  xy: 1, 55
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_gun
   rotate: false
-  xy: 109, 1
+  xy: 19, 73
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_launcher
+  rotate: false
+  xy: 37, 91
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_life
   rotate: false
-  xy: 127, 1
+  xy: 1, 37
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_minelaucher
+  rotate: false
+  xy: 19, 55
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_oil
   rotate: false
-  xy: 145, 1
+  xy: 37, 73
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_pheromon
+  rotate: false
+  xy: 1, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_riffle
   rotate: false
-  xy: 163, 1
+  xy: 19, 37
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_rocket
   rotate: false
-  xy: 181, 1
+  xy: 37, 55
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_shell
   rotate: false
-  xy: 199, 1
+  xy: 1, 1
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crates/crate_shotgun
   rotate: false
-  xy: 217, 1
+  xy: 19, 19
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_smg
+  rotate: false
+  xy: 37, 37
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+crates/crate_turretkit
+  rotate: false
+  xy: 19, 1
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
@@ -385,6 +427,13 @@ weapon/pheromon
 weapon/gun
   rotate: false
   xy: 105, 17
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+weapon/mine_ico
+  rotate: false
+  xy: 43, 11
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
