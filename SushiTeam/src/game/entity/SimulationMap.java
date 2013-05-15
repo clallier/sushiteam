@@ -34,7 +34,7 @@ public class SimulationMap extends Entity {
 		r.setTexture("ground");	
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
-		createBehavior(TouchpadGUI.class.getName());
+		createBehavior(new TouchpadGUI());
 	}
 
 	protected void generateLimits(float w, float h) {
