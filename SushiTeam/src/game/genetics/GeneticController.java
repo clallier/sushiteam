@@ -40,10 +40,10 @@ public class GeneticController {
 		moves.add(new MoveGene(new Follow(),2));
 		moves.add(new MoveGene(new Charge(), 4));
 
-		skills.add(new SkillGene(Rally.class.getName(),10));
-		skills.add(new SkillGene(Dodge.class.getName(),2));
+		skills.add(new SkillGene(new Rally(),10));
+		skills.add(new SkillGene(new Dodge(),2));
 
-		behaviors.add(new BehaviorGene(Leader.class.getName(),4));
+		behaviors.add(new BehaviorGene(new Leader(),4));
 		compar = new Comparator<WaveGenome>() {
 
 			@Override

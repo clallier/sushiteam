@@ -19,15 +19,7 @@ public class Burn extends Collision {
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
 		if(!other.hasBehavior(Burning.class)){
-			try {
-				other.createBehavior(Burning.class.getName());
-			} catch (InstantiationException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (ClassNotFoundException e) {
-				e.printStackTrace();
-			}
+				other.createBehavior(new Burning());
 		}
 	}
 

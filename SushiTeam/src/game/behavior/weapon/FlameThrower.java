@@ -49,7 +49,7 @@ public class FlameThrower extends Weapon{
 		return 20;
 	}
 
-	private Array<Flame> getFiredBullet() throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	private Array<Flame> getFiredBullet() {
 		Array<Flame> bullets = new Array<Flame>();
 		float a = 0;
 		float d = 0;
@@ -64,7 +64,7 @@ public class FlameThrower extends Weapon{
 			p.x = ent.x + firePoint.getPoint(mEntity.getOrient()).x+d*cos; 
 			p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 
-			Flame bullet = mSimController.createEntity(Flame.class.getName(), 0, 0);
+			Flame bullet = (Flame) mSimController.createEntity(new Flame(), 0, 0);
 			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
 			b.setTransform(p, src.getAngle());
@@ -78,20 +78,13 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		try {
-			for (Bullet b  : getFiredBullet()) { //todo Particle pool
-				Temporary t = b.createBehavior(Temporary.class.getName());
-				t.setTimer(timeToLive);
-			}
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
+		for (Bullet b  : getFiredBullet()) { //todo Particle pool
+			Temporary t = (Temporary) b.createBehavior(new Temporary());
+			t.setTimer(timeToLive);
 		}
 		return true;
 	}
+	
 	@Override
 	protected void onToggledOn() {
 		if(isUp() && canFire())

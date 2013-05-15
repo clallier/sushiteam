@@ -51,28 +51,28 @@ public class Mob extends Entity {
 	
 	/**/
 	@Override
-	protected void initActions() throws InstantiationException, IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.mobL);
-		createBehavior(EnnemyTAG.class.getName());
+		createBehavior(new EnnemyTAG());
 		// Damages
-		dammage = createBehavior(Dammageable.class.getName());
+		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(2f, 0f);
 		//Move random
-		move = createBehavior(Move.class.getName());
-		createBehavior(Bash.class.getName());
+		move = (Move) createBehavior(new Move());
+		createBehavior(new Bash());
 		// FOV
-		fov = createBehavior(PheromonFOV.class.getName());
+		fov = (FOV) createBehavior(new PheromonFOV());
 		fov.setEnnemy(true);
 		// FSMBehvior
-		FSMBehaviour fsmb =createBehavior(FSMBehaviour.class.getName());		
+		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
-		createBehavior(MobGUI.class.getName());
+		createBehavior(new MobGUI());
 	}
 	
 	
-	public void initFsm(MoveGene mv, Skill s) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
+	public void initFsm(MoveGene mv, Skill s) {
 		// seeking
 		mv.behaviour.setEntity(this);
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
@@ -81,14 +81,14 @@ public class Mob extends Entity {
 		
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
-		StickTarget f = fsm.createState(StickTarget.class.getName());
+		StickTarget f = (StickTarget) fsm.createState(new StickTarget());
 		f.setEntity(this);
 		f.setFov(fov);
-		TargetFound sf = fsm.createTransition(TargetFound.class.getName(), move.getId(), f.getId());
+		TargetFound sf = (TargetFound) fsm.createTransition(new TargetFound(), move.getId(), f.getId());
 		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
 		sf.setFov(fov);
 		
-		TargetLost fs = fsm.createTransition(TargetLost.class.getName(), f.getId(), move.getId());
+		TargetLost fs = (TargetLost) fsm.createTransition(new TargetLost(), f.getId(), move.getId());
 		fs.setFov(fov);	
 		CooldownReady cd = new CooldownReady(skill.getSkill());
 		HeroTargeted t = new HeroTargeted(f);

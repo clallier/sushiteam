@@ -59,23 +59,22 @@ public class Turret extends Entity{
 	}
 
 	@Override
-	protected void initActions() throws InstantiationException,
-	IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer render = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer render = (TextureRenderer) setRenderer(new TextureRenderer());
 		render.setTexture(Textures.turret);
 		
-		createBehavior(HeroTAG.class.getName());
-		Dammageable d = createBehavior(Dammageable.class.getName());
+		createBehavior(new HeroTAG());
+		Dammageable d = (Dammageable) createBehavior(new Dammageable());
 		d.setValues(10, 0);
 		
-		FOV fov = createBehavior(FOV.class.getName());
+		FOV fov = (FOV) createBehavior(new FOV());
 		fov.setEnnemy(false);
 		
-		FlameThrower l = createBehavior(FlameThrower.class.getName());
+		FlameThrower l = (FlameThrower) createBehavior(new FlameThrower());
 		l.setUseAmmo(false);
 		
-		FSMBehaviour fsmb = createBehavior(FSMBehaviour.class.getName());
+		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());
 		FSM fsm = fsmb.getFsm();
 		State s = fsm.createState(new Rotate(this,1.5f,1.5f));
 		State s2 = fsm.createState(new Attacking(this, fov));

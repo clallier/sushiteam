@@ -4,7 +4,6 @@ import engine.SimulationController;
 import game.entity.Hero;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -27,13 +26,14 @@ public class HeroInfo extends Table{
 	private Image weapon;
 	private Image loader;
 	private Image secWeapon;
+	Skin skin;
 	
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
 		setFillParent(true);
-		Skin skin = new Skin();
-		skin.add("default", new BitmapFont());
+		skin = new Skin();
+		skin.add("default", sim.mSimulationRenderer.mAssets.getFont("data/font/default.fnt"));
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
@@ -62,9 +62,9 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.setFillParent(true);
 		weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
-		ammo = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
+		ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
 		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
-		loaders = new Label(" ", new LabelStyle(new BitmapFont(), Color.WHITE));
+		loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
 		loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);

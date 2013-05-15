@@ -1,13 +1,12 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.math.Vector2;
-import com.sun.xml.internal.bind.v2.runtime.reflect.opt.Const;
-
 import engine.behavior.TextureRenderer;
 import game.Ammo;
 import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.AmmoContainer;
+
+import com.badlogic.gdx.math.Vector2;
 
 public class AmmoBox extends Box{
 	private AmmoContainer container;
@@ -19,9 +18,8 @@ public class AmmoBox extends Box{
 	}
 
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
-			container = createBehavior(AmmoContainer.class.getName());
+	protected void initActions() {
+			container = (AmmoContainer) createBehavior(new AmmoContainer());
 			
 			String textureName = Textures.bulletCrate;
 			if(container.getAmmoType() == Ammo.AmmoType.Energy)
@@ -33,7 +31,7 @@ public class AmmoBox extends Box{
 			else if(container.getAmmoType() == Ammo.AmmoType.Shell)
 				textureName = Textures.shellCrate;
 			
-			TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+			TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 			r.setTexture(textureName);
 	}
 	

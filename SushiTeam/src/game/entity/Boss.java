@@ -24,36 +24,34 @@ public class Boss extends Mob{
 		getBody().createFixture(c,1);
 		getBody().setFixedRotation(true);
 	}
-	
-	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
 
+	@Override
+	protected void initActions() {
 		super.initActions();
 		getDammage().setValues(40, 0);
 	}
-	public void initFsm(MoveGene mv, Skill s) throws InstantiationException, IllegalAccessException, ClassNotFoundException{
-		super.initFsm(mv, s);
 
-		Laser l = createBehavior(Laser.class.getName());
-		
-		RotatingLaser rot = createBehavior(RotatingLaser.class.getName());
+	public void initFsm(MoveGene mv, Skill s){
+		super.initFsm(mv, s);
+		Laser l = (Laser) createBehavior(new Laser());
+
+		RotatingLaser rot = (RotatingLaser) createBehavior(new RotatingLaser());
 		rot.setCooldown(5000);
 		rot.setExecTime(1000);
 		rot.setLaser(l);
-		move = createBehavior(Move.class.getName());
+		move = (Move) createBehavior(new Move());
 
 		State skill = fsm.createState(new ExecSkill(this,rot));
 		State wait = fsm.createState(new Wait());
 		fsm.createTransition(new TimeTransition(1000), wait.getId(), skill.getId());
 		fsm.createTransition(new CooldownReady(rot), ms.getId(), wait.getId());
 		fsm.createTransition(new OnCooldown(rot), skill.getId(), ms.getId());
-		
+
 	}
-	
+
 	@Override
 	protected Vector2 initSize() {
 		return new Vector2(3,3);
 	}
-	
+
 }

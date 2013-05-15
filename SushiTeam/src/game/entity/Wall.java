@@ -47,14 +47,13 @@ public class Wall extends Entity {
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
 		//*
-		TextureRenderer renderer = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer renderer = (TextureRenderer) setRenderer(new TextureRenderer());
 		renderer.setTexture("building2");
 		/*/
-		setRenderer(Box2DRenderer.class.getName()); 
+		setRenderer(Box2DRenderer()); 
 		//*/
 	}
 

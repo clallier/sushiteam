@@ -7,14 +7,12 @@ public class GUI extends Entity{
 
 	@Override
 	protected void initFixture() {
-		// TODO Auto-generated method stub
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		createBehavior(HeroesGUI.class.getName());
+		createBehavior(new HeroesGUI());
 	}
 
 }

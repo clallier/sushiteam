@@ -17,20 +17,12 @@ public class MineLauncher extends Consumable{
 	protected boolean use() {
 		Vector2 pos = mEntity.getBody().getPosition();
 		float a = mEntity.getBody().getAngle();
-		 try {
-			Mine m = mSimController.createEntity(Mine.class.getName(),0, 0);
-			float cos = MathUtils.cos(a);
-			float sin = MathUtils.sin(a);
-			pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
-			pos.y += (mEntity.getSize().y+ 5 + m.getSize().y)*sin;
-			m.getBody().setTransform(pos, a);
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		Mine m = (Mine) mSimController.createEntity(new Mine(),0, 0);
+		float cos = MathUtils.cos(a);
+		float sin = MathUtils.sin(a);
+		pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
+		pos.y += (mEntity.getSize().y+ 5 + m.getSize().y)*sin;
+		m.getBody().setTransform(pos, a);
 		return true;	
 	}
 }

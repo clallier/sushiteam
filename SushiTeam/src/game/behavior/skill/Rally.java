@@ -14,16 +14,8 @@ public class Rally extends Skill{
 
 	@Override
 	protected void execute() {
-		try {
-			Entity e = mSimController.createEntity(RallyPoint.class.getName(), 0, 0);
-			e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getBody().getAngle());
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		Entity e = mSimController.createEntity(new RallyPoint(), 0, 0);
+		e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getBody().getAngle());
 	}
 
 	@Override

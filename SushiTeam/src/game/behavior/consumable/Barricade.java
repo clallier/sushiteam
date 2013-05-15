@@ -15,8 +15,7 @@ public class Barricade extends Consumable{
 	
 	@Override
 	protected boolean use() {
-		try {
-			ExtWall e = mSimController.createEntity(ExtWall.class.getName(), 0, 0);
+			ExtWall e = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0); 
 			e.setSize(3, 1);
 			Body src = mEntity.getBody();
 			Body b = e.getBody();
@@ -26,14 +25,6 @@ public class Barricade extends Consumable{
 			pos.x += (mEntity.getSize().x+ 1 + e.getSize().x)*cos;
 			pos.y += (mEntity.getSize().y+1+ e.getSize().y)*sin;
 			b.setTransform(pos, src.getAngle()+MathUtils.PI/2);
-
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
 		return true;
 	}
 

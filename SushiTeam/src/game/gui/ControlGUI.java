@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
 import engine.InputController.InputType;
@@ -30,12 +30,12 @@ public class ControlGUI extends LayoutBehavior{
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
 
 	public static class InputData{
-		public ArrayMap<Action, Integer> binds;
+		public ObjectMap<Action, Integer> binds;
 		public Array<Action> actions = new Array<Action>();
 		public InputType type;
 		public int playerId;
 
-		public InputData(int id,InputType t,ArrayMap<Action, Integer> bind) {
+		public InputData(int id,InputType t,ObjectMap<Action, Integer> bind) {
 			this.binds = bind;
 			for (Action a  : bind.keys()) {
 				actions.add(a);
@@ -136,16 +136,8 @@ public class ControlGUI extends LayoutBehavior{
 		}
 		System.out.println("launching game");
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
-		try {
-			s.removeEntity(mEntity.getId());
-			s.createGameScreen(infos);
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
+		s.removeEntity(mEntity.getId());
+		s.createGameScreen(infos);
 	}
 	
 	public void resetInput(InputData data){
@@ -184,11 +176,11 @@ public class ControlGUI extends LayoutBehavior{
 		}
 	}
 
-	public static ArrayMap<Action, Integer> getBind(InputType t) {
-		ArrayMap<Action, Integer> binds = null;
+	public static ObjectMap<Action, Integer> getBind(InputType t) {
+		ObjectMap<Action, Integer> binds = null;
 		binds = getBindPref(t);
 		if(binds == null){
-			binds = new ArrayMap<Action, Integer>();
+			binds = new ObjectMap<Action, Integer>();
 			switch(t){
 			case J1:
 				binds.put(Action.A,0);
@@ -237,7 +229,7 @@ public class ControlGUI extends LayoutBehavior{
 		return binds;
 	}
 
-	private static ArrayMap<Action, Integer> getBindPref(InputType t) {
+	private static ObjectMap<Action, Integer> getBindPref(InputType t) {
 		return null; //TODO Save user pref
 	}
 

@@ -18,10 +18,9 @@ public class Box extends Entity {
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		setRenderer(Box2DRenderer.class.getName());
+		setRenderer(new Box2DRenderer());
 	}
 
 	@Override

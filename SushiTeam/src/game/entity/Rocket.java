@@ -24,13 +24,12 @@ public class Rocket extends Projectile{
 	}
 	
 	@Override
-	protected void initActions() throws InstantiationException,
-			IllegalAccessException, ClassNotFoundException {
+	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = setRenderer(TextureRenderer.class.getName());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.rocket);
-		createBehavior(Explode.class.getName());
-		createBehavior(Acceleration.class.getName());
+		createBehavior(new Explode());
+		createBehavior(new Acceleration());
 		d.setSound(Sounds.rocketHit);
 	}
 

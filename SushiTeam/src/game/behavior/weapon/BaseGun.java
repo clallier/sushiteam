@@ -42,20 +42,12 @@ public abstract class BaseGun extends Weapon {
 
 	@Override
 	protected boolean fire() {
-		try {
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
-				createProjectile(p, Bullet.class.getName(), power, range,d);
+				createProjectile(p, new Bullet(), power, range,d);
 				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 			}
 			incrementDev();
-		} catch (InstantiationException e) {
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
 		return true;
 	}
 
