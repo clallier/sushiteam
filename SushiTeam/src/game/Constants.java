@@ -1,23 +1,15 @@
 package game;
 
-import game.behavior.consumable.Barricade;
-import game.behavior.consumable.MineLauncher;
-import game.behavior.consumable.Pheromon;
-import game.behavior.consumable.Revive;
-import game.behavior.consumable.TurretKit;
-import game.behavior.weapon.DualGun;
-import game.behavior.weapon.FlameThrower;
-import game.behavior.weapon.Laser;
-import game.behavior.weapon.MiniGun;
-import game.behavior.weapon.RocketLauncher;
-import game.behavior.weapon.SMG;
-import game.behavior.weapon.Shotgun;
-import game.behavior.weapon.Weapon;
-
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 public class Constants {
+
+	public enum Drop {Ammo,Conso,Turret,Weapon};
+	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
+	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
+	public enum MobDrop{Mob, Boss};
+	
 	public static final Vector2 heroSize = new Vector2(1.3f,2.0f);
 	public static final Vector2 boxSize = new Vector2(2f,2f);
 	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
@@ -47,34 +39,26 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
 
-	public static Array<Weapon> weapons = new Array<Weapon>();
-
-	public static Array<Array<Weapon>> weaponsTiers = new Array<Array<Weapon>>();
-	public static Array<Weapon> conso = new Array<Weapon>();
+	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
+	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 
 	public static void load() {
-		Array<Weapon> t1 = new Array<Weapon>();
-		Array<Weapon> t2 = new Array<Weapon>();
-		Array<Weapon> t3 = new Array<Weapon>();
+		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
+		Array<WeaponDrop> t2 = new Array<WeaponDrop>();
+		Array<WeaponDrop> t3 = new Array<WeaponDrop>();
 		weaponsTiers.add(t1);
 		weaponsTiers.add(t2);
 		weaponsTiers.add(t3);
-		t1.add(new DualGun());
-		t2.add(new SMG());
-		t3.add(new MiniGun());
-		t2.add(new FlameThrower());
-		t3.add(new Laser());
-		t3.add(new RocketLauncher());
-		t2.add(new Shotgun());
+		t1.add(WeaponDrop.DualGun);
+		t2.add(WeaponDrop.SMG);
+		t3.add(WeaponDrop.MiniGun);
+		t2.add(WeaponDrop.FlameThrower);
+		t3.add(WeaponDrop.Laser);
+		t3.add(WeaponDrop.RocketLauncher);
+		t2.add(WeaponDrop.Shotgun);
 
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);
-
-		conso.add(new TurretKit());
-		conso.add(new Pheromon());
-		conso.add(new Revive());
-		conso.add(new Barricade());
-		conso.add(new MineLauncher());
 	}
 }

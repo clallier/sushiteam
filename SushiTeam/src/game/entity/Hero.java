@@ -21,6 +21,7 @@ import game.behavior.renderer.HeroesRenderer;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
+import game.factory.WeaponFactory;
 import game.state.Charge;
 
 public class Hero extends Entity{
@@ -114,7 +115,7 @@ public class Hero extends Entity{
 				if(cw >= Constants.weapons.size)
 					cw = 0;
 				System.out.println("equip " + Constants.weapons.get(cw));
-				setPrimaryWeapon((Weapon) createBehavior(Constants.weapons.get(cw)));
+				setPrimaryWeapon((Weapon) createBehavior(WeaponFactory.createWeapon(Constants.weapons.get(cw))));
 			}
 		}else{
 			cwp = false;
@@ -128,11 +129,11 @@ public class Hero extends Entity{
 			if(!ccp){
 				ccp = true;
 				cc ++;
-				if(cc >= Constants.conso.size)
+				if(cc >= Constants.ConsoDrop.values().length)
 					cc = 0;
-				System.out.println("equip " + Constants.conso.get(cc));
-				setSecondaryWeapon((Weapon) createBehavior(Constants.conso.get(cc)));
-
+				
+				setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
+				System.out.println("equip " + getSecondary().toString());
 			}
 		}else
 			ccp = false;
