@@ -16,7 +16,8 @@ public class Main {
 		//TODO https://code.google.com/p/libgdx-texturepacker-gui/
 		String pathToPack = "bin/data/texture";//"../SushiTeam-android/assets/data/texture/";
 		TexturePacker2.process(pathToPack, pathToPack, "game");
-		
+		TexturePacker2.process(pathToPack, "../SushiTeam-android/assets/data/atlas/", "game");
+
 		new LwjglApplication(new SushiGame(), cfg);
 	}
 }

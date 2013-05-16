@@ -33,7 +33,7 @@ public class SimulationMap extends Entity {
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
 		generateLimits(w, h);
-		generateBuildings(s, w, h);
+		//generateBuildings(s, w, h);
 	}
 
 	protected void generateLimits(float w, float h) {
