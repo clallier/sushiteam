@@ -12,16 +12,18 @@ import engine.message.BaseMessage;
 import engine.message.SoundMessage;
 import game.Ammo.AmmoType;
 import game.Constants;
+import game.Constants.Drop;
+import game.Constants.MobDrop;
+import game.Constants.WeaponDrop;
 import game.Sounds;
 import game.SushiGame;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Weapon;
-import game.entity.Boss;
 import game.entity.Hero;
-import game.entity.Mob;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
 import game.entity.boxes.WeaponBox;
+import game.factory.WeaponFactory;
 import game.genetics.GeneticController;
 import game.genetics.WaveGenome;
 import game.gui.WaveGUI;
@@ -124,7 +126,7 @@ public class WaveController extends Entity {
 				Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 				p.x -= r.x;
 				p.y -= r.y;
-				w.init(g,0,1,r, new Boss(),1,p,getWaveSpeed());
+				w.init(g,0,1,r, MobDrop.Boss,1,p,getWaveSpeed());
 				addWave(w);
 				mSimController.sendMessage(new DestroyWall(r));
 			}
@@ -138,15 +140,14 @@ public class WaveController extends Entity {
 				p.y = Constants.h/2;
 				p.x -= a.x+a.width/2;
 				p.y -= a.y+a.height/2;
-				w.init(g,offset,g.repartition.get(areaid),a, new Mob(),3,p,getWaveSpeed());
+				w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,3,p,getWaveSpeed());
 				offset += g.repartition.get(areaid);
 				addWave(w);
 				areaid++;
 			}
 		id++;
 	}
-
-	public enum Drop {Ammo,Conso,Turret,Weapon};
+	
 
 	public void drop()  {
 		switch (getWaveId()){
@@ -204,14 +205,15 @@ public class WaveController extends Entity {
 			break;
 		case Conso:
 			ConsoBox b = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
-			b.setWeapon((Weapon) b.createBehavior(Constants.conso.get(MathUtils.random.nextInt(Constants.conso.size))));
+			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 			break;
 		case Weapon:
 			int wid = id/cycle;
 			wid = Math.min(wid, Constants.weaponsTiers.size);
 			WeaponBox c = (WeaponBox) mSimController.createEntity(new WeaponBox(), x, y);
-			Array<Weapon> we = Constants.weaponsTiers.get(wid);
-			c.setWeapon((Weapon)c.createBehavior(we.get(MathUtils.random.nextInt(we.size))));
+			Array<WeaponDrop> we = Constants.weaponsTiers.get(wid);
+			WeaponDrop drop = we.get(MathUtils.random.nextInt(we.size));
+			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
 			break;
 		case Turret:
 			ConsoBox t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);

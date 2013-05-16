@@ -9,13 +9,16 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.Constants.MobDrop;
 import game.SushiGame;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
+import game.factory.MobFactory;
 import game.genetics.SkillSet;
 import game.genetics.WaveGenome;
 
 public class SpawnPoint extends Trigger{
+	
 	int nbMob;
 	int mobs;
 	int offset;
@@ -24,11 +27,11 @@ public class SpawnPoint extends Trigger{
 	boolean init;
 	Rectangle area;
 	Vector2 direction;
-	Array<Mob> spawns = new Array<Mob>();
+	Array<MobDrop> spawns = new Array<MobDrop>();
 	Array<Entity> spawned = new Array<Entity>();
 	WaveGenome genome;
 
-	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,Mob spawn,float mobPerStep,Vector2 dir, float speed){
+	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,float mobPerStep,Vector2 dir, float speed){
 		this.area = area;
 		this.offset = offset;
 		this.genome = genome;
@@ -59,21 +62,28 @@ public class SpawnPoint extends Trigger{
 			return;
 		}
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
+		
 		if(SushiGame.simulate)
 			r = nbMob;
+		
 		for(int i = 0; i < r;i++){
-			if(nbMob <= 0)
-				return;
-			int e = MathUtils.random.nextInt(spawns.size);
-			int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
-			int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
-				int id = mobs - nbMob;
-				Mob mob = (Mob) mSimController.createEntity(spawns.get(e), x, y);
-				spawned.add(mob);	
-				SkillSet genes = genome.pop.get(offset + id);
-				initMob(mob,genes);
-				nbMob--;
+			if(nbMob <= 0)return;
+			generateNewMob();
+			nbMob--;
 		}
+	}
+
+
+	protected void generateNewMob() {
+		int e = MathUtils.random.nextInt(spawns.size);
+		int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
+		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
+		int id = mobs - nbMob;
+		
+		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
+		spawned.add(mob);	
+		SkillSet genes = genome.pop.get(offset + id);
+		initMob(mob,genes);
 	}
 
 	protected void initMob(Entity mob,SkillSet genes) {
