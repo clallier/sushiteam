@@ -21,6 +21,7 @@ public class MobGUI extends LayoutBehavior{
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
+		relative = false;
 		m = (Mob) mEntity;
 	}
 	

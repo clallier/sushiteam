@@ -1,5 +1,7 @@
 package game.behavior;
 
+import java.io.FileNotFoundException;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Touchpad;
 import com.badlogic.gdx.scenes.scene2d.ui.Touchpad.TouchpadStyle;
@@ -8,23 +10,28 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import engine.behavior.LayoutBehavior;
 import game.Constants;
 import game.Textures;
-import game.entity.SimulationMap;
+import game.entity.Hero;
 
 public class TouchpadGUI extends LayoutBehavior{
-	SimulationMap map;
+	Hero hero;
 	private Touchpad pad;
-	
-	public TouchpadGUI(SimulationMap map){
-		this.map = map;
+
+	public TouchpadGUI(Hero h){
+		this.hero = h;
 	}
 
 	@Override
 	protected void initGUI() {
-		TextureRegionDrawable d = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.pressed));
-		TextureRegionDrawable k = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.knob));
-		pad = new Touchpad(0.5f, new TouchpadStyle(d,k));
-		layout.add(pad).width(Constants.screenh/5).height(Constants.screenh/5);
-		layout.setPosition(Constants.screenw/8, Constants.screenh/5);
+		TextureRegionDrawable d;
+		try {
+			d = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.pressed));
+			TextureRegionDrawable k = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.knob));
+			pad = new Touchpad(0.5f, new TouchpadStyle(d,k));
+			layout.add(pad).width(Constants.screenh/5).height(Constants.screenh/5);
+			layout.setPosition(Constants.screenw/8, Constants.screenh/5);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
@@ -42,7 +49,7 @@ public class TouchpadGUI extends LayoutBehavior{
 			if(y != 0)
 				d.y = Math.signum(y);
 		}
-		map.setDir(d);
+		hero.setDir(d);
 
 	}
 

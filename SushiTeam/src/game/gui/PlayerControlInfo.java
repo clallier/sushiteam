@@ -1,5 +1,7 @@
 package game.gui;
 
+import java.io.FileNotFoundException;
+
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
 import game.Constants;
@@ -67,7 +69,11 @@ public class PlayerControlInfo extends Table{
 	public void setData(InputData d){
 		this.data = d;
 		if(data == null){
-			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+			try {
+				setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+			} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			}
 			binds.setVisible(false);
 			buttons.setVisible(false);
 			ready = true;
@@ -98,8 +104,13 @@ public class PlayerControlInfo extends Table{
 	public void createPlayerGUI(){
 		align(Align.left);
 		add(createBindView()).width(Constants.screenw/2);
-		add(createButtons());
-		setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		try {
+			add(createButtons());
+			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		binds.setVisible(false);
 		buttons.setVisible(false);
 
@@ -109,7 +120,7 @@ public class PlayerControlInfo extends Table{
 		ready = !ready;
 	}
 
-	private Actor createButtons() {
+	private Actor createButtons() throws FileNotFoundException {
 		buttons = new Table();
 		TextureRegionDrawable up = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("valid"));
 		TextureRegionDrawable down = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("button"));
@@ -143,7 +154,11 @@ public class PlayerControlInfo extends Table{
 
 	private Actor createBindView() {
 		binds = new Table();
-		binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		try {
+			binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		LabelStyle s = new LabelStyle(new BitmapFont(),Color.WHITE);
 		for(int i = 0;i < 8;i++){
 			if(i%2 == 0)

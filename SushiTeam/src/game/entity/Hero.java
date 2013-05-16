@@ -10,6 +10,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.behavior.Behavior;
 import engine.fsm.FSM;
+import engine.message.InputMessage;
 import game.Constants;
 import game.SushiGame;
 import game.behavior.Dammageable;
@@ -25,6 +26,10 @@ import game.factory.WeaponFactory;
 import game.state.Charge;
 
 public class Hero extends Entity{
+	
+	private boolean A;	
+	private boolean B;
+	private Vector2 dir = new Vector2();
 
 	public Weapon primary;
 	public Weapon secondary;
@@ -189,6 +194,42 @@ public class Hero extends Entity{
 		this.dammageable = dammageable;
 	}
 
+	public void setA(boolean a){
+		A = a;
+	}
 
+	public void setB(boolean b) {
+		B = b;
+	}
+	
+	/*Method for touchpad*/
+	
+	public void sendMessage(){
+		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir, A, B));
+
+	}
+	
+	public void setDir(Vector2 dir) {
+		if(dir.x != this.dir.x || dir.y != this.dir.y){
+			this.dir = dir.cpy();
+			sendMessage();
+		}
+	}
+
+	public void setAB(boolean a, boolean b) {
+		boolean changed = false;
+
+		if(a != A)
+			changed = true;
+
+		if(b != B)
+			changed = true;
+
+		setA(a);
+		setB(b);
+
+		if(changed)
+			sendMessage();
+	}
 
 }

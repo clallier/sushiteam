@@ -58,8 +58,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}
 		if(Gdx.app.getType()==ApplicationType.Android){
-			map.createBehavior(new TouchpadGUI(map));
-			map.createBehavior(new ButtonsGUI(map));
+			map.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
+			map.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
 
 		getPlayers().get(0).createBehavior(new FollowCam());

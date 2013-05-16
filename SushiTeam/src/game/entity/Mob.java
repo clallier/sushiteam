@@ -6,11 +6,11 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
 import game.Constants;
-import game.Textures;
+import game.Models;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.Move;
@@ -37,7 +37,7 @@ public class Mob extends Entity {
 	protected FSM fsm;
 	protected FOV fov;
 	private Dammageable dammage;
-	
+
 	public void setValues( float speed,float dirX,float dirY ) {
 		if(dirX < -1) dirX = -1;
 		if(dirX > 1 ) dirX = 1;
@@ -48,13 +48,13 @@ public class Mob extends Entity {
 		if(move != null)
 			move.setSpeed(speed);
 	}
-	
+
 	/**/
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.mobL);
+		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		r.setOrientedTexture(Models.mob);
 		createBehavior(new EnnemyTAG());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
@@ -70,15 +70,15 @@ public class Mob extends Entity {
 		fsm = fsmb.getFsm();
 		createBehavior(new MobGUI());
 	}
-	
-	
+
+
 	public void initFsm(MoveGene mv, Skill s) {
 		// seeking
 		mv.behaviour.setEntity(this);
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
 		ms = move;
 		ms.setFov(fov);
-		
+
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
 		StickTarget f = (StickTarget) fsm.createState(new StickTarget());
@@ -87,7 +87,7 @@ public class Mob extends Entity {
 		TargetFound sf = (TargetFound) fsm.createTransition(new TargetFound(), move.getId(), f.getId());
 		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
 		sf.setFov(fov);
-		
+
 		TargetLost fs = (TargetLost) fsm.createTransition(new TargetLost(), f.getId(), move.getId());
 		fs.setFov(fov);	
 		CooldownReady cd = new CooldownReady(skill.getSkill());
@@ -96,7 +96,7 @@ public class Mob extends Entity {
 		ts.add(cd);
 		ts.add(t);
 		fsm.createTransition(new ComposedTransition(ts), f.getId(), skill.getId());
-		
+
 	}
 
 	public MoveState getMs() {
@@ -111,7 +111,7 @@ public class Mob extends Entity {
 	protected void initFixture() {
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(1f,1f);
+		p.setAsBox(Constants.mobSize.x,Constants.mobSize.y);
 		getBody().createFixture(p,1f);
 		CircleShape circle = new CircleShape();
 		circle.setRadius(10f);
@@ -127,9 +127,9 @@ public class Mob extends Entity {
 
 	@Override
 	protected Vector2 initSize() {
-		return new Vector2(1,1);
+		return Constants.mobSize;
 	}
-	
+
 	@Override
 	protected void initBody(Vector2 pos) {
 		super.initBody(pos);

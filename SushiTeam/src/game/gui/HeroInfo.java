@@ -1,5 +1,7 @@
 package game.gui;
 
+import java.io.FileNotFoundException;
+
 import engine.SimulationController;
 import game.Constants;
 import game.entity.Hero;
@@ -28,7 +30,7 @@ public class HeroInfo extends Table{
 	private Image loader;
 	private Image secWeapon;
 	Skin skin;
-	
+
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
@@ -53,7 +55,11 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.align(Align.left);
 		t.setFillParent(true);
-		secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+		try {
+			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		secWeapon.setScaling(Scaling.stretch);
 		t.add(secWeapon).width(Constants.screenw/20).height(Constants.screenw/20);
 		return t;
@@ -61,11 +67,15 @@ public class HeroInfo extends Table{
 
 	private Actor createPrimary() {
 		Table t = new Table();
-		weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
-		ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
-		loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-		loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
+		try {
+			weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
+			ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
+			loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
@@ -81,13 +91,21 @@ public class HeroInfo extends Table{
 	}
 
 	private void  refreshPrimary(){
-		weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
-		ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
-		loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
+		try {
+			weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
+			ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
+			loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
-	
+
 	private void  refreshSecondary(){
-		secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+		try {
+			secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 
 	void refreshWeapons(){

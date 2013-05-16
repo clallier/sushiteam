@@ -55,8 +55,6 @@ public class SpawnPoint extends Trigger{
 			}
 		}
 		
-		System.out.println("currently spawned " + spawned.size);
-		
 		if(!init){
 			System.err.println("Warning : trigger not initialized, cannot spawn");
 			return;

@@ -17,9 +17,12 @@ public class Models {
 	public static OrientedTexture minigun ;
 	public static OrientedTexture dualgun;
 	public static OrientedTexture laserRiffle;
+	public static OrientedTexture mob;
 	
 	public static void load(){
 		hero = new OrientedTexture( Textures.bikiniR,  Textures.bikiniR, Textures.bikiniR,  Textures.bikiniR);
+		
+		mob = new OrientedTexture( Textures.mobL,  Textures.mobL, Textures.mobL,  Textures.mobL);
 		
 		Vector2 v = new Vector2(-1,0);
 		gun = new OrientedTexture(Textures.gun,Textures.gun,Textures.gun,Textures.gun,new HotPoint(v,v,v,v));
