@@ -8,7 +8,7 @@ public class Constants {
 	public enum Drop {Ammo,Conso,Turret,Weapon};
 	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
-	public enum MobDrop{Mob, Boss};
+	public enum MobDrop{Mob, Boss}
 	
 	public static final Vector2 heroSize = new Vector2(1.3f,2.0f);
 	public static final Vector2 boxSize = new Vector2(2f,2f);
