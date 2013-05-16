@@ -83,10 +83,10 @@ public class Hero extends Entity{
 	@Override
 	public void removeBehavior(Class<? extends Behavior> c) {
 		super.removeBehavior(c);
-		if(secondary.getClass() == c){
+		if(secondary != null && secondary.getClass() == c){
 			secondary = null;
 		}
-		if(primary.getClass() == c)
+		if(primary != null && primary.getClass() == c)
 			primary = null;
 	}
 

@@ -6,7 +6,6 @@
 	<classpathentry exported="true" kind="lib" path="libs/gdx-backend-android.jar"/>
 	<classpathentry exported="true" kind="lib" path="libs/gdx-controllers-android.jar"/>
 	<classpathentry combineaccessrules="false" exported="true" kind="src" path="/SushiTeam"/>
-	<classpathentry exported="true" kind="lib" path="libs/gdx-controllers.jar"/>
 	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.LIBRARIES"/>
 	<classpathentry kind="output" path="bin/classes"/>
 </classpath>

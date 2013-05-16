@@ -4,6 +4,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.behavior.LayoutBehavior;
+import game.Constants;
 import game.entity.Hero;
 
 public class HeroesGUI extends LayoutBehavior {
@@ -18,7 +19,7 @@ public class HeroesGUI extends LayoutBehavior {
 			layout.row();
 			infos.add(info);
 		}
-		layout.setPosition(100, 700);
+		layout.setPosition(Constants.screenw/8, Constants.screenh-mSimController.getPlayers().size*Constants.screenh/4);
 	}
 
 	@Override

@@ -1,9 +1,10 @@
 package game;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
-import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
@@ -56,9 +57,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
-		map.createBehavior(new TouchpadGUI(map));
-		map.createBehavior(new ButtonsGUI(map));
-
+		if(Gdx.app.getType()==ApplicationType.Android){
+			map.createBehavior(new TouchpadGUI(map));
+			map.createBehavior(new ButtonsGUI(map));
+		}
 
 		getPlayers().get(0).createBehavior(new FollowCam());
 		createEntity(new GUI(), 0, 0);

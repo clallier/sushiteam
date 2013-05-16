@@ -18,7 +18,13 @@
 		<link>
 			<name>assets</name>
 			<type>2</type>
-			<location>C:/Users/godjam/workspace/SushiTeam/SushiTeam-android/assets</location>
+			<locationURI>PROJECT_ROOT/SushiTeam-android/assets</locationURI>
 		</link>
 	</linkedResources>
+	<variableList>
+		<variable>
+			<name>PROJECT_ROOT</name>
+			<value>file:/C:/Users/for%20example%20john/Desktop/sushiteam</value>
+		</variable>
+	</variableList>
 </projectDescription>

@@ -93,16 +93,17 @@ public class SimulationMap extends Entity {
 	public void setAB(boolean a, boolean b) {
 		boolean changed = false;
 
-		if(a != A){
+		if(a != A)
 			changed = true;
-			if(b != B)
-				changed = true;
 
-			setA(a);
-			setB(b);
+		if(b != B)
+			changed = true;
 
-			if(changed)
-				sendMessage();
-		}
+		setA(a);
+		setB(b);
+
+		if(changed)
+			sendMessage();
 	}
+
 }

@@ -258,58 +258,51 @@ crates/crate_oil
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_palette
+crates/crate_pheromon
   rotate: false
   xy: 1, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_pheromon
+crates/crate_riffle
   rotate: false
   xy: 19, 37
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_riffle
+crates/crate_rocket
   rotate: false
   xy: 37, 55
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_rocket
+crates/crate_shell
   rotate: false
   xy: 1, 1
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_shell
+crates/crate_shotgun
   rotate: false
   xy: 19, 19
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_shotgun
+crates/crate_smg
   rotate: false
   xy: 37, 37
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
-crates/crate_smg
-  rotate: false
-  xy: 19, 1
-  size: 16, 16
-  orig: 16, 16
-  offset: 0, 0
-  index: -1
 crates/crate_turretkit
   rotate: false
-  xy: 37, 19
+  xy: 19, 1
   size: 16, 16
   orig: 16, 16
   offset: 0, 0

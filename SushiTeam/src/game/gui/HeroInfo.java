@@ -1,6 +1,7 @@
 package game.gui;
 
 import engine.SimulationController;
+import game.Constants;
 import game.entity.Hero;
 
 import com.badlogic.gdx.graphics.Color;
@@ -42,7 +43,7 @@ public class HeroInfo extends Table{
 		row();
 		primary = createPrimary(); 
 		add(primary);
-		row().pad(32);
+		row();
 		secondary =  createSecondary();
 		add(secondary);
 		row();	
@@ -54,13 +55,12 @@ public class HeroInfo extends Table{
 		t.setFillParent(true);
 		secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		secWeapon.setScaling(Scaling.stretch);
-		t.add(secWeapon).width(32).height(32);
+		t.add(secWeapon).width(Constants.screenw/20).height(Constants.screenw/20);
 		return t;
 	}
 
 	private Actor createPrimary() {
 		Table t = new Table();
-		t.setFillParent(true);
 		weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
 		ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
@@ -69,12 +69,13 @@ public class HeroInfo extends Table{
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(32).height(32);
+		t.add(weapon).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.row();
 		t.add(ammo);
-		t.add(ammoImg).width(32).height(32);
+		t.add(ammoImg).width(Constants.screenw/20).height(Constants.screenw/20);
 		t.row();
 		t.add(loaders);
-		t.add(loader).width(32).height(32);
+		t.add(loader).width(Constants.screenw/20).height(Constants.screenw/20);
 		t.align(Align.left);
 		return t;
 	}
