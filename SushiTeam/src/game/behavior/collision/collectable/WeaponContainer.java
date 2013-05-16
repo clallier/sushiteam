@@ -12,14 +12,17 @@ public class WeaponContainer extends Collectable{
 	@Override
 	public void interact(Entity from) {
 		Hero h = (Hero) from; 
-		if(weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
-			h.getPrimary().getAmmo().addCharger();
-			mSimController.removeEntity(mEntity.getId());
-			return;
-		}
+
 		Weapon w = (Weapon) h.createBehavior(weapon);
-		if(primary)
+		if(primary){
+			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
+				h.getPrimary().getAmmo().addCharger();
+				mSimController.removeEntity(mEntity.getId());
+				return;
+			}
 			h.setPrimaryWeapon(w);
+			
+		}
 		else
 			h.setSecondaryWeapon(w);
 

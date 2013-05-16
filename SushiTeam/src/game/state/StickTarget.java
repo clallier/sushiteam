@@ -21,6 +21,7 @@ public class StickTarget extends EntityState{
 
 	private Vector2 dir = new Vector2();
 	private FOV fov;
+	private Entity t;
 	
 	public StickTarget(){
 		super();
@@ -35,6 +36,7 @@ public class StickTarget extends EntityState{
 	@Override
 	public void onEnter() {
 		target = fov.getFirstTarget();
+		t = getSimulation().getEntity(target);
 		if(target != -1 && getSimulation().getEntity(target).hasBehavior(HeroTAG.class)){
 			getSimulation().sendMessage(new ScoreMessage(1));
 		}
@@ -47,8 +49,11 @@ public class StickTarget extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		target = fov.getFirstTarget();
-		Entity t = getSimulation().getEntity(target);
+		int newtar = fov.getFirstTarget();
+		if(newtar != target){
+			t = getSimulation().getEntity(newtar);
+			target = newtar;
+		}
 		if(t != null){
 			Vector2 pos = getEntity().getBody().getPosition();
 			Vector2 tar = t.getBody().getPosition(); 

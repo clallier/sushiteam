@@ -1,16 +1,17 @@
 package game.gui;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import java.io.FileNotFoundException;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
+import game.Textures;
 import game.entity.Mob;
 
 public class MobGUI extends LayoutBehavior{
@@ -27,7 +28,12 @@ public class MobGUI extends LayoutBehavior{
 	
 	@Override
 	protected void initGUI() {
-		TextureRegion life = new TextureRegion(new Texture(Gdx.files.internal("data/texture/valid.png")));
+		TextureRegionDrawable life = null;
+		try {
+			life = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
 		layout.add(lifebar).height(5).align(Align.left);

@@ -35,14 +35,17 @@ public class Move extends Behavior {
 			float y = 1;
 			if(mDirection.y < 0)
 				y = -1;
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (y*Math.PI/2));
+			//mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (y*Math.PI/2));
+			mEntity.updateOrient((float) (y*Math.PI/2));
 		}
 		if(mDirection.x != 0 ){
 			float x = 1;
 			if(mDirection.x < 0)
 				x = -1;
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + x*MathUtils.PI/2));
+			//mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(MathUtils.PI/2 + x*MathUtils.PI/2));
+			mEntity.updateOrient(MathUtils.PI/2 + x*MathUtils.PI/2);
 		}
+
 	}
 
 	public void setSpeed(float speed) {

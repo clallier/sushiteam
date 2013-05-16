@@ -6,7 +6,7 @@ import engine.Entity;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;
-import game.behavior.collision.collectable.Collectable;
+import game.behavior.tags.CollectableTag;
 import game.message.InteractionMessage;
 import game.message.SushiMessageType;
 
@@ -39,7 +39,7 @@ public class Interaction extends Collision{
 		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e.hasBehavior(Collectable.class))
+			if(e.hasBehavior(CollectableTag.class))
 				contacts.add(otherId);
 		}	
 	}

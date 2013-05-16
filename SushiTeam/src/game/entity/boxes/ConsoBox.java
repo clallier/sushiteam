@@ -36,6 +36,7 @@ public class ConsoBox extends Box{
 	
 	@Override
 	protected void initActions() {
+		super.initActions();
 		container = (WeaponContainer) createBehavior(new WeaponContainer());
 	}
 

@@ -54,11 +54,12 @@ public class MoveController extends Behavior{
 		mEntity.getBody().setLinearVelocity(vel);
 		if(m.y != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (m.y*Math.PI/2));
+			mEntity.updateOrient((float) (m.y*Math.PI/2));
 		}
 		if(m.x != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (-Math.PI/2 + m.x*Math.PI/2));
+			mEntity.updateOrient((float) (-Math.PI/2 + m.x*Math.PI/2));
 		}
-		mEntity.updateOrient();
 
 		
 	}

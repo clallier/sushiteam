@@ -17,7 +17,7 @@ import engine.SimulationRenderer;
 public class SushiGame extends Game {
 	Assets mAssets;
 	GameScreen gameScreen;
-	public static final boolean simulate = true;
+	public static final boolean simulate = false;
 
 	@Override
 	public void create() {

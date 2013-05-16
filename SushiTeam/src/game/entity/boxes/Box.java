@@ -5,7 +5,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.Box2DRenderer;
+import game.behavior.tags.CollectableTag;
 
 public class Box extends Entity {
 
@@ -20,7 +20,7 @@ public class Box extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		setRenderer(new Box2DRenderer());
+		createBehavior(new CollectableTag());
 	}
 
 	@Override
