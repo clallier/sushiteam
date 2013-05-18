@@ -2,7 +2,6 @@ package game.behavior.collision;
 
 import engine.Entity;
 import engine.SimulationController;
-import engine.behavior.Box2DRenderer;
 import engine.message.SoundMessage;
 import game.Sounds;
 import game.behavior.Temporary;
@@ -36,14 +35,13 @@ public class Explode extends Collision{
 		float a = MathUtils.PI*2/(nbBullet);
 		for(int i = 0;i < nbBullet;i++){
 			Bullet bullet = (Bullet) mSimController.createEntity(new Bullet(), 0, 0);
-			bullet.setRenderer(new Box2DRenderer());
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i);
 			float sin = MathUtils.sin(a*i);
-			pos.x += (0.1)*cos;
-			pos.y += (0.1)*sin;
+			pos.x += (0.5)*cos;
+			pos.y += (0.5)*sin;
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			b.setTransform(pos, a);

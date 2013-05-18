@@ -129,7 +129,15 @@ public class Hero extends Entity{
 			if(primary != null)
 				getPrimary().getAmmo().addCharger();
 		}
-
+		
+		if(Gdx.input.isKeyPressed(Keys.B)){
+			if(!ccp){
+				ccp = true;
+				dammageable.setValues(100000, 100000);
+				getPrimary().setUseAmmo(false);
+			}
+		}
+		
 		if(Gdx.input.isKeyPressed(Keys.G)){
 			if(!ccp){
 				ccp = true;

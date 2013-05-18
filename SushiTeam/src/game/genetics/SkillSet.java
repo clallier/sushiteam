@@ -4,13 +4,12 @@ import engine.behavior.Behavior;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
 
-import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
 
-public class SkillSet implements Externalizable{
+public class SkillSet{
 	public MoveGene mv;
 	public SkillGene sk;
 	public BehaviorGene b;
@@ -64,20 +63,18 @@ public class SkillSet implements Externalizable{
 		return null;
 	}
 	
-	@Override
-	public void readExternal(ObjectInput in) throws IOException,
-	ClassNotFoundException {
-		mId = in.readInt();
-		sId = in.readInt();
-		mId = in.readInt();
-		initSkills();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeInt(mId);
-		out.writeInt(sId);
-		out.writeInt(mId);
-	}
+//	public void readExternal(ObjectInput in) throws IOException,
+//	ClassNotFoundException {
+//		mId = in.readInt();
+//		sId = in.readInt();
+//		mId = in.readInt();
+//		initSkills();
+//	}
+//
+//	public void writeExternal(ObjectOutput out) throws IOException {
+//		out.writeInt(mId);
+//		out.writeInt(sId);
+//		out.writeInt(mId);
+//	}
 
 }

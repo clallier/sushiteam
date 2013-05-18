@@ -32,7 +32,7 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	protected float getShotPerSec() {
-		return 10;
+		return 5000;
 	}
 
 }

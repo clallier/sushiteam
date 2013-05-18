@@ -23,6 +23,7 @@ public class RocketLauncher extends Weapon{
 		height = mEntity.getSize().y;
 		weaponW = 4.3f;
 		weaponH = 0.4f;
+		setUseAmmo(false);
 		return super.initFirePoint();
 	}
 
@@ -36,7 +37,7 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected float getShotPerSec() {
-		return 1;
+		return 10;
 	}
 
 	@Override
@@ -54,7 +55,7 @@ public class RocketLauncher extends Weapon{
 	protected boolean fire() {
 
 		Body src = mEntity.getBody();
-		Vector2 pos = src.getPosition();
+		Vector2 pos = new Vector2(src.getPosition());
 		//double cos = MathUtils.cos(src.getAngle());
 		//double sin = MathUtils.sin(src.getAngle());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;

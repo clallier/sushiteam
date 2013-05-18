@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
+import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
@@ -29,12 +30,13 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		mSimulationRenderer.setViewport(Constants.worldw*10/2,Constants.screenh/2);
-
-
 		//createControlScreen();
-
 		createGameScreen(null);
-
+	}
+	
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
 	}
 
 	public void createControlScreen() {
@@ -44,12 +46,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
 		// mapfe
-		SimulationMap map = (SimulationMap) createEntity(new SimulationMap(), 0, 0);
+		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
 			createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
-
 		}else{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();
@@ -57,22 +58,20 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
-		if(Gdx.app.getType()==ApplicationType.Android){
-			map.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
-			map.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
-		}
-
 		getPlayers().get(0).createBehavior(new FollowCam());
-		createEntity(new GUI(), 0, 0);
-		//waves = (WaveController) createEntity(new WaveController(), 0, 0);
+		
+		/*Entity gui = createEntity(new GUI(), 0, 0);
+		if(Gdx.app.getType()==ApplicationType.Android){
+			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
+			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
+		}
+		waves = (WaveController) createEntity(new WaveController(), 0, 0);*/
 		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
 	@Override
 	public void resize(int width, int height) {
 		super.resize(width, height);
-		//		Constants.screenh = height;
-		//		Constants.screenw = width;
 	}
 
 	@Override

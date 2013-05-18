@@ -47,7 +47,7 @@ public class Laser extends Weapon {
 		beam.setCharge(charge/chargeMax);
 		Body src = mEntity.getBody();
 		Body b = beam.getBody();
-		Vector2 pos = src.getPosition();
+		Vector2 pos = new Vector2(src.getPosition());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
 		b.setTransform(pos, src.getAngle());

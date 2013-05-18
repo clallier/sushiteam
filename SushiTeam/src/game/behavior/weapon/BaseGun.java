@@ -25,11 +25,11 @@ public abstract class BaseGun extends Weapon {
 		weaponTexture = Textures.GUIgun;
 	}
 
-
+	
 
 	public Array<Vector2> getFirePosition(){
 		Body src = mEntity.getBody();
-		Vector2 pos = src.getPosition();
+		Vector2 pos = new Vector2(src.getPosition());
 		double cos = MathUtils.cos(src.getAngle());
 		double sin = MathUtils.sin(src.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()-0.5)*oscil;

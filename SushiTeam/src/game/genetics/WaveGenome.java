@@ -1,5 +1,4 @@
 package game.genetics;
-import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
@@ -8,7 +7,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
-public class WaveGenome implements Comparable<WaveGenome> ,Externalizable{
+public class WaveGenome implements Comparable<WaveGenome>{
 	public GeneticController g;
 	public Array<SkillSet> pop = new Array<SkillSet>();
 	public Array<Integer> repartition = new Array<Integer>();
@@ -160,37 +159,35 @@ public class WaveGenome implements Comparable<WaveGenome> ,Externalizable{
 		return s;
 	}
 
-	@Override
-	public void readExternal(ObjectInput in) throws IOException,
-			ClassNotFoundException {
-		score = in.readFloat();
-		bugdet = in.readFloat();
-		int nbRep = in.readInt();
-		for(int i = 0;i < nbRep;i++){
-			repartition.add(in.readInt());
-		}
-		int nbPop = in.readInt();
-		for(int i = 0; i< nbPop;i++){
-			SkillSet s = new SkillSet(g, -1, -1, -1);
-			s.readExternal(in);
-			pop.add(s);
-		}
-		
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeFloat(score);
-		out.writeFloat(bugdet);
-		out.writeInt(repartition.size);
-		for (Integer i : repartition) {
-			out.writeInt(i);
-		}
-		out.writeInt(pop.size);
-		for (SkillSet s : pop) {
-			s.writeExternal(out);
-		}
-	}
+//	public void readExternal(ObjectInput in) throws IOException,
+//			ClassNotFoundException {
+//		score = in.readFloat();
+//		bugdet = in.readFloat();
+//		int nbRep = in.readInt();
+//		for(int i = 0;i < nbRep;i++){
+//			repartition.add(in.readInt());
+//		}
+//		int nbPop = in.readInt();
+//		for(int i = 0; i< nbPop;i++){
+//			SkillSet s = new SkillSet(g, -1, -1, -1);
+//			s.readExternal(in);
+//			pop.add(s);
+//		}
+//		
+//	}
+//
+//	public void writeExternal(ObjectOutput out) throws IOException {
+//		out.writeFloat(score);
+//		out.writeFloat(bugdet);
+//		out.writeInt(repartition.size);
+//		for (Integer i : repartition) {
+//			out.writeInt(i);
+//		}
+//		out.writeInt(pop.size);
+//		for (SkillSet s : pop) {
+//			s.writeExternal(out);
+//		}
+//	}
 
 	public void fill(int nbSpot) {
 		for(int i = repartition.size;i < nbSpot;i++){

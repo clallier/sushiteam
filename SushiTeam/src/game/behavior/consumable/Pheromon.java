@@ -19,11 +19,9 @@ public class Pheromon extends Consumable{
 	@Override
 	protected boolean use() {
 		PheromonVial p = (PheromonVial) mSimController.createEntity(new PheromonVial(), 0, 0);
-		p.setRenderer(new Box2DRenderer());
 		Body src = mEntity.getBody();
 		Body b = p.getBody();
 		Vector2 pos = src.getPosition();
-		//TODO Fire position?
 		double cos = MathUtils.cos(src.getAngle());
 		double sin = MathUtils.sin(src.getAngle());
 		pos.x += (4)*cos;

@@ -7,14 +7,9 @@ import game.state.Charge;
 import game.state.Follow;
 import game.state.RandomMotion;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.util.Comparator;
 import java.util.HashMap;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
@@ -215,55 +210,55 @@ public class GeneticController {
 	}
 
 	public void saveGenomes() {
-		System.out.println("Saving genomes");
-		FileHandle file = Gdx.files.local(GenomeLibrary);
-		try {
-			ObjectOutputStream out = new ObjectOutputStream(file.write(false));
-			out.writeInt(genomes.size());
-			for (Integer i : genomes.keySet()) {
-				Array<WaveGenome> g = genomes.get(i);
-				out.writeInt(i);
-				out.writeInt(g.size);
-				for (WaveGenome gen : g) {
-					gen.writeExternal(out);
-				}
-			}
-			out.close();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}		
+//		System.out.println("Saving genomes");
+//		FileHandle file = Gdx.files.local(GenomeLibrary);
+//		try {
+//			ObjectOutputStream out = new ObjectOutputStream(file.write(false));
+//			out.writeInt(genomes.size());
+//			for (Integer i : genomes.keySet()) {
+//				Array<WaveGenome> g = genomes.get(i);
+//				out.writeInt(i);
+//				out.writeInt(g.size);
+//				for (WaveGenome gen : g) {
+//					gen.writeExternal(out);
+//				}
+//			}
+//			out.close();
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//		}		
 	}
 
 	public void  loadGenomes(){
-		FileHandle file = Gdx.files.local(GenomeLibrary);
-		if(!file.exists()){
-			System.out.println("No genomes file, cannot load genomes");
-			return;
-		}
-
-		ObjectInputStream in = null ;
-		try {
-			in = new ObjectInputStream(file.read());
-			int nbKey = in.readInt();
-			for(int k = 0; k < nbKey ; k++){
-				int budget = in.readInt();
-				Array<WaveGenome> array = new Array<WaveGenome>();
-				genomes.put(budget, array);
-				int size = in.readInt();
-				for(int i = 0; i < size ; i ++){
-					WaveGenome g = new WaveGenome(this, 0);
-					g.readExternal(in);
-					array.add(g);
-				}
-				array.sort(compar);
-			}
-			in.close();
-
-		} catch (IOException e) {
-
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}	
+//		FileHandle file = Gdx.files.local(GenomeLibrary);
+//		if(!file.exists()){
+//			System.out.println("No genomes file, cannot load genomes");
+//			return;
+//		}
+//
+//		ObjectInputStream in = null ;
+//		try {
+//			in = new ObjectInputStream(file.read());
+//			int nbKey = in.readInt();
+//			for(int k = 0; k < nbKey ; k++){
+//				int budget = in.readInt();
+//				Array<WaveGenome> array = new Array<WaveGenome>();
+//				genomes.put(budget, array);
+//				int size = in.readInt();
+//				for(int i = 0; i < size ; i ++){
+//					WaveGenome g = new WaveGenome(this, 0);
+//					g.readExternal(in);
+//					array.add(g);
+//				}
+//				array.sort(compar);
+//			}
+//			in.close();
+//
+//		} catch (IOException e) {
+//
+//		} catch (ClassNotFoundException e) {
+//			e.printStackTrace();
+//		}	
 	}
 
 

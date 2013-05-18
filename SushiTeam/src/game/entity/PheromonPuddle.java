@@ -23,7 +23,6 @@ public class PheromonPuddle extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		setRenderer(new Box2DRenderer());
 		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(6000);
 		createBehavior(new PheromonBeacon());
