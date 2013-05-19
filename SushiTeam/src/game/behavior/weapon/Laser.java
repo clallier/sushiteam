@@ -8,6 +8,7 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -22,11 +23,11 @@ public class Laser extends Weapon {
 	private float beamTimer = 50;
 
 	@Override
-	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x;
-		height = mEntity.getSize().y;
-		weaponW = 4.3f;
-		weaponH = 0.4f;
+	public HotPoint initFirePoint() {
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 2.0f*Constants.baseScale.x;
+		weaponH = 0.2f*Constants.baseScale.x;
 		return super.initFirePoint();
 	}
 
@@ -48,6 +49,7 @@ public class Laser extends Weapon {
 		Body src = mEntity.getBody();
 		Body b = beam.getBody();
 		Vector2 pos = new Vector2(src.getPosition());
+		System.out.println("laser angle " + src.getAngle());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
 		b.setTransform(pos, src.getAngle());

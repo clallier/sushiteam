@@ -41,3 +41,23 @@ gen
 /SushiTeam-android/assets/data/music/Eric_Skiff_-_10_-_Arpanauts.mp3
 
 /SushiTeam-desktop/genomes
+
+/SushiTeam-html/.settings/com.google.appengine.eclipse.core.prefs
+/SushiTeam-html/war/WEB-INF/appengine-web.xml
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/1B473B0094A7EA2C69B72FDAE932AE7D.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/2685C1DE48F691728D2D8D07F3967F96.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/77434B69D6E70B775DD4CB611D732BDA.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/8203C70863E7D1AD4692E5839F760396.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/F69AD1744BFBF287A5ED61FACD85657C.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/FC0D2FB92BD4878FAB57473036FF50A6.symbolMap
+/SushiTeam-html/war/WEB-INF/lib/appengine-api-1.0-sdk-1.7.7.1.jar
+/SushiTeam-html/war/WEB-INF/lib/appengine-api-labs.jar
+/SushiTeam-html/war/WEB-INF/lib/appengine-endpoints.jar
+/SushiTeam-html/war/WEB-INF/lib/appengine-jsr107cache-1.7.7.1.jar
+/SushiTeam-html/war/WEB-INF/lib/datanucleus-appengine-1.0.10.final.jar
+/SushiTeam-html/war/WEB-INF/lib/datanucleus-core-1.1.5.jar
+/SushiTeam-html/war/WEB-INF/lib/datanucleus-jpa-1.1.5.jar
+/SushiTeam-html/war/WEB-INF/lib/geronimo-jpa_3.0_spec-1.1.1.jar
+/SushiTeam-html/war/WEB-INF/lib/geronimo-jta_1.1_spec-1.1.1.jar
+/SushiTeam-html/war/WEB-INF/lib/jdo2-api-2.3-eb.jar
+/SushiTeam-html/war/WEB-INF/lib/jsr107cache-1.1.jar

@@ -3,9 +3,9 @@ package game;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -41,7 +41,7 @@ public class SushiGame extends Game {
 		
 
 
-		if(simulate){ //Simulates game at high speed to generate waves genomes
+		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(
 					new SimulationControllerSushiTeam(),
 					new SimulationRenderer(mAssets));

@@ -9,8 +9,8 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.Constants;
 import game.Constants.MobDrop;
-import game.SushiGame;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
 import game.factory.MobFactory;
@@ -61,7 +61,7 @@ public class SpawnPoint extends Trigger{
 		}
 		float r = MathUtils.random.nextFloat()*2*mobPerStep;
 		
-		if(SushiGame.simulate)
+		if(Constants.simulation)
 			r = nbMob;
 		
 		for(int i = 0; i < r;i++){

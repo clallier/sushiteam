@@ -13,7 +13,7 @@ import game.Constants;
 import game.Models;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
-import game.behavior.Move;
+import game.behavior.MoveController;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
@@ -32,7 +32,7 @@ import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public class Mob extends Entity {
-	protected Move move;
+	protected MoveController move;
 	protected MoveState ms;
 	protected FSM fsm;
 	protected FOV fov;
@@ -60,7 +60,7 @@ public class Mob extends Entity {
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(2f, 0f);
 		//Move random
-		move = (Move) createBehavior(new Move());
+		move = (MoveController) createBehavior(new MoveController());
 		createBehavior(new Bash());
 		// FOV
 		fov = (FOV) createBehavior(new PheromonFOV());
@@ -113,8 +113,9 @@ public class Mob extends Entity {
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.mobSize.x,Constants.mobSize.y);
 		getBody().createFixture(p,1f);
+		getBody().setFixedRotation(true);
 		CircleShape circle = new CircleShape();
-		circle.setRadius(10f);
+		circle.setRadius(10f*Constants.baseScale.x);
 		getBody().createFixture(circle, 0).setSensor(true);
 	}
 

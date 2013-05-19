@@ -16,7 +16,6 @@ import game.Constants.Drop;
 import game.Constants.MobDrop;
 import game.Constants.WeaponDrop;
 import game.Sounds;
-import game.SushiGame;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
@@ -76,7 +75,7 @@ public class WaveController extends Entity {
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new WaveGUI());
-		
+
 		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
 		FSM fsm = fsmb.getFsm();
 		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
@@ -95,7 +94,7 @@ public class WaveController extends Entity {
 	}
 
 	public void next() {
-		if(SushiGame.simulate){
+		if(Constants.simulation){
 			clear(); //Clear mobs after every wave for simulation!
 			for (Entity p : mSimController.getPlayers()) {
 				p.getBody().setTransform(10, Constants.worldh/2, 0);
@@ -111,43 +110,44 @@ public class WaveController extends Entity {
 		SpawnPoint w = null;
 		clearWaves();
 		int timer = 1;
-		if(SushiGame.simulate)
+		if(Constants.simulation)
 			timer = 0;
-			if(isBoss() && !(areas.size > 20) && !SushiGame.simulate){
-				g = genc.getWave(computeBudget(), 1);
-				float x = MathUtils.random(Constants.w/2) + Constants.w/4;
-				float y = 0;
-				if(MathUtils.random(1) == 0){
-					y = (Constants.h-Constants.h/2);
-				}
-				Rectangle r = new Rectangle(x,y,3*Constants.wallSize,Constants.wallSize);
-				areas.add(r);
-				w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
-				Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
-				p.x -= r.x;
-				p.y -= r.y;
-				w.init(g,0,1,r, MobDrop.Boss,1,p,getWaveSpeed());
-				addWave(w);
-				mSimController.sendMessage(new DestroyWall(r));
+		
+		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
+			g = genc.getWave(computeBudget(), 1);
+			float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
+			float y = 0;
+			if(MathUtils.randomBoolean()){
+				y = (Constants.worldh-Constants.buildinSize.y*2);
 			}
-			g = genc.getWave(computeBudget(), areas.size);
-			int areaid = 0;
-			int offset = 0;
-			for (Rectangle a : areas) {
-				w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
-				Vector2 p = new Vector2(0,0);
-				p.x = Constants.w/2;
-				p.y = Constants.h/2;
-				p.x -= a.x+a.width/2;
-				p.y -= a.y+a.height/2;
-				w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,3,p,getWaveSpeed());
-				offset += g.repartition.get(areaid);
-				addWave(w);
-				areaid++;
-			}
+			Rectangle r = new Rectangle(x,y,3*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
+			areas.add(r);
+			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
+			Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
+			p.x -= r.x;
+			p.y -= r.y;
+			w.init(g,0,1,r, MobDrop.Boss,1,p,getWaveSpeed());
+			addWave(w);
+			mSimController.sendMessage(new DestroyWall(r));
+		}
+		g = genc.getWave(computeBudget(), areas.size);
+		int areaid = 0;
+		int offset = 0;
+		for (Rectangle a : areas) {
+			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
+			Vector2 p = new Vector2(0,0);
+			p.x = Constants.worldw/2;
+			p.y = Constants.worldh/2;
+			p.x -= a.x+a.width/2;
+			p.y -= a.y+a.height/2;
+			w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,3,p,getWaveSpeed());
+			offset += g.repartition.get(areaid);
+			addWave(w);
+			areaid++;
+		}
 		id++;
 	}
-	
+
 
 	public void drop()  {
 		switch (getWaveId()){
@@ -190,8 +190,8 @@ public class WaveController extends Entity {
 
 
 	public void drop(Drop d) {
-		int x = MathUtils.random.nextInt(Constants.worldw);
-		int y = MathUtils.random(Constants.worldh-10)+5;
+		int x = MathUtils.random.nextInt((int) Constants.worldw);
+		int y = (int) (MathUtils.random(Constants.worldh-10)+5);
 
 		switch (d) {
 		case Ammo:
@@ -209,7 +209,7 @@ public class WaveController extends Entity {
 			break;
 		case Weapon:
 			int wid = id/cycle;
-			wid = Math.min(wid, Constants.weaponsTiers.size);
+			wid = Math.min(wid, Constants.weaponsTiers.size-1);
 			WeaponBox c = (WeaponBox) mSimController.createEntity(new WeaponBox(), x, y);
 			Array<WeaponDrop> we = Constants.weaponsTiers.get(wid);
 			WeaponDrop drop = we.get(MathUtils.random.nextInt(we.size));
@@ -244,7 +244,7 @@ public class WaveController extends Entity {
 	}
 
 	private float getWaveSpeed() {
-		return 9+id/5;
+		return (6+id/cycle)*Constants.baseScale.x;
 	}
 
 	public Array<SpawnPoint> getWaves() {

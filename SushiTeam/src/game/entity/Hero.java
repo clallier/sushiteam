@@ -12,10 +12,8 @@ import engine.behavior.Behavior;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
-import game.SushiGame;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
-import game.behavior.Move;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.renderer.HeroesRenderer;
@@ -36,7 +34,7 @@ public class Hero extends Entity{
 	public Weapon backup; 
 	public Dammageable dammageable;
 	protected HeroesRenderer renderer;
-
+	
 	@Override
 	protected void initBody(Vector2 pos) {
 		super.initBody(pos);
@@ -62,9 +60,7 @@ public class Hero extends Entity{
 	protected void initActions() {
 		super.initActions();
 		Dammageable d = (Dammageable) createBehavior(new Dammageable());
-		if(SushiGame.simulate){
-			Move mv = (Move) createBehavior(new Move());
-			mv.setSpeed(30);
+		if(Constants.simulation){
 			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
 			FSM fsm = fsmb.getFsm();
 			Charge s = (Charge) fsm.createState(new Charge(this));
@@ -108,11 +104,15 @@ public class Hero extends Entity{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
-
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
 		checkForBackupWeapon();
+		if(Constants.cheatEnabled)
+		checkCheat();
+	}
+
+	private void checkCheat() {
 		if(Gdx.input.isKeyPressed(Keys.H)){
 			if(!cwp){
 				cw ++;
@@ -134,6 +134,7 @@ public class Hero extends Entity{
 			if(!ccp){
 				ccp = true;
 				dammageable.setValues(100000, 100000);
+				if(getPrimary() != null)
 				getPrimary().setUseAmmo(false);
 			}
 		}
@@ -151,8 +152,6 @@ public class Hero extends Entity{
 		}else
 			ccp = false;
 	}
-
-
 
 	private void checkForBackupWeapon() {
 		if(backup.disabled){

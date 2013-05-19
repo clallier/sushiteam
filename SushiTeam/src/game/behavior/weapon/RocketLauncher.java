@@ -7,6 +7,7 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -14,16 +15,15 @@ import game.entity.Rocket;
 
 public class RocketLauncher extends Weapon{
 
-	private int power;
-	private int range;
+	private float power;
+	private float range;
 
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x;
-		height = mEntity.getSize().y;
-		weaponW = 4.3f;
-		weaponH = 0.4f;
-		setUseAmmo(false);
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 2.1f*Constants.baseScale.x;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 
@@ -31,18 +31,18 @@ public class RocketLauncher extends Weapon{
 		super();
 		weaponTexture = Textures.GUIlauncher;
 		oriented = Models.rocketLauncher;
-		power = 20;
-		range = 100000;
+		power = 20*Constants.baseScale.x;
+		range = 100000*Constants.baseScale.x;
 	}
 
 	@Override
 	protected float getShotPerSec() {
-		return 10;
+		return 1;
 	}
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Rocket, 3, 3);
+		Ammo a = new Ammo(AmmoType.Rocket, 7, 3);
 		return a;
 	}
 
@@ -53,11 +53,8 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected boolean fire() {
-
 		Body src = mEntity.getBody();
 		Vector2 pos = new Vector2(src.getPosition());
-		//double cos = MathUtils.cos(src.getAngle());
-		//double sin = MathUtils.sin(src.getAngle());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
 		createProjectile(pos, new Rocket(), power, range, 0);

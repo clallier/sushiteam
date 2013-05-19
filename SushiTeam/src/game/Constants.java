@@ -9,27 +9,25 @@ public class Constants {
 	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobDrop{Mob, Boss}
-	
-	public static final Vector2 heroSize = new Vector2(1.3f,2.0f);
-	public static final Vector2 mobSize = new Vector2(1.3f,2.0f);
-	public static final Vector2 boxSize = new Vector2(2f,2f);
-	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
+	public static final Vector2 baseScale = new Vector2(2f,2f);
+	public static final float bodyScale = 10;
+
+	public static final Vector2 heroSize = new Vector2(1.4f*baseScale.x,0.3f*baseScale.y); //Values must be equals to pixelsize/basescale/scalefactor to match texture
+	public static final Vector2 mobSize = new Vector2(1.1f*baseScale.x,2.3f*baseScale.y);
+	public static final Vector2 boxSize = new Vector2(1f*baseScale.x,1f*baseScale.y);
+	public static final Vector2 buildinSize = new Vector2(1.2f*baseScale.x,1.2f*baseScale.y);
+	public static final Vector2 bossSize =  new Vector2(1.1f*baseScale.x*2,2.3f*baseScale.y*2);
 
 	// scales
-	public static final Vector2 baseScale = new Vector2(2f,2f);
-
+	
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
-	public static int w = screenw/10;
-	public static int h = screenh/10;
+	public static int w = (int) (screenw/bodyScale);
+	public static int h = (int) (screenh/bodyScale);
 
-	public static int worldw = 80;
-	public static int worldh = 80;
-	public static int wallSize = 4;
-
-	
-
+	public static int worldw = (int) (40*baseScale.x);
+	public static int worldh = (int) (40*baseScale.y);
 
 	public static final int IncBudget = 50;
 	public static final int BaseBudget = 100;
@@ -39,6 +37,10 @@ public class Constants {
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
+	
+	public static final String font = "data/font/default.fnt";
+	public static final boolean cheatEnabled = false;
+	public static final boolean simulation = false;
 
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
@@ -62,4 +64,9 @@ public class Constants {
 		weapons.addAll(t2);
 		weapons.addAll(t3);
 	}
+	
+	/*Weapon const*/
+	
+	
+	
 }

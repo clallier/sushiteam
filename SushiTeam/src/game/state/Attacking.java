@@ -52,7 +52,10 @@ public class Attacking extends EntityState {
 					diff = PI2 - diff;
 			}
 			mEntity.getBody().setAngularVelocity(PI2*diff);
+			
 		}
+		mEntity.updateOrient(mEntity.getBody().getAngle());
+
 	}
 
 }

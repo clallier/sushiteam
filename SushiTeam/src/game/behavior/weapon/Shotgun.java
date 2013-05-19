@@ -4,6 +4,7 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -16,10 +17,10 @@ import com.badlogic.gdx.utils.Array;
 
 public class Shotgun extends Weapon{
 	public float angle = MathUtils.PI/4;
-	public int nbFrag = 30;
-	public float maxDist = 1;
-	public float range = 12500;
-	public float power = 50;
+	public int nbFrag = 20;
+	public float maxDist = 2*Constants.baseScale.x;
+	public float range = 4000*Constants.baseScale.x;
+	public float power = 30*Constants.baseScale.x;
 	public float speedVar = 0.5f;
 	public Shotgun() {
 		super();
@@ -29,10 +30,10 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x;
-		height = mEntity.getSize().y;
-		weaponW = 3.f;
-		weaponH = 0.4f;
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 1.7f*Constants.baseScale.x;
+		weaponH = 0.4f*Constants.baseScale.y;
 		return super.initFirePoint();
 	}
 

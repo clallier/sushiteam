@@ -1,7 +1,5 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.behavior.TextureRenderer;
 import game.Constants;
 import game.Textures;
@@ -18,6 +16,8 @@ import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
+
+import com.badlogic.gdx.math.Vector2;
 
 public class ConsoBox extends Box{
 

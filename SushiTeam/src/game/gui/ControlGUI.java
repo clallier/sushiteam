@@ -99,7 +99,10 @@ public class ControlGUI extends LayoutBehavior{
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
-			layout.add(new Label(""+i, new LabelStyle(new BitmapFont(), Color.WHITE)));
+			BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+			LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+
+			layout.add(new Label(""+i,s));
 			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
 			layout.row();
 		}
@@ -203,11 +206,11 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.Interact,2);
 				break;
 			case Keyboard:
-				binds.put(Action.Up,Keys.Z);
-				binds.put(Action.Down,Keys.S);
-				binds.put(Action.Left,Keys.Q);
-				binds.put(Action.Right,Keys.D);
-				binds.put(Action.A,Keys.A);
+				binds.put(Action.Up,Keys.UP);
+				binds.put(Action.Down,Keys.DOWN);
+				binds.put(Action.Left,Keys.LEFT);
+				binds.put(Action.Right,Keys.RIGHT);
+				binds.put(Action.A,Keys.Q);
 				binds.put(Action.B,Keys.E);
 				binds.put(Action.Interact,Keys.SPACE);
 

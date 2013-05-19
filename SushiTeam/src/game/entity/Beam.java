@@ -1,19 +1,20 @@
 package game.entity;
 
+import engine.SimulationController;
+import engine.behavior.TextureRenderer;
+import game.Constants;
+import game.Textures;
+import game.behavior.collision.Dammage;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.SimulationController;
-import engine.behavior.TextureRenderer;
-import game.Textures;
-import game.behavior.collision.Dammage;
-
 public class Beam extends Projectile{
 
-	private float maxW = 7.5f;
-	private float maxH = 1;
+	private float maxW = 3f*Constants.baseScale.x;
+	private float maxH = 0.3f*Constants.baseScale.y;
 	Fixture beam;
 	private float charge;
 	

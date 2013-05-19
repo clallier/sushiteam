@@ -1,8 +1,7 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.HotPoint;
+import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -25,10 +24,10 @@ public class SMG extends BaseGun {
 	
 	@Override
 	protected HotPoint initFirePoint() {
-		 width = mEntity.getSize().x;
-		 height = mEntity.getSize().y;
-		 weaponW = 4.3f;
-		 weaponH = 0.4f;
+		 width = mEntity.getSize().x/2;
+		 height = 0;
+		 weaponW = 1.6f*Constants.baseScale.x;
+		 weaponH = 0.2f*Constants.baseScale.y;
 		return super.initFirePoint();
 	}
 

@@ -1,5 +1,5 @@
 package game.genetics;
-import game.SushiGame;
+import game.Constants;
 import game.behavior.skill.Dodge;
 import game.behavior.skill.Rally;
 import game.behavior.tags.Leader;
@@ -120,7 +120,7 @@ public class GeneticController {
 	}
 
 	public WaveGenome getWave(float budget,int nbSpot) {
-		if(SushiGame.simulate){
+		if(Constants.simulation){
 			if(currentPop.size == 0){
 				nextGen();
 			}

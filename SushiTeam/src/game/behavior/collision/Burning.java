@@ -17,7 +17,7 @@ public class Burning extends Burn{
 			mEntity.getRenderer().setColor(Color.WHITE);
 		}
 		else{
-			float d = stack/1000f;
+			float d = stack/10000f; 
 			mEntity.sendMessage(new DammageMessage(mEntity.getId(),d*dTime));
 		}
 		

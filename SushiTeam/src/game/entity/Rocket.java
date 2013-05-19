@@ -35,6 +35,6 @@ public class Rocket extends Projectile{
 
 	@Override
 	protected float getDammage() {
-		return 10;
+		return 5;
 	}
 }

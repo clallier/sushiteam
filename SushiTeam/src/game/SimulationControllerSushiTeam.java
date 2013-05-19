@@ -54,7 +54,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 		getPlayers().get(0).createBehavior(new FollowCam());
 		
-		/*Entity gui = createEntity(new GUI(), 0, 0);
+		Entity gui = createEntity(new GUI(), 0, 0);
 		if(Gdx.app.getType()==ApplicationType.Android){
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
@@ -64,6 +64,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
+	
+	
 	@Override
 	public void resize(int width, int height) {
 		super.resize(width, height);
