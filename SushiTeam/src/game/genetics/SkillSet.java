@@ -4,33 +4,18 @@ import engine.behavior.Behavior;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
 
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectOutput;
-
-
-public class SkillSet{
+public class SkillSet {
 	public MoveGene mv;
 	public SkillGene sk;
 	public BehaviorGene b;
-	public int mId,sId,bId;
-	private GeneticController controller;
-
-	public SkillSet(GeneticController c,int mid, int sid,int bid) {
-		super();
-		controller = c;
-		mId = mid; sId = sid;
-		initSkills();
-
-
-	}
-	private void initSkills() {
-		if(mId != -1)
-			this.mv = new MoveGene(controller.getMove(mId));
-		if(sId != -1)
-			this.sk = new SkillGene(controller.getSkill(sId));
-		if(bId != -1)
-			this.b = new BehaviorGene(controller.getBehavior(bId));
+	
+	public void initSkills(GeneticController c, SkillSetInfo i) {
+		if(i.mId != -1)
+			this.mv = new MoveGene(c.getMove(i.mId));
+		if(i.sId != -1)
+			this.sk = new SkillGene(c.getSkill(i.sId));
+		if(i.bId != -1)
+			this.b = new BehaviorGene(c.getBehavior(i.bId));
 	}
 
 	public float getCost() {
@@ -62,19 +47,5 @@ public class SkillSet{
 			return mob.createBehavior(b.behaviour);
 		return null;
 	}
-	
-//	public void readExternal(ObjectInput in) throws IOException,
-//	ClassNotFoundException {
-//		mId = in.readInt();
-//		sId = in.readInt();
-//		mId = in.readInt();
-//		initSkills();
-//	}
-//
-//	public void writeExternal(ObjectOutput out) throws IOException {
-//		out.writeInt(mId);
-//		out.writeInt(sId);
-//		out.writeInt(mId);
-//	}
 
 }

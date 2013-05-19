@@ -10,8 +10,11 @@ import game.state.RandomMotion;
 import java.util.Comparator;
 import java.util.HashMap;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Json;
 
 
 public class GeneticController {
@@ -19,7 +22,9 @@ public class GeneticController {
 	public Array<SkillGene> skills = new Array<SkillGene>();
 	public Array<BehaviorGene> behaviors = new Array<BehaviorGene>();
 	public HashMap<Integer,Array<WaveGenome>> genomes = new HashMap<Integer,Array<WaveGenome>>();
+	
 	public Array<WaveGenome> currentPop = new Array<WaveGenome>();
+	
 	
 	public int budgetSlice = 10;
 	public Comparator<WaveGenome> compar;
@@ -28,7 +33,7 @@ public class GeneticController {
 	private float randomProp = 0.5f;
 	float pressure = 0.2f;
 	float mutation = 0.1f;
-	public static final String GenomeLibrary = "genomes";
+	public static final String GenomeLibrary = "genomes.txt";
 
 	public GeneticController() {
 		moves.add(new MoveGene(new RandomMotion(), 1));
@@ -68,27 +73,13 @@ public class GeneticController {
 		return move;
 	}
 
-	private int getRandomBehavior() {
+	public int getRandomBehavior() {
 		if(behaviors.size == 0)
 			return -1;
 		int b = MathUtils.random.nextInt(behaviors.size);
 		return b;
 	}
-
-	public SkillSet getRandomSkillSet() {
-		int mv = getRandomMove();
-		int skill = -1;
-		int b = -1;
-		if(MathUtils.randomBoolean()){
-			skill = getRandomSkill();
-		}
-		if(MathUtils.randomBoolean()){
-			b = getRandomBehavior();
-		}
-		SkillSet s = new SkillSet(this,mv,skill,b);
-		return s;
-	}
-
+	
 	private void nextGen() {
 		System.out.println("===== NEXT GENERATION ====");
 		if(genomes.size() == 0){
@@ -115,9 +106,9 @@ public class GeneticController {
 					int g2 = MathUtils.random.nextInt((int) (gens.size*pressure));
 					WaveGenome g = gens.get(g1);
 					WaveGenome c = gens.get(g2);
-					WaveGenome n = g.cross(c);
+					WaveGenome n = g.cross(c, this);
 					System.out.println("crossed");
-					n = n.mutate(mutation);
+					n = n.mutate(mutation,this);
 					System.out.println("mut");
 					currentPop.add(n);
 				}else{
@@ -142,7 +133,7 @@ public class GeneticController {
 			Array<WaveGenome> gens = genomes.get(idx);
 			int randG = MathUtils.random.nextInt((int) (0.1*gens.size+1)); //Chose one genome from the top 10%
 			WaveGenome g = gens.get(randG);
-			WaveGenome m = new WaveGenome(g);
+			WaveGenome m = new WaveGenome();
 			m.fill(nbSpot);
 			return g;
 		}else{
@@ -152,13 +143,14 @@ public class GeneticController {
 
 
 	private WaveGenome randGenome(float budget,int nbSpot) {
-		WaveGenome g = new WaveGenome(this, budget);
+		WaveGenome g = new WaveGenome();
+		g.init(budget);
+		
 		while (budget >= 0){
-			SkillSet set = getRandomSkillSet();
-			g.pop.add(set);
-			budget -= set.getCost();
+			budget -= g.createRandomSkillSet(this, g);
 		}
-		g.repartition = randRepartition(nbSpot,g.pop.size);
+		
+		g.repartition = randRepartition(nbSpot,g.popInfos.size);
 		return g;
 	}
 
@@ -186,8 +178,9 @@ public class GeneticController {
 		}
 	}
 	int cnt = 0;
+
 	public void submitWave(WaveGenome g, int score) {
-		if(cnt > 100){
+		if(cnt > 1){
 			saveGenomes();
 			cnt = 0;
 		}
@@ -210,55 +203,45 @@ public class GeneticController {
 	}
 
 	public void saveGenomes() {
-//		System.out.println("Saving genomes");
-//		FileHandle file = Gdx.files.local(GenomeLibrary);
-//		try {
-//			ObjectOutputStream out = new ObjectOutputStream(file.write(false));
-//			out.writeInt(genomes.size());
-//			for (Integer i : genomes.keySet()) {
-//				Array<WaveGenome> g = genomes.get(i);
-//				out.writeInt(i);
-//				out.writeInt(g.size);
-//				for (WaveGenome gen : g) {
-//					gen.writeExternal(out);
-//				}
-//			}
-//			out.close();
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		}		
+		System.out.println("Saving genomes");
+		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
+		Json json = new Json();
+		json.addClassTag("WaveGenome", WaveGenome.class);
+		json.addClassTag("SkillSet", SkillSetInfo.class);
+		prefs.putString("genomes", json.prettyPrint(genomes));
+		prefs.flush();
 	}
 
+	@SuppressWarnings("unchecked")
 	public void  loadGenomes(){
-//		FileHandle file = Gdx.files.local(GenomeLibrary);
-//		if(!file.exists()){
-//			System.out.println("No genomes file, cannot load genomes");
-//			return;
-//		}
-//
-//		ObjectInputStream in = null ;
-//		try {
-//			in = new ObjectInputStream(file.read());
-//			int nbKey = in.readInt();
-//			for(int k = 0; k < nbKey ; k++){
-//				int budget = in.readInt();
-//				Array<WaveGenome> array = new Array<WaveGenome>();
-//				genomes.put(budget, array);
-//				int size = in.readInt();
-//				for(int i = 0; i < size ; i ++){
-//					WaveGenome g = new WaveGenome(this, 0);
-//					g.readExternal(in);
-//					array.add(g);
-//				}
-//				array.sort(compar);
-//			}
-//			in.close();
-//
-//		} catch (IOException e) {
-//
-//		} catch (ClassNotFoundException e) {
-//			e.printStackTrace();
-//		}	
+		System.out.println("Loading genomes");
+		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
+		Json json = new Json();
+		json.addClassTag("WaveGenome", WaveGenome.class);
+		json.addClassTag("SkillSet", SkillSetInfo.class);
+		String g = prefs.getString("genomes");
+		
+		if(!g.isEmpty()) {
+			genomes = json.fromJson(genomes.getClass(), g);
+			initGenomes();
+		}
+	}
+	
+	
+
+
+	private void initGenomes() {
+		//initSkills des skillset
+		for( Array<WaveGenome> g :genomes.values())
+			for(WaveGenome w : g) {
+				
+				for (int i=0; i<w.popInfos.size; ++i) {
+					SkillSetInfo setInfo = w.popInfos.get(i);
+					SkillSet set = new SkillSet();
+					set.initSkills(this, setInfo);
+					w.popSkills.add(set);
+				}
+			}
 	}
 
 

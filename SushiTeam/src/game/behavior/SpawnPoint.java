@@ -80,7 +80,7 @@ public class SpawnPoint extends Trigger{
 		
 		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
 		spawned.add(mob);	
-		SkillSet genes = genome.pop.get(offset + id);
+		SkillSet genes = genome.popSkills.get(offset + id);
 		initMob(mob,genes);
 	}
 

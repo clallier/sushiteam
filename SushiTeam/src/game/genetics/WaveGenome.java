@@ -1,136 +1,16 @@
 package game.genetics;
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectOutput;
-
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Json;
+import com.badlogic.gdx.utils.OrderedMap;
 
 
-public class WaveGenome implements Comparable<WaveGenome>{
-	public GeneticController g;
-	public Array<SkillSet> pop = new Array<SkillSet>();
-	public Array<Integer> repartition = new Array<Integer>();
+public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
+	public Array<SkillSetInfo> popInfos;
+	public Array<SkillSet> popSkills;
+	public Array<Integer> repartition;
 	public float score;
 	public float bugdet;
-
-	public void setScore(float score) {
-		this.score = score;
-	}
-	
-	public WaveGenome(GeneticController g, float bugdet) {
-		super();
-		this.g = g;
-		this.bugdet = bugdet;
-	}
-
-	public WaveGenome(GeneticController g, float bugdet,
-			Array<SkillSet> pop, Array<Integer> repartition) {
-		super();
-		this.g = g;
-		this.bugdet = bugdet;
-		this.pop = pop;
-		this.repartition = repartition;
-	}
-
-	public WaveGenome(WaveGenome w) {
-		this.bugdet = w.bugdet;
-		this.g = w.g;
-		this.repartition = w.repartition;
-		for (SkillSet  s : w.pop) {
-			pop.add(new SkillSet(w.g, s.mId, s.sId, s.bId));
-		}
-	}
-
-	public WaveGenome mutate(float factor){
-		WaveGenome gen = new WaveGenome(this);
-		for(int i = 0 ; i < gen.pop.size*factor;i++){
-			int k = MathUtils.random.nextInt(gen.pop.size);
-			gen.pop.removeIndex(k);
-		}
-		float cost = gen.computeCost();
-		while(cost < gen.bugdet){
-			System.out.println(cost +" < " + gen.bugdet);
-			SkillSet genes = g.getRandomSkillSet();
-			gen.pop.add(genes);
-			cost += genes.getCost();
-		}
-		gen.repartition = g.randRepartition(repartition.size, gen.pop.size);
-		if(gen.pop.size == 0)
-			System.out.println();
-		return gen;
-	}
-
-	private float computeCost() {
-		float cost = 0;
-		for (SkillSet set : pop) {
-			cost+=set.getCost();
-		}
-		return cost;
-	}
-
-
-	public WaveGenome cross(WaveGenome gen){
-		float cost = 0;
-		WaveGenome cross = new WaveGenome(g,bugdet);
-		while(cost < bugdet){
-			int mid,sid,bid;
-			SkillSet s = null;
-			if(MathUtils.random.nextBoolean()){
-				//First genome
-				int i = MathUtils.random.nextInt(pop.size);
-				 s = pop.get(i);
-				
-			}else{
-				//Second genome
-				int i = MathUtils.random.nextInt(gen.pop.size);
-				s = gen.pop.get(i);
-				cross.pop.add(gen.pop.get(i));
-			}
-			mid = s.mId;
-			sid = s.sId;
-			bid = s.bId;
-			SkillSet set = new SkillSet(g, mid, sid, bid);
-			cross.pop.add(set);
-			cost+=s.getCost();
-		}
-		crossRepartition(gen,cross);
-		if(cross.pop.size == 0)
-			System.out.println();
-		return cross;
-	}
-
-
-
-	private void crossRepartition(WaveGenome gen, WaveGenome cross) {
-		int cnt = 0;
-		int i = 0;
-		while (cnt < cross.pop.size){
-			int c = 0;
-			if(MathUtils.random.nextBoolean() || gen.repartition.size <= i){
-				if(repartition.size <= i){
-					c = cross.pop.size;
-				}else
-					c = repartition.get(i);
-			}else{
-				c = gen.repartition.get(i);
-			}
-			i++;
-			if(cnt + c > cross.pop.size)
-				c = cross.pop.size-cnt;
-			cnt += c;
-			cross.repartition.add(c);
-		}
-	}
-
-	public float getBugdet() {
-		return bugdet;
-	}
-
-
-	public void setBugdet(int bugdet) {
-		this.bugdet = bugdet;
-	}
 
 	@Override
 	public int compareTo(WaveGenome o) {
@@ -140,54 +20,146 @@ public class WaveGenome implements Comparable<WaveGenome>{
 			return 1;
 	}
 
-	@Override
-	public String toString() {
-		String s = "b " + bugdet +" s " + score;
-		
-//		for (Integer i : repartition) {
-//			s += i + " " ;
-//		}
-//		s += "\n";
-//
-//		int i = 0;
-//		for (SkillSet set : pop) {
-//			s += i + " : ";
-//			s += set.toString();
-//			s += "\n";
-//			i++;
-//		}
-		return s;
+	public WaveGenome() {
+		super();
+		popInfos = new Array<SkillSetInfo>();
+		popSkills = new Array<SkillSet>();
+		repartition = new Array<Integer>();
 	}
 
-//	public void readExternal(ObjectInput in) throws IOException,
-//			ClassNotFoundException {
-//		score = in.readFloat();
-//		bugdet = in.readFloat();
-//		int nbRep = in.readInt();
-//		for(int i = 0;i < nbRep;i++){
-//			repartition.add(in.readInt());
-//		}
-//		int nbPop = in.readInt();
-//		for(int i = 0; i< nbPop;i++){
-//			SkillSet s = new SkillSet(g, -1, -1, -1);
-//			s.readExternal(in);
-//			pop.add(s);
-//		}
-//		
-//	}
-//
-//	public void writeExternal(ObjectOutput out) throws IOException {
-//		out.writeFloat(score);
-//		out.writeFloat(bugdet);
-//		out.writeInt(repartition.size);
-//		for (Integer i : repartition) {
-//			out.writeInt(i);
-//		}
-//		out.writeInt(pop.size);
-//		for (SkillSet s : pop) {
-//			s.writeExternal(out);
-//		}
-//	}
+	public void init(float bugdet) {
+		this.bugdet = bugdet;
+	}
+
+	public void init(float bugdet, Array<SkillSetInfo> pop, Array<Integer> repartition) {
+		this.bugdet = bugdet;
+		this.popInfos = pop;
+		this.repartition = repartition;
+	}
+
+	public WaveGenome mutate(float factor, GeneticController g){
+		// copy the current WaveGenome
+		WaveGenome gen = new WaveGenome();
+		gen.init(factor, popInfos, repartition);
+		
+		// remove a part (given by factor) of popInfos 
+		for(int i = 0 ; i < gen.popInfos.size*factor;i++){
+			int k = MathUtils.random.nextInt(gen.popInfos.size);
+			gen.popInfos.removeIndex(k);
+		}
+		
+		// get the actual cost of the new WaveGenome
+		float cost = gen.computeCost();
+		
+		// add new random skill sets in order to fit the max cost  
+		while(cost < gen.bugdet){
+			System.out.println(cost +" < " + gen.bugdet);
+			cost += createRandomSkillSet(g, gen);
+		}
+		
+		// set the new repartition of the new WaveGenome
+		gen.repartition = g.randRepartition(repartition.size, gen.popInfos.size);
+		if(gen.popInfos.size == 0)
+			System.out.println();
+		
+		return gen;
+	}
+
+	public WaveGenome cross(WaveGenome gen, GeneticController g){
+		float cost = 0;
+
+		// create the child WaveGenome
+		WaveGenome cross = new WaveGenome();
+		cross.init(bugdet);
+		
+		// add new random skill sets (based on parent ones) in order to fit the max cost
+		while(cost < bugdet){
+			int i;	
+			SkillSetInfo sInfos = new SkillSetInfo();
+			SkillSet sSet = new SkillSet();
+			
+			// Take from "father"
+			if(MathUtils.random.nextBoolean()){
+				i = MathUtils.random.nextInt(popInfos.size);
+				sInfos.init(popInfos.get(i));
+			}	
+			
+			// Take from "mother"			
+			else{
+				i = MathUtils.random.nextInt(gen.popInfos.size);
+				sInfos.init(gen.popInfos.get(i));
+			}
+			
+			//init skills and add to child
+			sSet.initSkills(g, sInfos);
+			cross.popInfos.add(sInfos);
+			cross.popSkills.add(sSet);
+			cost+=sSet.getCost();
+		}
+		
+		// cross repartition on child
+		crossRepartition(gen,cross);
+		
+		if(cross.popInfos.size == 0)
+			System.out.println();
+		return cross;
+	}
+
+	private void crossRepartition(WaveGenome gen, WaveGenome cross) {
+		int cnt = 0;
+		int i = 0;
+		while (cnt < cross.popInfos.size){
+			int c = 0;
+			
+			// take c from "father" (this) or child (cross)
+			if(MathUtils.random.nextBoolean() || gen.repartition.size <= i){
+				if(repartition.size <= i){
+					c = cross.popInfos.size;
+				}else
+					c = repartition.get(i);
+			}
+			// take c from "mother" (gen)
+			else{
+				c = gen.repartition.get(i);
+			}
+			i++;
+			if(cnt + c > cross.popInfos.size)
+				c = cross.popInfos.size-cnt;
+			cnt += c;
+			
+			// add c to child
+			cross.repartition.add(c);
+		}
+	}
+
+	protected float createRandomSkillSet(GeneticController g, WaveGenome gen) {
+		SkillSetInfo sInfos = getRandomSkillSetInfo(g);
+		SkillSet sSet = new SkillSet();
+		sSet.initSkills(g, sInfos);
+		gen.popInfos.add(sInfos);
+		gen.popSkills.add(sSet);
+		return sSet.getCost();
+	}
+	
+	public SkillSetInfo getRandomSkillSetInfo(GeneticController g) {
+		int mv = g.getRandomMove();
+		int skill = -1;
+		int b = -1;
+		if(MathUtils.randomBoolean()){
+			skill = g.getRandomSkill();
+		}
+		if(MathUtils.randomBoolean()){
+			b = g.getRandomBehavior();
+		}
+		
+		return newSkillSetInfo(mv, skill, b);
+	}
+
+	private SkillSetInfo newSkillSetInfo(int mv, int skill, int b) {
+		SkillSetInfo sInfos = new SkillSetInfo();
+		sInfos.init(mv,skill,b);
+		return sInfos;
+	}
 
 	public void fill(int nbSpot) {
 		for(int i = repartition.size;i < nbSpot;i++){
@@ -195,5 +167,46 @@ public class WaveGenome implements Comparable<WaveGenome>{
 		}
 	}
 
+	private float computeCost() {
+		float cost = 0;
+		for (SkillSet set : popSkills) {
+			cost+=set.getCost();
+		}
+		return cost;
+	}
 
+	public void setScore(float score) {
+		this.score = score;
+	}
+	
+	public float getBugdet() {
+		return bugdet;
+	}
+
+	public void setBugdet(int bugdet) {
+		this.bugdet = bugdet;
+	}
+
+	@Override
+	public String toString() {
+		String s = "b " + bugdet +" s " + score;
+		return s;
+	}
+
+	@Override
+	public void write(Json json) {
+		json.writeValue("score", score);
+		json.writeValue("budget", bugdet);
+		json.writeValue("repartition", repartition);
+		json.writeValue("population", popInfos);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public void read(Json json, OrderedMap<String, Object> jsonData) {
+		score = (Float) jsonData.get("score");
+		bugdet = (Float) jsonData.get("budget");
+		repartition = (Array<Integer>) jsonData.get("repartition");
+		popInfos = (Array<SkillSetInfo>)jsonData.get("population");
+	}
 }
