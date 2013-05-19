@@ -26,14 +26,14 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
-		int s = 4;
+		float s = Constants.buildinSize.x*2;
 		float w = getSize().x;
 		float h = getSize().y;
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
 		generateLimits(w, h);
-		//generateBuildings(s, w, h);
+		generateBuildings(s, w, h);
 	}
 
 	protected void generateLimits(float w, float h) {
@@ -54,9 +54,9 @@ public class SimulationMap extends Entity {
 		wall.getBody().setTransform(new Vector2(-2,h/2),wall.getBody().getAngle());
 	}
 
-	protected void generateBuildings(int s, float w, float h) {
+	protected void generateBuildings(float s, float w, float h) {
 		int nbW = (int) (w/s);
-		for(int i = -1 ; i <nbW+1; ++i ){
+		for(int i = 0 ; i <nbW+1; ++i ){
 
 			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),wall.getBody().getAngle());

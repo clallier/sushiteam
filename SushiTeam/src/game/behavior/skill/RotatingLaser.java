@@ -1,21 +1,20 @@
 package game.behavior.skill;
 
-import game.behavior.weapon.Laser;
+import game.behavior.weapon.Weapon;
 
 public class RotatingLaser extends Skill{
 
-	Laser laser;
+	Weapon laser;
 	private float omega = (float) (Math.PI/8);
 	
-	public void setLaser(Laser laser) {
+	public void setLaser(Weapon laser) {
 		this.laser = laser;
-		laser.setChargeMax(200);
 	}
 
 	@Override
 	public void execute() {
 		laser.FireToggled(true);
-		mEntity.getBody().setAngularVelocity(omega);
+		//mEntity.getBody().setAngularVelocity(omega);
 	}
 
 	@Override
@@ -27,7 +26,7 @@ public class RotatingLaser extends Skill{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		mEntity.getBody().setAngularVelocity(omega);
+		//mEntity.getBody().setAngularVelocity(omega);
 	}
 
 }

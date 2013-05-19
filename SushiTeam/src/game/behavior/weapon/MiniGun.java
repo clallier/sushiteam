@@ -3,16 +3,17 @@ package game.behavior.weapon;
 import engine.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Textures;
 
 public class MiniGun extends BaseGun{
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x;
-		height = mEntity.getSize().y;
-		weaponW = 5f;
-		weaponH = -0.6f;
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 2.1f*Constants.baseScale.x;
+		weaponH = -0.35f*Constants.baseScale.y;
 		return super.initFirePoint();
 	}
 	public MiniGun(){
@@ -32,7 +33,7 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	protected float getShotPerSec() {
-		return 5000;
+		return 10;
 	}
 
 }

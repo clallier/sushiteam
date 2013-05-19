@@ -1,11 +1,11 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
 import game.Constants;
 import game.gui.ControlGUI.InputData;
+
+import java.io.FileNotFoundException;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -126,7 +126,7 @@ public class PlayerControlInfo extends Table{
 		TextureRegionDrawable down = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("button"));
 		TextButtonStyle check = new TextButtonStyle(up,down,down);
 		TextButtonStyle s = new TextButtonStyle(up,down,up);
-		s.font = new BitmapFont();
+		s.font = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
 		check.font = s.font;
 		readyButton = new TextButton("ready",check);
 		readyButton.addListener(new ChangeListener() {
@@ -159,7 +159,8 @@ public class PlayerControlInfo extends Table{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		LabelStyle s = new LabelStyle(new BitmapFont(),Color.WHITE);
+		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		for(int i = 0;i < 8;i++){
 			if(i%2 == 0)
 				binds.row();

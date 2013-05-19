@@ -38,10 +38,10 @@ public abstract class Weapon extends Behavior{
 	protected OrientedTexture oriented = Models.gun;
 	protected String reloadSound = Sounds.bullet;
 	
-	protected float width;
-	protected float weaponW;
-	protected float height;
-	protected float weaponH;
+	public float width;
+	public float weaponW;
+	public float height;
+	public float weaponH;
 
 	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, 0, 0);

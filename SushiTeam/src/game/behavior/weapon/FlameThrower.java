@@ -1,15 +1,11 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-import com.badlogic.gdx.utils.Array;
-
 import engine.HotPoint;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -17,29 +13,35 @@ import game.behavior.Temporary;
 import game.entity.Bullet;
 import game.entity.Flame;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Array;
+
 public class FlameThrower extends Weapon{
 
-	public float angle = MathUtils.PI;
-	public int nbFrag = 100;
-	public float maxDist = 100;
-	public float timeToLive = 100;
-	public float power = 30;
+	public float angle = MathUtils.PI/6;
+	public int nbFrag = 8;
+	public float maxDist = 2*Constants.baseScale.x;
+	public float timeToLive = 200;
+	public float power = 15*Constants.baseScale.x;
 
-	@Override
-	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x;
-		height = mEntity.getSize().y;
-		weaponW = 4.3f;
-		weaponH = 0.4f;
-		return super.initFirePoint();
-	}
 
 	public FlameThrower(){
 		super();
 		weaponTexture = Textures.GUIflameThrower;
 		oriented = Models.flameThrower;
 	}
-
+	
+	@Override
+	protected HotPoint initFirePoint() {
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 2f*Constants.baseScale.x;
+		weaponH = 0.1f*Constants.baseScale.y;
+		return super.initFirePoint();
+	}
+	
 	@Override
 	protected float getShotPerSec() {
 		return 20;

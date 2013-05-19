@@ -4,10 +4,6 @@ import engine.behavior.Behavior;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
 
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectOutput;
-
 
 public class SkillSet{
 	public MoveGene mv;

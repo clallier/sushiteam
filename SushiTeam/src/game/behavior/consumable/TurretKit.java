@@ -1,12 +1,12 @@
 package game.behavior.consumable;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-
 import engine.Entity;
 import game.Textures;
 import game.entity.Turret;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
 
 public class TurretKit extends Consumable{
 	

@@ -1,10 +1,12 @@
 package game.entity;
 
 import engine.fsm.State;
-import game.behavior.Move;
+import game.Constants;
+import game.behavior.MoveController;
 import game.behavior.skill.RotatingLaser;
 import game.behavior.skill.Skill;
 import game.behavior.weapon.Laser;
+import game.behavior.weapon.Weapon;
 import game.genetics.MoveGene;
 import game.state.ExecSkill;
 import game.state.Wait;
@@ -20,7 +22,8 @@ public class Boss extends Mob{
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
-		c.setAsBox(3, 3);
+		c.setAsBox(Constants.bossSize.x, Constants.bossSize.y);
+		setmScale(mScale.mul(1.5f));
 		getBody().createFixture(c,1);
 		getBody().setFixedRotation(true);
 	}
@@ -33,13 +36,13 @@ public class Boss extends Mob{
 
 	public void initFsm(MoveGene mv, Skill s){
 		super.initFsm(mv, s);
-		Laser l = (Laser) createBehavior(new Laser());
-
+		Weapon l =  (Weapon) createBehavior(new Laser());
+		l.setUseAmmo(false);
 		RotatingLaser rot = (RotatingLaser) createBehavior(new RotatingLaser());
 		rot.setCooldown(5000);
 		rot.setExecTime(1000);
 		rot.setLaser(l);
-		move = (Move) createBehavior(new Move());
+		move = (MoveController) createBehavior(new MoveController());
 
 		State skill = fsm.createState(new ExecSkill(this,rot));
 		State wait = fsm.createState(new Wait());
@@ -51,7 +54,7 @@ public class Boss extends Mob{
 
 	@Override
 	protected Vector2 initSize() {
-		return new Vector2(3,3);
+		return Constants.bossSize.cpy();
 	}
 
 }

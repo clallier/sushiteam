@@ -73,7 +73,8 @@ public class Turret extends Entity{
 		
 		FlameThrower l = (FlameThrower) createBehavior(new FlameThrower());
 		l.setUseAmmo(false);
-		
+		l.weaponH = 0;
+		l.weaponW = 0;
 		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());
 		FSM fsm = fsmb.getFsm();
 		State s = fsm.createState(new Rotate(this,1.5f,1.5f));

@@ -1,8 +1,8 @@
 package game.factory;
 
-import com.badlogic.gdx.math.MathUtils;
-
 import game.Constants;
+import game.Constants.ConsoDrop;
+import game.Constants.WeaponDrop;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
@@ -17,8 +17,8 @@ import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
-import game.Constants.ConsoDrop;
-import game.Constants.WeaponDrop;
+
+import com.badlogic.gdx.math.MathUtils;
 
 public class WeaponFactory {
 

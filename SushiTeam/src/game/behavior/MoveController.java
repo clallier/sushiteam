@@ -6,14 +6,15 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
+import game.Constants;
 import game.message.LockRotMessage;
 import game.message.SushiMessageType;
 
 public class MoveController extends Behavior{
 
 	private Vector2 m = new Vector2();
-	private float speed = 18;
-	public float strafSeed = 10;
+	private float speed = 10*Constants.baseScale.x;
+	public float strafSeed = 5*Constants.baseScale.x;
 	private boolean rotationLocked;
 
 	public float getSpeed() {
@@ -53,12 +54,12 @@ public class MoveController extends Behavior{
 		}
 		mEntity.getBody().setLinearVelocity(vel);
 		if(m.y != 0 && !rotationLocked){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (m.y*Math.PI/2));
-			mEntity.updateOrient((float) (m.y*Math.PI/2));
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (Math.signum(m.y)*Math.PI/2));
+			mEntity.updateOrient((float) (Math.signum(m.y)*Math.PI/2));
 		}
 		if(m.x != 0 && !rotationLocked){
-			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (-Math.PI/2 + m.x*Math.PI/2));
-			mEntity.updateOrient((float) (-Math.PI/2 + m.x*Math.PI/2));
+			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (-Math.PI/2 + Math.signum(m.x)*Math.PI/2));
+			mEntity.updateOrient((float) (-Math.PI/2 + Math.signum(m.x)*Math.PI/2));
 		}
 
 		

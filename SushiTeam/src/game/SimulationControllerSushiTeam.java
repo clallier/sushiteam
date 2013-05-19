@@ -8,6 +8,8 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.message.SoundMessage;
+import engine.message.SoundMessage.Order;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
@@ -60,15 +62,19 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 		getPlayers().get(0).createBehavior(new FollowCam());
 		
-		/*Entity gui = createEntity(new GUI(), 0, 0);
+		Entity gui = createEntity(new GUI(), 0, 0);
 		if(Gdx.app.getType()==ApplicationType.Android){
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
-		waves = (WaveController) createEntity(new WaveController(), 0, 0);*/
-		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
+//		Mob m = (Mob) createEntity(new Mob(), 10, 10);
+//		m.initFsm(new MoveGene(new Charge(),0), null);
+		waves = (WaveController) createEntity(new WaveController(), 0, 0);
+		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
+	
+	
 	@Override
 	public void resize(int width, int height) {
 		super.resize(width, height);

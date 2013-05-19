@@ -1,10 +1,10 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
 import engine.SimulationController;
 import game.Constants;
 import game.entity.Hero;
+
+import java.io.FileNotFoundException;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -36,7 +36,7 @@ public class HeroInfo extends Table{
 		this.h = h;
 		setFillParent(true);
 		skin = new Skin();
-		skin.add("default", sim.mSimulationRenderer.mAssets.getFont("data/font/default.fnt"));
+		skin.add("default", sim.mSimulationRenderer.mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
@@ -53,14 +53,11 @@ public class HeroInfo extends Table{
 
 	private Actor createSecondary() {
 		Table t = new Table();
-		t.align(Align.left);
-		t.setFillParent(true);
 		try {
 			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		secWeapon.setScaling(Scaling.stretch);
 		t.add(secWeapon).width(Constants.screenw/20).height(Constants.screenw/20);
 		return t;
 	}
