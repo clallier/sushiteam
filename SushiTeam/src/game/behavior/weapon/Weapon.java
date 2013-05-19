@@ -6,7 +6,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.Entity;
 import engine.HotPoint;
-import engine.OrientedTexture;
+import engine.OrientedAnim;
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
@@ -35,7 +35,7 @@ public abstract class Weapon extends Behavior{
 	private boolean useAmmo = true;
 	private boolean primary = true;
 	protected String weaponTexture = Textures.def;
-	protected OrientedTexture oriented = Models.gun;
+	protected OrientedAnim oriented = Models.gun;
 	protected String reloadSound = Sounds.bullet;
 	
 	public float width;
@@ -209,7 +209,7 @@ public abstract class Weapon extends Behavior{
 		return weaponTexture;
 	}
 
-	public OrientedTexture getOrientedTexture(){
+	public OrientedAnim getOrientedTexture(){
 		return oriented;
 	}
 

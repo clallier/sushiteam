@@ -65,7 +65,15 @@ public class Textures {
 	public static String turretkitCrate		= "crates/crate_turretkit";
 
 	//Char
-	public static String bikiniR 	= "bikini_right0";
+	public static String bikiniR0 	= "bikini_right0";
+	public static String bikiniR1 	= "bikini_right1";
+	public static String bikiniR2 	= "bikini_right2";
+	public static String bikiniR3 	= "bikini_right3";
+	public static String bikiniR4 	= "bikini_right4";
+	public static String bikiniR5 	= "bikini_right5";
+	public static String bikiniR6 	= "bikini_right6";
+	public static String bikiniR7 	= "bikini_right7";
+	
 	public static String building 	= "building2";
 	public static String ground 	= "ground";
 	public static String mobL  		= "mob";

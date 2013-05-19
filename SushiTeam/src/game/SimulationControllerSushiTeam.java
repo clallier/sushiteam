@@ -8,6 +8,8 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.message.SoundMessage;
+import engine.message.SoundMessage.Order;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
@@ -25,8 +27,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	@Override
 	public void init(String file) {
-		Models.load();
 		Constants.load();
+		Anims.load(mSimulationRenderer.mAssets);
+		Models.load(mSimulationRenderer.mAssets);
+		
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		mSimulationRenderer.setViewport(Constants.worldw*10/2,Constants.screenh/2);
@@ -65,9 +69,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
-
-		waves = (WaveController) createEntity(new WaveController(), 0, 0);
-		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
+		if(Constants.wavesActive){
+			waves = (WaveController) createEntity(new WaveController(), 0, 0);
+		}
+		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
 	

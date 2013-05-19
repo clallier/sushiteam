@@ -39,8 +39,10 @@ public class Constants {
 	public static final float consoPerCycle = 2;
 	
 	public static final String font = "data/font/default.fnt";
+	
 	public static final boolean cheatEnabled = false;
-	public static final boolean simulation = true;
+	public static final boolean simulation = false;
+	public static final boolean wavesActive = false;
 
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

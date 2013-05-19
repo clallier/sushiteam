@@ -9,6 +9,7 @@ import engine.message.MessageType;
 import game.Constants;
 import game.message.LockRotMessage;
 import game.message.SushiMessageType;
+import game.message.SwitchAnim;
 
 public class MoveController extends Behavior{
 
@@ -52,6 +53,11 @@ public class MoveController extends Behavior{
 		if(m.x != 0){
 			vel = new Vector2(m.x*s,0);
 		}
+		if(m.x != 0 || m.y != 0)
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
+		else
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
+
 		mEntity.getBody().setLinearVelocity(vel);
 		if(m.y != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (Math.signum(m.y)*Math.PI/2));
