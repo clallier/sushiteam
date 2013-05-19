@@ -206,8 +206,8 @@ public class GeneticController {
 		System.out.println("Saving genomes");
 		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
 		Json json = new Json();
-		json.addClassTag("WaveGenome", WaveGenome.class);
-		json.addClassTag("SkillSet", SkillSetInfo.class);
+		//json.addClassTag("WaveGenome", WaveGenome.class);
+		//json.addClassTag("SkillSet", SkillSetInfo.class);
 		prefs.putString("genomes", json.prettyPrint(genomes));
 		prefs.flush();
 	}
@@ -217,8 +217,8 @@ public class GeneticController {
 		System.out.println("Loading genomes");
 		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
 		Json json = new Json();
-		json.addClassTag("WaveGenome", WaveGenome.class);
-		json.addClassTag("SkillSet", SkillSetInfo.class);
+		//json.addClassTag("WaveGenome", WaveGenome.class);
+		//json.addClassTag("SkillSet", SkillSetInfo.class);
 		String g = prefs.getString("genomes");
 		
 		if(!g.isEmpty()) {
@@ -234,7 +234,6 @@ public class GeneticController {
 		//initSkills des skillset
 		for( Array<WaveGenome> g :genomes.values())
 			for(WaveGenome w : g) {
-				
 				for (int i=0; i<w.popInfos.size; ++i) {
 					SkillSetInfo setInfo = w.popInfos.get(i);
 					SkillSet set = new SkillSet();

@@ -33,8 +33,8 @@ public class SkillSetInfo implements Json.Serializable {
 	
 	@Override
 	public void read(Json json, OrderedMap<String, Object> jsonData) {
-		mId = (Integer) jsonData.get("mId");
-		sId = (Integer) jsonData.get("sId");
-		bId = (Integer) jsonData.get("bId");
+		mId = ((Float) jsonData.get("mId")).intValue();
+		sId = ((Float) jsonData.get("sId")).intValue();
+		bId = ((Float) jsonData.get("bId")).intValue();
 	}
 }

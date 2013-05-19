@@ -207,6 +207,11 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		score = (Float) jsonData.get("score");
 		bugdet = (Float) jsonData.get("budget");
 		repartition = (Array<Integer>) jsonData.get("repartition");
-		popInfos = (Array<SkillSetInfo>)jsonData.get("population");
+		Array<Object> jsonArray = (Array<Object>) jsonData.get("population");
+		for (Object object : jsonArray) {
+			SkillSetInfo i = new SkillSetInfo();
+			i.read(json, (OrderedMap<String, Object>) object);
+			popInfos.add(i);
+		}
 	}
 }
