@@ -1,13 +1,19 @@
 package game;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
+import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
+import game.behavior.TouchpadGUI;
 import game.behavior.WaveController;
 import game.entity.ControlConfigurator;
+import game.entity.GUI;
 import game.entity.Hero;
 import game.entity.SimulationMap;
 import game.gui.ControlGUI.InputData;
@@ -59,7 +65,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
-		*/
+
 		waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		//	sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
