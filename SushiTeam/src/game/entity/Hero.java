@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.Entity;
 import engine.OrientedAnim;
 import engine.behavior.Behavior;
+import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
@@ -20,7 +21,7 @@ import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
-import game.behavior.renderer.HeroesRenderer;
+import game.behavior.tags.AllyTag;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
@@ -37,7 +38,7 @@ public class Hero extends Entity{
 	public Weapon secondary;
 	public Weapon backup; 
 	public Dammageable dammageable;
-	protected HeroesRenderer renderer;
+	private AnimSwapper swapper;
 	
 	@Override
 	protected void initBody(Vector2 pos) {
@@ -63,31 +64,34 @@ public class Hero extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		Dammageable d = (Dammageable) createBehavior(new Dammageable());
+		dammageable = (Dammageable) createBehavior(new Dammageable());
 		if(Constants.simulation){
 			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
 			FSM fsm = fsmb.getFsm();
 			Charge s = (Charge) fsm.createState(new Charge(this));
-			d.setValues(1000f, 1000f); //GOD MODE!
+			dammageable.setValues(1000f, 1000f); //GOD MODE!
 			s.setOrientation(0, 1);
 		}else{
 			createBehavior(new MoveController());
-			d.setValues(50f, 0f);
+			dammageable.setValues(Constants.heroHp, 0f);
 		}
-		setDammageable(d);
-
 		createBehavior(new HeroTAG());
+		createBehavior(new AllyTag());
 		createBehavior(new Interaction());
-		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-		anims.put("default",Models.mob);
-		anims.put("running",Models.hero);
-		createBehavior(new AnimSwapper(anims));
+		
 		
 		backup = (Weapon) createBehavior(new Gun());
 		backup.setUseAmmo(false);
 		backup.setPrimary(true);
+		
 		// rendering
-		renderer = (HeroesRenderer) setRenderer(new HeroesRenderer());
+		setRenderer(new OrientedTextureRenderer());
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		anims.put("default",Models.mob);
+		anims.put("running",Models.hero);
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.setMod("weapon", Models.gun);
+
 	}
 
 	@Override
@@ -105,7 +109,7 @@ public class Hero extends Entity{
 			removeBehavior(primary);
 		primary = w;
 		primary.setPrimary(true);
-		renderer.setTextureMod("weapon", primary.getOrientedTexture());
+		swapper.setMod("weapon", primary.getOrientedTexture());
 	}
 
 	int cw = 0;
@@ -179,9 +183,9 @@ public class Hero extends Entity{
 
 	private void useBackup(boolean b) {
 		if(b){
-			renderer.setTextureMod("weapon", backup.getOrientedTexture());
+			swapper.setMod("weapon", backup.getOrientedTexture());
 		}else{
-			renderer.setTextureMod("weapon", primary.getOrientedTexture());
+			swapper.setMod("weapon", primary.getOrientedTexture());
 		}
 		backup.disabled = !b;
 	}
@@ -199,14 +203,6 @@ public class Hero extends Entity{
 
 	public Weapon getSecondary() {
 		return secondary;
-	}
-
-	public Dammageable getDammageable() {
-		return dammageable;
-	}
-
-	public void setDammageable(Dammageable dammageable) {
-		this.dammageable = dammageable;
 	}
 
 	public void setA(boolean a){

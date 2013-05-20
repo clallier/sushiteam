@@ -1,6 +1,5 @@
 package game.entity.boxes;
 
-import engine.behavior.TextureRenderer;
 import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.WeaponContainer;
@@ -66,7 +65,6 @@ public class ConsoBox extends Box{
 		else if(w instanceof TurretKit)
 			textureName = Textures.turretkitCrate;
 
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(textureName);
 	}
 	

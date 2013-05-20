@@ -9,20 +9,27 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
+import game.Ammo.AmmoType;
 import game.Constants;
 import game.Constants.MobDrop;
 import game.behavior.skill.Skill;
+import game.behavior.stim.BulletTimeStim;
+import game.behavior.stim.SpeedStim;
+import game.entity.Hero;
 import game.entity.Mob;
+import game.entity.boxes.AmmoBox;
+import game.entity.boxes.LifeBox;
+import game.entity.boxes.StimBox;
 import game.factory.MobFactory;
 import game.genetics.SkillSet;
 import game.genetics.WaveGenome;
 
 public class SpawnPoint extends Trigger{
-	
+
 	int nbMob;
 	int mobs;
 	int offset;
-	float mobPerStep;
+	double mobPerStep;
 	float speed;
 	boolean init;
 	Rectangle area;
@@ -31,19 +38,19 @@ public class SpawnPoint extends Trigger{
 	Array<Entity> spawned = new Array<Entity>();
 	WaveGenome genome;
 
-	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,float mobPerStep,Vector2 dir, float speed){
+	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,double d,Vector2 dir, float speed){
 		this.area = area;
 		this.offset = offset;
 		this.genome = genome;
 		this.spawns.add(spawn);
-		this.mobPerStep = mobPerStep;
+		this.mobPerStep = d;
 		this.nbMob = nbMob;
 		this.mobs = nbMob;
 		this.direction = dir.cpy();
 		this.speed = speed;
 		this.init =  true;
 	}
-	
+
 
 	@Override
 	public void run() {
@@ -54,16 +61,19 @@ public class SpawnPoint extends Trigger{
 				it.remove();
 			}
 		}
-		
+
 		if(!init){
 			System.err.println("Warning : trigger not initialized, cannot spawn");
 			return;
 		}
-		float r = MathUtils.random.nextFloat()*2*mobPerStep;
-		
+		double r = MathUtils.random.nextFloat()*mobPerStep;
+		if(r < 1){
+			if(MathUtils.random.nextFloat() > r)
+				r = 1;
+		}
 		if(Constants.simulation)
 			r = nbMob;
-		
+
 		for(int i = 0; i < r;i++){
 			if(nbMob <= 0)return;
 			generateNewMob();
@@ -77,8 +87,35 @@ public class SpawnPoint extends Trigger{
 		int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
 		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 		int id = mobs - nbMob;
-		
 		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
+		if(MathUtils.random.nextFloat() <= Constants.mobDrop){
+			DropOnDeath drop = (DropOnDeath) mob.createBehavior(new DropOnDeath());
+			if(MathUtils.randomBoolean()){
+				//Drop ammo
+				AmmoBox ammo = new AmmoBox();
+				int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
+				Hero h = (Hero) mSimController.getPlayers().get(player);
+				if(h.getPrimary() != null){
+					ammo.setAmmo(h.getPrimary().getAmmo().getType());
+				}else{
+					ammo.setAmmo(AmmoType.Bullet);
+				}
+				drop.addDrop(ammo);
+			}else
+				if(MathUtils.randomBoolean()){
+					//Drop life
+					LifeBox l = new LifeBox();
+					drop.addDrop(l);
+				}else{
+					//Drop stim
+					StimBox s = new StimBox();
+					if(MathUtils.randomBoolean())
+						s.setStim(new SpeedStim());
+					else
+					s.setStim(new BulletTimeStim());
+					drop.addDrop(s);
+				}
+		}
 		spawned.add(mob);	
 		SkillSet genes = genome.popSkills.get(offset + id);
 		initMob(mob,genes);
@@ -93,11 +130,11 @@ public class SpawnPoint extends Trigger{
 			b.setValues(speed,direction.x,direction.y);
 		}
 	}
-	
-	void clear(){
+
+	public void clear(){
 		for (Entity e : spawned) {
 			if(e != null)
-			mSimController.removeEntity(e.getId());
+				mSimController.removeEntity(e.getId());
 		}
 		spawned.clear();
 	}

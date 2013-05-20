@@ -33,7 +33,7 @@ import game.transition.TargetLost;
 
 public class Mob extends Entity {
 	protected MoveController move;
-	protected MoveState ms;
+	public MoveState ms;
 	protected FSM fsm;
 	protected FOV fov;
 	private Dammageable dammage;
@@ -115,7 +115,7 @@ public class Mob extends Entity {
 		getBody().createFixture(p,1f);
 		getBody().setFixedRotation(true);
 		CircleShape circle = new CircleShape();
-		circle.setRadius(10f*Constants.baseScale.x);
+		circle.setRadius(5f*Constants.baseScale.x);
 		getBody().createFixture(circle, 0).setSensor(true);
 	}
 

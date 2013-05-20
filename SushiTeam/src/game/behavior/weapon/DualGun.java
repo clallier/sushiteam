@@ -62,7 +62,7 @@ public class DualGun extends BaseGun{
 
 
 	@Override
-	protected float getShotPerSec() {
+	public float getShotPerSec() {
 		return 4;
 	}
 

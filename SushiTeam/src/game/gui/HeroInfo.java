@@ -113,11 +113,16 @@ public class HeroInfo extends Table{
 	}
 
 	public void update(){
-		life.setText(h.dammageable.getPV() + " / " + h.dammageable.getmPVMax());
+		life.setText((int)(h.dammageable.getPV()) + " / " + (int)(h.dammageable.getmPVMax()));
 		refreshWeapons();
 		if(h.primary != null){
-			ammo.setText(""+h.primary.getAmmo().getAmmo());
+			if(h.getPrimary().usesAmmo()){
+				ammo.setText(""+h.primary.getAmmo().getAmmo());
+			}else{
+				ammo.setText("oo");
+			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
+			
 			primary.setVisible(true);
 		}else{
 			primary.setVisible(false);

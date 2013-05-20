@@ -1,13 +1,8 @@
 package game.behavior.collision;
 
-import engine.behavior.Behavior;
+import game.behavior.tags.Tag;
 
-public class EnnemyTAG extends Behavior{
+public class EnnemyTAG extends Tag{
 
-	@Override
-	public void update(float dTime) {
-		// TODO Auto-generated method stub
-		
-	}
 
 }

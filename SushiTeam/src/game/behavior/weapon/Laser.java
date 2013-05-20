@@ -94,7 +94,7 @@ public class Laser extends Weapon {
 
 
 	@Override
-	protected float getShotPerSec() {
+	public float getShotPerSec() {
 		return 5;
 	}
 

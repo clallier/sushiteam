@@ -14,7 +14,7 @@ import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
-import game.behavior.tags.HeroTAG;
+import game.behavior.tags.AllyTag;
 import game.behavior.weapon.FlameThrower;
 import game.state.Attacking;
 import game.state.Rotate;
@@ -45,7 +45,7 @@ public class Turret extends Entity{
 	
 	@Override
 	protected Vector2 initSize() {
-		return new Vector2(1.5f,1.5f);
+		return new Vector2(0.5f,0.5f);
 	}
 
 	private PolygonShape createFov(float d,float a) {
@@ -64,9 +64,9 @@ public class Turret extends Entity{
 		TextureRenderer render = (TextureRenderer) setRenderer(new TextureRenderer());
 		render.setTexture(Textures.turret);
 		
-		createBehavior(new HeroTAG());
+		createBehavior(new AllyTag());
 		Dammageable d = (Dammageable) createBehavior(new Dammageable());
-		d.setValues(10, 0);
+		d.setValues(5, 0);
 		
 		FOV fov = (FOV) createBehavior(new FOV());
 		fov.setEnnemy(false);

@@ -14,7 +14,7 @@ import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
 public class Wall extends Entity {
-
+	TextureRenderer r;
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		super.sendMessage(msg);
@@ -50,8 +50,8 @@ public class Wall extends Entity {
 	protected void initActions() {
 		super.initActions();
 		//*
-		TextureRenderer renderer = (TextureRenderer) setRenderer(new TextureRenderer());
-		renderer.setTexture("building2");
+		r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r.setTexture("building2");
 		/*/
 		setRenderer(Box2DRenderer()); 
 		//*/
@@ -60,6 +60,14 @@ public class Wall extends Entity {
 	@Override
 	protected Vector2 initSize() {
 		return Constants.boxSize.cpy();
+	}
+
+	public TextureRenderer getR() {
+		return r;
+	}
+
+	public void setR(TextureRenderer r) {
+		this.r = r;
 	}
 	
 }

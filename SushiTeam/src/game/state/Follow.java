@@ -36,4 +36,11 @@ public class Follow extends RandomMotion{
 		return new Follow();
 	}
 
+	@Override
+	public String toString() {
+		int id = -1;
+		if(leader != null)
+			id = leader.getId();
+		return super.toString() + " " + id;
+	}
 }

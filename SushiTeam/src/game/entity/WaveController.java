@@ -1,4 +1,4 @@
-package game.behavior;
+package game.entity;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
@@ -7,7 +7,6 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.SimulationController;
-import engine.fsm.FSM;
 import engine.message.BaseMessage;
 import engine.message.SoundMessage;
 import game.Ammo.AmmoType;
@@ -16,9 +15,9 @@ import game.Constants.Drop;
 import game.Constants.MobDrop;
 import game.Constants.WeaponDrop;
 import game.Sounds;
+import game.behavior.SpawnPoint;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Weapon;
-import game.entity.Hero;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
 import game.entity.boxes.WeaponBox;
@@ -29,12 +28,6 @@ import game.gui.WaveGUI;
 import game.message.DestroyWall;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
-import game.state.ControlWaves;
-import game.state.NextWave;
-import game.state.Wait;
-import game.transition.AlwaysTrue;
-import game.transition.TimeTransition;
-import game.transition.WavesOver;
 
 public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
@@ -44,26 +37,13 @@ public class WaveController extends Entity {
 	int cycle = 5;
 	int score = 0;
 	int maxLvl = 100;
+	
+	public float gameScore = 0;
 	public float timeLimit = Constants.waveTimeLimit;
+	private float transitionTime = Constants.waveTransition;
+
 	float consoDrop = Constants.consoPerCycle/cycle;
 	private WaveGenome g;
-
-	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		if(msg.messageType == SushiMessageType.Score){
-			ScoreMessage m = (ScoreMessage) msg;
-			score += m.score;
-			return true;
-		}
-		return super.sendMessage(msg);
-
-	}
-
-	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-		timeLimit -= dTime;
-	}
 
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
@@ -75,17 +55,6 @@ public class WaveController extends Entity {
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new WaveGUI());
-
-		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
-		FSM fsm = fsmb.getFsm();
-		ControlWaves c = (ControlWaves) fsm.createState(new ControlWaves(this));
-		Wait w = (Wait) fsm.createState(new Wait());
-		NextWave n = (NextWave) fsm.createState(new NextWave(this));
-
-		fsm.createTransition(new WavesOver(this), c.getId(),w.getId());
-		TimeTransition t = (TimeTransition) fsm.createTransition(new TimeTransition(2000),w.getId(),n.getId());
-		n.setTransition(t);
-		fsm.createTransition(new AlwaysTrue(), n.getId(), c.getId());
 	}
 
 	@Override
@@ -93,9 +62,44 @@ public class WaveController extends Entity {
 
 	}
 
+	@Override
+	public boolean sendMessage(BaseMessage msg) {
+		if(msg.messageType == SushiMessageType.Score){
+			ScoreMessage m = (ScoreMessage) msg;
+			score += m.score;
+			return true;
+		}
+		return super.sendMessage(msg);
+	}
+
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		if(timeLimit >0)
+			timeLimit -= dTime;
+
+		if(areWavesOver()){
+			if(timeLimit > 0){
+				addScore(Math.min(timeLimit, 30*dTime)/1000*37);
+				timeLimit -= 30*dTime;
+			}
+			if(transitionOver()){
+				transitionTime = 0;
+				next();
+			}else{
+				transitionTime -= dTime;
+			}
+		}
+
+	}
+
+	private void addScore(float f) {
+		gameScore += (id-1)*f;
+	}
+
 	public void next() {
 		if(Constants.simulation){
-			clear(); //Clear mobs after every wave for simulation!
+			deleteWaves(); //Clear mobs after every wave for simulation!
 			for (Entity p : mSimController.getPlayers()) {
 				p.getBody().setTransform(10, Constants.worldh/2, 0);
 			}
@@ -106,13 +110,15 @@ public class WaveController extends Entity {
 		}else{
 			drop();
 		}
+		
 		timeLimit = Constants.waveTimeLimit;
+		transitionTime = Constants.waveTransition;
 		SpawnPoint w = null;
 		clearWaves();
 		int timer = 1;
 		if(Constants.simulation)
 			timer = 0;
-		
+
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
 			g = genc.getWave(computeBudget(), 1);
 			float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
@@ -140,14 +146,30 @@ public class WaveController extends Entity {
 			p.y = Constants.worldh/2;
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
-			w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,3,p,getWaveSpeed());
+			w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
 			offset += g.repartition.get(areaid);
 			addWave(w);
 			areaid++;
 		}
+		addScore(137);
 		id++;
 	}
 
+
+	public void addWave(SpawnPoint w){
+		waves.add(w);
+	}
+
+	private float computeBudget() {
+		if(isBoss()){
+			return Constants.BossBaseBudget+Constants.BossIncBudget*(id/cycle);
+		}
+		return Constants.BaseBudget+Constants.IncBudget*(id/cycle);
+	}
+
+	private float getWaveSpeed() {
+		return (6+id/cycle)*Constants.baseScale.x;
+	}
 
 	public void drop()  {
 		switch (getWaveId()){
@@ -156,12 +178,6 @@ public class WaveController extends Entity {
 			return;
 		case 2:
 			drop(Drop.Weapon);
-			return;
-		case 3:
-			drop(Drop.Conso);
-			return;
-		case 4:
-			drop(Drop.Ammo);
 			return;
 		}
 
@@ -183,7 +199,6 @@ public class WaveController extends Entity {
 				drop(Drop.Conso);
 				return;
 			}
-			drop(Drop.Ammo);
 			return;
 		}
 	}
@@ -230,21 +245,26 @@ public class WaveController extends Entity {
 			genc.submitWave(g,score);
 	}
 
-	void clear(){
+	void deleteWaves(){
 		for (SpawnPoint p : waves) {
 			p.clear();
+			p.cancel();
 		}
 	}
 
-	private float computeBudget() {
-		if(isBoss()){
-			return Constants.BossBaseBudget+Constants.BossIncBudget*(id/cycle);
+	public boolean areWavesOver() {
+		if(timeLimit <= 0 ){
+			return true;
 		}
-		return Constants.BaseBudget+Constants.IncBudget*(id/cycle);
+		for (SpawnPoint w  : waves) {
+			if(!w.isOver() )
+				return false;
+		}
+		return true;
 	}
 
-	private float getWaveSpeed() {
-		return (6+id/cycle)*Constants.baseScale.x;
+	private boolean transitionOver() {
+		return transitionTime <= 0;
 	}
 
 	public Array<SpawnPoint> getWaves() {
@@ -253,13 +273,10 @@ public class WaveController extends Entity {
 
 	public void clearWaves(){
 		for (SpawnPoint p : waves) {
-			p.cancel();
+			if(p.isOver())
+				p.cancel();
 		}
 		waves.clear();
-	}
-
-	public void addWave(SpawnPoint w){
-		waves.add(w);
 	}
 
 	public int getWaveId(){
@@ -270,23 +287,12 @@ public class WaveController extends Entity {
 		return cycle;
 	}
 
-	public boolean areWavesOver() {
-		if(timeLimit < 0 ){
-			return true;
-		}
-		for (SpawnPoint w  : waves) {
-			if(!w.isOver() )
-				return false;
-		}
-		return true;
-	}
-
 	public boolean isBoss() {
 		return id%cycle == 0;
 	}
 
-	public void dispose() {
-		genc.saveGenomes();
+	public int getTimeUntilNextWave(){
+		return (int) (timeLimit+transitionTime);
 	}
 
 	public int getRemaining() {
@@ -295,6 +301,12 @@ public class WaveController extends Entity {
 			cnt += p.getRemaining();
 		}
 		return cnt;
+	}
+
+	public void dispose() {
+		super.dispose();
+		deleteWaves();
+		genc.saveGenomes();
 	}
 
 

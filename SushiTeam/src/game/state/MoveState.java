@@ -29,5 +29,10 @@ public abstract class MoveState extends EntityState{
 	}
 
 	public abstract MoveState getClone();
+
+	@Override
+	public String toString() {
+		return "";
+	}
 	
 }

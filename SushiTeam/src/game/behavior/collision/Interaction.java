@@ -39,7 +39,7 @@ public class Interaction extends Collision{
 		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e.hasBehavior(CollectableTag.class))
+			if(e.hasBehaviour(CollectableTag.class))
 				contacts.add(otherId);
 		}	
 	}

@@ -19,7 +19,7 @@ public class Bash extends Collision {
 	protected void onCollisionBegin(int otherId) {
 		if(wait <= 0) {
 			Entity other = mSimController.getEntity(otherId);
-			if(other.hasBehavior(HeroTAG.class)) {
+			if(other.hasBehaviour(HeroTAG.class)) {
 				mSimController.
 				sendMessage(new ScoreMessage(1));
 				other.sendMessage(new DammageMessage(otherId, 1));

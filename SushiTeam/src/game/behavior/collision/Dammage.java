@@ -3,6 +3,7 @@ package game.behavior.collision;
 import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
+import game.behavior.Dammageable;
 import game.message.DammageMessage;
 
 public class Dammage extends Collision{
@@ -27,7 +28,7 @@ public class Dammage extends Collision{
 		if(hasSound)
 			mSimController.sendMessage( new SoundMessage(sound));
 		e.sendMessage(new DammageMessage(e.getId(),dammage));
-		if(destroyedOnCollision)
+		if(destroyedOnCollision && e.hasBehaviour(Dammageable.class))
 			mSimController.removeEntity(mEntity.getId());
 	}
 

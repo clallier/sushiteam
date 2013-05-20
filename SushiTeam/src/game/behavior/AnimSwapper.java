@@ -12,14 +12,18 @@ import game.message.SwitchAnim;
 public class AnimSwapper extends Behavior{
 
 	ObjectMap<String, OrientedAnim> animations = new ObjectMap<String, OrientedAnim>();
+	ObjectMap<String,OrientedAnim> mods = new ObjectMap<String, OrientedAnim>();
+	
+	String current = null;
+	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
 		this.animations.putAll(anims);
 	}
-	
+
 	public void addState(String state,OrientedAnim anim){
 		animations.put(state, anim);
 	}
-	
+
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.switchAnim){
@@ -28,15 +32,31 @@ public class AnimSwapper extends Behavior{
 		}
 		return false;
 	}
-	
+
 	private void switchAnim(String state) {
-		OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
-		b.setOrientedTexture(animations.get(state));
+		if(state != current){
+			current = state;
+			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
+			switchMods(animations.get(state));
+			b.setOrientedTexture(animations.get(state));
+		}
+	}
+
+	public void setMod(String m,OrientedAnim a){
+		mods.put(m, a);
+		if(current != null)
+		animations.get(current).setTextureMod(m, a);
+	}
+	
+	private void switchMods(OrientedAnim to) {
+		for (String k : mods.keys()) {
+			to.setTextureMod(k, mods.get(k));
+		}
 	}
 
 	@Override
 	public void update(float dTime) {
-		
+
 	}
-	
+
 }

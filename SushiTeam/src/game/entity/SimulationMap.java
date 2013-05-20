@@ -3,6 +3,7 @@ package game.entity;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import game.Constants;
 
@@ -26,7 +27,7 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
-		float s = Constants.buildinSize.x*2;
+		float s = Constants.buildinSize.x*2-1;
 		float w = getSize().x;
 		float h = getSize().y;
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
@@ -60,9 +61,11 @@ public class SimulationMap extends Entity {
 
 			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),wall.getBody().getAngle());
-
+			wall.getR().setLayer(Layer.Actors2);
+			
 			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
 			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),wall.getBody().getAngle());
+			wall.getR().setLayer(Layer.Actors0);
 		}
 	}
 

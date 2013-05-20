@@ -2,7 +2,7 @@ package game.transition;
 
 import engine.fsm.State;
 import engine.fsm.Transition;
-import game.behavior.WaveController;
+import game.entity.WaveController;
 
 public class WavesOver extends Transition{
 	WaveController controller;

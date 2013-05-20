@@ -54,6 +54,7 @@ public class Dammageable extends Behavior {
 	}
 
 	protected void hit (float hitPoints) {
+		System.out.println(hitPoints);
 		mPV -= hitPoints;
 		if(mPV <= 0){
 			mPV = 0;

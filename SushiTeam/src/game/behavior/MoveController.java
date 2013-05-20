@@ -8,6 +8,7 @@ import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.Constants;
 import game.message.LockRotMessage;
+import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
 import game.message.SwitchAnim;
 
@@ -15,7 +16,8 @@ public class MoveController extends Behavior{
 
 	private Vector2 m = new Vector2();
 	private float speed = 10*Constants.baseScale.x;
-	public float strafSeed = 5*Constants.baseScale.x;
+	private float factor = 1;
+
 	private boolean rotationLocked;
 
 	public float getSpeed() {
@@ -28,13 +30,19 @@ public class MoveController extends Behavior{
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-
+		
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mXY.x;
 			m.y = me.mXY.y;
 			return true;
 		}
+		
+		if(msg.messageType == SushiMessageType.speedStim){
+			SpeedStimMsg s = (SpeedStimMsg) msg;
+			factor=s.speedup;
+		}
+		
 		if(msg.messageType == SushiMessageType.LockRotation){
 			LockRotMessage m = (LockRotMessage) msg;
 			lockRotation(m.lock);
@@ -46,9 +54,9 @@ public class MoveController extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-		float s = speed;
+		float s = speed*factor;
 		if(rotationLocked)
-			s = strafSeed;
+			s = s/2;
 		Vector2 vel = new Vector2(0,m.y*s);
 		if(m.x != 0){
 			vel = new Vector2(m.x*s,0);

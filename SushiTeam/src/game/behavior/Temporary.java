@@ -5,7 +5,7 @@ import engine.behavior.Behavior;
 public class Temporary extends Behavior{
 
 	/* Time in millis */
-	float timer = 100;
+	protected float timer = 100;
 	
 	public float getTimer() {
 		return timer;
@@ -15,11 +15,15 @@ public class Temporary extends Behavior{
 		this.timer = timer;
 	}
 
+	protected void onTimerEnd(){
+		mEntity.destroy();
+	}
+	
 	@Override
 	public void update(float dTime) {
 		timer -= dTime;
 		if (timer <= 0)
-			mEntity.destroy();
+			onTimerEnd();
 	}
 	
 }

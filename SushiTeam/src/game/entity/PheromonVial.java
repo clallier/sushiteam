@@ -8,7 +8,7 @@ import engine.behavior.TextureRenderer;
 import game.Constants;
 import game.Textures;
 import game.behavior.PheromonBeacon;
-import game.behavior.collision.Drop;
+import game.behavior.collision.DropOnCollide;
 
 public class PheromonVial extends Entity{
 
@@ -36,7 +36,7 @@ public class PheromonVial extends Entity{
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.pheromon);
 		createBehavior(new PheromonBeacon());
-		Drop d = (Drop) createBehavior(new Drop());
+		DropOnCollide d = (DropOnCollide) createBehavior(new DropOnCollide());
 		d.addDrop(new PheromonPuddle());
 	}
 

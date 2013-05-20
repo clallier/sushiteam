@@ -67,7 +67,7 @@ public class Shotgun extends Weapon{
 
 
 	@Override
-	protected float getShotPerSec() {
+	public float getShotPerSec() {
 		return 1;
 	}
 

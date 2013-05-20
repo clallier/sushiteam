@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.SimulationController;
 
-public class Drop extends Explode{
+public class DropOnCollide extends Explode{
 
 	Array<Entity> entitiesToDrop;
 	

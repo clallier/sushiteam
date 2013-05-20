@@ -64,6 +64,10 @@ public abstract class Weapon extends Behavior{
 		this.primary = primary;
 	}
 
+	public void setShotPerSec(float nb){
+		fireTimer = 1000/nb;
+	}
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -173,7 +177,7 @@ public abstract class Weapon extends Behavior{
 			ammo.rmAmmo(nb);
 	}
 
-	protected abstract float getShotPerSec();
+	public abstract float getShotPerSec();
 
 	protected abstract Ammo initAmmo();
 

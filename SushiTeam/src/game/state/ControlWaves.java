@@ -1,6 +1,6 @@
 package game.state;
 
-import game.behavior.WaveController;
+import game.entity.WaveController;
 
 public class ControlWaves extends EntityState{
 

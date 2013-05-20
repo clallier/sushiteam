@@ -14,7 +14,7 @@ public class Revive extends Consumable{
 	@Override
 	protected boolean use() {
 		for (Entity e : mSimController.getPlayers()) {
-			if(e.hasBehavior(KO.class)){
+			if(e.hasBehaviour(KO.class)){
 				e.removeBehavior(KO.class);
 				mSimController.sendMessage(new DammageMessage(e.getId(), -50));
 				return true;
@@ -26,7 +26,7 @@ public class Revive extends Consumable{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(mEntity.hasBehavior(KO.class))
+		if(mEntity.hasBehaviour(KO.class))
 			fire();
 	}
 

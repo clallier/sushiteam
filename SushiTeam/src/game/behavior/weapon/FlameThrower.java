@@ -43,7 +43,7 @@ public class FlameThrower extends Weapon{
 	}
 	
 	@Override
-	protected float getShotPerSec() {
+	public float getShotPerSec() {
 		return 20;
 	}
 

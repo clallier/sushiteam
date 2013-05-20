@@ -1,7 +1,7 @@
 package game.state;
 
 import game.Constants;
-import game.behavior.WaveController;
+import game.entity.WaveController;
 import game.transition.TimeTransition;
 
 public class NextWave extends EntityState{

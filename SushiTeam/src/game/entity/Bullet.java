@@ -18,6 +18,7 @@ public class Bullet extends Projectile{
 	@Override
 	protected void initActions() {
 		super.initActions();
+		d.setDestroyedOnCollision(true);
 		d.setSound(Sounds.bulletHit);
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.bullet);

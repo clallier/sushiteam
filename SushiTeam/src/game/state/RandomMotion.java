@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
+import game.Constants;
 
 
 public class RandomMotion extends MoveState{
@@ -27,7 +28,45 @@ public class RandomMotion extends MoveState{
 
 	@Override
 	public void onEnter() {
-		// TODO Auto-generated method stub
+
+	}
+
+	public void setOrientation(float dX, float dY) {
+		super.setOrientation(dX, dY);
+		generatePath();
+	}
+
+	private void generatePath() {
+
+		mPath.clear();
+		Vector2 pos = mEntity.getBody().getPosition().cpy();
+		Vector2 tar = null;
+		if(Math.abs(mDirX) >= 0){
+			float x = (1+mDirX*MathUtils.random())*Constants.worldw/2;
+			tar = new Vector2(x,pos.y);
+			float d = tar.x - pos.x;
+			while(Math.abs(d) > 5){
+				float dx = MathUtils.random(d);
+				d-= dx;
+				float dy = (1+(MathUtils.random()-0.5f)*0.8f)*Constants.worldh/2;
+				pos.x += dx;
+				pos.y = dy;
+				mPath.add(new Vector2(pos.x,pos.y));
+			}
+		}else{
+			float y = (1+mDirY*MathUtils.random())*Constants.worldh/2;
+			tar = new Vector2(pos.x,y);
+			float d = tar.y - pos.y;
+			while(Math.abs(d) > 5){
+				float dy = MathUtils.random(d);
+				d-= dy;
+				float dx = (1+(MathUtils.random()-0.5f)*0.8f)*Constants.worldw/2;
+				pos.x = dx;
+				pos.y += dy;
+				mPath.add(new Vector2(pos.x,pos.y));
+			}
+		}
+		System.out.println("new tar " + tar);
 	}
 
 	@Override
@@ -48,11 +87,37 @@ public class RandomMotion extends MoveState{
 		}
 	}
 
-	
 	protected Vector2 generateDirection() {
-			float dX = MathUtils.random(-.5f+mDirX/2f, .5f+mDirX/2f);
-			float dY = MathUtils.random(-.5f+mDirY/2f, .5f+mDirY/2f);
-			return new Vector2(dX, dY);
+		while(mPath.size == 0){
+			setOrientation(MathUtils.random(2)-1, MathUtils.random(2)-1);
+		}
+		Vector2 point = getCurrentPoint();
+		Vector2 p = mEntity.getBody().getPosition();
+		float dX = MathUtils.random()*(point.x-p.x);
+		float dY = MathUtils.random()*(point.y-p.y);
+		if(Math.abs(dX) > Math.abs(dY)){
+			dY = 0;
+			dX = Math.signum(dX)/2;
+		}else{
+			dY =Math.signum(dY)/2;
+			dX = 0;
+		}
+		return new Vector2(dX, dY);
+	}
+
+	private Vector2 getCurrentPoint() {
+		Vector2 pos = mEntity.getBody().getPosition();
+		Vector2 point = mPath.get(0);
+		if(Math.abs(mDirX) >= 0){
+			if(Math.signum(point.x-pos.x) != Math.signum(mDirX)){
+				mPath.removeIndex(0);
+			}
+		}else{
+			if(Math.signum(point.y-pos.y) != Math.signum(mDirY)){
+				mPath.removeIndex(0);
+			}
+		}
+		return point;
 	}
 
 	@Override

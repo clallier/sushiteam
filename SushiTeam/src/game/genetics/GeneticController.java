@@ -12,6 +12,7 @@ import java.util.HashMap;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Preferences;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Json;
@@ -55,7 +56,8 @@ public class GeneticController {
 				return 1;
 			}
 		};
-		loadGenomes();
+		if(Gdx.app.getType() !=ApplicationType.WebGL)
+			loadGenomes();
 	}
 
 

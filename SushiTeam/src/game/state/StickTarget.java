@@ -37,7 +37,7 @@ public class StickTarget extends EntityState{
 	public void onEnter() {
 		target = fov.getFirstTarget();
 		t = getSimulation().getEntity(target);
-		if(target != -1 && getSimulation().getEntity(target).hasBehavior(HeroTAG.class)){
+		if(target != -1 && getSimulation().getEntity(target).hasBehaviour(HeroTAG.class)){
 			getSimulation().sendMessage(new ScoreMessage(1));
 		}
 	}
@@ -87,7 +87,7 @@ public class StickTarget extends EntityState{
 
 	public boolean targetHero() {
 	Entity e = getSimulation().getEntity(target);
-		return e != null && e.hasBehavior(HeroTAG.class);
+		return e != null && e.hasBehaviour(HeroTAG.class);
 	}
 
 }

@@ -8,6 +8,7 @@ public class Burning extends Burn{
 	int maxStack = 3;
 	int stack = 1; //intensity of the burn
 	float time = 3000;
+	
 	@Override
 	public void update(float dTime) {
 		time -= dTime;

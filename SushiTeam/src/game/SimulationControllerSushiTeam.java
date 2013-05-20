@@ -2,6 +2,8 @@ package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
@@ -13,20 +15,33 @@ import engine.message.SoundMessage.Order;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
-import game.behavior.WaveController;
+import game.behavior.tags.KO;
+import game.behavior.weapon.Laser;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
 import game.entity.Hero;
+import game.entity.Mob;
+import game.entity.ScoreScreen;
 import game.entity.SimulationMap;
+import game.entity.WaveController;
+import game.entity.boxes.WeaponBox;
+import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.PlayerControlInfo;
+import game.state.RandomMotion;
 
 
 public class SimulationControllerSushiTeam extends SimulationController {
 	private WaveController waves;
+	private Array<PlayerControlInfo> infos = null;
 
 	@Override
 	public void init(String file) {
+		PolygonShape s = new PolygonShape();
+		s.setAsBox(0.1f, 0.1f); 
+		long seed = s.toString().hashCode(); //seed is the address of the shape :D
+		System.out.println(seed);
+		MathUtils.random.setSeed(seed);
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
 		Models.load(mSimulationRenderer.mAssets);
@@ -38,10 +53,37 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createGameScreen(null);
 	}
 	
+	boolean score = false;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		for (Entity e : getPlayers()) {
+			if(!e.hasBehaviour(KO.class)){
+				return;
+			}
+		}
+		if(!score){
+			score = true;
+			float s = waves.gameScore;
+			clearGameScreen();
+			buildScoreScreen(s);
+		}
 	}
+
+	private void buildScoreScreen(float s) {
+		createEntity(new ScoreScreen(s),0,0);
+	}
+
+	private void clearGameScreen() {
+		getPlayers().clear();
+		for (Entity e : mEntities.values()) {
+			removeEntity(e.getId());
+		}
+		if(waves != null)
+			waves.dispose();
+	}
+
+
 
 	public void createControlScreen() {
 		// affichage infos
@@ -49,6 +91,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
+		this.infos = infos;
 		// mapfe
 		createEntity(new SimulationMap(), 0, 0);
 
@@ -72,6 +115,14 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}
+		if(Constants.mobDebug){
+			Mob m = (Mob) createEntity(new Mob(), 10, 10);
+			m.initFsm(new MoveGene(new RandomMotion(),0), null);
+			m.setValues(5, 70, 70);
+		}
+		WeaponBox b = new WeaponBox();
+		createEntity(b, 30, 30);
+		b.setWeapon(new Laser());
 		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
@@ -87,6 +138,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		super.dispose();
 		if(waves != null)
 			waves.dispose();
+	}
+
+	public void restart() {
+		createGameScreen(infos);
+		score = false;
 	}
 
 

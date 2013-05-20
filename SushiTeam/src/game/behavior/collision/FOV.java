@@ -7,6 +7,7 @@ import engine.SimulationController;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;
+import game.behavior.tags.AllyTag;
 import game.behavior.tags.HeroTAG;
 import game.behavior.tags.Leader;
 import game.message.RallyingMessage;
@@ -62,25 +63,23 @@ public class FOV extends Collision{
 		if(otherId != mEntity.getId())
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e.hasBehavior(HeroTAG.class)){
+			if(e.hasBehaviour(AllyTag.class)){
 				if(ennemy){
 					ennemies.insert(ennemies.size, otherId);
 				}else{
-					if(e.hasBehavior(Leader.class)){
+					if(e.hasBehaviour(Leader.class)){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);
 				}
 			}
-			if(e.hasBehavior(EnnemyTAG.class)){
+			if(e.hasBehaviour(EnnemyTAG.class)){
 				if(ennemy){
-					if(e.hasBehavior(Leader.class)){
+					if(e.hasBehaviour(Leader.class)){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);
 				}else{
-					System.out.println("add " + otherId);
-					System.out.println(ennemies + " " + ennemies.contains(otherId, true) + " " + ennemies.contains(otherId, false));
 					ennemies.insert(ennemies.size, otherId);
 				}
 			}
@@ -90,7 +89,7 @@ public class FOV extends Collision{
 	
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		if(mEntity.hasBehavior(HeroTAG.class)){
+		if(mEntity.hasBehaviour(HeroTAG.class)){
 			if(ennemies.contains(otherId, false))
 			System.out.println(ennemies + "rm " + otherId);
 		}

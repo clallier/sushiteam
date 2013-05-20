@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 
 import engine.Entity;
 import engine.SimulationController;
+import game.behavior.Dammageable;
 
 public class Burn extends Collision {
 
@@ -18,8 +19,9 @@ public class Burn extends Collision {
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		if(!other.hasBehavior(Burning.class)){
-				other.createBehavior(new Burning());
+		if(!other.hasBehaviour(Burning.class)&& other.hasBehaviour(Dammageable.class)){
+			other.createBehavior(new Burning());
+			other.createBehavior(new Burning());
 		}
 	}
 

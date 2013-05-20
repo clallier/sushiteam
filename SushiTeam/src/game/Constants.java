@@ -12,7 +12,7 @@ public class Constants {
 	public static final Vector2 baseScale = new Vector2(2f,2f);
 	public static final float bodyScale = 10;
 
-	public static final Vector2 heroSize = new Vector2(1.4f*baseScale.x,0.3f*baseScale.y); //Values must be equals to pixelsize/basescale/scalefactor to match texture
+	public static final Vector2 heroSize = new Vector2(0.5f*baseScale.x,1.7f*baseScale.y); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f*baseScale.x,2.3f*baseScale.y);
 	public static final Vector2 boxSize = new Vector2(1f*baseScale.x,1f*baseScale.y);
 	public static final Vector2 buildinSize = new Vector2(1.2f*baseScale.x,1.2f*baseScale.y);
@@ -37,15 +37,23 @@ public class Constants {
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
+	public static final float heroHp = 10;
+
+	
 	
 	public static final String font = "data/font/default.fnt";
 	
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = false;
-
+	public static final boolean wavesActive = true;
+	public static final boolean mobDebug = false;
+	public static final float mobDrop = 1f/10f;
+	public static final int healbox = 1;
+	public static float stimTimer = 10000;
+	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
+	
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
@@ -56,11 +64,11 @@ public class Constants {
 		weaponsTiers.add(t3);
 		t1.add(WeaponDrop.DualGun);
 		t2.add(WeaponDrop.SMG);
-		t3.add(WeaponDrop.MiniGun);
 		t2.add(WeaponDrop.FlameThrower);
+		t2.add(WeaponDrop.Shotgun);
+		t3.add(WeaponDrop.MiniGun);
 		t3.add(WeaponDrop.Laser);
 		t3.add(WeaponDrop.RocketLauncher);
-		t2.add(WeaponDrop.Shotgun);
 
 		weapons.addAll(t1);
 		weapons.addAll(t2);

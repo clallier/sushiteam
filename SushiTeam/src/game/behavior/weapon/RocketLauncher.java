@@ -36,7 +36,7 @@ public class RocketLauncher extends Weapon{
 	}
 
 	@Override
-	protected float getShotPerSec() {
+	public float getShotPerSec() {
 		return 1;
 	}
 
