@@ -3,6 +3,8 @@ import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 import com.badlogic.gdx.tools.imagepacker.TexturePacker2;
 
+import engine.Assets;
+
 public class Main {
 	public static void main(String[] args) {
 		LwjglApplicationConfiguration cfg = new LwjglApplicationConfiguration();
@@ -14,9 +16,11 @@ public class Main {
 		//TODO only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
 		//TODO take a list of images and give "game.atlas" texture atlas 
 		//TODO https://code.google.com/p/libgdx-texturepacker-gui/
-		String pathToPack = "bin/data/texture";//"../SushiTeam-android/assets/data/texture/";
-		TexturePacker2.process(pathToPack, pathToPack, "game");
-		TexturePacker2.process(pathToPack, "../SushiTeam-android/assets/data/atlas/", "game");
+		String pathToTextures = "bin/data/texture";
+		String pathToAtlasDesktop = "bin/data/Atlas";
+		String pathToAtlasAndroid = "../SushiTeam-android/assets/data/atlas/";
+		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
+		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
 
 		new LwjglApplication(new SushiGame(), cfg);
 	}

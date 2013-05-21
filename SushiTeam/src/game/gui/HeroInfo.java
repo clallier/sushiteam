@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
 public class HeroInfo extends Table{
+
 	public Hero h;
 	public Image life;
 	public Actor primary;
@@ -43,8 +44,7 @@ public class HeroInfo extends Table{
 		s.font = skin.getFont("default");
 		skin.add("default", s);
 		life = new Image(getLifeIcon());
-		life.setScaling(Scaling.stretch);
-		add(life);
+		add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		row();
 		primary = createPrimary(); 
 		add(primary);
@@ -68,7 +68,7 @@ public class HeroInfo extends Table{
 			texture = Textures.GUILife5;
 		
 		try {
-			return sim.mSimulationRenderer.mAssets.getTexture(texture);
+			return new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(texture));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -82,7 +82,7 @@ public class HeroInfo extends Table{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		t.add(secWeapon).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		return t;
 	}
 
@@ -100,13 +100,13 @@ public class HeroInfo extends Table{
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		t.add(ammo);
-		t.add(ammoImg).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		t.add(loaders);
-		t.add(loader).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.align(Align.left);
 		return t;
 	}

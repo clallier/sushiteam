@@ -9,8 +9,10 @@ public class Constants {
 	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobDrop{Mob, Boss}
+
 	public static final Vector2 baseScale = new Vector2(2f,2f);
 	public static final float bodyScale = 10;
+	public static final float GUIIconSize = 32;
 
 	public static final Vector2 heroSize = new Vector2(0.5f*baseScale.x,1.7f*baseScale.y); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f*baseScale.x,2.3f*baseScale.y);
