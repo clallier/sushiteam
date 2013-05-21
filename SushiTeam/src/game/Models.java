@@ -19,8 +19,11 @@ public class Models {
 	public static OrientedAnim dualgun;
 	public static OrientedAnim laserRiffle;
 	public static OrientedAnim mob;
+	public static OrientedAnim mine;
 	
 	public static void load(Assets a){
+		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
+		
 		hero = new OrientedAnim( Anims.bikiniR,  Anims.bikiniR, Anims.bikiniR,  Anims.bikiniR);
 		
 		mob = new OrientedAnim( Anims.mobL,  Anims.mobL, Anims.mobL,  Anims.mobL);

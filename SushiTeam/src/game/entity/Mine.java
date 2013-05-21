@@ -6,9 +6,9 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.behavior.OrientedTextureRenderer;
 import game.Constants;
-import game.Textures;
+import game.Models;
 import game.behavior.collision.Explode;
 
 
@@ -38,8 +38,8 @@ public class Mine extends Entity{
 	@Override
 	protected void initActions(){
 		super.initActions();
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.mine);
+		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		r.setOrientedTexture(Models.mine);
 		createBehavior(new Explode());
 	}
 

@@ -2,6 +2,7 @@ package game.gui;
 
 import engine.SimulationController;
 import game.Constants;
+import game.Textures;
 import game.entity.Hero;
 
 import java.io.FileNotFoundException;
@@ -14,12 +15,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
 public class HeroInfo extends Table{
 	public Hero h;
-	public Label life;
+	public Image life;
 	public Actor primary;
 	public Actor secondary;
 	private Label ammo;
@@ -40,7 +42,8 @@ public class HeroInfo extends Table{
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
-		life = new Label(h.dammageable.getPV() + " / " + h.dammageable.getmPVMax(),skin);
+		life = new Image(getLifeIcon());
+		life.setScaling(Scaling.stretch);
 		add(life);
 		row();
 		primary = createPrimary(); 
@@ -49,6 +52,27 @@ public class HeroInfo extends Table{
 		secondary =  createSecondary();
 		add(secondary);
 		row();	
+	}
+
+	private Drawable getLifeIcon() {
+		String texture = Textures.GUILife100;
+		float r = h.dammageable.getPV()/h.dammageable.getmPVMax();
+
+		if(r<=0.75 && r>0.50)
+			texture = Textures.GUILife75;
+		else if(r<=0.50 && r>.025)
+			texture = Textures.GUILife50;
+		else if(r<=0.25 && r>.05)
+			texture = Textures.GUILife25;
+		else if(r<0.5)
+			texture = Textures.GUILife5;
+		
+		try {
+			return sim.mSimulationRenderer.mAssets.getTexture(texture);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		return null;
 	}
 
 	private Actor createSecondary() {
@@ -113,7 +137,7 @@ public class HeroInfo extends Table{
 	}
 
 	public void update(){
-		life.setText((int)(h.dammageable.getPV()) + " / " + (int)(h.dammageable.getmPVMax()));
+		life.setDrawable(getLifeIcon());
 		refreshWeapons();
 		if(h.primary != null){
 			if(h.getPrimary().usesAmmo()){

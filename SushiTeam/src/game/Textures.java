@@ -3,18 +3,23 @@ package game;
 
 public class Textures {
 	//Weapons gui
-	public static String GUIgun 			= "weapon/gun";
-	public static String GUIflameThrower 	= "weapon/flameThrower";
-	public static String GUIlauncher		= "weapon/launcher";
-	public static String GUIlaserRifle 		= "weapon/laserRifle";
-	public static String GUIsmg 			= "weapon/smg";
-	public static String GUIminigun 		= "weapon/minigun";
-	public static String GUIshotgun 		= "weapon/shotgun";
-	public static String GUIdualgun 		= "weapon/dualgun";
-	public static String GUIpheromon 		= "weapon/pheromon";
+	public static String GUIgun 			= "weapon/gun_ico";
+	public static String GUIflameThrower 	= "weapon/flamethrower_ico";
+	public static String GUIlauncher		= "weapon/launcher_ico";
+	public static String GUIlaserRifle 		= "weapon/laserRifle_ico";
+	public static String GUIsmg 			= "weapon/smg_ico";
+	public static String GUIminigun 		= "weapon/minigun_ico";
+	public static String GUIshotgun 		= "weapon/shotgun_ico";
+	public static String GUIdualgun 		= "weapon/dualgun_ico";
+	public static String GUIpheromon 		= "weapon/pheromon_ico";
 	public static String GUIrevive 			= "weapon/defib_ico";
 	public static String GUIbarricade		= "weapon/barricade_ico";
 	public static String GUImine			= "weapon/mine_ico";
+	public static String GUILife100			= "weapon/life100_ico";
+	public static String GUILife75			= "weapon/life75_ico";
+	public static String GUILife50			= "weapon/life50_ico";
+	public static String GUILife25			= "weapon/life25_ico";
+	public static String GUILife5			= "weapon/life5_ico";
 	
 	//Weapons ig
 	public static String gun 			= "weapon/gun";
@@ -28,7 +33,8 @@ public class Textures {
 	public static String turret			= "weapon/turret";
 	public static String pheromon 		= "weapon/pheromon";
 	public static String barricade 		= "weapon/barricade_ico";
-	public static String mine 			= "weapon/mine_ico";
+	public static String mine0 			= "weapon/mine0";
+	public static String mine1 			= "weapon/mine1";
 	
 	//Ammo gui
 	public static String bullet = "ammo/bullet";
@@ -38,11 +44,11 @@ public class Textures {
 	public static String shell 	= "ammo/shell";
 	
 	//Loader gui
-	public static String bulletLoader = "ammo/bulletLoader";
-	public static String oilLoader = "ammo/oil";
-	public static String rocketLoader = "ammo/bullet";
-	public static String laserLoader = "ammo/energy";
-	public static String shellLoader = "ammo/bullet";
+	public static String bulletLoader 	= "ammo/bullet_ico";
+	public static String oilLoader 		= "ammo/oil_ico";
+	public static String rocketLoader 	= "ammo/rocket_ico";
+	public static String laserLoader 	= "ammo/energy_ico";
+	public static String shellLoader 	= "ammo/shell_ico";
 	
 	//Crates
 	public static String bulletCrate 		= "crates/crate_ammo";
