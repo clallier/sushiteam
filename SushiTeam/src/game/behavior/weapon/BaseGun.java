@@ -16,7 +16,7 @@ import com.badlogic.gdx.utils.Array;
 public abstract class BaseGun extends Weapon {
 
 	protected float power = 20*Constants.baseScale.x;
-	protected float range = 5000*Constants.baseScale.x;
+	protected float range = 50000*Constants.baseScale.x;
 	protected float maxDeviation = 0.01f; //max
 	private float deviation = 0; //current value
 	protected float oscil = 0f;

@@ -24,7 +24,7 @@ public class FlameThrower extends Weapon{
 	public int nbFrag = 8;
 	public float maxDist = 2*Constants.baseScale.x;
 	public float timeToLive = 200;
-	public float power = 15*Constants.baseScale.x;
+	public float power = 150*Constants.baseScale.x;
 
 
 	public FlameThrower(){

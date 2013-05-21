@@ -78,172 +78,151 @@ game2.png
 format: RGBA8888
 filter: Nearest,Nearest
 repeat: none
-game2
-  rotate: false
-  xy: 1, 511
-  size: 512, 512
-  orig: 512, 512
-  offset: 0, 0
-  index: -1
 ground
   rotate: false
-  xy: 1, 109
+  xy: 1, 95
   size: 400, 400
   orig: 400, 400
   offset: 0, 0
   index: -1
 button
   rotate: false
-  xy: 515, 991
+  xy: 1, 61
   size: 256, 32
   orig: 256, 32
   offset: 0, 0
   index: -1
 default
   rotate: false
-  xy: 1, 75
+  xy: 1, 27
   size: 256, 32
   orig: 256, 32
   offset: 0, 0
   index: -1
 valid
   rotate: false
-  xy: 1, 75
+  xy: 1, 27
   size: 256, 32
   orig: 256, 32
-  offset: 0, 0
-  index: -1
-game4
-  rotate: false
-  xy: 515, 957
-  size: 256, 32
-  orig: 256, 32
-  offset: 0, 0
-  index: -1
-knob
-  rotate: false
-  xy: 1, 1
-  size: 72, 72
-  orig: 72, 72
-  offset: 0, 0
-  index: -1
-game3
-  rotate: false
-  xy: 403, 381
-  size: 64, 128
-  orig: 64, 128
   offset: 0, 0
   index: -1
 carot_right0
   rotate: false
-  xy: 515, 855
+  xy: 403, 395
   size: 80, 100
   orig: 80, 100
   offset: 0, 0
   index: -1
 carot_right1
   rotate: false
-  xy: 515, 753
+  xy: 403, 293
   size: 80, 100
   orig: 80, 100
   offset: 0, 0
   index: -1
 carot_right2
   rotate: false
-  xy: 597, 855
+  xy: 403, 191
   size: 80, 100
   orig: 80, 100
   offset: 0, 0
   index: -1
 carot_right3
   rotate: false
-  xy: 515, 651
+  xy: 403, 89
   size: 80, 100
   orig: 80, 100
   offset: 0, 0
   index: -1
-mob
+knob
   rotate: false
-  xy: 773, 967
-  size: 30, 56
-  orig: 30, 56
-  offset: 0, 0
-  index: -1
-game
-  rotate: false
-  xy: 259, 91
-  size: 64, 16
-  orig: 64, 16
-  offset: 0, 0
-  index: -1
-building
-  rotate: false
-  xy: 75, 25
-  size: 24, 48
-  orig: 24, 48
+  xy: 259, 21
+  size: 72, 72
+  orig: 72, 72
   offset: 0, 0
   index: -1
 bikini_right0
   rotate: false
-  xy: 403, 339
+  xy: 485, 455
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right1
   rotate: false
-  xy: 469, 469
+  xy: 485, 413
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right2
   rotate: false
-  xy: 597, 813
+  xy: 485, 371
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right3
   rotate: false
-  xy: 679, 915
+  xy: 485, 329
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right4
   rotate: false
-  xy: 515, 609
+  xy: 485, 287
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right5
   rotate: false
-  xy: 805, 983
+  xy: 485, 245
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right6
   rotate: false
-  xy: 101, 33
+  xy: 485, 203
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
 bikini_right7
   rotate: false
-  xy: 403, 297
+  xy: 485, 161
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
+mob
+  rotate: false
+  xy: 333, 37
+  size: 30, 56
+  orig: 30, 56
+  offset: 0, 0
+  index: -1
+building
+  rotate: false
+  xy: 485, 111
+  size: 24, 48
+  orig: 24, 48
+  offset: 0, 0
+  index: -1
 building2
   rotate: false
-  xy: 431, 355
+  xy: 1, 1
   size: 24, 24
   orig: 24, 24
+  offset: 0, 0
+  index: -1
+puddle
+  rotate: false
+  xy: 333, 27
+  size: 8, 8
+  orig: 8, 8
   offset: 0, 0
   index: -1
 
@@ -550,13 +529,6 @@ weapon/mine0
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/mine_ico
-  rotate: false
-  xy: 215, 23
-  size: 8, 8
-  orig: 8, 8
-  offset: 0, 0
-  index: -1
 weapon/mine1
   rotate: false
   xy: 225, 23
@@ -564,44 +536,51 @@ weapon/mine1
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/minigun_ico
+weapon/mine_ico
   rotate: false
   xy: 235, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/pheromon_ico
+weapon/minigun_ico
   rotate: false
   xy: 245, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/shotgun_ico
+weapon/pheromon_ico
   rotate: false
   xy: 125, 13
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/smg_ico
+weapon/shotgun_ico
   rotate: false
   xy: 135, 13
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/turret_ico
+weapon/smg_ico
   rotate: false
   xy: 145, 13
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/pheromon
+weapon/turret_ico
   rotate: false
   xy: 155, 13
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+weapon/pheromon
+  rotate: false
+  xy: 165, 13
   size: 4, 8
   orig: 4, 8
   offset: 0, 0

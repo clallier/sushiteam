@@ -70,6 +70,9 @@ public class Textures {
 	public static String defibCrate			= "crates/crate_defib";									
 	public static String turretkitCrate		= "crates/crate_turretkit";
 
+	//puddle
+	public static String puddle	= "puddle"; 
+			
 	//Char
 	public static String bikiniR0 	= "bikini_right0";
 	public static String bikiniR1 	= "bikini_right1";
