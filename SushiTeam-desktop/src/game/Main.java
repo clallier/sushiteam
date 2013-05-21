@@ -18,6 +18,6 @@ public class Main {
 		TexturePacker2.process(pathToPack, pathToPack, "game");
 		TexturePacker2.process(pathToPack, "../SushiTeam-android/assets/data/atlas/", "game");
 
-		new LwjglApplication(new SushiGame(), cfg);
+		new LwjglApplication(new SushiGame(new DesktopLeaderboard("")), cfg);
 	}
 }
