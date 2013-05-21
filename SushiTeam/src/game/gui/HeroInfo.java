@@ -2,6 +2,7 @@ package game.gui;
 
 import engine.SimulationController;
 import game.Constants;
+import game.Textures;
 import game.entity.Hero;
 
 import java.io.FileNotFoundException;
@@ -14,12 +15,14 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
 public class HeroInfo extends Table{
+
 	public Hero h;
-	public Label life;
+	public Image life;
 	public Actor primary;
 	public Actor secondary;
 	private Label ammo;
@@ -40,8 +43,8 @@ public class HeroInfo extends Table{
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
-		life = new Label(h.dammageable.getPV() + " / " + h.dammageable.getmPVMax(),skin);
-		add(life);
+		life = new Image(getLifeIcon());
+		add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		row();
 		primary = createPrimary(); 
 		add(primary);
@@ -51,6 +54,27 @@ public class HeroInfo extends Table{
 		row();	
 	}
 
+	private Drawable getLifeIcon() {
+		String texture = Textures.GUILife100;
+		float r = h.dammageable.getPV()/h.dammageable.getmPVMax();
+
+		if(r<=0.75 && r>0.50)
+			texture = Textures.GUILife75;
+		else if(r<=0.50 && r>.025)
+			texture = Textures.GUILife50;
+		else if(r<=0.25 && r>.05)
+			texture = Textures.GUILife25;
+		else if(r<0.5)
+			texture = Textures.GUILife5;
+		
+		try {
+			return new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(texture));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
 	private Actor createSecondary() {
 		Table t = new Table();
 		try {
@@ -58,7 +82,7 @@ public class HeroInfo extends Table{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		t.add(secWeapon).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		return t;
 	}
 
@@ -76,13 +100,13 @@ public class HeroInfo extends Table{
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		t.add(ammo);
-		t.add(ammoImg).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		t.add(loaders);
-		t.add(loader).width(Constants.screenw/20).height(Constants.screenw/20);
+		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.align(Align.left);
 		return t;
 	}
@@ -113,7 +137,7 @@ public class HeroInfo extends Table{
 	}
 
 	public void update(){
-		life.setText((int)(h.dammageable.getPV()) + " / " + (int)(h.dammageable.getmPVMax()));
+		life.setDrawable(getLifeIcon());
 		refreshWeapons();
 		if(h.primary != null){
 			if(h.getPrimary().usesAmmo()){

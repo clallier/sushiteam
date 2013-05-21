@@ -19,7 +19,7 @@ public class Shotgun extends Weapon{
 	public float angle = MathUtils.PI/4;
 	public int nbFrag = 20;
 	public float maxDist = 2*Constants.baseScale.x;
-	public float range = 4000*Constants.baseScale.x;
+	public float range = 30000*Constants.baseScale.x;
 	public float power = 30*Constants.baseScale.x;
 	public float speedVar = 0.5f;
 	public Shotgun() {

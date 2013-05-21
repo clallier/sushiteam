@@ -8,6 +8,7 @@ import engine.behavior.Anim;
 public class Anims {
 	public static Anim mobL = null;
 	public static Anim bikiniR = null;
+	public static Anim mine = null;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
@@ -23,6 +24,12 @@ public class Anims {
 		bikiniR = new Anim(a,array,200);
 		
 		mobL = new Anim(a,Textures.mobL);
+		
+		array.clear();
+		array.add(Textures.mine0);
+		array.add(Textures.mine1);
+		
+		mine = new Anim(a, array, 1000);
 		
 	}
 }

@@ -208,9 +208,9 @@ public class GeneticController {
 		System.out.println("Saving genomes");
 		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
 		Json json = new Json();
-		//json.addClassTag("WaveGenome", WaveGenome.class);
-		//json.addClassTag("SkillSet", SkillSetInfo.class);
-		prefs.putString("genomes", json.prettyPrint(genomes));
+		json.addClassTag("WaveGenome", WaveGenome.class);
+		json.addClassTag("SkillSet", SkillSetInfo.class);
+		prefs.putString("genomes", json.toJson(genomes));
 		prefs.flush();
 	}
 
@@ -219,8 +219,8 @@ public class GeneticController {
 		System.out.println("Loading genomes");
 		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
 		Json json = new Json();
-		//json.addClassTag("WaveGenome", WaveGenome.class);
-		//json.addClassTag("SkillSet", SkillSetInfo.class);
+		json.addClassTag("WaveGenome", WaveGenome.class);
+		json.addClassTag("SkillSet", SkillSetInfo.class);
 		String g = prefs.getString("genomes");
 		
 		if(!g.isEmpty()) {

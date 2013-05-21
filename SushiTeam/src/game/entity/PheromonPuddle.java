@@ -4,6 +4,9 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.Entity;
+import engine.behavior.TextureRenderer;
+import game.Constants;
+import game.Textures;
 import game.behavior.PheromonBeacon;
 import game.behavior.Temporary;
 
@@ -25,5 +28,9 @@ public class PheromonPuddle extends Entity {
 		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(6000);
 		createBehavior(new PheromonBeacon());
+		
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r.setTexture(Textures.puddle);
+		setmScale(Constants.baseScale);
 	}
 }
