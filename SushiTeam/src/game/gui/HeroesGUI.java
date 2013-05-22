@@ -19,7 +19,7 @@ public class HeroesGUI extends LayoutBehavior {
 			layout.row();
 			infos.add(info);
 		}
-		layout.setPosition(Constants.screenw/8, Constants.screenh-mSimController.getPlayers().size*Constants.screenh/4);
+		layout.setPosition(Constants.viewportw/8, Constants.viewporth-mSimController.getPlayers().size*Constants.viewporth/4);
 	}
 
 	@Override

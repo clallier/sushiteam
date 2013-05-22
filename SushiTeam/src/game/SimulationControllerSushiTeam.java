@@ -48,7 +48,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-		mSimulationRenderer.setViewport(Constants.worldw*10/2,Constants.screenh/2);
+		mSimulationRenderer.setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
 		//createControlScreen();
 		createGameScreen(null);
 	}

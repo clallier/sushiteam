@@ -115,7 +115,7 @@ public class Mob extends Entity {
 		getBody().createFixture(p,1f);
 		getBody().setFixedRotation(true);
 		CircleShape circle = new CircleShape();
-		circle.setRadius(5f*Constants.baseScale.x);
+		circle.setRadius(5f);
 		getBody().createFixture(circle, 0).setSensor(true);
 	}
 
@@ -131,9 +131,4 @@ public class Mob extends Entity {
 		return Constants.mobSize;
 	}
 
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
 }

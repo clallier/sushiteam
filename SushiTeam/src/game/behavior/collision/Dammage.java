@@ -34,12 +34,10 @@ public class Dammage extends Collision{
 
 	@Override
 	public void update(float dTime) {
-		// TODO Auto-generated method stub
 	}
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		// TODO Auto-generated method stub
 	}
 
 	public void setSound(String sound) {

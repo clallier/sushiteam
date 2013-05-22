@@ -31,8 +31,6 @@ public class Bash extends Collision {
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		// TODO Auto-generated method stub
-
 	}
 
 	@Override

@@ -15,12 +15,6 @@ public class SimulationMap extends Entity {
 	}
 
 	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
-
-	@Override
 	protected Vector2 initSize() {
 		return new Vector2(Constants.worldw,Constants.worldh);
 	}

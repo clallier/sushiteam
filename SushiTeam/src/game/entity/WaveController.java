@@ -168,7 +168,7 @@ public class WaveController extends Entity {
 	}
 
 	private float getWaveSpeed() {
-		return (6+id/cycle)*Constants.baseScale.x;
+		return (6+id/cycle);
 	}
 
 	public void drop()  {

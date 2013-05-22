@@ -15,6 +15,7 @@ public class FollowCam extends Behavior{
 		int wh = (int) (Constants.worldh*mEntity.getScaleFactor());
 		Vector2 pos = mEntity.getBody().getPosition().cpy();
 		pos.mul(mEntity.getScaleFactor());
+		/*
 		if(ww > w){
 			if(pos.x+w/2 > ww){
 				pos.x = ww-w/2;
@@ -35,7 +36,9 @@ public class FollowCam extends Behavior{
 		}else{
 			pos.y = h/2;
 		}
-		mSimController.mSimulationRenderer.setViewport(pos.x, pos.y);
+		
+		*/
+		mSimController.mSimulationRenderer.setCamPos(pos.x, pos.y);
 	}
 }
 

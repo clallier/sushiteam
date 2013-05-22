@@ -3,7 +3,6 @@ package game.behavior.collision;
 import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
-import game.Constants;
 import game.Sounds;
 import game.behavior.Temporary;
 import game.entity.Bullet;
@@ -20,7 +19,7 @@ public class Explode extends Collision{
 	boolean triggered = false;
 	int nbBullet = 30;
 	Array<Bullet> bullets;
-	float power = 25*Constants.baseScale.x;
+	float power = 25;
 	
 	
 	@Override
@@ -59,8 +58,6 @@ public class Explode extends Collision{
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		// TODO Auto-generated method stub
-
 	}
 
 	@Override

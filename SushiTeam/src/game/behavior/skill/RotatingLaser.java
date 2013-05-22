@@ -29,4 +29,18 @@ public class RotatingLaser extends Skill{
 		//mEntity.getBody().setAngularVelocity(omega);
 	}
 
+	/**
+	 * @return the omega
+	 */
+	public float getOmega() {
+		return omega;
+	}
+
+	/**
+	 * @param omega the omega to set
+	 */
+	public void setOmega(float omega) {
+		this.omega = omega;
+	}
+
 }

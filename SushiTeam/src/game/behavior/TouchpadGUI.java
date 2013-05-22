@@ -27,8 +27,8 @@ public class TouchpadGUI extends LayoutBehavior{
 			d = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.pressed));
 			TextureRegionDrawable k = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.knob));
 			pad = new Touchpad(0.5f, new TouchpadStyle(d,k));
-			layout.add(pad).width(Constants.screenh/5).height(Constants.screenh/5);
-			layout.setPosition(Constants.screenw/8, Constants.screenh/5);
+			layout.add(pad).width(Constants.viewporth/5).height(Constants.viewporth/5);
+			layout.setPosition(Constants.viewportw/8, Constants.viewporth/5);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}

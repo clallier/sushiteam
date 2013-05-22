@@ -9,7 +9,6 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
-import game.Constants;
 import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -36,13 +35,7 @@ public class Turret extends Entity{
 		getBody().createFixture(s1,0);
 		getBody().setType(BodyType.KinematicBody);
 	}
-	
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	};
-	
+
 	@Override
 	protected Vector2 initSize() {
 		return new Vector2(0.5f,0.5f);

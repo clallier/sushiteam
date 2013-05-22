@@ -3,7 +3,6 @@ package game.behavior.weapon;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Sounds;
 import game.Textures;
 import game.entity.Bullet;
@@ -15,8 +14,8 @@ import com.badlogic.gdx.utils.Array;
 
 public abstract class BaseGun extends Weapon {
 
-	protected float power = 20*Constants.baseScale.x;
-	protected float range = 50000*Constants.baseScale.x;
+	protected float power = 20;
+	protected float range = 50000;
 	protected float maxDeviation = 0.01f; //max
 	private float deviation = 0; //current value
 	protected float oscil = 0f;

@@ -1,7 +1,6 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
-import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -24,14 +23,14 @@ public class DualGun extends BaseGun{
 	protected HotPoint initFirePoint() {
 		width = mEntity.getSize().x/2;
 		height = 0;
-		weaponW = 1f*Constants.baseScale.x;
-		weaponH = 0.2f*Constants.baseScale.y;
+		weaponW = 1f;
+		weaponH = 0.2f;
 		return super.initFirePoint();
 	}
 
 	float gun = 1;
 	float doubleShotRate = 0.2f;
-	float space = 0.15f*Constants.baseScale.x;
+	float space = 0.15f;
 
 	@Override
 	public Array<Vector2> getFirePosition() {

@@ -27,14 +27,10 @@ public class Burn extends Collision {
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		// TODO Auto-generated method stub
-
 	}
 
 	@Override
 	public void update(float dTime) {
-		// TODO Auto-generated method stub
-
 	}
 
 }

@@ -5,19 +5,12 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.TextureRenderer;
-import game.Constants;
 import game.Textures;
 import game.behavior.PheromonBeacon;
 import game.behavior.collision.DropOnCollide;
 
 public class PheromonVial extends Entity{
 
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
-	
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();

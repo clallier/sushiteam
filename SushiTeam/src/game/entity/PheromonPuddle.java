@@ -5,7 +5,6 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.Entity;
 import engine.behavior.TextureRenderer;
-import game.Constants;
 import game.Textures;
 import game.behavior.PheromonBeacon;
 import game.behavior.Temporary;
@@ -31,6 +30,5 @@ public class PheromonPuddle extends Entity {
 		
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.puddle);
-		setmScale(Constants.baseScale);
 	}
 }

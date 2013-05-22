@@ -1,6 +1,5 @@
 package game.entity.boxes;
 
-import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
@@ -16,17 +15,9 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
 
-import com.badlogic.gdx.math.Vector2;
-
 public class ConsoBox extends Box{
 
 	WeaponContainer container;
-	
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
 	
 	@Override
 	protected void initFixture() {

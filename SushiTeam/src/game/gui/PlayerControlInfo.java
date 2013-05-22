@@ -108,7 +108,6 @@ public class PlayerControlInfo extends Table{
 			add(createButtons());
 			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		binds.setVisible(false);

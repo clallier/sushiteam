@@ -3,7 +3,6 @@ package game.behavior.weapon;
 import engine.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -12,8 +11,8 @@ public class MiniGun extends BaseGun{
 	protected HotPoint initFirePoint() {
 		width = mEntity.getSize().x/2;
 		height = 0;
-		weaponW = 2.1f*Constants.baseScale.x;
-		weaponH = -0.35f*Constants.baseScale.y;
+		weaponW = 2.1f;
+		weaponH = -0.35f;
 		return super.initFirePoint();
 	}
 	public MiniGun(){

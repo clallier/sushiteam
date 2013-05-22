@@ -52,7 +52,7 @@ public class ScoreGUI extends LayoutBehavior{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		layout.setPosition(Constants.screenw/2, Constants.screenh/2);
+		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;
 		restart = new TextButton("Restart",st);

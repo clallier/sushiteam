@@ -41,12 +41,6 @@ public class Hero extends Entity{
 	private AnimSwapper swapper;
 	
 	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
-
-	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);

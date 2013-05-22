@@ -7,18 +7,12 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.behavior.OrientedTextureRenderer;
-import game.Constants;
 import game.Models;
 import game.behavior.collision.Explode;
 
 
 public class Mine extends Entity{
 	
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
 
 	@Override
 	protected void initFixture() {

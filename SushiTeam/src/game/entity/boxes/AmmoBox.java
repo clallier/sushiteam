@@ -2,21 +2,12 @@ package game.entity.boxes;
 
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Textures;
 import game.behavior.collision.collectable.AmmoContainer;
-
-import com.badlogic.gdx.math.Vector2;
 
 public class AmmoBox extends Box{
 	private AmmoContainer container;
 	private AmmoType type;
-
-	@Override
-	protected void initBody(Vector2 pos) {
-		super.initBody(pos);
-		setmScale(Constants.baseScale);
-	}
 
 	@Override
 	protected void initActions() {

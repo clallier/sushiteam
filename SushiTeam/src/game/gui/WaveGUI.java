@@ -26,7 +26,7 @@ public class WaveGUI extends LayoutBehavior{
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
-		layout.setPosition(Constants.screenw/2, Constants.screenh-40);
+		layout.setPosition(Constants.viewportw/2, Constants.viewporth-40);
 		timer = new Label(" " ,s);
 		fps = new Label(" " ,s);
 		id = new Label(" ", s);

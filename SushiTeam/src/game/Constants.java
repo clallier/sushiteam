@@ -10,26 +10,28 @@ public class Constants {
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobDrop{Mob, Boss}
 
-	public static final Vector2 baseScale = new Vector2(2f,2f);
+	//public static final Vector2 baseScale = new Vector2(2f,2f);
 	public static final float bodyScale = 10;
 	public static final float GUIIconSize = 32;
 
-	public static final Vector2 heroSize = new Vector2(0.5f*baseScale.x,1.7f*baseScale.y); //Values must be equals to pixelsize/basescale/scalefactor to match texture
-	public static final Vector2 mobSize = new Vector2(1.1f*baseScale.x,2.3f*baseScale.y);
-	public static final Vector2 boxSize = new Vector2(1f*baseScale.x,1f*baseScale.y);
-	public static final Vector2 buildinSize = new Vector2(1.2f*baseScale.x,1.2f*baseScale.y);
-	public static final Vector2 bossSize =  new Vector2(1.1f*baseScale.x*2,2.3f*baseScale.y*2);
+	public static final Vector2 heroSize = new Vector2(0.5f,1.7f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
+	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
+	public static final Vector2 boxSize = new Vector2(1f,1f);
+	public static final Vector2 buildinSize = new Vector2(1.2f,1.2f);
+	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// scales
 	
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
+	public static int viewportw = 400;
+	public static int viewporth = 400;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
-	public static int worldw = (int) (40*baseScale.x);
-	public static int worldh = (int) (40*baseScale.y);
+	public static int worldw = 40;
+	public static int worldh = 40;
 
 	public static final int IncBudget = 50;
 	public static final int BaseBudget = 100;

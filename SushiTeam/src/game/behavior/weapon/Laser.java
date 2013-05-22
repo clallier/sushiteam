@@ -8,7 +8,6 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -26,8 +25,8 @@ public class Laser extends Weapon {
 	public HotPoint initFirePoint() {
 		width = mEntity.getSize().x/2;
 		height = 0;
-		weaponW = 2.0f*Constants.baseScale.x;
-		weaponH = 0.2f*Constants.baseScale.x;
+		weaponW = 2.0f;
+		weaponH = 0.2f;
 		return super.initFirePoint();
 	}
 

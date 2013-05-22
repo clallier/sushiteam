@@ -7,7 +7,6 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -22,7 +21,7 @@ public class RocketLauncher extends Weapon{
 	protected HotPoint initFirePoint() {
 		width = mEntity.getSize().x/2;
 		height = 0;
-		weaponW = 2.1f*Constants.baseScale.x;
+		weaponW = 2.1f;
 		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
@@ -31,8 +30,8 @@ public class RocketLauncher extends Weapon{
 		super();
 		weaponTexture = Textures.GUIlauncher;
 		oriented = Models.rocketLauncher;
-		power = 20*Constants.baseScale.x;
-		range = 100000*Constants.baseScale.x;
+		power = 20;
+		range = 100000;
 	}
 
 	@Override

@@ -6,7 +6,6 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import game.Constants;
 import game.message.LockRotMessage;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
@@ -15,7 +14,7 @@ import game.message.SwitchAnim;
 public class MoveController extends Behavior{
 
 	private Vector2 m = new Vector2();
-	private float speed = 10*Constants.baseScale.x;
+	private float speed = 10;
 	private float factor = 1;
 
 	private boolean rotationLocked;

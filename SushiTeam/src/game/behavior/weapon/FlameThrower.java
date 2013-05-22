@@ -5,7 +5,6 @@ import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -22,9 +21,9 @@ public class FlameThrower extends Weapon{
 
 	public float angle = MathUtils.PI/6;
 	public int nbFrag = 8;
-	public float maxDist = 2*Constants.baseScale.x;
+	public float maxDist = 2;
 	public float timeToLive = 200;
-	public float power = 150*Constants.baseScale.x;
+	public float power = 100;
 
 
 	public FlameThrower(){
@@ -37,8 +36,8 @@ public class FlameThrower extends Weapon{
 	protected HotPoint initFirePoint() {
 		width = mEntity.getSize().x/2;
 		height = 0;
-		weaponW = 2f*Constants.baseScale.x;
-		weaponH = 0.1f*Constants.baseScale.y;
+		weaponW = 2f;
+		weaponH = 0.1f;
 		return super.initFirePoint();
 	}
 	
