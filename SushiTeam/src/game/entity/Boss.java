@@ -31,6 +31,7 @@ public class Boss extends Mob{
 	@Override
 	protected void initActions() {
 		super.initActions();
+		score = 5009;
 		getDammage().setValues(40, 0);
 	}
 
@@ -49,9 +50,14 @@ public class Boss extends Mob{
 		fsm.createTransition(new TimeTransition(1000), wait.getId(), skill.getId());
 		fsm.createTransition(new CooldownReady(rot), ms.getId(), wait.getId());
 		fsm.createTransition(new OnCooldown(rot), skill.getId(), ms.getId());
-
 	}
 
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		
+	}
+	
 	@Override
 	protected Vector2 initSize() {
 		return Constants.bossSize.cpy();

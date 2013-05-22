@@ -17,8 +17,13 @@ import engine.SimulationRenderer;
 public class SushiGame extends Game {
 	Assets mAssets;
 	GameScreen gameScreen;
+	ILeaderboard board;
 
-
+	public SushiGame(ILeaderboard board){
+		super();
+		this.board = board;
+	}
+	
 	@Override
 	public void create() {
 		mAssets = new Assets();
@@ -43,12 +48,12 @@ public class SushiGame extends Game {
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(
-					new SimulationControllerSushiTeam(),
+					new SimulationControllerSushiTeam(board),
 					new SimulationRenderer(mAssets));
 			Gdx.graphics.setVSync(false);
 		}else{
 			gameScreen = new GameScreen(
-					new SimulationControllerSushiTeam(),
+					new SimulationControllerSushiTeam(board),
 					new SimulationRenderer(mAssets));
 
 		}
