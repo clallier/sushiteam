@@ -26,6 +26,7 @@ import game.genetics.GeneticController;
 import game.genetics.WaveGenome;
 import game.gui.WaveGUI;
 import game.message.DestroyWall;
+import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
 
@@ -37,7 +38,7 @@ public class WaveController extends Entity {
 	int cycle = 5;
 	int score = 0;
 	int maxLvl = 100;
-	
+
 	public float gameScore = 0;
 	public float timeLimit = Constants.waveTimeLimit;
 	private float transitionTime = Constants.waveTransition;
@@ -67,6 +68,12 @@ public class WaveController extends Entity {
 		if(msg.messageType == SushiMessageType.Score){
 			ScoreMessage m = (ScoreMessage) msg;
 			score += m.score;
+			return true;
+		}
+		if(msg.messageType == SushiMessageType.GameScore){
+			GameScoreMsg m = (GameScoreMsg) msg;
+			gameScore+=m.score;
+			
 			return true;
 		}
 		return super.sendMessage(msg);
@@ -110,7 +117,7 @@ public class WaveController extends Entity {
 		}else{
 			drop();
 		}
-		
+
 		timeLimit = Constants.waveTimeLimit;
 		transitionTime = Constants.waveTransition;
 		SpawnPoint w = null;

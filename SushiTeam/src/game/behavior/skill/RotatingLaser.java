@@ -5,7 +5,6 @@ import game.behavior.weapon.Weapon;
 public class RotatingLaser extends Skill{
 
 	Weapon laser;
-	private float omega = (float) (Math.PI/8);
 	
 	public void setLaser(Weapon laser) {
 		this.laser = laser;

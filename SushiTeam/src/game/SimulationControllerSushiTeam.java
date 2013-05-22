@@ -151,6 +151,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public ILeaderboard getBoard() {
 		return board;
 	}
+	
+	
 
 	public void setBoard(ILeaderboard board) {
 		this.board = board;

@@ -52,11 +52,13 @@ public class Constants {
 	public static final boolean mobDebug = false;
 	public static final float mobDrop = 1f/10f;
 	public static final int healbox = 1;
+	public static final float textProba = 0.3f;
 	public static float stimTimer = 10000;
 	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	
+	public static Array<String> texts = new Array<String>();
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
@@ -76,6 +78,10 @@ public class Constants {
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);
+		
+		texts.add("Arrrgh!");
+		texts.add("Meow");
+		texts.add("Leeeeaaaaaaak");
 	}
 	
 	/*Weapon const*/

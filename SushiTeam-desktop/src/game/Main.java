@@ -22,6 +22,6 @@ public class Main {
 		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
 		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
 
-		new LwjglApplication(new SushiGame(new DesktopLeaderboard("")), cfg);
+		new LwjglApplication(new SushiGame(new DesktopLeaderboard()), cfg);
 	}
 }

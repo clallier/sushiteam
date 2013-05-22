@@ -2,30 +2,28 @@ package game.behavior;
 
 import java.io.FileNotFoundException;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
-import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.Input.TextInputListener;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Array;
 
-import engine.InputController.InputType;
 import engine.behavior.LayoutBehavior;
 import game.Constants;
+import game.ILeaderboard;
 import game.SimulationControllerSushiTeam;
 import game.Textures;
 
 public class ScoreGUI extends LayoutBehavior{
 	float score;
 	int wave, boss;
-
+	int nbline = 10;
+	Array<Label> scoreTable = new Array<Label>();
 	Label end ;
 	Label end2 ;
 	Label name ;
@@ -47,6 +45,7 @@ public class ScoreGUI extends LayoutBehavior{
 		scoreLabel = new Label(score + " pts." ,s);
 		name = new Label("_ _ _",s);
 		name.setFontScale(3);
+	
 		end = new Label("The last of the Lonestars has fallen. Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
 		end.setFontScale(1.5f);
@@ -61,6 +60,12 @@ public class ScoreGUI extends LayoutBehavior{
 			down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.pressed));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
+		}
+		for(int i = 0; i < nbline;i++){
+			Label l = new Label(i+"",s);
+			scoreTable.add(l);
+			layout.add(l);
+			layout.row();
 		}
 		layout.setPosition(Constants.screenw/2, Constants.screenh/2);
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
@@ -80,8 +85,25 @@ public class ScoreGUI extends LayoutBehavior{
 
 	int cnt = 0;
 	int time = 0;
+	private Array<String> names;
+	private Array<String> scores;
 	@Override
 	protected void updateGUI(float dt) {
+		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
+		ILeaderboard l = s.getBoard();
+		names = l.getNames();
+		scores = l.getScores();
+		for(int i = 0;i < nbline;i++) {
+			Label lab = scoreTable.get(i);
+			String n = "",sc = "";
+			if(names.size > i)
+				n = names.get(i);
+			if(scores.size >i){
+				sc = scores.get(i);
+			}
+			lab.setText(i+" : " + n + " " + sc);
+		}
+		
 		Character c = mSimController.getInputs().getGlobal().consumeKey();
 		if(c != null && cnt < 3){
 			nameArr[cnt] = c;
@@ -106,8 +128,6 @@ public class ScoreGUI extends LayoutBehavior{
 		}
 
 		if(restart.isPressed()){
-
-			SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
 			s.getBoard().submitScore("test", name.getText().toString(), (int) score);
 			s.removeEntity(mEntity.getId());
 			s.restart();

@@ -1,5 +1,6 @@
 package game.entity;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -21,6 +22,8 @@ import game.behavior.collision.PheromonFOV;
 import game.behavior.skill.Skill;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
+import game.gui.Notification;
+import game.message.GameScoreMsg;
 import game.state.ExecSkill;
 import game.state.MoveState;
 import game.state.StickTarget;
@@ -36,6 +39,7 @@ public class Mob extends Entity {
 	public MoveState ms;
 	protected FSM fsm;
 	protected FOV fov;
+	protected float score = 17;
 	private Dammageable dammage;
 
 	public void setValues( float speed,float dirX,float dirY ) {
@@ -48,6 +52,8 @@ public class Mob extends Entity {
 		if(move != null)
 			move.setSpeed(speed);
 	}
+
+	
 
 	/**/
 	@Override
@@ -71,6 +77,14 @@ public class Mob extends Entity {
 		createBehavior(new MobGUI());
 	}
 
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		if(MathUtils.random.nextFloat() < Constants.textProba/1000){
+			int i = MathUtils.random.nextInt(Constants.texts.size);
+			mSimController.createEntity(new Notification(Constants.texts.get(i)), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+		}
+	}
 
 	public void initFsm(MoveGene mv, Skill s) {
 		// seeking
@@ -135,5 +149,14 @@ public class Mob extends Entity {
 	protected void initBody(Vector2 pos) {
 		super.initBody(pos);
 		setmScale(Constants.baseScale);
+	}
+	
+	@Override
+	public void dispose() {
+		super.dispose();
+		if(getDammage().getPV() == 0){
+			mSimController.createEntity(new Notification("+"+score), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+			mSimController.sendMessage(new GameScoreMsg(score));
+		}
 	}
 }
