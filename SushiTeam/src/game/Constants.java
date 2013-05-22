@@ -25,8 +25,8 @@ public class Constants {
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
-	public static int viewportw = 400;
-	public static int viewporth = 400;
+	public static int viewportw = 800;
+	public static int viewporth = 800;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
@@ -52,14 +52,33 @@ public class Constants {
 	public static final boolean simulation = false;
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
+	
 	public static final float mobDrop = 1f/10f;
 	public static final int healbox = 1;
 	public static final float textProba = 0.3f;
 	public static float stimTimer = 10000;
 	
+	//Hard mode game constants
+	
+	public static final float HHp = 10;
+	//Gun
+	public static final float HGunRange = 10;
+	public static final float HGunPower = 10;
+	//Dual
+	public static final float HDGunRange = 10;
+	public static final float HDGunPower = 10;
+	//Smg
+	public static final float HSMGRange = 10;
+	public static final float HSMGPower = 10;
+	//shotgun
+	public static final float HShotgRange = 10;
+	public static final float HShotgPower = 10;
+	//FT
+	public static final float HFthrowerRange = 10;
+	public static final float HFthrowerPower = 10;
+	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
-	
 	public static Array<String> texts = new Array<String>();
 
 	public static void load() {

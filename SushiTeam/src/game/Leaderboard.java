@@ -14,8 +14,8 @@ import com.badlogic.gdx.utils.OrderedMap;
 
 public class Leaderboard implements ILeaderboard{
 	static final String url = "http://qilinboard.appspot.com/scoreboard";
-	Array<String> names = new Array<String>();
-	Array<String> scores = new Array<String>();
+	Array<String> names ;
+	Array<String> scores ;
 	
 	@Override
 	public void submitScore(String leaderboard, String name, int score) {
@@ -69,6 +69,8 @@ public class Leaderboard implements ILeaderboard{
 	@Override
 	public void leaderBoardCallback(boolean success, String data) {
 		if(success){
+			scores = new Array<String>();
+			names = new Array<String>();
 			JsonReader reader = new JsonReader();
 			@SuppressWarnings("unchecked")
 			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(data);

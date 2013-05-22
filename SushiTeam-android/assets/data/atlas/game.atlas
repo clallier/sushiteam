@@ -508,7 +508,7 @@ weapon/life50_ico
   orig: 8, 8
   offset: 0, 0
   index: -1
-weapon/life5_ico_
+weapon/life5_ico
   rotate: false
   xy: 195, 23
   size: 8, 8

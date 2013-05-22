@@ -2,6 +2,8 @@ package game.behavior;
 
 import java.io.FileNotFoundException;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -31,6 +33,10 @@ public class ScoreGUI extends LayoutBehavior{
 	Label scoreLabel ;
 	Button restart;
 	char nameArr[] = new char[3];
+	int cnt = 0;
+	int time = 0;
+	private Array<String> names;
+	private Array<String> scores;
 
 	public ScoreGUI(float score,int w,int bossKill){ //TODO Put info somewhere else
 		this.score = score;
@@ -45,7 +51,7 @@ public class ScoreGUI extends LayoutBehavior{
 		scoreLabel = new Label(score + " pts." ,s);
 		name = new Label("_ _ _",s);
 		name.setFontScale(3);
-	
+
 		end = new Label("The last of the Lonestars has fallen. Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
 		end.setFontScale(1.5f);
@@ -62,11 +68,25 @@ public class ScoreGUI extends LayoutBehavior{
 			e.printStackTrace();
 		}
 		for(int i = 0; i < nbline;i++){
-			Label l = new Label(i+"",s);
+			Label l = new Label((i+1)+"",s);
 			scoreTable.add(l);
-			layout.add(l);
+			layout.add(l).align(Align.left);
 			layout.row();
-		}		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
+			switch(i){
+				case 0:
+					l.setColor(Color.YELLOW);
+					break;
+				case 1:
+					l.setColor(Color.LIGHT_GRAY);
+					break;
+				case 2:
+					l.setColor(Color.PINK);
+					break;
+			}
+		}	
+
+		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);	
+		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,down);
 		st.font = fnt;
 		restart = new TextButton("Restart",st);
 		layout.add(scoreLabel);
@@ -80,26 +100,32 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(restart).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
-
-	int cnt = 0;
-	int time = 0;
-	private Array<String> names;
-	private Array<String> scores;
+	boolean inserted = false;
+	int myRank = 11;
 	@Override
 	protected void updateGUI(float dt) {
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard l = s.getBoard();
-		names = l.getNames();
-		scores = l.getScores();
-		for(int i = 0;i < nbline;i++) {
-			Label lab = scoreTable.get(i);
-			String n = "",sc = "";
-			if(names.size > i)
-				n = names.get(i);
-			if(scores.size >i){
-				sc = scores.get(i);
+		if(!inserted){
+			names = l.getNames();
+			scores = l.getScores();
+			if( scores != null ) {
+				inserted = true;
+				int ind = 0;
+				for (String string : scores) {
+					Integer i = Integer.parseInt(string);
+					if(score > i)
+						break;
+					ind++;
+				}
+				myRank = ind;
+				scores.insert(ind, ""+score);
+				names.insert(ind, name.getText().toString());
 			}
-			lab.setText(i+" : " + n + " " + sc);
+		}
+		if(Gdx.input.isKeyPressed(Keys.BACKSPACE) && cnt > 0){
+			cnt--;
+			nameArr[cnt] = '_';
 		}
 		
 		Character c = mSimController.getInputs().getGlobal().consumeKey();
@@ -124,6 +150,26 @@ public class ScoreGUI extends LayoutBehavior{
 			}
 			name.setText(n);
 		}
+
+
+		for(int i = 0;i < nbline;i++) {
+			Label lab = scoreTable.get(i);
+			String n = "",sc = "";
+			if(inserted && names.size > i)
+				n = names.get(i);
+			if(inserted && scores.size >i){
+				sc = scores.get(i);
+			}
+			lab.setText((i+1)+" : " + n + " " + sc);
+		}
+
+		if(inserted){
+			names.set(myRank, name.getText().toString());
+			if(myRank < nbline){
+				scoreTable.get(myRank).setColor(Color.RED);
+			}
+		}
+
 
 		if(restart.isPressed()){
 			s.getBoard().submitScore("test", name.getText().toString(), (int) score);

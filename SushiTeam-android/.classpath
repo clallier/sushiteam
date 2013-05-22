@@ -7,6 +7,6 @@
 	<classpathentry exported="true" kind="lib" path="libs/gdx-controllers-android.jar"/>
 	<classpathentry combineaccessrules="false" exported="true" kind="src" path="/SushiTeam"/>
 	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.LIBRARIES"/>
-	<classpathentry combineaccessrules="false" kind="src" path="/google-play-services_lib"/>
+	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.DEPENDENCIES"/>
 	<classpathentry kind="output" path="bin/classes"/>
 </classpath>
