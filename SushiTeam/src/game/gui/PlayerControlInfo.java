@@ -15,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -24,8 +23,10 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 
 public class PlayerControlInfo extends Table{
 	InputData data;
+	
 	ControlGUI controler;
 	SimulationController sim;
+	Label anykeytext;
 	Table binds;
 	Table buttons;
 	Array<Label> bindsText = new Array<Label>();
@@ -102,7 +103,7 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void createPlayerGUI(){
-		align(Align.left);
+		
 		add(createBindView()).width(Constants.screenw/2);
 		try {
 			add(createButtons());

@@ -3,6 +3,7 @@ package game.behavior.weapon;
 import engine.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -15,6 +16,7 @@ public class MiniGun extends BaseGun{
 		weaponH = -0.35f;
 		return super.initFirePoint();
 	}
+	
 	public MiniGun(){
 		super();
 		range*=1.5;
@@ -23,6 +25,10 @@ public class MiniGun extends BaseGun{
 		power*=2;
 		weaponTexture = Textures.GUIminigun;
 		oriented = Models.minigun;
+		if(Constants.hard){
+			range = Constants.HMinigunRange;
+			power = Constants.HMinigunPower;
+		}
 	}
 
 	@Override

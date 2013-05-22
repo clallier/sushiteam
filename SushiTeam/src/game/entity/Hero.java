@@ -68,6 +68,8 @@ public class Hero extends Entity{
 		}else{
 			createBehavior(new MoveController());
 			dammageable.setValues(Constants.heroHp, 0f);
+			if(Constants.hard)
+				dammageable.setValues(Constants.HHp, 0);
 		}
 		createBehavior(new HeroTAG());
 		createBehavior(new AllyTag());

@@ -1,10 +1,17 @@
 package game.gui;
 
+import java.io.FileNotFoundException;
+
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
@@ -28,7 +35,9 @@ public class ControlGUI extends LayoutBehavior{
 	boolean slots[];
 	boolean taken[];
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
-
+	private Label anykeytext;
+	private Button hard;
+	private Button easy;
 	public static class InputData{
 		public ObjectMap<Action, Integer> binds;
 		public Array<Action> actions = new Array<Action>();
@@ -43,7 +52,7 @@ public class ControlGUI extends LayoutBehavior{
 			this.type = t;
 			this.playerId = id;
 		}
-		
+
 		public InputData(int id,InputType t) {
 			this.binds = getBind(t);
 			for (Action a  : binds.keys()) {
@@ -52,7 +61,7 @@ public class ControlGUI extends LayoutBehavior{
 			this.type = t;
 			this.playerId = id;
 		}
-		
+
 		public void clearBinds(){
 			for (Action a : binds.keys()) {
 				binds.put(a, -1);
@@ -96,12 +105,31 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	public void initGUI() {
+		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+		anykeytext = new Label("Press anykey Numpad/Keyboard/Gamepad",s);
+
+		try {
+			TextureRegionDrawable up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("valid"));
+			TextureRegionDrawable down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("button"));
+			TextButtonStyle check = new TextButtonStyle(up,down,down);
+			check.font = fnt;
+			hard = new TextButton("Hard",check);
+			hard.setChecked(true);
+			easy = new TextButton("Easy",check);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		Table difficulty = new Table();
+		difficulty.add(easy).width(64).pad(5);
+		difficulty.add(hard).width(64);
+		layout.add(difficulty).colspan(2);
+		layout.row();
+		layout.add(anykeytext).colspan(2);
+		layout.row();
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
-			BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
-			LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-
 			layout.add(new Label(""+i,s));
 			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
 			layout.row();
@@ -111,6 +139,15 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	protected void updateGUI(float dt) {
+		if(easy.isPressed()){
+			hard.setChecked(false);
+			Constants.hard = false;
+		}
+		if(hard.isPressed()){
+			easy.setChecked(false);
+			Constants.hard = true;
+		}
+		
 		checkNewPlayer(dt);
 		startCheck();
 		setBind();
@@ -131,7 +168,7 @@ public class ControlGUI extends LayoutBehavior{
 	private void startCheck() {
 		if(nbPlayer == 0)
 			return;
-		
+
 		for (PlayerControlInfo info : infos) {
 			if(!info.isReady()){
 				return;
@@ -142,7 +179,7 @@ public class ControlGUI extends LayoutBehavior{
 		s.removeEntity(mEntity.getId());
 		s.createGameScreen(infos);
 	}
-	
+
 	public void resetInput(InputData data){
 		data.clearBinds();
 	}

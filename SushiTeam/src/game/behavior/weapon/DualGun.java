@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -17,6 +18,10 @@ public class DualGun extends BaseGun{
 		maxDeviation = 0.1f;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
+		if(Constants.hard){
+			range = Constants.HDGunRange;
+			power = Constants.HDGunPower;
+		}
 	}
 
 	@Override

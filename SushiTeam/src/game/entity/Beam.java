@@ -12,9 +12,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 public class Beam extends Projectile{
 
-	private float maxW = 3f;
+	private float maxW = 4f;
 	private float maxH = 0.3f;
-	Fixture beam;
+	private Fixture beam;
 	private float charge;
 	
 	@Override

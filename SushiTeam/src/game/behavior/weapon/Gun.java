@@ -1,9 +1,17 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import game.Constants;
 
 public class Gun extends BaseGun {
 
+	public Gun(){
+		if(Constants.hard){
+			range = Constants.HGunRange;
+			power = Constants.HGunPower;
+		}
+	}
+	
 	@Override
 	protected HotPoint initFirePoint() {
 		 width = mEntity.getSize().x/2;

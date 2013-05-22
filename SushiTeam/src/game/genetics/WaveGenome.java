@@ -195,23 +195,23 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 
 	@Override
 	public void write(Json json) {
-		json.writeValue("score", score);
-		json.writeValue("budget", bugdet);
-		json.writeValue("repartition", repartition);
-		json.writeValue("population", popInfos);
+//		json.writeValue("score", score);
+//		json.writeValue("budget", bugdet);
+//		json.writeValue("repartition", repartition);
+//		json.writeValue("population", popInfos);
 	}
 
 	@SuppressWarnings("unchecked")
 	@Override
 	public void read(Json json, OrderedMap<String, Object> jsonData) {
-		score = (Float) jsonData.get("score");
-		bugdet = (Float) jsonData.get("budget");
-		repartition = (Array<Integer>) jsonData.get("repartition");
-		Array<Object> jsonArray = (Array<Object>) jsonData.get("population");
-		for (Object object : jsonArray) {
-			SkillSetInfo i = new SkillSetInfo();
-			i.read(json, (OrderedMap<String, Object>) object);
-			popInfos.add(i);
-		}
+//		score = (Float) jsonData.get("score");
+//		bugdet = (Float) jsonData.get("budget");
+//		repartition = (Array<Integer>) jsonData.get("repartition");
+//		Array<Object> jsonArray = (Array<Object>) jsonData.get("population");
+//		for (Object object : jsonArray) {
+//			SkillSetInfo i = new SkillSetInfo();
+//			i.read(json, (OrderedMap<String, Object>) object);
+//			popInfos.add(i);
+//		}
 	}
 }

@@ -130,6 +130,8 @@ public class Mob extends Entity {
 		getBody().setFixedRotation(true);
 		CircleShape circle = new CircleShape();
 		circle.setRadius(5f);
+		if(Constants.hard)
+			circle.setRadius(7.5f);
 		getBody().createFixture(circle, 0).setSensor(true);
 	}
 

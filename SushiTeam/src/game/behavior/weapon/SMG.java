@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import game.Constants;
 import game.Models;
 import game.Textures;
 
@@ -14,6 +15,10 @@ public class SMG extends BaseGun {
 		range*=1.2f;
 		oscil = 0.3f;
 		maxDeviation = 0.3f;
+		if(Constants.hard){
+			range = Constants.HSMGRange;
+			power = Constants.HSMGPower;
+		}
 	}
 	
 	@Override

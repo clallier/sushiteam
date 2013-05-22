@@ -14,7 +14,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
@@ -23,16 +22,18 @@ public class HeroInfo extends Table{
 
 	public Hero h;
 	public Image life;
+	public Label lifeCnt;
+
 	public Actor primary;
 	public Actor secondary;
 	private Label ammo;
 	private Label loaders;
-	SimulationController sim;
+	private SimulationController sim;
 	private Image ammoImg;
 	private Image weapon;
 	private Image loader;
 	private Image secWeapon;
-	Skin skin;
+	private Skin skin;
 
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
@@ -44,10 +45,12 @@ public class HeroInfo extends Table{
 		s.font = skin.getFont("default");
 		skin.add("default", s);
 		life = new Image(getLifeIcon());
+		lifeCnt = new Label("",skin);
 		add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		add(lifeCnt);
 		row();
 		primary = createPrimary(); 
-		add(primary);
+		add(primary).colspan(2);
 		row();
 		secondary =  createSecondary();
 		add(secondary);
@@ -107,7 +110,6 @@ public class HeroInfo extends Table{
 		t.row();
 		t.add(loaders);
 		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.align(Align.left);
 		return t;
 	}
 
@@ -138,6 +140,7 @@ public class HeroInfo extends Table{
 
 	public void update(){
 		life.setDrawable(getLifeIcon());
+		lifeCnt.setText(""+(int)(h.dammageable.getPV()));
 		refreshWeapons();
 		if(h.primary != null){
 			if(h.getPrimary().usesAmmo()){

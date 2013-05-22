@@ -9,13 +9,13 @@ public class FollowCam extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-		int w = Constants.screenw;
-		int h = Constants.screenh;
+		int w = Constants.viewportw;
+		int h = Constants.viewporth;
 		int ww = (int) (Constants.worldw*mEntity.getScaleFactor());
 		int wh = (int) (Constants.worldh*mEntity.getScaleFactor());
 		Vector2 pos = mEntity.getBody().getPosition().cpy();
 		pos.mul(mEntity.getScaleFactor());
-		/*
+		
 		if(ww > w){
 			if(pos.x+w/2 > ww){
 				pos.x = ww-w/2;
@@ -37,7 +37,7 @@ public class FollowCam extends Behavior{
 			pos.y = h/2;
 		}
 		
-		*/
+		
 		mSimController.mSimulationRenderer.setCamPos(pos.x, pos.y);
 	}
 }

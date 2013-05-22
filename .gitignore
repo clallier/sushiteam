@@ -71,3 +71,12 @@ gen
 
 /SushiTeam-android/gen/game/sushi/BuildConfig.java
 /SushiTeam-android/gen/game/sushi/R.java
+/SushiTeam-android/libs/gdx-backend-android-sources.jar
+/SushiTeam-desktop/libs/gdx-backend-lwjgl-sources.jar
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/21634F2870736D4D71F93322E66AD16F.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/7603DD59A96A4E661CCC5F57BF9C1D4A.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/A4BCA8C0953C6CEE80F811462CD0BBF8.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/D436A188376BBF19F8AE23EB3CEB234D.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/DCB9811C014745674AB73CB39829B981.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/FBA35E4AD099C053AFEC093C068037D4.symbolMap
+/SushiTeam/libs/gdx-sources.jar

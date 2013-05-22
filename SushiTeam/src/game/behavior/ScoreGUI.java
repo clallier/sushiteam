@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.sun.xml.internal.ws.util.StringUtils;
 
 import engine.behavior.LayoutBehavior;
 import game.Constants;
@@ -129,7 +130,7 @@ public class ScoreGUI extends LayoutBehavior{
 		}
 		
 		Character c = mSimController.getInputs().getGlobal().consumeKey();
-		if(c != null && cnt < 3){
+		if(c != null && isAccepted(c)  && cnt < 3 ){
 			nameArr[cnt] = c;
 			cnt++;
 		}
@@ -176,6 +177,10 @@ public class ScoreGUI extends LayoutBehavior{
 			s.removeEntity(mEntity.getId());
 			s.restart();
 		}
+	}
+
+	private boolean isAccepted(Character c) {
+		return Character.isLetterOrDigit(c);
 	}
 
 }

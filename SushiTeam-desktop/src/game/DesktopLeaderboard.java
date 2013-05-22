@@ -1,7 +1,20 @@
 package game;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+
+
 
 public class DesktopLeaderboard extends Leaderboard{
 
+	@Override
+	protected String encode(String content, String encoding) {
+		try {
+			URLEncoder.encode(content,encoding);
+		} catch (UnsupportedEncodingException e) {
+			e.printStackTrace();
+		}
+		return "";
+	}
 
 }

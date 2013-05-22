@@ -16,7 +16,6 @@ import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
 import game.behavior.tags.KO;
-import game.behavior.weapon.Laser;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
 import game.entity.Hero;
@@ -24,7 +23,6 @@ import game.entity.Mob;
 import game.entity.ScoreScreen;
 import game.entity.SimulationMap;
 import game.entity.WaveController;
-import game.entity.boxes.WeaponBox;
 import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.PlayerControlInfo;
@@ -53,15 +51,22 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
+		if(Constants.showGUIScreen){
+			createControlScreen();
+		}else{
+			createGameScreen(null);
+		}
 		mSimulationRenderer.setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
-		//createControlScreen();
-		createGameScreen(null);
+		
 	}
 	
-	boolean score = false;
+	private boolean score = false;
+	private boolean launched = false;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		if(!launched)
+			return;
 		for (Entity e : getPlayers()) {
 			if(!e.hasBehaviour(KO.class)){
 				return;
@@ -97,6 +102,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
+		Constants.viewporth = (int) (Constants.worldh*Constants.bodyScale);
+		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
+		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
+		launched = true;
 		this.infos = infos;
 		// mapfe
 		createEntity(new SimulationMap(), 0, 0);
@@ -125,9 +134,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			m.initFsm(new MoveGene(new RandomMotion(),0), null);
 			m.setValues(5, 70, 70);
 		}
-		WeaponBox b = new WeaponBox();
-		createEntity(b, 30, 30);
-		b.setWeapon(new Laser());
 		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 

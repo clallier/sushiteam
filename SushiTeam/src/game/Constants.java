@@ -47,11 +47,13 @@ public class Constants {
 	
 	public static final String font = "data/font/default.fnt";
 	
-	public static final boolean box2DDebug = true;
+	public static final boolean box2DDebug = false;
 	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
+	public static final boolean showGUIScreen = true;
+
 	
 	public static final float mobDrop = 1f/10f;
 	public static final int healbox = 1;
@@ -59,24 +61,28 @@ public class Constants {
 	public static float stimTimer = 10000;
 	
 	//Hard mode game constants
-	
+	public static boolean hard = true;
+
 	public static final float HHp = 10;
 	//Gun
-	public static final float HGunRange = 10;
-	public static final float HGunPower = 10;
+	public static final float HGunRange = 7000;
+	public static final float HGunPower = 40;
 	//Dual
-	public static final float HDGunRange = 10;
-	public static final float HDGunPower = 10;
+	public static final float HDGunRange = 8000;
+	public static final float HDGunPower = 20;
 	//Smg
-	public static final float HSMGRange = 10;
-	public static final float HSMGPower = 10;
+	public static final float HSMGRange = 10000;
+	public static final float HSMGPower = 40;
 	//shotgun
-	public static final float HShotgRange = 10;
-	public static final float HShotgPower = 10;
+	public static final float HShotgRange = 5000;
+	public static final float HShotgPower = 40;
 	//FT
-	public static final float HFthrowerRange = 10;
-	public static final float HFthrowerPower = 10;
-	
+	public static final float HFthrowerRange = 5000;
+	public static final float HFthrowerPower = 15;
+	//minigun
+	public static final float HMinigunRange = 10000;
+	public static final float HMinigunPower = 20;
+
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();

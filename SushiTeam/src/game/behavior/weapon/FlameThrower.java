@@ -5,6 +5,7 @@ import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -22,7 +23,7 @@ public class FlameThrower extends Weapon{
 	public float angle = MathUtils.PI/6;
 	public int nbFrag = 8;
 	public float maxDist = 2;
-	public float timeToLive = 200;
+	public float range = 20000;
 	public float power = 100;
 
 
@@ -30,6 +31,10 @@ public class FlameThrower extends Weapon{
 		super();
 		weaponTexture = Textures.GUIflameThrower;
 		oriented = Models.flameThrower;
+		if(Constants.hard){
+			range = Constants.HFthrowerRange;
+			power = Constants.HFthrowerPower;
+		}
 	}
 	
 	@Override
@@ -77,7 +82,7 @@ public class FlameThrower extends Weapon{
 	protected boolean fire() {
 		for (Bullet b  : getFiredBullet()) { //todo Particle pool
 			Temporary t = (Temporary) b.createBehavior(new Temporary());
-			t.setTimer(timeToLive);
+			t.setTimer(range/power);
 		}
 		return true;
 	}

@@ -26,15 +26,15 @@ public class SkillSetInfo implements Json.Serializable {
 
 	@Override
 	public void write(Json json) {
-		json.writeValue("mId", mId);
-		json.writeValue("sId", sId);
-		json.writeValue("bId", bId);
+//		json.writeValue("mId", mId);
+//		json.writeValue("sId", sId);
+//		json.writeValue("bId", bId);
 	}
 	
 	@Override
 	public void read(Json json, OrderedMap<String, Object> jsonData) {
-		mId = ((Float) jsonData.get("mId")).intValue();
-		sId = ((Float) jsonData.get("sId")).intValue();
-		bId = ((Float) jsonData.get("bId")).intValue();
+//		mId = ((Float) jsonData.get("mId")).intValue();
+//		sId = ((Float) jsonData.get("sId")).intValue();
+//		bId = ((Float) jsonData.get("bId")).intValue();
 	}
 }

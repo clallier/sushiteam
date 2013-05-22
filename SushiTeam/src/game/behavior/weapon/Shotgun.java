@@ -4,6 +4,7 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -25,6 +26,10 @@ public class Shotgun extends Weapon{
 		super();
 		weaponTexture = Textures.GUIshotgun;
 		oriented = Models.shotgun;
+		if(Constants.hard){
+			range = Constants.HShotgRange;
+			power = Constants.HShotgPower;
+		}
 	}
 
 	@Override
