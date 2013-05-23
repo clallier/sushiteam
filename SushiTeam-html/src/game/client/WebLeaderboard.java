@@ -16,29 +16,28 @@ public class WebLeaderboard extends Leaderboard {
 	
 	@Override
 	public void submitScore(String leaderboard, String name, int score) {
-		String r = url+"?game=lonestars-"+leaderboard+"&name="+name+"&score="+score;
+		String r = url+"?game=lonestars-"+leaderboard+"&type=post&name="+name+"&score="+score;
 		r = encode(r, "utf-8");
 		
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
 		builder.requestString(r, new AsyncCallback<String>() {
 			public void onFailure(Throwable throwable) {
 				System.out.println(throwable.getMessage());
-				leaderBoardCallback(false,throwable.getMessage());
+				sumbitCallback(false);
 			}
 			public void onSuccess(String result) {
 				System.out.println(result);
-				leaderBoardCallback(true,result);
+				sumbitCallback(true);
 			}
 		});
 	}
-
+	
 	@Override
 	public void getLeaderboard(String leaderboard) {
 		String r = url+"?game=lonestars-"+leaderboard;
 		r = encode(r, "utf-8");
 		
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
-		
 		builder.requestString(r, new AsyncCallback<String>() {
 			public void onFailure(Throwable throwable) {
 				System.out.println(throwable.getMessage());

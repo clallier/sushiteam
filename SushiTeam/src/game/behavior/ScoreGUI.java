@@ -50,16 +50,20 @@ public class ScoreGUI extends LayoutBehavior{
 
 	@Override
 	protected void initGUI() {
+		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
+		ILeaderboard le = ss.getBoard();
+		le.submitScore("test", "t e s", (int) score);
+
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		if(!Constants.hard)
 			scoreLabel = new Label("PONEY" + " pts. No score for you, easy player!" ,s);
 		else
-			scoreLabel = new Label(score + " pts.",s);
+			scoreLabel = new Label((int)(score) + " pts.",s);
 		name = new Label("_ _ _",s);
 		name.setFontScale(3);
-		version = new Label(v,s);
-		end = new Label("The last of the Lonestars has fallen. Vegan will now thrive...",s);
+		version = new Label("v"+v,s);
+		end = new Label("The last of the Lonestars has fallen.\n Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
 		end.setFontScale(1f);
 		end2.setFontScale(0.5f);

@@ -21,7 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
-	public static final String version = "0.17";
+	public static final String version = "0.18";
 
 	
 	/*Graphics*/

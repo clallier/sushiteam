@@ -18,7 +18,9 @@ import engine.Entity;
 import engine.SimulationController;
 
 public abstract class Leaderboard implements ILeaderboard{
-	protected static final String url = "http://qilin-scoreboard.appspot.com/scoreboard";
+	protected static final String url = "http://localhost:8888/scoreboard";
+
+	//protected static final String url = "http://qilin-scoreboard.appspot.com/scoreboard";
 	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
 	
 	Array<String> names ;
@@ -60,7 +62,6 @@ public abstract class Leaderboard implements ILeaderboard{
 		parameters.put("name", name);
 		parameters.put("score", ""+score);
 		HttpRequest r = new HttpRequest(HttpMethods.POST);
-		r.setHeader("Access-Control-Allow-Origin", url);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
 		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
@@ -71,7 +72,7 @@ public abstract class Leaderboard implements ILeaderboard{
 
 			@Override
 			public void failed(Throwable arg0) {	
-				sumbitCallback(true);				
+				sumbitCallback(false);				
 			}
 		});
 	}			
@@ -96,7 +97,6 @@ public abstract class Leaderboard implements ILeaderboard{
 		HttpRequest r = new HttpRequest(HttpMethods.GET);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
-		r.setHeader("Access-Control-Allow-Origin", url);
 		newNotif("request " + r.getUrl() + r.getContent(), notifpos2);
 		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
 			@Override
