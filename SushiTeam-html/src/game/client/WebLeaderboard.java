@@ -13,12 +13,29 @@ public class WebLeaderboard extends Leaderboard {
 	protected String encode(String content, String encoding) {
 		return URL.encode(content);
 	}
+	
+	@Override
+	public void submitScore(String leaderboard, String name, int score) {
+		String r = url+"?game=lonestars-"+leaderboard+"&name="+name+"&score="+score;
+		r = encode(r, "utf-8");
+		
+		JsonpRequestBuilder builder = new JsonpRequestBuilder();
+		builder.requestString(r, new AsyncCallback<String>() {
+			public void onFailure(Throwable throwable) {
+				System.out.println(throwable.getMessage());
+				leaderBoardCallback(false,throwable.getMessage());
+			}
+			public void onSuccess(String result) {
+				System.out.println(result);
+				leaderBoardCallback(true,result);
+			}
+		});
+	}
 
 	@Override
 	public void getLeaderboard(String leaderboard) {
 		String r = url+"?game=lonestars-"+leaderboard;
 		r = encode(r, "utf-8");
-//		getJson(jsonRequestId++,r,this);
 		
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
 		
