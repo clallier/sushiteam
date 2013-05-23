@@ -14,19 +14,22 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.OrderedMap;
 
+import engine.Entity;
 import engine.SimulationController;
 import game.gui.Notification;
 
 public abstract class Leaderboard implements ILeaderboard{
-	static final String url = "http://qilinboard.appspot.com/scoreboard";
+	protected static final String url = "http://qilinboard.appspot.com/scoreboard";
 	Array<String> names ;
 	Array<String> scores ;
 	private SimulationController sim;
 	public static String nameValueSeparator = "=";
 	public static String parameterSeparator = "&";
 	public static String defaultEncoding = "UTF-8";
-	Vector2 notifpos = new Vector2(40,40);
-	Vector2 notifpos2 = new Vector2(0,20);
+	public Vector2 notifpos = new Vector2(40,40);
+	public Vector2 notifpos2 = new Vector2(0,20);
+	public Vector2 notifpos1 = new Vector2(0,0);
+
 
 	protected abstract String encode(String content, String encoding);
 
@@ -44,8 +47,6 @@ public abstract class Leaderboard implements ILeaderboard{
 			convertedParameters.append(parameterSeparator);
 		}
 		if (convertedParameters.length() > 0) convertedParameters.deleteCharAt(convertedParameters.length() - 1);
-		newNotif(convertedParameters.toString(),notifpos2);
-
 		return convertedParameters.toString();
 	}
 
@@ -56,9 +57,9 @@ public abstract class Leaderboard implements ILeaderboard{
 		parameters.put("name", name);
 		parameters.put("score", ""+score);
 		HttpRequest r = new HttpRequest(HttpMethods.POST);
+		r.setHeader("Access-Control-Allow-Origin", url);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
-		newNotif(r.toString(), notifpos2);
 		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
 			@Override
 			public void handleHttpResponse(HttpResponse arg0) {
@@ -71,17 +72,17 @@ public abstract class Leaderboard implements ILeaderboard{
 			}
 		});
 	}			
-
+	Entity n;
 	public void newNotif(String s, Vector2 pos){
-		sim.createEntity(new Notification(s,false), (int)(pos.x),  (int)(pos.y));
+		n = sim.createEntity(new Notification(s,false), (int)(pos.x),  (int)(pos.y));
 	}
 
 	@Override
 	public void sumbitCallback(boolean success) {
 		if(success){
-			newNotif("Score submited",notifpos);
+			//newNotif("Score submited",notifpos);
 		}else{
-			newNotif("failed to submit score",notifpos);
+			//newNotif("failed to submit score",notifpos);
 		}
 	}
 
@@ -92,9 +93,13 @@ public abstract class Leaderboard implements ILeaderboard{
 		HttpRequest r = new HttpRequest(HttpMethods.GET);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
+		r.setHeader("Access-Control-Allow-Origin", url);
+		newNotif("request " + r.getUrl() + r.getContent(), notifpos2);
 		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
 			@Override
 			public void handleHttpResponse(HttpResponse arg0) {
+				System.out.println("result status code" + arg0.getStatus().getStatusCode());
+				newNotif("result " + arg0.getResultAsString(), notifpos1);
 				leaderBoardCallback(true, arg0.getResultAsString());
 			}
 			@Override
@@ -107,8 +112,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	@Override
 	public void leaderBoardCallback(boolean success, String data) {
 		if(success){
-			newNotif("Score retrieved",notifpos);
-			newNotif(data,notifpos2);
+			//hnewNotif(data,notifpos2);
 			scores = new Array<String>();
 			names = new Array<String>();
 			JsonReader reader = new JsonReader();

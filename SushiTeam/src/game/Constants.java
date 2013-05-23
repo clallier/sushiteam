@@ -21,7 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
-	public static final String version = "0.1111";
+	public static final String version = "0.14";
 
 	
 	/*Graphics*/
@@ -54,7 +54,8 @@ public class Constants {
 	public static final boolean simulation = false;
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
-	public static final boolean showGUIScreen = true;
+	public static final boolean showGUIScreen = false;
+	public static final boolean ScoreDebug = true;
 
 	
 	public static final float mobDrop = 1f/10f;
