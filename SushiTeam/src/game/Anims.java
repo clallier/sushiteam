@@ -9,6 +9,9 @@ public class Anims {
 	public static Anim mobL = null;
 	public static Anim bikiniR = null;
 	public static Anim mine = null;
+	public static Anim bikiniStop;
+	public static Anim bossR = null;
+	public static Anim bossRStop = null;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
@@ -22,6 +25,18 @@ public class Anims {
 		array.add(Textures.bikiniR6);
 		array.add(Textures.bikiniR7);
 		bikiniR = new Anim(a,array,200);
+		Array<String> boss = new Array<String>();
+		
+		boss.add(Textures.bossR0);
+		boss.add(Textures.bossR1);
+		boss.add(Textures.bossR2);
+		boss.add(Textures.bossR3);
+
+		bossR  = new Anim(a,boss, 500);
+		bossRStop  = new Anim(a,Textures.bossR0);
+
+		bikiniStop = new Anim(a,Textures.bikiniR5);
+
 		
 		mobL = new Anim(a,Textures.mobL);
 		

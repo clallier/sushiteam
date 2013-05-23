@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -33,6 +34,7 @@ public class ScoreGUI extends LayoutBehavior{
 	String v = Constants.version;
 	Label scoreLabel ;
 	Button restart;
+	Button valid;
 	char nameArr[] = new char[3];
 	int cnt = 0;
 	int time = 0;
@@ -50,7 +52,10 @@ public class ScoreGUI extends LayoutBehavior{
 	protected void initGUI() {
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-		scoreLabel = new Label(score + " pts." ,s);
+		if(!Constants.hard)
+			scoreLabel = new Label("PONEY" + " pts. No score for you, easy player!" ,s);
+		else
+			scoreLabel = new Label(score + " pts.",s);
 		name = new Label("_ _ _",s);
 		name.setFontScale(3);
 		version = new Label(v,s);
@@ -76,40 +81,54 @@ public class ScoreGUI extends LayoutBehavior{
 			layout.add(l).align(Align.left);
 			layout.row();
 			switch(i){
-				case 0:
-					l.setColor(Color.YELLOW);
-					break;
-				case 1:
-					l.setColor(Color.LIGHT_GRAY);
-					break;
-				case 2:
-					l.setColor(Color.PINK);
-					break;
+			case 0:
+				l.setColor(Color.YELLOW);
+				break;
+			case 1:
+				l.setColor(Color.LIGHT_GRAY);
+				break;
+			case 2:
+				l.setColor(Color.PINK);
+				break;
 			}
 		}	
 
 		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);	
-		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,down);
+		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;
-		refresh = new TextButton("Refresh",st);
+		valid = new TextButton("Go", st);
+		//		refresh = new TextButton("Refresh",st);
 		restart = new TextButton("Restart",st);
 		layout.add(scoreLabel);
 		layout.row();
-		layout.add(name);
+		Table t = new Table();
+
+		t.add(name);
+		t.add(valid).width(20).height(20);
+		layout.add(t);
 		layout.row();
 		layout.add(end);
 		layout.row();
 		layout.add(end2);
 		layout.row();
 		layout.add(restart).width(Constants.screenw/8).height(Constants.screenh/8);
-		layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
+		//layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
 	private boolean inserted = false;
 	private int myRank = 11;
 	private boolean submited = false;
+
 	@Override
 	protected void updateGUI(float dt) {
+		if(cnt >= 3){
+			restart.setVisible(true);
+			if(Constants.hard)
+				valid.setVisible(true);
+		}else{
+			restart.setVisible(false);
+			valid.setVisible(false);
+		}
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard l = s.getBoard();
 		if(!inserted){
@@ -119,22 +138,22 @@ public class ScoreGUI extends LayoutBehavior{
 				inserted = true;
 				int ind = 0;
 				for (String string : scores) {
-					Integer i = Integer.parseInt(string);
+					Float i = Float.parseFloat(string);
 					if(score > i)
 						break;
 					ind++;
 				}
 				myRank = ind;
-				scores.insert(ind, ""+score);
+				scores.insert(ind, ""+(int)score);
 				names.insert(ind, name.getText().toString());
 			}
 		}
-		
+
 		if(!submited && Gdx.input.isKeyPressed(Keys.BACKSPACE) && cnt > 0){
 			cnt--;
 			nameArr[cnt] = '_';
 		}
-		
+
 		Character c = mSimController.getInputs().getGlobal().consumeKey();
 		if(c != null && isAccepted(c)  && cnt < 3 ){
 			nameArr[cnt] = c;
@@ -158,11 +177,6 @@ public class ScoreGUI extends LayoutBehavior{
 			name.setText(n);
 		}
 
-		if(cnt >= 3 && !submited){
-			submited = true;
-			s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
-		}
-		
 		for(int i = 0;i < nbline;i++) {
 			Label lab = scoreTable.get(i);
 			String n = "",sc = "";
@@ -181,14 +195,26 @@ public class ScoreGUI extends LayoutBehavior{
 			}
 		}
 
-		if(refresh.isChecked()){
-			refresh.setChecked(false);
-			s.getBoard().getLeaderboard("test");
-		}
-		
-		if(restart.isPressed()){
-			if(!submited )
+		//valid button
+
+		if(submited){
+			valid.remove();
+		}else{
+			if(valid.isPressed() && cnt >= 3){
+				submited = true;
 				s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
+			}
+		}
+
+		//		if(refresh.isChecked()){
+		//			refresh.setChecked(false);
+		//			s.getBoard().getLeaderboard("test");
+		//		}
+
+		if(restart.isPressed() && cnt >= 3 ){
+			if(!submited)
+				s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
+			submited = true;
 			s.removeEntity(mEntity.getId());
 			s.restart();
 		}

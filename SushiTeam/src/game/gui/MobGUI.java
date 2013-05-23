@@ -50,7 +50,7 @@ public class MobGUI extends LayoutBehavior{
 	
 	@Override
 	protected void updateGUI(float dt) {
-		float size = m.getSize().x;
+		float size = m.getSize().y;
 		float scale = m.getScaleFactor();
 		float w = size*scale*m.getDammage().getRatio()*2;
 		layout.getCell(lifebar).width(w);

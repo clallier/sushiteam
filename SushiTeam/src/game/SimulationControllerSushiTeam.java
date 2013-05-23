@@ -16,6 +16,7 @@ import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
 import game.behavior.tags.KO;
+import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
 import game.entity.Hero;
@@ -77,6 +78,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				return;
 			}
 		}
+		if(waves == null)
+			return;
 		if(!score){
 			score = true;
 			float s = waves.gameScore;
@@ -140,6 +143,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
 			m.initFsm(new MoveGene(new RandomMotion(),0), null);
 			m.setValues(5, 70, 70);
+		}
+		if(Constants.bossDebug){
+			Boss b = (Boss) createEntity(new Boss(), 10, 10);
+			b.initFsm(new MoveGene(new RandomMotion(),0), null);
+			b.setValues(5, 70, 70);
 		}
 		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}

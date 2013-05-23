@@ -29,7 +29,7 @@ public class ControlGUI extends LayoutBehavior{
 	int nbPlayer = 0;
 	int currentSlot = 0;
 	AllKeyListener in;
-	Float time = 1000f;
+	Float time = 400f;
 	Array<Float> timer = new Array<Float>();
 	Array<InputData> inputs = new Array<ControlGUI.InputData>();
 	boolean slots[];

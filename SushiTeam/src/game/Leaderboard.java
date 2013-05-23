@@ -16,10 +16,11 @@ import com.badlogic.gdx.utils.OrderedMap;
 
 import engine.Entity;
 import engine.SimulationController;
-import game.gui.Notification;
 
 public abstract class Leaderboard implements ILeaderboard{
-	protected static final String url = "http://qilinboard.appspot.com/scoreboard";
+	protected static final String url = "http://qilin-scoreboard.appspot.com/scoreboard";
+	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
+	
 	Array<String> names ;
 	Array<String> scores ;
 	private SimulationController sim;
@@ -52,6 +53,8 @@ public abstract class Leaderboard implements ILeaderboard{
 
 	@Override
 	public void submitScore(String leaderboard, String name, int score) {
+		if(!Constants.hard)
+			return;
 		HashMap<String,String> parameters = new HashMap<String, String>();
 		parameters.put("game", "lonestars-"+leaderboard);
 		parameters.put("name", name);
@@ -67,14 +70,14 @@ public abstract class Leaderboard implements ILeaderboard{
 			}
 
 			@Override
-			public void failed(Throwable arg0) {
+			public void failed(Throwable arg0) {	
 				sumbitCallback(true);				
 			}
 		});
 	}			
 	Entity n;
 	public void newNotif(String s, Vector2 pos){
-		n = sim.createEntity(new Notification(s,false), (int)(pos.x),  (int)(pos.y));
+		//n = sim.createEntity(new Notification(s,false), (int)(pos.x),  (int)(pos.y));
 	}
 
 	@Override

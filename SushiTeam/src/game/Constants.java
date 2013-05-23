@@ -21,7 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
-	public static final String version = "0.14";
+	public static final String version = "0.17";
 
 	
 	/*Graphics*/
@@ -50,12 +50,13 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = true;
+	public static boolean bossDebug = false;
 
 	
 	public static final float mobDrop = 1f/10f;
@@ -89,6 +90,7 @@ public class Constants {
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
+	public static Array<String> bossTexts = new Array<String>();
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
@@ -112,6 +114,11 @@ public class Constants {
 		texts.add("Arrrgh!");
 		texts.add("Meow");
 		texts.add("Leeeeaaaaaaak");
+		
+		bossTexts.add("Mecha-rot operational");
+		bossTexts.add("Sensor calibrated");
+		bossTexts.add("Brrrr Zing");
+		bossTexts.add("bip... bip... bip...");
 	}
 	
 	/*Weapon const*/

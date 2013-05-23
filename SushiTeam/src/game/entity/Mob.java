@@ -41,6 +41,7 @@ public class Mob extends Entity {
 	protected FOV fov;
 	protected float score = 17;
 	private Dammageable dammage;
+	protected OrientedTextureRenderer r;
 
 	public void setValues( float speed,float dirX,float dirY ) {
 		if(dirX < -1) dirX = -1;
@@ -53,13 +54,11 @@ public class Mob extends Entity {
 			move.setSpeed(speed);
 	}
 
-	
-
 	/**/
 	@Override
 	protected void initActions() {
 		super.initActions();
-		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		 r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mob);
 		createBehavior(new EnnemyTAG());
 		// Damages

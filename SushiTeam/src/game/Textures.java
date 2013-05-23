@@ -83,6 +83,12 @@ public class Textures {
 	public static String bikiniR6 	= "bikini_right6";
 	public static String bikiniR7 	= "bikini_right7";
 	
+	public static String bossR0 = "carot_right0";
+	public static String bossR1 = "carot_right1";
+	public static String bossR2 = "carot_right2";
+	public static String bossR3 = "carot_right3";
+
+	
 	public static String building 	= "building2";
 	public static String ground 	= "ground";
 	public static String mobL  		= "mob";

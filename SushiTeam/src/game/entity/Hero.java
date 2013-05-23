@@ -83,7 +83,7 @@ public class Hero extends Entity{
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-		anims.put("default",Models.mob);
+		anims.put("default",Models.heroStop);
 		anims.put("running",Models.hero);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("weapon", Models.gun);
