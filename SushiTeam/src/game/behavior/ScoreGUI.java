@@ -61,8 +61,8 @@ public class ScoreGUI extends LayoutBehavior{
 		version = new Label(v,s);
 		end = new Label("The last of the Lonestars has fallen. Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
-		end.setFontScale(1.5f);
-		end2.setFontScale(1f);
+		end.setFontScale(1f);
+		end2.setFontScale(0.5f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
 		layout.add(version);
