@@ -41,10 +41,11 @@ public class Notification extends Entity{
 		super.initActions();
 		Acceleration a = (Acceleration) createBehavior(new Acceleration());
 		a.setAngle(MathUtils.PI/2);
+		a.setAcc(5);
 		NotifText te = (NotifText) createBehavior(new NotifText(text));
 		te.relative = relative;
 		Temporary t = (Temporary)createBehavior(new Temporary());
-		t.setTimer(2000);
+		t.setTimer(10000);
 	}
 	
 }

@@ -38,7 +38,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		this.board = l;
 		board.init(this);
 	}
-	
+
 	@Override
 	public void init(String file) {
 		PolygonShape s = new PolygonShape();
@@ -49,18 +49,22 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
 		Models.load(mSimulationRenderer.mAssets);
-		
+
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-		if(Constants.showGUIScreen){
-			createControlScreen();
+		if(Constants.ScoreDebug){
+			buildScoreScreen(0);
 		}else{
-			createGameScreen(null);
+			if(Constants.showGUIScreen){
+				createControlScreen();
+			}else{
+				createGameScreen(null);
+			}
 		}
 		mSimulationRenderer.setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
-		
+
 	}
-	
+
 	private boolean score = false;
 	private boolean launched = false;
 	@Override
@@ -160,8 +164,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public ILeaderboard getBoard() {
 		return board;
 	}
-	
-	
+
+
 
 	public void setBoard(ILeaderboard board) {
 		this.board = board;

@@ -38,6 +38,7 @@ public class ScoreGUI extends LayoutBehavior{
 	int time = 0;
 	private Array<String> names;
 	private Array<String> scores;
+	private TextButton refresh;
 
 	public ScoreGUI(float score,int w,int bossKill){ //TODO Put info somewhere else
 		this.score = score;
@@ -90,6 +91,7 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,down);
 		st.font = fnt;
+		refresh = new TextButton("Refresh",st);
 		restart = new TextButton("Restart",st);
 		layout.add(scoreLabel);
 		layout.row();
@@ -100,6 +102,7 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(end2);
 		layout.row();
 		layout.add(restart).width(Constants.screenw/8).height(Constants.screenh/8);
+		layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
 	private boolean inserted = false;
@@ -178,7 +181,11 @@ public class ScoreGUI extends LayoutBehavior{
 			}
 		}
 
-
+		if(refresh.isChecked()){
+			refresh.setChecked(false);
+			s.getBoard().getLeaderboard("test");
+		}
+		
 		if(restart.isPressed()){
 			if(!submited )
 				s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
