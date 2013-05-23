@@ -121,6 +121,9 @@ public class Hero extends Entity{
 	}
 
 	private void checkCheat() {
+		if(Gdx.input.isKeyPressed(Keys.N)){
+			dammageable.setValues(0, 0);
+		}
 		if(Gdx.input.isKeyPressed(Keys.H)){
 			if(!cwp){
 				cw ++;

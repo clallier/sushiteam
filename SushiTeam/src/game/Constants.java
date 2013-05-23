@@ -20,7 +20,9 @@ public class Constants {
 	public static final Vector2 buildinSize = new Vector2(1.2f,1.2f);
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
-	// scales
+	// version
+	public static final String version = "0.1111";
+
 	
 	/*Graphics*/
 	public static int screenw = 800;

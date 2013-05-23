@@ -34,6 +34,9 @@ public class ControlGUI extends LayoutBehavior{
 	Array<InputData> inputs = new Array<ControlGUI.InputData>();
 	boolean slots[];
 	boolean taken[];
+	Label version ; 
+	String v = Constants.version;
+
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
 	private Label anykeytext;
 	private Button hard;
@@ -108,7 +111,7 @@ public class ControlGUI extends LayoutBehavior{
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		anykeytext = new Label("Press anykey Numpad/Keyboard/Gamepad",s);
-
+		version = new Label("v"+v,s);
 		try {
 			TextureRegionDrawable up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("valid"));
 			TextureRegionDrawable down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("button"));
@@ -120,6 +123,8 @@ public class ControlGUI extends LayoutBehavior{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
+		layout.add(version);
+		layout.row();
 		Table difficulty = new Table();
 		difficulty.add(easy).width(64).pad(5);
 		difficulty.add(hard).width(64);

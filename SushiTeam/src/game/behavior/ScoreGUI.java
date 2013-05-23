@@ -14,7 +14,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
-import com.sun.xml.internal.ws.util.StringUtils;
 
 import engine.behavior.LayoutBehavior;
 import game.Constants;
@@ -30,7 +29,8 @@ public class ScoreGUI extends LayoutBehavior{
 	Label end ;
 	Label end2 ;
 	Label name ;
-
+	Label version ; 
+	String v = Constants.version;
 	Label scoreLabel ;
 	Button restart;
 	char nameArr[] = new char[3];
@@ -52,14 +52,15 @@ public class ScoreGUI extends LayoutBehavior{
 		scoreLabel = new Label(score + " pts." ,s);
 		name = new Label("_ _ _",s);
 		name.setFontScale(3);
-
+		version = new Label(v,s);
 		end = new Label("The last of the Lonestars has fallen. Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
 		end.setFontScale(1.5f);
 		end2.setFontScale(1f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
-
+		layout.add(version);
+		layout.row();
 		TextureRegionDrawable up = null;
 		TextureRegionDrawable down = null;
 		try {
@@ -101,8 +102,9 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(restart).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
-	boolean inserted = false;
-	int myRank = 11;
+	private boolean inserted = false;
+	private int myRank = 11;
+	private boolean submited = false;
 	@Override
 	protected void updateGUI(float dt) {
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
@@ -124,7 +126,8 @@ public class ScoreGUI extends LayoutBehavior{
 				names.insert(ind, name.getText().toString());
 			}
 		}
-		if(Gdx.input.isKeyPressed(Keys.BACKSPACE) && cnt > 0){
+		
+		if(!submited && Gdx.input.isKeyPressed(Keys.BACKSPACE) && cnt > 0){
 			cnt--;
 			nameArr[cnt] = '_';
 		}
@@ -152,7 +155,11 @@ public class ScoreGUI extends LayoutBehavior{
 			name.setText(n);
 		}
 
-
+		if(cnt >= 3 && !submited){
+			submited = true;
+			s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
+		}
+		
 		for(int i = 0;i < nbline;i++) {
 			Label lab = scoreTable.get(i);
 			String n = "",sc = "";
@@ -173,7 +180,8 @@ public class ScoreGUI extends LayoutBehavior{
 
 
 		if(restart.isPressed()){
-			s.getBoard().submitScore("test", name.getText().toString(), (int) score);
+			if(!submited )
+				s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
 			s.removeEntity(mEntity.getId());
 			s.restart();
 		}

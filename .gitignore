@@ -80,3 +80,15 @@ gen
 /SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/DCB9811C014745674AB73CB39829B981.symbolMap
 /SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/FBA35E4AD099C053AFEC093C068037D4.symbolMap
 /SushiTeam/libs/gdx-sources.jar
+
+/SushiTeam-desktop/libs/gdx-controllers-desktop-sources.jar
+/SushiTeam-desktop/libs/gdx-tools-sources.jar
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/0D3FD3CAFF93EF683C9A46F67B518259.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/5EA0D8797FB652A2D7BB19B120E10846.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/80C3FBBEF74B93CB11ACB3A4D8023AD9.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/8C5D05798CEEEC88D7D71F3396B1AD21.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/A9FBBDC32857138448A3383CD2F4FF55.symbolMap
+/SushiTeam-html/war/WEB-INF/deploy/game.GwtDefinition/symbolMaps/DD16769D53961170EADC05634A54016A.symbolMap
+/SushiTeam-html/war/WEB-INF/lib/appengine-api-1.0-sdk-1.8.0.jar
+/SushiTeam-html/war/WEB-INF/lib/appengine-jsr107cache-1.8.0.jar
+/SushiTeam/libs/gdx-controllers-sources.jar

@@ -36,6 +36,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public SimulationControllerSushiTeam(ILeaderboard l){
 		this.board = l;
+		board.init(this);
 	}
 	
 	@Override
@@ -81,6 +82,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void buildScoreScreen(float s) {
+		Constants.viewporth = (int) (Constants.screenh);
+		Constants.viewportw = (int) (Constants.screenw);
+		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
+
 		board.getLeaderboard("test");
 		createEntity(new ScoreScreen(s),0,0);
 	}
@@ -93,8 +98,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(waves != null)
 			waves.dispose();
 	}
-
-
 
 	public void createControlScreen() {
 		// affichage infos

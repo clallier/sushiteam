@@ -10,7 +10,7 @@ public class DesktopLeaderboard extends Leaderboard{
 	@Override
 	protected String encode(String content, String encoding) {
 		try {
-			URLEncoder.encode(content,encoding);
+			return URLEncoder.encode(content,encoding);
 		} catch (UnsupportedEncodingException e) {
 			e.printStackTrace();
 		}
@@ -18,3 +18,4 @@ public class DesktopLeaderboard extends Leaderboard{
 	}
 
 }
+

@@ -9,19 +9,30 @@ import com.badlogic.gdx.Net.HttpMethods;
 import com.badlogic.gdx.Net.HttpRequest;
 import com.badlogic.gdx.Net.HttpResponse;
 import com.badlogic.gdx.Net.HttpResponseListener;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.OrderedMap;
+
+import engine.SimulationController;
+import game.gui.Notification;
 
 public abstract class Leaderboard implements ILeaderboard{
 	static final String url = "http://qilinboard.appspot.com/scoreboard";
 	Array<String> names ;
 	Array<String> scores ;
+	private SimulationController sim;
 	public static String nameValueSeparator = "=";
 	public static String parameterSeparator = "&";
 	public static String defaultEncoding = "UTF-8";
+	Vector2 notifpos = new Vector2(40,40);
+	Vector2 notifpos2 = new Vector2(0,20);
 
 	protected abstract String encode(String content, String encoding);
+
+	public void init(SimulationController sim){
+		this. sim = sim;
+	}
 
 	public  String convertHttpParameters (Map<String, String> parameters) {
 		Set<String> keySet = parameters.keySet();
@@ -33,6 +44,8 @@ public abstract class Leaderboard implements ILeaderboard{
 			convertedParameters.append(parameterSeparator);
 		}
 		if (convertedParameters.length() > 0) convertedParameters.deleteCharAt(convertedParameters.length() - 1);
+		newNotif(convertedParameters.toString(),notifpos2);
+
 		return convertedParameters.toString();
 	}
 
@@ -45,8 +58,8 @@ public abstract class Leaderboard implements ILeaderboard{
 		HttpRequest r = new HttpRequest(HttpMethods.POST);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
+		newNotif(r.toString(), notifpos2);
 		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
-
 			@Override
 			public void handleHttpResponse(HttpResponse arg0) {
 				sumbitCallback(true);
@@ -57,11 +70,19 @@ public abstract class Leaderboard implements ILeaderboard{
 				sumbitCallback(true);				
 			}
 		});
+	}			
+
+	public void newNotif(String s, Vector2 pos){
+		sim.createEntity(new Notification(s,false), (int)(pos.x),  (int)(pos.y));
 	}
 
 	@Override
 	public void sumbitCallback(boolean success) {
-		// TODO Auto-generated method stub
+		if(success){
+			newNotif("Score submited",notifpos);
+		}else{
+			newNotif("failed to submit score",notifpos);
+		}
 	}
 
 	@Override
@@ -75,7 +96,6 @@ public abstract class Leaderboard implements ILeaderboard{
 			@Override
 			public void handleHttpResponse(HttpResponse arg0) {
 				leaderBoardCallback(true, arg0.getResultAsString());
-
 			}
 			@Override
 			public void failed(Throwable arg0) {
@@ -87,41 +107,25 @@ public abstract class Leaderboard implements ILeaderboard{
 	@Override
 	public void leaderBoardCallback(boolean success, String data) {
 		if(success){
-//			String good = data.replaceAll("\0", "");
-//			 good = good.replaceAll(" \" ", "");
-//
-//			int i = 0;
-//			for (char c : good.toCharArray()) {
-//				System.out.print(c+" " + i);
-//				i++	;
-//			}
-//			i = 0;
-//			System.out.println();
-//			for (char c : good.toCharArray()) {
-//				System.out.print(" " + i + ": ");
-//				System.out.print((int) c);
-//				i++;
-//			}
-//			System.out.println();
-//
-//			System.out.println(good);
-//			scores = new Array<String>();
-//			names = new Array<String>();
-//			JsonReader reader = new JsonReader();
-//			@SuppressWarnings("unchecked")
-//			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(good);
-//			if(o != null){
-//				@SuppressWarnings("unchecked")
-//				Array<OrderedMap<String, Object>> jsonArray = (Array<OrderedMap<String, Object>>) o.get("data");
-//				if(jsonArray != null){
-//					for (OrderedMap<String, Object> object : jsonArray) {
-//						names.add((String) object.get("name"));
-//						scores.add((String) object.get("score"));
-//					}
-//				}
-//			}
+			newNotif("Score retrieved",notifpos);
+			newNotif(data,notifpos2);
+			scores = new Array<String>();
+			names = new Array<String>();
+			JsonReader reader = new JsonReader();
+			@SuppressWarnings("unchecked")
+			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(data);
+			if(o != null){
+				@SuppressWarnings("unchecked")
+				Array<OrderedMap<String, Object>> jsonArray = (Array<OrderedMap<String, Object>>) o.get("data");
+				if(jsonArray != null){
+					for (OrderedMap<String, Object> object : jsonArray) {
+						names.add((String) object.get("name"));
+						scores.add((String) object.get("score"));
+					}
+				}
+			}
 		}else{
-			System.err.println("error " + data);
+			newNotif("error loading scores \n" + data,notifpos);
 		}
 	}
 
