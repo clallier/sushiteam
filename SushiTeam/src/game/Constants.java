@@ -21,7 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
-	public static final String version = "0.18";
+	public static final String version = "0.21";
 
 	
 	/*Graphics*/
@@ -45,8 +45,6 @@ public class Constants {
 	public static final float consoPerCycle = 2;
 	public static final float heroHp = 10;
 
-	
-	
 	public static final String font = "data/font/default.fnt";
 	
 	public static final boolean box2DDebug = false;
@@ -55,7 +53,7 @@ public class Constants {
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
 	public static final boolean showGUIScreen = true;
-	public static final boolean ScoreDebug = true;
+	public static final boolean ScoreDebug = false;
 	public static boolean bossDebug = false;
 
 	

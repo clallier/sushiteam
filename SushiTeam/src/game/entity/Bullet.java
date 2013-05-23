@@ -12,7 +12,7 @@ public class Bullet extends Projectile{
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
 		c.setRadius(.2f);
-		getBody().createFixture(c,1f);
+		getBody().createFixture(c,1f).setSensor(true);
 	}
 	
 	@Override

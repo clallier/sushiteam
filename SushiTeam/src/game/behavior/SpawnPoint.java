@@ -90,11 +90,12 @@ public class SpawnPoint extends Trigger{
 		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
 		if(MathUtils.random.nextFloat() <= Constants.mobDrop){
 			DropOnDeath drop = (DropOnDeath) mob.createBehavior(new DropOnDeath());
-			if(MathUtils.randomBoolean()){
+			int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
+			Hero h = (Hero) mSimController.getPlayers().get(player);
+
+			if(MathUtils.randomBoolean() && h.getPrimary() != null){
 				//Drop ammo
 				AmmoBox ammo = new AmmoBox();
-				int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
-				Hero h = (Hero) mSimController.getPlayers().get(player);
 				if(h.getPrimary() != null){
 					ammo.setAmmo(h.getPrimary().getAmmo().getType());
 				}else{

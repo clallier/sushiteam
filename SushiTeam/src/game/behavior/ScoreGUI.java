@@ -50,9 +50,9 @@ public class ScoreGUI extends LayoutBehavior{
 
 	@Override
 	protected void initGUI() {
-		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
-		ILeaderboard le = ss.getBoard();
-		le.submitScore("test", "t e s", (int) score);
+//		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
+//		ILeaderboard le = ss.getBoard();
+//		le.submitScore("test", "t e s", (int) score);
 
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
@@ -61,11 +61,9 @@ public class ScoreGUI extends LayoutBehavior{
 		else
 			scoreLabel = new Label((int)(score) + " pts.",s);
 		name = new Label("_ _ _",s);
-		name.setFontScale(3);
 		version = new Label("v"+v,s);
 		end = new Label("The last of the Lonestars has fallen.\n Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
-		end.setFontScale(1f);
 		end2.setFontScale(0.5f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
@@ -100,22 +98,20 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;
-		valid = new TextButton("Go", st);
+		valid = new TextButton("Send", st);
 		//		refresh = new TextButton("Refresh",st);
 		restart = new TextButton("Restart",st);
 		layout.add(scoreLabel);
 		layout.row();
-		Table t = new Table();
-
-		t.add(name);
-		t.add(valid).width(20).height(20);
-		layout.add(t);
+		layout.add(name).pad(20);
+		layout.row();
+		layout.add(valid).width(80).height(30);
 		layout.row();
 		layout.add(end);
 		layout.row();
 		layout.add(end2);
 		layout.row();
-		layout.add(restart).width(Constants.screenw/8).height(Constants.screenh/8);
+		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/7);
 		//layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}

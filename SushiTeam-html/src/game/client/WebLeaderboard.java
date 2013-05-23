@@ -19,6 +19,7 @@ public class WebLeaderboard extends Leaderboard {
 		String r = url+"?game=lonestars-"+leaderboard+"&type=post&name="+name+"&score="+score;
 		r = encode(r, "utf-8");
 		
+		System.out.println("submit " + r);
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
 		builder.requestString(r, new AsyncCallback<String>() {
 			public void onFailure(Throwable throwable) {
