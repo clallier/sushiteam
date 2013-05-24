@@ -95,6 +95,7 @@ public class PlayerControlInfo extends Table{
 			}else
 				l.setColor(Color.WHITE);
 			l.setText(e.key.name() + " : " + e.value);
+			l.setFontScale(0.5f);
 			i++;
 		}
 		for(;i < bindsText.size;i++){

@@ -6,6 +6,7 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
+import game.Constants;
 import game.message.LockRotMessage;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
@@ -17,7 +18,7 @@ public class MoveController extends Behavior{
 	private float speed = 10;
 	private float factor = 1;
 
-	private boolean rotationLocked;
+	private boolean rotationLocked = Constants.lockRot;
 
 	public float getSpeed() {
 		return speed;
@@ -54,17 +55,18 @@ public class MoveController extends Behavior{
 	@Override
 	public void update(float dTime) {
 		float s = speed*factor;
-		if(rotationLocked)
-			s = s/2;
-		Vector2 vel = new Vector2(0,m.y*s);
-		if(m.x != 0){
-			vel = new Vector2(m.x*s,0);
-		}
+//		if(rotationLocked)
+//			s = s/2;
+		Vector2 v = m.cpy().nor();
+		Vector2 vel = new Vector2(v.x*s,v.y*s);
+//		if(m.x != 0){
+//			vel = new Vector2(m.x*s,0);
+//		}
 		if(m.x != 0 || m.y != 0)
 			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
 		else
 			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
-
+		
 		mEntity.getBody().setLinearVelocity(vel);
 		if(m.y != 0 && !rotationLocked){
 			mEntity.getBody().setTransform(mEntity.getBody().getPosition(),(float) (Math.signum(m.y)*Math.PI/2));

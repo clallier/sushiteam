@@ -135,7 +135,9 @@ public class ControlGUI extends LayoutBehavior{
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
-			layout.add(new Label(""+i,s));
+			Label l = new Label(""+i,s);
+			layout.add();
+			
 			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
 			layout.row();
 		}
@@ -231,21 +233,29 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.A,0);
 				binds.put(Action.B,1);
 				binds.put(Action.Interact,2);
+				binds.put(Action.Unlock,3);
+
 				break;
 			case J2:
 				binds.put(Action.A,0);
 				binds.put(Action.B,1);
 				binds.put(Action.Interact,2);
+				binds.put(Action.Unlock,3);
+
 				break;
 			case J3:
 				binds.put(Action.A,0);
 				binds.put(Action.B,1);
 				binds.put(Action.Interact,2);
+				binds.put(Action.Unlock,3);
+
 				break;
 			case J4:
 				binds.put(Action.A,0);
 				binds.put(Action.B,1);
 				binds.put(Action.Interact,2);
+				binds.put(Action.Unlock,3);
+
 				break;
 			case Keyboard:
 				binds.put(Action.Up,Keys.UP);
@@ -255,6 +265,8 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.A,Keys.Q);
 				binds.put(Action.B,Keys.E);
 				binds.put(Action.Interact,Keys.SPACE);
+				binds.put(Action.Unlock,Keys.R);
+
 
 				break;
 			case Numpad:
@@ -265,6 +277,8 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.A,Keys.NUM_7);
 				binds.put(Action.B,Keys.NUM_9);
 				binds.put(Action.Interact,Keys.NUM_0);
+				binds.put(Action.Unlock,Keys.NUM_1);
+
 
 				break;
 			default:

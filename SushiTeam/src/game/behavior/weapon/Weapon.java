@@ -14,6 +14,7 @@ import engine.message.InputMessage;
 import engine.message.MessageType;
 import engine.message.SoundMessage;
 import game.Ammo;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -110,11 +111,13 @@ public abstract class Weapon extends Behavior{
 			toggled = t;
 			if(toggled){
 				onToggledOn();
-				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
+				if(!Constants.lockRot)
+					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 			}
 			else{
 				onToggledOff();
-				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
+				if(!Constants.lockRot)
+					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
 			}
 		}
 	}

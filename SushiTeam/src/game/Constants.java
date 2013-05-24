@@ -50,11 +50,12 @@ public class Constants {
 	public static final boolean box2DDebug = false;
 	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = true;
+	public static final boolean wavesActive = false;
 	public static final boolean mobDebug = false;
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
-	public static boolean bossDebug = false;
+	public static final boolean bossDebug = false;
+	public static final boolean lockRot = true;
 
 	
 	public static final float mobDrop = 1f/10f;
