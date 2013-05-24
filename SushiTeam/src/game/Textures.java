@@ -74,14 +74,150 @@ public class Textures {
 	public static String puddle	= "puddle"; 
 			
 	//Char
-	public static String bikiniR0 	= "bikini_right0";
-	public static String bikiniR1 	= "bikini_right1";
-	public static String bikiniR2 	= "bikini_right2";
-	public static String bikiniR3 	= "bikini_right3";
-	public static String bikiniR4 	= "bikini_right4";
-	public static String bikiniR5 	= "bikini_right5";
-	public static String bikiniR6 	= "bikini_right6";
-	public static String bikiniR7 	= "bikini_right7";
+	//NickySutter
+	public static String NickySutterR0 	= "NickySutter_right0";
+	public static String NickySutterR1 	= "NickySutter_right1";
+	public static String NickySutterR2 	= "NickySutter_right2";
+	public static String NickySutterR3 	= "NickySutter_right3";
+	public static String NickySutterR4 	= "NickySutter_right4";
+	public static String NickySutterR5 	= "NickySutter_right5";
+	public static String NickySutterR6 	= "NickySutter_right6";
+	public static String NickySutterR7 	= "NickySutter_right7";
+	
+	public static String NickySutterL0 	= "NickySutter_left0";
+	public static String NickySutterL1 	= "NickySutter_left1";
+	public static String NickySutterL2 	= "NickySutter_left2";
+	public static String NickySutterL3 	= "NickySutter_left3";
+	public static String NickySutterL4 	= "NickySutter_left4";
+	public static String NickySutterL5 	= "NickySutter_left5";
+	public static String NickySutterL6 	= "NickySutter_left6";
+	public static String NickySutterL7 	= "NickySutter_left7";
+	
+	public static String NickySutterF0 	= "NickySutter_front0";
+	public static String NickySutterF1 	= "NickySutter_front1";
+	public static String NickySutterF2 	= "NickySutter_front2";
+	public static String NickySutterF3 	= "NickySutter_front3";
+	public static String NickySutterF4 	= "NickySutter_front4";
+	public static String NickySutterF5 	= "NickySutter_front5";
+	public static String NickySutterF6 	= "NickySutter_front6";
+	public static String NickySutterF7 	= "NickySutter_front7";
+	
+	public static String NickySutterB0 	= "NickySutter_back0";
+	public static String NickySutterB1 	= "NickySutter_back1";
+	public static String NickySutterB2 	= "NickySutter_back2";
+	public static String NickySutterB3 	= "NickySutter_back3";
+	public static String NickySutterB4 	= "NickySutter_back4";
+	public static String NickySutterB5 	= "NickySutter_back5";
+	public static String NickySutterB6 	= "NickySutter_back6";
+	public static String NickySutterB7 	= "NickySutter_back7";
+	//JackFisher
+	public static String JackFisherR0 	= "JackFisher_right0";
+	public static String JackFisherR1 	= "JackFisher_right1";
+	public static String JackFisherR2 	= "JackFisher_right2";
+	public static String JackFisherR3 	= "JackFisher_right3";
+	public static String JackFisherR4 	= "JackFisher_right4";
+	public static String JackFisherR5 	= "JackFisher_right5";
+	public static String JackFisherR6 	= "JackFisher_right6";
+	public static String JackFisherR7 	= "JackFisher_right7";
+	
+	public static String JackFisherL0 	= "JackFisher_left0";
+	public static String JackFisherL1 	= "JackFisher_left1";
+	public static String JackFisherL2 	= "JackFisher_left2";
+	public static String JackFisherL3 	= "JackFisher_left3";
+	public static String JackFisherL4 	= "JackFisher_left4";
+	public static String JackFisherL5 	= "JackFisher_left5";
+	public static String JackFisherL6 	= "JackFisher_left6";
+	public static String JackFisherL7 	= "JackFisher_left7";
+	
+	public static String JackFisherF0 	= "JackFisher_front0";
+	public static String JackFisherF1 	= "JackFisher_front1";
+	public static String JackFisherF2 	= "JackFisher_front2";
+	public static String JackFisherF3 	= "JackFisher_front3";
+	public static String JackFisherF4 	= "JackFisher_front4";
+	public static String JackFisherF5 	= "JackFisher_front5";
+	public static String JackFisherF6 	= "JackFisher_front6";
+	public static String JackFisherF7 	= "JackFisher_front7";
+	
+	public static String JackFisherB0 	= "JackFisher_back0";
+	public static String JackFisherB1 	= "JackFisher_back1";
+	public static String JackFisherB2 	= "JackFisher_back2";
+	public static String JackFisherB3 	= "JackFisher_back3";
+	public static String JackFisherB4 	= "JackFisher_back4";
+	public static String JackFisherB5 	= "JackFisher_back5";
+	public static String JackFisherB6 	= "JackFisher_back6";
+	public static String JackFisherB7 	= "JackFisher_back7";
+	//NatachaPowers
+	public static String NatachaPowersR0 	= "NatachaPowers_right0";
+	public static String NatachaPowersR1 	= "NatachaPowers_right1";
+	public static String NatachaPowersR2 	= "NatachaPowers_right2";
+	public static String NatachaPowersR3 	= "NatachaPowers_right3";
+	public static String NatachaPowersR4 	= "NatachaPowers_right4";
+	public static String NatachaPowersR5 	= "NatachaPowers_right5";
+	public static String NatachaPowersR6 	= "NatachaPowers_right6";
+	public static String NatachaPowersR7 	= "NatachaPowers_right7";
+	
+	public static String NatachaPowersL0 	= "NatachaPowers_left0";
+	public static String NatachaPowersL1 	= "NatachaPowers_left1";
+	public static String NatachaPowersL2 	= "NatachaPowers_left2";
+	public static String NatachaPowersL3 	= "NatachaPowers_left3";
+	public static String NatachaPowersL4 	= "NatachaPowers_left4";
+	public static String NatachaPowersL5 	= "NatachaPowers_left5";
+	public static String NatachaPowersL6 	= "NatachaPowers_left6";
+	public static String NatachaPowersL7 	= "NatachaPowers_left7";
+	
+	public static String NatachaPowersF0 	= "NatachaPowers_front0";
+	public static String NatachaPowersF1 	= "NatachaPowers_front1";
+	public static String NatachaPowersF2 	= "NatachaPowers_front2";
+	public static String NatachaPowersF3 	= "NatachaPowers_front3";
+	public static String NatachaPowersF4 	= "NatachaPowers_front4";
+	public static String NatachaPowersF5 	= "NatachaPowers_front5";
+	public static String NatachaPowersF6 	= "NatachaPowers_front6";
+	public static String NatachaPowersF7 	= "NatachaPowers_front7";
+	
+	public static String NatachaPowersB0 	= "NatachaPowers_back0";
+	public static String NatachaPowersB1 	= "NatachaPowers_back1";
+	public static String NatachaPowersB2 	= "NatachaPowers_back2";
+	public static String NatachaPowersB3 	= "NatachaPowers_back3";
+	public static String NatachaPowersB4 	= "NatachaPowers_back4";
+	public static String NatachaPowersB5 	= "NatachaPowers_back5";
+	public static String NatachaPowersB6 	= "NatachaPowers_back6";
+	public static String NatachaPowersB7 	= "NatachaPowers_back7";
+	//SamFurry
+	public static String SamFurryR0 	= "SamFurry_right0";
+	public static String SamFurryR1 	= "SamFurry_right1";
+	public static String SamFurryR2 	= "SamFurry_right2";
+	public static String SamFurryR3 	= "SamFurry_right3";
+	public static String SamFurryR4 	= "SamFurry_right4";
+	public static String SamFurryR5 	= "SamFurry_right5";
+	public static String SamFurryR6 	= "SamFurry_right6";
+	public static String SamFurryR7 	= "SamFurry_right7";
+	
+	public static String SamFurryL0 	= "SamFurry_left0";
+	public static String SamFurryL1 	= "SamFurry_left1";
+	public static String SamFurryL2 	= "SamFurry_left2";
+	public static String SamFurryL3 	= "SamFurry_left3";
+	public static String SamFurryL4 	= "SamFurry_left4";
+	public static String SamFurryL5 	= "SamFurry_left5";
+	public static String SamFurryL6 	= "SamFurry_left6";
+	public static String SamFurryL7 	= "SamFurry_left7";
+	
+	public static String SamFurryF0 	= "SamFurry_front0";
+	public static String SamFurryF1 	= "SamFurry_front1";
+	public static String SamFurryF2 	= "SamFurry_front2";
+	public static String SamFurryF3 	= "SamFurry_front3";
+	public static String SamFurryF4 	= "SamFurry_front4";
+	public static String SamFurryF5 	= "SamFurry_front5";
+	public static String SamFurryF6 	= "SamFurry_front6";
+	public static String SamFurryF7 	= "SamFurry_front7";
+	
+	public static String SamFurryB0 	= "SamFurry_back0";
+	public static String SamFurryB1 	= "SamFurry_back1";
+	public static String SamFurryB2 	= "SamFurry_back2";
+	public static String SamFurryB3 	= "SamFurry_back3";
+	public static String SamFurryB4 	= "SamFurry_back4";
+	public static String SamFurryB5 	= "SamFurry_back5";
+	public static String SamFurryB6 	= "SamFurry_back6";
+	public static String SamFurryB7 	= "SamFurry_back7";
 	
 	public static String bossR0 = "carot_right0";
 	public static String bossR1 = "carot_right1";
