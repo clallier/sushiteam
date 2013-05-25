@@ -25,8 +25,12 @@ public class TurretKit extends Consumable{
 		pos.x += (mEntity.getSize().x+1)*cos;
 		pos.y += (mEntity.getSize().x+1)*sin;
 		b.setTransform(pos, src.getAngle());
-
 		return true;
 	}
 
+	@Override
+	public String getName() {
+		return "T-6.28318530718\nConstruction kit";
+	}
+	
 }

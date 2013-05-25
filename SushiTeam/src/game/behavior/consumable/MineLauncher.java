@@ -25,4 +25,9 @@ public class MineLauncher extends Consumable{
 		m.getBody().setTransform(pos, a);
 		return true;	
 	}
+	
+	@Override
+	public String getName() {
+		return "Landmine";
+	}
 }

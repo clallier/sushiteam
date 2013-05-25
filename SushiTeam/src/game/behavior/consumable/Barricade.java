@@ -27,5 +27,10 @@ public class Barricade extends Consumable{
 			b.setTransform(pos, src.getAngle()+MathUtils.PI/2);
 		return true;
 	}
+	
+	@Override
+	public String getName() {
+		return "Insta-Wall";
+	}
 
 }

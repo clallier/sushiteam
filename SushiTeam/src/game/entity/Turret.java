@@ -75,7 +75,8 @@ public class Turret extends Entity{
 		
 		fsm.createTransition(new TargetFound(fov), s.getId(), s2.getId());
 		fsm.createTransition(new TargetLost(fov), s2.getId(), s.getId());
-
 	}
 
+	
+	
 }

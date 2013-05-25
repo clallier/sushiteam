@@ -36,4 +36,8 @@ public abstract class Stim extends Temporary{
 			super.update(dTime); //Decrement timer;
 		}
 	}
+
+	public String getText() {
+		return "Stim";
+	}
 }

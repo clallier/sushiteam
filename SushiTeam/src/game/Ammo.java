@@ -71,4 +71,9 @@ public class Ammo {
 	public int getLoaders() {
 		return loaders.size;
 	}
+
+	public boolean isFull() {
+		
+		return loaders.size >= maxLoader;
+	}
 }

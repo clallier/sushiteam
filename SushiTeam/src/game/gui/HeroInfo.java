@@ -34,16 +34,17 @@ public class HeroInfo extends Table{
 	private Image loader;
 	private Image secWeapon;
 	private Skin skin;
+	private Label secLabel;
 
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
-		setFillParent(true);
 		skin = new Skin();
 		skin.add("default", sim.mSimulationRenderer.mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
+		
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
 		add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
@@ -53,7 +54,7 @@ public class HeroInfo extends Table{
 		add(primary).colspan(2);
 		row();
 		secondary =  createSecondary();
-		add(secondary);
+		add(secondary).colspan(2);
 		row();	
 	}
 
@@ -82,10 +83,14 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		try {
 			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			secLabel = new Label("secondary",new LabelStyle(skin.getFont("default"), Color.WHITE));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		t.row();
+		t.add(secLabel);
+
 		return t;
 	}
 
@@ -126,6 +131,7 @@ public class HeroInfo extends Table{
 	private void  refreshSecondary(){
 		try {
 			secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+			secLabel.setText(h.getSecondary().getName());
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -146,7 +152,7 @@ public class HeroInfo extends Table{
 			if(h.getPrimary().usesAmmo()){
 				ammo.setText(""+h.primary.getAmmo().getAmmo());
 			}else{
-				ammo.setText("oo");
+				ammo.setText("--");
 			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
 			

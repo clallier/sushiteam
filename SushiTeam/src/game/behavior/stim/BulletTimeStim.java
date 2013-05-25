@@ -12,6 +12,7 @@ public class BulletTimeStim extends Stim{
 		Hero h = (Hero) mEntity;
 		if(h.getPrimary() != null){
 			h.getPrimary().setUseAmmo(false);
+			
 			h.getPrimary().setShotPerSec(h.getPrimary().getShotPerSec()*2);
 		}
 
@@ -27,4 +28,9 @@ public class BulletTimeStim extends Stim{
 		}
 	}
 
+	@Override
+	public String getText() {
+		return "Bullet time";
+	}
+	
 }

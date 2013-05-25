@@ -12,16 +12,22 @@ import game.behavior.Temporary;
 public class Notification extends Entity{
 	private String text;
 	private boolean relative;
-	
+	private NotifText textgui;
+	private int time = 5000;
+
 	public Notification(String s,boolean relative){
 		this.text = s;
 		this.relative = relative;
 	}
 	public Notification(String s){
 		this.text = s;
-		this.relative = false;
+		this.relative = true;
 	}
-	
+
+	public Notification(String s, int time) {
+		this(s);
+		this.time = time;
+	}
 	@Override
 	protected void initFixture() {
 		CircleShape debug = new CircleShape();
@@ -35,17 +41,24 @@ public class Notification extends Entity{
 		getBody().setTransform(pos, 0);
 		getBody().setLinearVelocity(new Vector2(0,10));
 	}
-	
+
 	@Override
 	protected void initActions() {
 		super.initActions();
+		initMotion();
+		textgui = (NotifText) createBehavior(new NotifText(text));
+		textgui.relative = relative;
+		Temporary t = (Temporary)createBehavior(new Temporary());
+		t.setTimer(time);
+	}
+	protected void initMotion() {
 		Acceleration a = (Acceleration) createBehavior(new Acceleration());
 		a.setAngle(MathUtils.PI/2);
-		a.setAcc(5);
-		NotifText te = (NotifText) createBehavior(new NotifText(text));
-		te.relative = relative;
-		Temporary t = (Temporary)createBehavior(new Temporary());
-		t.setTimer(10000);
+		a.setAcc(5);		
 	}
-	
+
+	public void setText(String s) {
+		textgui.text.setText(s);
+	}
+
 }

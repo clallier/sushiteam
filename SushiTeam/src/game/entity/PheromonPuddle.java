@@ -4,6 +4,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.Entity;
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 import game.behavior.PheromonBeacon;
@@ -15,7 +16,7 @@ public class PheromonPuddle extends Entity {
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
 		c.setRadius(0.3f);
-		getBody().createFixture(c,1);
+		getBody().createFixture(c,1).setSensor(true);
 		getBody().setType(BodyType.StaticBody);
 	}
 
@@ -29,6 +30,7 @@ public class PheromonPuddle extends Entity {
 		createBehavior(new PheromonBeacon());
 		
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r.setLayer(Layer.Actors0);
 		r.setTexture(Textures.puddle);
 	}
 }

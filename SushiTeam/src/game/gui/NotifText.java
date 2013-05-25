@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 
 import engine.behavior.LayoutBehavior;
 import game.Constants;
@@ -23,7 +24,8 @@ public class NotifText extends LayoutBehavior{
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle st = new LabelStyle(fnt,Color.WHITE);
 		text = new Label(s, st);
-		layout.add(text).width(32).height(32);
+		text.setAlignment(Align.center);
+		layout.add(text).width(32).height(32).center();
 	}
 
 	@Override

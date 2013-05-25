@@ -15,7 +15,6 @@ import com.badlogic.gdx.utils.Array;
 import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
-import engine.KeyNames;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
@@ -45,14 +44,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public SimulationControllerSushiTeam(ILeaderboard l){
 		this.board = l;
 	}
-
+	int max = 0;
 	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
 		HashMap<Integer, String> keyNames = new HashMap<Integer, String>();
 		for (Field f : Keys.class.getFields()) {
 			String st =f.getName();
 			try {
-				int value = (Integer) f.getInt(null);
-				keyNames.put(value, st);
+				if(!st.contains("META")){
+					int value = (Integer) f.getInt(null);
+					if(value > max)
+						max = value;
+					keyNames.put(value, st);
+				}
 			} catch (IllegalArgumentException e) {
 				e.printStackTrace();
 			} catch (IllegalAccessException e) {
@@ -65,11 +68,13 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		w.write("import java.util.HashMap;\n");
 		w.write("public class KeyNames {\n");
 		w.write("private static HashMap<Integer,String>keyNames = new HashMap<Integer,String>();\n");
-		for (Integer i : keyNames.keySet()) {
-			if(i == -1){
-				w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
-			}else{
-				w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
+		for (int i = 0 ;i < max; i++) {
+			if(keyNames.containsKey(i)){
+				if(i == -1){
+					w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
+				}else{
+					w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
+				}
 			}
 		}
 		w.write("public void init(){\n");
@@ -82,15 +87,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}
 		w.write("}\n");
-		
+
 		w.write("public static String getName(int key){return keyNames.get(key);};\n");
-		
+
 		w.write("}\n");
 		w.close();
 	}
 
 	@Override
 	public void init(String file) {
+		Constants.viewporth = (int) (Constants.worldh*Constants.bodyScale);
+		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
+		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
 
 		try {
 			printKeysToFile("KeyNames.java");
@@ -144,10 +152,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void buildScoreScreen(float s) {
-		Constants.viewporth = (int) (Constants.screenh);
-		Constants.viewportw = (int) (Constants.screenw);
-		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
-
 		board.getLeaderboard("test");
 		createEntity(new ScoreScreen(s),0,0);
 	}
@@ -167,9 +171,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
-		Constants.viewporth = (int) (Constants.worldh*Constants.bodyScale);
-		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
-		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
 		launched = true;
 		this.infos = infos;
 		// mapfe

@@ -4,25 +4,32 @@ import engine.Entity;
 import game.Constants;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
+import game.gui.BouncingNotification;
+import game.gui.Notification;
 import game.message.DammageMessage;
 
 public class LifeContainer extends Collectable{
 	int heal = Constants.healbox;
-	
+	private boolean interact;
+	private int id = -1;
 	@Override
 	public void interact(Entity from) {
-		if(from.hasBehaviour(HeroTAG.class)){
+		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mSimController.removeEntity(mEntity.getId());
 				mSimController.sendMessage(new DammageMessage(h.getId(),-heal));
+				mSimController.createEntity(new Notification("+1 HP",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+			}else{
+				mSimController.createEntity(new BouncingNotification("HP full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 			}
 		}
 	}
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
-		interact(mSimController.getEntity(otherId));		
+		interact = true;
+		id = otherId;
 	}
 
 	@Override
@@ -33,8 +40,11 @@ public class LifeContainer extends Collectable{
 
 	@Override
 	public void update(float dTime) {
-		// TODO Auto-generated method stub
-		
+		if(interact){
+			interact(mSimController.getEntity(id));
+			interact = false;
+			id = -1;
+		}
 	}
 
 }

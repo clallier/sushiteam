@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -40,7 +39,6 @@ public class ScoreGUI extends LayoutBehavior{
 	int time = 0;
 	private Array<String> names;
 	private Array<String> scores;
-	private TextButton refresh;
 
 	public ScoreGUI(float score,int w,int bossKill){ //TODO Put info somewhere else
 		this.score = score;
@@ -95,7 +93,7 @@ public class ScoreGUI extends LayoutBehavior{
 			}
 		}	
 
-		layout.setPosition(Constants.viewportw/2, Constants.viewporth/2);	
+		layout.setPosition(0,0);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;
 		valid = new TextButton("Send", st);

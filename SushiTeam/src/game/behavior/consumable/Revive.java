@@ -30,4 +30,9 @@ public class Revive extends Consumable{
 			fire();
 	}
 
+	@Override
+	public String getName() {
+		return "Defibrilator";
+	}
+	
 }

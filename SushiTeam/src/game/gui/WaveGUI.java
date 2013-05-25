@@ -27,7 +27,7 @@ public class WaveGUI extends LayoutBehavior{
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
-		layout.setPosition(Constants.viewportw/2, Constants.viewporth-40);
+		layout.setPosition(0, Constants.screenh/2-40);
 		timer = new Label(" " ,s);
 		fps = new Label(" " ,s);
 		id = new Label(" ", s);

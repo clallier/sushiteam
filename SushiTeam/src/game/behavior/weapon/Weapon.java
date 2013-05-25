@@ -20,6 +20,7 @@ import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
 import game.message.LockRotMessage;
+import game.message.SpeedStimMsg;
 
 public abstract class Weapon extends Behavior{
 
@@ -113,11 +114,13 @@ public abstract class Weapon extends Behavior{
 				onToggledOn();
 				if(!Constants.lockRot)
 					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
+				mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), Constants.FireSlowFactor));
 			}
 			else{
 				onToggledOff();
 				if(!Constants.lockRot)
 					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
+				mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), 1f));
 			}
 		}
 	}
@@ -273,6 +276,10 @@ public abstract class Weapon extends Behavior{
 
 	public void setWeaponTexture(String weaponTexture) {
 		this.weaponTexture = weaponTexture;
+	}
+
+	public String getName() {
+		return "weapon";
 	}
 
 

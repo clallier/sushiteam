@@ -15,8 +15,9 @@ public class StimBox extends Box{
 		cont = (StimContainer) createBehavior(new StimContainer());
 		cont.setStim(s);
 		r.setTexture(Textures.laserCrate);
-
 	}
+	
+	
 	
 	public void setStim(Stim s){
 		this.s = s;
