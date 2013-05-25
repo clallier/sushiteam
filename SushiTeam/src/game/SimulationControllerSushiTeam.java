@@ -198,12 +198,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(Constants.mobDebug){
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
 			m.initFsm(new MoveGene(new RandomMotion(),0), null);
-			m.setValues(5, 70, 70);
+			m.setValues(waves, 5, 70, 70);
 		}
 		if(Constants.bossDebug){
 			Boss b = (Boss) createEntity(new Boss(), 10, 10);
 			b.initFsm(new MoveGene(new RandomMotion(),0), null);
-			b.setValues(5, 70, 70);
+			b.setValues(waves, 5, 70, 70);
 		}
 		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}

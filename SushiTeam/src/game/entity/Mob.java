@@ -36,6 +36,7 @@ import game.transition.TargetLost;
 
 public class Mob extends Entity {
 	protected MoveController move;
+	protected WaveController wave;
 	public MoveState ms;
 	protected FSM fsm;
 	protected FOV fov;
@@ -43,7 +44,8 @@ public class Mob extends Entity {
 	private Dammageable dammage;
 	protected OrientedTextureRenderer r;
 
-	public void setValues( float speed,float dirX,float dirY ) {
+	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
+		wave = waveController;
 		if(dirX < -1) dirX = -1;
 		if(dirX > 1 ) dirX = 1;
 		if(dirY < -1) dirY = -1;
@@ -151,8 +153,9 @@ public class Mob extends Entity {
 	public void dispose() {
 		super.dispose();
 		if(getDammage().getPV() == 0){
-			mSimController.createEntity(new Notification("+"+score), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
-			mSimController.sendMessage(new GameScoreMsg(score));
+			int s = (int)(score * wave.updateChainModifier(1));
+			mSimController.createEntity(new Notification("+"+s), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+			mSimController.sendMessage(new GameScoreMsg(s));
 		}
 	}
 }

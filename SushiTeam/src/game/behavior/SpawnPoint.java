@@ -17,6 +17,7 @@ import game.behavior.stim.BulletTimeStim;
 import game.behavior.stim.SpeedStim;
 import game.entity.Hero;
 import game.entity.Mob;
+import game.entity.WaveController;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.LifeBox;
 import game.entity.boxes.StimBox;
@@ -37,8 +38,10 @@ public class SpawnPoint extends Trigger{
 	Array<MobDrop> spawns = new Array<MobDrop>();
 	Array<Entity> spawned = new Array<Entity>();
 	WaveGenome genome;
+	WaveController waveController;
 
-	public void init(WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,double d,Vector2 dir, float speed){
+	public void init(WaveController waveController, WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,double d,Vector2 dir, float speed){
+		this.waveController = waveController;
 		this.area = area;
 		this.offset = offset;
 		this.genome = genome;
@@ -128,7 +131,7 @@ public class SpawnPoint extends Trigger{
 			Skill s = genes.createSkill(b);
 			genes.createBehavior(b);
 			b.initFsm(genes.mv,s);
-			b.setValues(speed,direction.x,direction.y);
+			b.setValues(waveController, speed, direction.x, direction.y);
 		}
 	}
 
