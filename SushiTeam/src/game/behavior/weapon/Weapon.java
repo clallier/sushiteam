@@ -19,6 +19,7 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
+import game.gui.Notification;
 import game.message.LockRotMessage;
 
 public abstract class Weapon extends Behavior{
@@ -161,6 +162,7 @@ public abstract class Weapon extends Behavior{
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
 		mSimController.sendMessage(new SoundMessage(reloadSound)); 
+		mSimController.createEntity(new Notification("reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 	}
 
 	protected void onToggledOff(){

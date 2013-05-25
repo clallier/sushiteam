@@ -6,17 +6,15 @@ import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
-import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
-import engine.OrientedAnim;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
-import game.Models;
 import game.Constants.HeroIdentity;
+import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;

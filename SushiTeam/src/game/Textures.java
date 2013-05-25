@@ -69,6 +69,7 @@ public class Textures {
 	public static String pheromonCrate		= "crates/crate_pheromon";
 	public static String defibCrate			= "crates/crate_defib";									
 	public static String turretkitCrate		= "crates/crate_turretkit";
+	public static String lifeCrate			= "crates/crate_life";
 
 	//puddle
 	public static String puddle	= "puddle"; 
