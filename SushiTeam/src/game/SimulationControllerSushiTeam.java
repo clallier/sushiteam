@@ -1,7 +1,13 @@
 package game;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.util.HashMap;
+
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
@@ -9,6 +15,7 @@ import com.badlogic.gdx.utils.Array;
 import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
+import engine.KeyNames;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
@@ -37,11 +44,59 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public SimulationControllerSushiTeam(ILeaderboard l){
 		this.board = l;
-		board.init(this);
+	}
+
+	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
+		HashMap<Integer, String> keyNames = new HashMap<Integer, String>();
+		for (Field f : Keys.class.getFields()) {
+			String st =f.getName();
+			try {
+				int value = (Integer) f.getInt(null);
+				keyNames.put(value, st);
+			} catch (IllegalArgumentException e) {
+				e.printStackTrace();
+			} catch (IllegalAccessException e) {
+				e.printStackTrace();
+			} catch (SecurityException e) {
+				e.printStackTrace();
+			}
+		}
+		FileWriter w = new FileWriter(file);
+		w.write("import java.util.HashMap;\n");
+		w.write("public class KeyNames {\n");
+		w.write("private static HashMap<Integer,String>keyNames = new HashMap<Integer,String>();\n");
+		for (Integer i : keyNames.keySet()) {
+			if(i == -1){
+				w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
+			}else{
+				w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
+			}
+		}
+		w.write("public void init(){\n");
+		for (Integer i : keyNames.keySet()) {
+			if(i == -1){
+				w.write("keyNames.put("+i+",AnyKey);\n");
+			}
+			else{
+				w.write("keyNames.put("+i+",Key"+i+");\n");
+			}
+		}
+		w.write("}\n");
+		
+		w.write("public static String getName(int key){return keyNames.get(key);};\n");
+		
+		w.write("}\n");
+		w.close();
 	}
 
 	@Override
 	public void init(String file) {
+
+		try {
+			printKeysToFile("KeyNames.java");
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -50,7 +105,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
 		Models.load(mSimulationRenderer.mAssets);
-
+		board.init(this);
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		if(Constants.ScoreDebug){

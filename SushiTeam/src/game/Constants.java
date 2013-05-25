@@ -48,9 +48,9 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;

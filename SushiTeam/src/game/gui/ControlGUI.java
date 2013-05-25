@@ -265,7 +265,7 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.A,Keys.Q);
 				binds.put(Action.B,Keys.E);
 				binds.put(Action.Interact,Keys.SPACE);
-				binds.put(Action.Unlock,Keys.R);
+				binds.put(Action.Unlock,Keys.SPACE);
 
 
 				break;
