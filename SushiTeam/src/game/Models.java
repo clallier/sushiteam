@@ -8,10 +8,11 @@ import engine.OrientedAnim;
 
 public class Models {
 
-	public static OrientedAnim hero;
+	public static OrientedAnim DragonNinja, WinterShield, BlackRonin, TheFurry;
+	public static OrientedAnim DragonNinjaStop, WinterShieldStop, BlackRoninStop, TheFurryStop;
+	
 	public static OrientedAnim gun;
 	public static OrientedAnim smg;
-
 	public static OrientedAnim shotgun ;
 	public static OrientedAnim rocketLauncher;
 	public static OrientedAnim flameThrower ;
@@ -20,15 +21,21 @@ public class Models {
 	public static OrientedAnim laserRiffle;
 	public static OrientedAnim mob;
 	public static OrientedAnim mine;
-	public static OrientedAnim heroStop;
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
 	
 	public static void load(Assets a){
 		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
 		
-		hero = new OrientedAnim( Anims.bikiniR,  Anims.bikiniR, Anims.bikiniR,  Anims.bikiniR);
-		heroStop = new OrientedAnim( Anims.bikiniStop,  Anims.bikiniStop, Anims.bikiniStop,  Anims.bikiniStop);
+		DragonNinja = new OrientedAnim( 		Anims.NickySutterB,  		Anims.NickySutterF, 		Anims.NickySutterR,  		Anims.NickySutterL);
+		DragonNinjaStop = new OrientedAnim( 	Anims.NickySutterBStop,  	Anims.NickySutterFStop, 	Anims.NickySutterRStop,  	Anims.NickySutterLStop);
+		WinterShield = new OrientedAnim( 		Anims.NatachaPowersB,  		Anims.NatachaPowersF, 		Anims.NatachaPowersR,  		Anims.NatachaPowersL);  
+		WinterShieldStop = new OrientedAnim( 	Anims.NatachaPowersBStop,  	Anims.NatachaPowersFStop, 	Anims.NatachaPowersRStop,  	Anims.NatachaPowersLStop);
+		BlackRonin = new OrientedAnim( 			Anims.JackFisherB,  		Anims.JackFisherF, 			Anims.JackFisherR,  		Anims.JackFisherL);  
+		BlackRoninStop = new OrientedAnim( 		Anims.JackFisherBStop,  	Anims.JackFisherFStop, 		Anims.JackFisherRStop,  	Anims.JackFisherLStop);
+		TheFurry = new OrientedAnim( 			Anims.SamFurryB,  			Anims.SamFurryF, 			Anims.SamFurryR,  			Anims.SamFurryL);  
+		TheFurryStop = new OrientedAnim( 		Anims.SamFurryBStop,  		Anims.SamFurryFStop, 		Anims.SamFurryRStop,  		Anims.SamFurryLStop);
+		
 
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossR, Anims.bossR,  Anims.bossR); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossRStop, Anims.bossRStop,  Anims.bossRStop); 
@@ -60,7 +67,14 @@ public class Models {
 		laserRiffle = new OrientedAnim(a,Textures.laserRifle,Textures.laserRifle,Textures.laserRifle,Textures.laserRifle,new HotPoint(v,v,v,v));
 
 		Vector2 p = new Vector2(18,19);
-		hero.addMod("weapon", new HotPoint(p,p,p,p));
+		DragonNinja.addMod("weapon", new HotPoint(p,p,p,p));
+		DragonNinjaStop.addMod("weapon", new HotPoint(p,p,p,p));
+		WinterShield.addMod("weapon", new HotPoint(p,p,p,p));
+		WinterShieldStop.addMod("weapon", new HotPoint(p,p,p,p));
+		BlackRonin.addMod("weapon", new HotPoint(p,p,p,p));
+		BlackRoninStop.addMod("weapon", new HotPoint(p,p,p,p));
+		TheFurry.addMod("weapon", new HotPoint(p,p,p,p));
+		TheFurryStop.addMod("weapon", new HotPoint(p,p,p,p));
 	}
 	
 }

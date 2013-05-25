@@ -7,24 +7,238 @@ import engine.behavior.Anim;
 
 public class Anims {
 	public static Anim mobL = null;
-	public static Anim bikiniR = null;
+	public static Anim NickySutterR;
+	public static Anim NickySutterL;
+	public static Anim NickySutterF;
+	public static Anim NickySutterB;
+	
+	public static Anim JackFisherR;
+	public static Anim JackFisherL;
+	public static Anim JackFisherF;
+	public static Anim JackFisherB;
+	
+	public static Anim SamFurryR;
+	public static Anim SamFurryL;
+	public static Anim SamFurryF;
+	public static Anim SamFurryB;
+	
+	public static Anim NatachaPowersR;
+	public static Anim NatachaPowersL;
+	public static Anim NatachaPowersF;
+	public static Anim NatachaPowersB;
+	
+	public static Anim NickySutterRStop;
+	public static Anim NickySutterLStop;
+	public static Anim NickySutterFStop;
+	public static Anim NickySutterBStop;
+	
+	public static Anim JackFisherRStop;
+	public static Anim JackFisherLStop;
+	public static Anim JackFisherFStop;
+	public static Anim JackFisherBStop;
+	
+	public static Anim SamFurryRStop;
+	public static Anim SamFurryLStop;
+	public static Anim SamFurryFStop;
+	public static Anim SamFurryBStop;
+	
+	public static Anim NatachaPowersRStop;
+	public static Anim NatachaPowersLStop;
+	public static Anim NatachaPowersFStop;
+	public static Anim NatachaPowersBStop;
+	
+	
 	public static Anim mine = null;
-	public static Anim bikiniStop;
 	public static Anim bossR = null;
 	public static Anim bossRStop = null;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
 		
-		array.add(Textures.bikiniR0);
-		array.add(Textures.bikiniR1);
-		array.add(Textures.bikiniR2);
-		array.add(Textures.bikiniR3);
-		array.add(Textures.bikiniR4);
-		array.add(Textures.bikiniR5);
-		array.add(Textures.bikiniR6);
-		array.add(Textures.bikiniR7);
-		bikiniR = new Anim(a,array,200);
+		//NickySutter
+		array.add(Textures.NickySutterR0);
+		array.add(Textures.NickySutterR1);
+		array.add(Textures.NickySutterR2);
+		array.add(Textures.NickySutterR3);
+		array.add(Textures.NickySutterR4);
+		array.add(Textures.NickySutterR5);
+		array.add(Textures.NickySutterR6);
+		array.add(Textures.NickySutterR7);
+		NickySutterR = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.NickySutterL0);
+		array.add(Textures.NickySutterL1);
+		array.add(Textures.NickySutterL2);
+		array.add(Textures.NickySutterL3);
+		array.add(Textures.NickySutterL4);
+		array.add(Textures.NickySutterL5);
+		array.add(Textures.NickySutterL6);
+		array.add(Textures.NickySutterL7);
+		NickySutterL = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.NickySutterF0);
+		array.add(Textures.NickySutterF1);
+		array.add(Textures.NickySutterF2);
+		array.add(Textures.NickySutterF3);
+		array.add(Textures.NickySutterF4);
+		array.add(Textures.NickySutterF5);
+		array.add(Textures.NickySutterF6);
+		array.add(Textures.NickySutterF7);
+		NickySutterF = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.NickySutterB0);
+		array.add(Textures.NickySutterB1);
+		array.add(Textures.NickySutterB2);
+		array.add(Textures.NickySutterB3);
+		array.add(Textures.NickySutterB4);
+		array.add(Textures.NickySutterB5);
+		array.add(Textures.NickySutterB6);
+		array.add(Textures.NickySutterB7);
+		NickySutterB = new Anim(a, array, 200);
+		array.clear();
+		
+		//JackFisher
+		array.add(Textures.JackFisherR0);
+		array.add(Textures.JackFisherR1);
+		array.add(Textures.JackFisherR2);
+		array.add(Textures.JackFisherR3);
+		array.add(Textures.JackFisherR4);
+		array.add(Textures.JackFisherR5);
+		array.add(Textures.JackFisherR6);
+		array.add(Textures.JackFisherR7);
+		JackFisherR = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.JackFisherL0);
+		array.add(Textures.JackFisherL1);
+		array.add(Textures.JackFisherL2);
+		array.add(Textures.JackFisherL3);
+		array.add(Textures.JackFisherL4);
+		array.add(Textures.JackFisherL5);
+		array.add(Textures.JackFisherL6);
+		array.add(Textures.JackFisherL7);
+		JackFisherL = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.JackFisherF0);
+		array.add(Textures.JackFisherF1);
+		array.add(Textures.JackFisherF2);
+		array.add(Textures.JackFisherF3);
+		array.add(Textures.JackFisherF4);
+		array.add(Textures.JackFisherF5);
+		array.add(Textures.JackFisherF6);
+		array.add(Textures.JackFisherF7);
+		JackFisherF = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.JackFisherB0);
+		array.add(Textures.JackFisherB1);
+		array.add(Textures.JackFisherB2);
+		array.add(Textures.JackFisherB3);
+		array.add(Textures.JackFisherB4);
+		array.add(Textures.JackFisherB5);
+		array.add(Textures.JackFisherB6);
+		array.add(Textures.JackFisherB7);
+		JackFisherB = new Anim(a, array, 200);
+		array.clear();
+		
+		//SamFurry
+		array.add(Textures.SamFurryR0);
+		array.add(Textures.SamFurryR1);
+		array.add(Textures.SamFurryR2);
+		array.add(Textures.SamFurryR3);
+		array.add(Textures.SamFurryR4);
+		array.add(Textures.SamFurryR5);
+		array.add(Textures.SamFurryR6);
+		array.add(Textures.SamFurryR7);
+		SamFurryR = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.SamFurryL0);
+		array.add(Textures.SamFurryL1);
+		array.add(Textures.SamFurryL2);
+		array.add(Textures.SamFurryL3);
+		array.add(Textures.SamFurryL4);
+		array.add(Textures.SamFurryL5);
+		array.add(Textures.SamFurryL6);
+		array.add(Textures.SamFurryL7);
+		SamFurryL = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.SamFurryF0);
+		array.add(Textures.SamFurryF1);
+		array.add(Textures.SamFurryF2);
+		array.add(Textures.SamFurryF3);
+		array.add(Textures.SamFurryF4);
+		array.add(Textures.SamFurryF5);
+		array.add(Textures.SamFurryF6);
+		array.add(Textures.SamFurryF7);
+		SamFurryF = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.SamFurryB0);
+		array.add(Textures.SamFurryB1);
+		array.add(Textures.SamFurryB2);
+		array.add(Textures.SamFurryB3);
+		array.add(Textures.SamFurryB4);
+		array.add(Textures.SamFurryB5);
+		array.add(Textures.SamFurryB6);
+		array.add(Textures.SamFurryB7);
+		SamFurryB = new Anim(a, array, 200);
+		array.clear();
+
+
+		//NatachaPowers
+		array.add(Textures.NatachaPowersR0);
+		array.add(Textures.NatachaPowersR1);
+		array.add(Textures.NatachaPowersR2);
+		array.add(Textures.NatachaPowersR3);
+		array.add(Textures.NatachaPowersR4);
+		array.add(Textures.NatachaPowersR5);
+		array.add(Textures.NatachaPowersR6);
+		array.add(Textures.NatachaPowersR7);
+		NatachaPowersR = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.NatachaPowersL0);
+		array.add(Textures.NatachaPowersL1);
+		array.add(Textures.NatachaPowersL2);
+		array.add(Textures.NatachaPowersL3);
+		array.add(Textures.NatachaPowersL4);
+		array.add(Textures.NatachaPowersL5);
+		array.add(Textures.NatachaPowersL6);
+		array.add(Textures.NatachaPowersL7);
+		NatachaPowersL = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.NatachaPowersF0);
+		array.add(Textures.NatachaPowersF1);
+		array.add(Textures.NatachaPowersF2);
+		array.add(Textures.NatachaPowersF3);
+		array.add(Textures.NatachaPowersF4);
+		array.add(Textures.NatachaPowersF5);
+		array.add(Textures.NatachaPowersF6);
+		array.add(Textures.NatachaPowersF7);
+		NatachaPowersF = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.NatachaPowersB0);
+		array.add(Textures.NatachaPowersB1);
+		array.add(Textures.NatachaPowersB2);
+		array.add(Textures.NatachaPowersB3);
+		array.add(Textures.NatachaPowersB4);
+		array.add(Textures.NatachaPowersB5);
+		array.add(Textures.NatachaPowersB6);
+		array.add(Textures.NatachaPowersB7);
+		NatachaPowersB = new Anim(a, array, 200);
+		array.clear();
+
+
+		
+		
 		Array<String> boss = new Array<String>();
 		
 		boss.add(Textures.bossR0);
@@ -35,8 +249,25 @@ public class Anims {
 		bossR  = new Anim(a,boss, 500);
 		bossRStop  = new Anim(a,Textures.bossR0);
 
-		bikiniStop = new Anim(a,Textures.bikiniR5);
-
+		NickySutterRStop = new Anim(a,Textures.NickySutterR3);    
+		NickySutterLStop = new Anim(a,Textures.NickySutterL3);    
+		NickySutterFStop = new Anim(a,Textures.NickySutterF3);    
+		NickySutterBStop = new Anim(a,Textures.NickySutterB3);    
+		                     
+		JackFisherRStop = new Anim(a,Textures.JackFisherR3);     
+		JackFisherLStop = new Anim(a,Textures.JackFisherL3);     
+		JackFisherFStop = new Anim(a,Textures.JackFisherF3);     
+		JackFisherBStop = new Anim(a,Textures.JackFisherB3);     
+		                     
+		SamFurryRStop = new Anim(a,Textures.SamFurryR3);       
+		SamFurryLStop = new Anim(a,Textures.SamFurryL3);       
+		SamFurryFStop = new Anim(a,Textures.SamFurryF3);       
+		SamFurryBStop = new Anim(a,Textures.SamFurryB3);       
+		                     
+		NatachaPowersRStop = new Anim(a,Textures.NatachaPowersR3);  
+		NatachaPowersLStop = new Anim(a,Textures.NatachaPowersL3);  
+		NatachaPowersFStop = new Anim(a,Textures.NatachaPowersF3);  
+		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);  
 		
 		mobL = new Anim(a,Textures.mobL);
 		

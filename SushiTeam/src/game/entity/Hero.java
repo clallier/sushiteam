@@ -25,6 +25,7 @@ import game.behavior.tags.AllyTag;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
+import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
 import game.state.Charge;
 
@@ -82,10 +83,7 @@ public class Hero extends Entity{
 		
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
-		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-		anims.put("default",Models.heroStop);
-		anims.put("running",Models.hero);
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.createRandom()));
 		swapper.setMod("weapon", Models.gun);
 
 	}

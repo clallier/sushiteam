@@ -9,15 +9,15 @@ public class Constants {
 	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobDrop{Mob, Boss}
+	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 
-	//public static final Vector2 baseScale = new Vector2(2f,2f);
 	public static final float bodyScale = 10;
 	public static final float GUIIconSize = 32;
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.7f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 boxSize = new Vector2(1f,1f);
-	public static final Vector2 buildinSize = new Vector2(1.2f,1.2f);
+	public static final Vector2 buildinSize = new Vector2(1.7f,1.2f);
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
@@ -55,7 +55,7 @@ public class Constants {
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
-	public static final boolean lockRot = true;
+	public static final boolean lockRot = false;
 
 	
 	public static final float mobDrop = 1f/10f;
