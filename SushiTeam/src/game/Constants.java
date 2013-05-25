@@ -60,9 +60,9 @@ public class Constants {
 	public static final boolean lockRot = true;
 
 	
-	public static final float mobDrop = 1f;
+	public static final float mobDrop = 1/12f;
 	public static final int healbox = 1;
-	public static final float textProba = 0.3f;
+	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
 	
 	//Hard mode game constants
