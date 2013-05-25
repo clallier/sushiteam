@@ -63,11 +63,11 @@ public class HeroInfo extends Table{
 
 		if(r<=0.75 && r>0.50)
 			texture = Textures.GUILife75;
-		else if(r<=0.50 && r>.025)
+		else if(r<=0.50 && r>0.25)
 			texture = Textures.GUILife50;
 		else if(r<=0.25 && r>.05)
 			texture = Textures.GUILife25;
-		else if(r<0.5)
+		else if(r<0.05)
 			texture = Textures.GUILife5;
 		
 		try {
