@@ -39,6 +39,8 @@ public class WaveController extends Entity {
 	int score = 0;
 	int maxLvl = 100;
 
+	protected float chainModifierTime = Constants.chainReleaseTime;
+	protected float chainModifier = 0;
 	public float gameScore = 0;
 	public float timeLimit = Constants.waveTimeLimit;
 	private float transitionTime = Constants.waveTransition;
@@ -82,6 +84,7 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
 		if(timeLimit >0)
 			timeLimit -= dTime;
 
@@ -97,6 +100,10 @@ public class WaveController extends Entity {
 				transitionTime -= dTime;
 			}
 		}
+		
+		chainModifierTime -= dTime;
+		if(chainModifierTime <= 0 && chainModifier > 1)
+			updateChainModifier(-1);
 
 	}
 
@@ -139,7 +146,7 @@ public class WaveController extends Entity {
 			Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 			p.x -= r.x;
 			p.y -= r.y;
-			w.init(g,0,1,r, MobDrop.Boss,1,p,getWaveSpeed());
+			w.init(this, g,0,1,r, MobDrop.Boss,1,p,getWaveSpeed());
 			addWave(w);
 			mSimController.sendMessage(new DestroyWall(r));
 		}
@@ -153,7 +160,7 @@ public class WaveController extends Entity {
 			p.y = Constants.worldh/2;
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
-			w.init(g,offset,g.repartition.get(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
+			w.init(this, g,offset,g.repartition.get(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
 			offset += g.repartition.get(areaid);
 			addWave(w);
 			areaid++;
@@ -316,6 +323,17 @@ public class WaveController extends Entity {
 		genc.saveGenomes();
 	}
 
+	public float updateChainModifier(float modifier) {
+		float v = 1f + chainModifier * Constants.chainBonus;
+		if((modifier <0 &&chainModifier > 0) || (modifier >0 && chainModifier < 10))
+			chainModifier += modifier;
+		chainModifierTime = Constants.chainReleaseTime;
+		return v;
+	}
+
+	public float getChainModifier() {
+		return chainModifier;
+	}
 
 
 }

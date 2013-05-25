@@ -16,6 +16,7 @@ import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
 import game.Models;
+import game.Constants.HeroIdentity;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -83,7 +84,7 @@ public class Hero extends Entity{
 		
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.createRandom()));
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(HeroIdentity.JackFisher)));
 		swapper.setMod("weapon", Models.gun);
 
 	}

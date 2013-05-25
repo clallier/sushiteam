@@ -35,6 +35,8 @@ public class Constants {
 	public static int worldw = 40;
 	public static int worldh = 40;
 
+	public static final int chainReleaseTime = 2000; //in ms 
+	public static final float chainBonus = 0.22f; // in %
 	public static final int IncBudget = 50;
 	public static final int BaseBudget = 100;
 	public static final int BossIncBudget = 20;
@@ -50,7 +52,7 @@ public class Constants {
 	public static final boolean box2DDebug = false;
 	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;

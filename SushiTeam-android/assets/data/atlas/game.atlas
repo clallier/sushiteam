@@ -162,21 +162,7 @@ JackFisher_back0
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_back0
-  rotate: false
-  xy: 403, 129
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
 JackFisher_back1
-  rotate: false
-  xy: 75, 33
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
-SamFurry_back1
   rotate: false
   xy: 75, 33
   size: 26, 40
@@ -190,21 +176,7 @@ JackFisher_back2
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_back2
-  rotate: false
-  xy: 485, 275
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
 JackFisher_back3
-  rotate: false
-  xy: 517, 333
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
-SamFurry_back3
   rotate: false
   xy: 517, 333
   size: 26, 40
@@ -218,21 +190,7 @@ JackFisher_back4
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_back4
-  rotate: false
-  xy: 593, 435
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
 JackFisher_back5
-  rotate: false
-  xy: 431, 129
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
-SamFurry_back5
   rotate: false
   xy: 431, 129
   size: 26, 40
@@ -246,21 +204,7 @@ JackFisher_back6
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_back6
-  rotate: false
-  xy: 103, 33
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
 JackFisher_back7
-  rotate: false
-  xy: 485, 233
-  size: 26, 40
-  orig: 26, 40
-  offset: 0, 0
-  index: -1
-SamFurry_back7
   rotate: false
   xy: 485, 233
   size: 26, 40
@@ -890,49 +834,49 @@ NickySutter_right7
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front0
+SamFurry_back0
   rotate: false
   xy: 655, 183
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front1
+SamFurry_back1
   rotate: false
   xy: 655, 141
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front2
+SamFurry_back2
   rotate: false
   xy: 655, 99
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front3
+SamFurry_back3
   rotate: false
   xy: 663, 57
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front4
+SamFurry_back4
   rotate: false
   xy: 607, 7
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front5
+SamFurry_back5
   rotate: false
   xy: 635, 15
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_front6
+SamFurry_back6
   rotate: false
   xy: 663, 15
   size: 26, 40
@@ -946,121 +890,177 @@ puddle
   orig: 8, 8
   offset: 0, 0
   index: -1
-SamFurry_front7
+SamFurry_back7
   rotate: false
   xy: 681, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left0
+SamFurry_front0
   rotate: false
   xy: 709, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left1
+SamFurry_front1
   rotate: false
   xy: 737, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left2
+SamFurry_front2
   rotate: false
   xy: 765, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left3
+SamFurry_front3
   rotate: false
   xy: 793, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left4
+SamFurry_front4
   rotate: false
   xy: 821, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left5
+SamFurry_front5
   rotate: false
   xy: 849, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left6
+SamFurry_front6
   rotate: false
   xy: 877, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_left7
+SamFurry_front7
   rotate: false
   xy: 905, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right0
+SamFurry_left0
   rotate: false
   xy: 933, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right1
+SamFurry_left1
   rotate: false
   xy: 961, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right2
+SamFurry_left2
   rotate: false
   xy: 989, 427
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right3
+SamFurry_left3
   rotate: false
   xy: 681, 385
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right4
+SamFurry_left4
   rotate: false
   xy: 709, 385
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right5
+SamFurry_left5
   rotate: false
   xy: 737, 385
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right6
+SamFurry_left6
   rotate: false
   xy: 765, 385
   size: 26, 40
   orig: 26, 40
   offset: 0, 0
   index: -1
-SamFurry_right7
+SamFurry_left7
   rotate: false
   xy: 793, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right0
+  rotate: false
+  xy: 821, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right1
+  rotate: false
+  xy: 849, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right2
+  rotate: false
+  xy: 877, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right3
+  rotate: false
+  xy: 905, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right4
+  rotate: false
+  xy: 933, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right5
+  rotate: false
+  xy: 961, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right6
+  rotate: false
+  xy: 989, 385
+  size: 26, 40
+  orig: 26, 40
+  offset: 0, 0
+  index: -1
+SamFurry_right7
+  rotate: false
+  xy: 681, 343
   size: 26, 40
   orig: 26, 40
   offset: 0, 0

@@ -16,7 +16,7 @@ public class WaveGUI extends LayoutBehavior{
 	WaveController w;
 	Label fps;
 	Label timer;
-	Label score;
+	Label score, chainText, chainScore;
 	Label remaining;
 	Label id;
 	
@@ -33,11 +33,15 @@ public class WaveGUI extends LayoutBehavior{
 		id = new Label(" ", s);
 		remaining = new Label(" ", s);
 		score = new Label(" " ,s);
+		chainText = new Label ("chain power : x",s);
+		chainScore = new Label(" ", s);
 		layout.add(id).pad(5);
 		layout.add(remaining);
 		layout.row();
 		layout.add(timer).pad(5);
-		layout.add(score);
+		layout.add(score).pad(5);
+		layout.add(chainText);
+		layout.add(chainScore);
 		try {
 			layout.setBackground(new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("default")));
 		} catch (FileNotFoundException e) {
@@ -53,8 +57,15 @@ public class WaveGUI extends LayoutBehavior{
 		fps.setText(s);
 		timer.setText((int)(w.getTimeUntilNextWave()/1000)+"s |");
 		score.setText((int)(w.gameScore) + "pts");
+		updateChainScore();
 		id.setText("wave :  " + (w.getWaveId()-1) + "|");
 		remaining.setText(" mobs remaining : "+ w.getRemaining());
+	}
+
+	protected void updateChainScore() {
+		float chainModif = w.getChainModifier();
+		chainScore.setText(""+(int)chainModif);
+		chainScore.setFontScale(0.5f+(chainModif/10f));
 	}
 
 }
