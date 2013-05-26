@@ -21,7 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
 
 	// version
-	public static final String version = "0.22";
+	public static final String version = "0.21";
 
 	
 	/*Graphics*/
@@ -52,15 +52,15 @@ public class Constants {
 	public static final boolean box2DDebug = false;
 	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
-	public static final boolean bossDebug = true;
-	public static final boolean lockRot = true;
+	public static final boolean bossDebug = false;
+	public static final boolean lockRot = false;
 
 	
-	public static final float mobDrop = 1f;
+	public static final float mobDrop = 1/12f;
 	public static final int healbox = 1;
 	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
@@ -109,6 +109,7 @@ public class Constants {
 		t3.add(WeaponDrop.MiniGun);
 		t3.add(WeaponDrop.Laser);
 		t3.add(WeaponDrop.RocketLauncher);
+
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);

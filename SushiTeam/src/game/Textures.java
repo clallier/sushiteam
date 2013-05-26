@@ -52,7 +52,7 @@ public class Textures {
 
 	public static String turret			= "weapon/turret";
 	public static String pheromon 		= "weapon/pheromon";
-	public static String barricade 		= "weapon/barricade_ico";
+	public static String barricade 		= "weapon/barricade";
 	public static String mine0 			= "weapon/mine0";
 	public static String mine1 			= "weapon/mine1";
 	

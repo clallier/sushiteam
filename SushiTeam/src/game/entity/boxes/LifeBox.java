@@ -9,7 +9,6 @@ public class LifeBox extends Box{
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new LifeContainer());
-		
 		r.setTexture(Textures.lifeCrate);
 
 	}
