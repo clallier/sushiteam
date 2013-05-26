@@ -11,11 +11,11 @@ import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Gun;
-import game.behavior.weapon.Laser;
 import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
+import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -28,7 +28,7 @@ public class WeaponFactory {
 		else if(w == WeaponDrop.FlameThrower)
 			return new FlameThrower();
 		else if(w == WeaponDrop.Laser)
-			return new Laser();
+			return new TheLaser();
 		else if(w == WeaponDrop.MiniGun)
 			return new MiniGun();
 		else if(w == WeaponDrop.RocketLauncher)

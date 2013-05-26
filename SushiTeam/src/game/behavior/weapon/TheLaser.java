@@ -1,0 +1,117 @@
+package game.behavior.weapon;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+
+import engine.Entity;
+import engine.Entity.Orientation;
+import engine.HotPoint;
+import game.Ammo;
+import game.Models;
+import game.Textures;
+import game.Ammo.AmmoType;
+import game.behavior.Oscilate;
+import game.entity.EnergyBullet;
+
+public class TheLaser extends Weapon{
+
+	public TheLaser(){
+		super();
+		weaponTexture = Textures.GUIlaserRifle;
+		oriented = Models.laserRiffle;
+	}
+	
+	@Override
+	public HotPoint initFirePoint() {
+		width = mEntity.getSize().x/2;
+		height = 0;
+		weaponW = 2.0f;
+		weaponH = 0.2f;
+		return super.initFirePoint();
+	}
+
+	@Override
+	public float getShotPerSec() {
+		return 50;
+	}
+
+	@Override
+	protected Ammo initAmmo() {
+		return new Ammo(AmmoType.Energy,120,4);
+	}
+
+	@Override
+	protected int getAmmoConsumed(float dt) {
+		return 1;
+	}
+	float t = 0;
+	float p = MathUtils.PI*2;
+	float power = 23;
+	float range = 20000;
+	float basePow = power;
+	float baseRange = range;
+	
+	@Override
+	protected boolean fire() {
+		float init = 3;
+		float amp = 100;
+		float dec = 0.5f;
+	
+		Body src = mEntity.getBody();
+		Vector2 pos = new Vector2(src.getPosition());
+		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
+		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
+		
+		Entity e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		if(special){
+			amp = 100;
+			init = 10;
+		}
+		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
+			e.createBehavior(new Oscilate(pos,false, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(0,init),e.getBody().getLocalCenter());
+		}
+		else{
+			e.createBehavior(new Oscilate(pos,true, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter());
+		}
+
+		e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
+			e.createBehavior(new Oscilate(pos,false, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(0,-init),e.getBody().getLocalCenter());
+		}
+		else{
+			e.createBehavior(new Oscilate(pos,true, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(-init,0),e.getBody().getLocalCenter());
+		}
+
+
+		return true;
+	}
+
+	@Override
+	public void update(float dTime) {
+		t+=dTime;
+		t%=p;
+		super.update(dTime);
+	}
+
+	@Override
+	public void specialOn() {
+		super.specialOn();
+		range = baseRange*2;
+		power = basePow*4;
+		setShotPerSec(getShotPerSec()*10);
+	}
+
+	@Override
+	public void specialOff() {
+		super.specialOff();
+		range = baseRange;
+		power = basePow;
+		setShotPerSec(getShotPerSec());
+	}
+
+}

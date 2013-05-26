@@ -4,9 +4,6 @@ import game.entity.WaveController;
 
 public class ControlWaves extends EntityState{
 
-	public ControlWaves(){
-		super();
-	}
 	
 	public ControlWaves(WaveController control) {
 		super(control);

@@ -13,7 +13,7 @@ import game.Ammo.AmmoType;
 import game.Constants;
 import game.Constants.MobDrop;
 import game.behavior.skill.Skill;
-import game.behavior.stim.BulletTimeStim;
+import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
 import game.entity.Hero;
 import game.entity.Mob;
@@ -116,7 +116,7 @@ public class SpawnPoint extends Trigger{
 					if(MathUtils.randomBoolean())
 						s.setStim(new SpeedStim());
 					else
-					s.setStim(new BulletTimeStim());
+					s.setStim(new SpecialModeStim());
 					drop.addDrop(s);
 				}
 		}

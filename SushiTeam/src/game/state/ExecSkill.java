@@ -6,9 +6,7 @@ import game.behavior.skill.Skill;
 public class ExecSkill extends EntityState{
 	
 	Skill s;
-	public ExecSkill(){
-		super();
-	}
+
 	
 	public ExecSkill(Entity e,Skill s) {
 		super(e);

@@ -57,6 +57,7 @@ public class MobGUI extends LayoutBehavior{
 		layout.invalidate();
 		Vector2 v = m.getBody().getPosition();
 		layout.setPosition(v.x*scale,(v.y+size/2+1f)*scale);
+		if(m.ms != null)
 		ms.setText(mEntity.getId() + " " +m.ms.toString());
 	}
 }

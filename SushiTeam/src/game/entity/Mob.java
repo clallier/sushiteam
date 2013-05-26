@@ -60,7 +60,7 @@ public class Mob extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		 r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mob);
 		createBehavior(new EnnemyTAG());
 		// Damages
@@ -93,10 +93,10 @@ public class Mob extends Entity {
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
 		ms = move;
 		ms.setFov(fov);
-
+		
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
-		StickTarget f = (StickTarget) fsm.createState(new StickTarget());
+		StickTarget f = (StickTarget) fsm.createState(new StickTarget(this,-1,fov));
 		f.setEntity(this);
 		f.setFov(fov);
 		TargetFound sf = (TargetFound) fsm.createTransition(new TargetFound(), move.getId(), f.getId());
@@ -148,14 +148,16 @@ public class Mob extends Entity {
 		return Constants.mobSize;
 	}
 
-	
+
 	@Override
 	public void dispose() {
 		super.dispose();
 		if(getDammage().getPV() == 0){
-			int s = (int)(score * wave.updateChainModifier(1));
-			mSimController.createEntity(new Notification("+"+s), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
-			mSimController.sendMessage(new GameScoreMsg(s));
+			if(wave != null){
+				int s = (int)(score * wave.updateChainModifier(1));
+				mSimController.createEntity(new Notification("+"+s), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+				mSimController.sendMessage(new GameScoreMsg(s));
+			}
 		}
 	}
 }

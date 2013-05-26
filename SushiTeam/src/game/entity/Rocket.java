@@ -12,7 +12,8 @@ import game.behavior.collision.Explode;
 
 public class Rocket extends Projectile{
 
-	private Acceleration acc;
+	protected Acceleration acc;
+	protected TextureRenderer r;
 
 	@Override
 	protected void initFixture() {
@@ -29,7 +30,7 @@ public class Rocket extends Projectile{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.rocket);
 		createBehavior(new Explode());
 		acc = (Acceleration)createBehavior(new Acceleration());
@@ -53,8 +54,6 @@ public class Rocket extends Projectile{
 				a = MathUtils.PI*3/2;
 		}
 		acc.setAngle(a);
-		System.out.println(a);
-
 	}
 
 	@Override

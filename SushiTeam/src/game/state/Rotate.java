@@ -17,7 +17,7 @@ public class Rotate extends EntityState{
 	@Override
 	public void onEnter() {
 		super.onEnter();
-		mEntity.getBody().setAngularVelocity(-w);
+	//q	mEntity.getBody().setAngularVelocity(-w);
 	}
 
 	@Override
@@ -27,13 +27,13 @@ public class Rotate extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		float a = mEntity.getBody().getAngle();
-		if(a-a0 >= alpha/2){
-			mEntity.getBody().setAngularVelocity(-w);
-		}
-		if(a0-a >= alpha/2){
-			mEntity.getBody().setAngularVelocity(w);
-		}
+//		float a = mEntity.getBody().getAngle();
+//		if(a-a0 >= alpha/2){
+//			mEntity.getBody().setAngularVelocity(-w);
+//		}
+//		if(a0-a >= alpha/2){
+//			mEntity.getBody().setAngularVelocity(w);
+//		}
 	}
 
 }

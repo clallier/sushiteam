@@ -8,15 +8,9 @@ public class NextWave extends EntityState{
 
 	TimeTransition t;
 	
-	public NextWave(){
-		super();
-	}
-
-
 	public NextWave(WaveController control) {
 		super(control);
 	}
-
 
 	@Override
 	public void onEnter() {
@@ -27,8 +21,6 @@ public class NextWave extends EntityState{
 	}
 
 	int cycle = 10;
-
-
 
 	@Override
 	public void onExit() {

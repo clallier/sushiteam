@@ -35,9 +35,9 @@ public class GeneticController {
 	public static final String GenomeLibrary = "genomes.txt";
 
 	public GeneticController() {
-		moves.add(new MoveGene(new RandomMotion(), 1));
-		moves.add(new MoveGene(new Follow(),2));
-		moves.add(new MoveGene(new Charge(), 4));
+		moves.add(new MoveGene(new RandomMotion(null), 1));
+		moves.add(new MoveGene(new Follow(null),2));
+		moves.add(new MoveGene(new Charge(null), 4));
 
 		skills.add(new SkillGene(new Rally(),10));
 		skills.add(new SkillGene(new Dodge(),2));

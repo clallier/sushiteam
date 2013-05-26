@@ -1,10 +1,17 @@
 package game.state;
 
+import engine.Entity;
 import game.entity.Mob;
 
 import com.badlogic.gdx.math.Vector2;
 
 public class Follow extends RandomMotion{
+	
+	
+	public Follow(Entity e) {
+		super(e);
+	}
+
 	@Override
 	public void onEnter() {
 		
@@ -33,7 +40,7 @@ public class Follow extends RandomMotion{
 
 	@Override
 	public MoveState getClone() {
-		return new Follow();
+		return new Follow(mEntity);
 	}
 
 	@Override

@@ -35,4 +35,5 @@ public class SMG extends BaseGun {
 		return super.initFirePoint();
 	}
 
+
 }

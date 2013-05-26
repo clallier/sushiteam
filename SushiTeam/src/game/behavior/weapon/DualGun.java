@@ -11,7 +11,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 public class DualGun extends BaseGun{
-
+	float baseRange = range;
 	public DualGun(){
 		super();
 		range*=1.5;
@@ -22,6 +22,7 @@ public class DualGun extends BaseGun{
 			range = Constants.HDGunRange;
 			power = Constants.HDGunPower;
 		}
+		baseRange = range;
 	}
 
 	@Override
@@ -68,6 +69,20 @@ public class DualGun extends BaseGun{
 	@Override
 	public float getShotPerSec() {
 		return 4;
+	}
+
+	@Override
+	public void specialOn() {
+		super.specialOn();
+		range = baseRange*2;
+		setShotPerSec(getShotPerSec()*2);
+	}
+
+	@Override
+	public void specialOff() {
+		super.specialOff();
+		range=baseRange;
+		setShotPerSec(getShotPerSec());
 	}
 
 

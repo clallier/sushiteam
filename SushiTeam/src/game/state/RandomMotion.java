@@ -14,16 +14,12 @@ public class RandomMotion extends MoveState{
 	Array<Vector2> mPath;
 	int mCurrent;
 
-	public RandomMotion(){
-		super();
+	public RandomMotion(Entity e){
+		super(e);
 		mDirection = new Vector2();
 		mTimeBase = mTimeToChange = 200;
 		mPath = new Array<Vector2>();
 		mCurrent = 0;
-	}
-
-	public RandomMotion(Entity e){
-		super(e);
 	}
 
 	@Override
@@ -122,6 +118,6 @@ public class RandomMotion extends MoveState{
 
 	@Override
 	public MoveState getClone() {
-		return new RandomMotion();
+		return new RandomMotion(mEntity);
 	}
 }

@@ -8,7 +8,7 @@ import game.Textures;
 import game.behavior.collision.Dammage;
 
 public abstract class Projectile extends Entity{
-	protected Dammage d;
+	public Dammage d;
 
 	@Override
 	protected void initActions() {

@@ -11,21 +11,10 @@ import com.badlogic.gdx.math.Vector2;
 
 public class StickTarget extends EntityState{
 	private int target;
-	public int getTarget() {
-		return target;
-	}
-
-	public void setTarget(int target) {
-		this.target = target;
-	}
-
 	private Vector2 dir = new Vector2();
 	private FOV fov;
 	private Entity t;
-	
-	public StickTarget(){
-		super();
-	}
+
 
 	public StickTarget(Entity e,int target,FOV fov) {
 		super(e);
@@ -85,6 +74,14 @@ public class StickTarget extends EntityState{
 		this.fov = fov;
 	}
 
+	public int getTarget() {
+		return target;
+	}
+
+	public void setTarget(int target) {
+		this.target = target;
+	}
+	
 	public boolean targetHero() {
 	Entity e = getSimulation().getEntity(target);
 		return e != null && e.hasBehaviour(HeroTAG.class);

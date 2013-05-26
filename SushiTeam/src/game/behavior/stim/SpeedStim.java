@@ -19,4 +19,9 @@ public class SpeedStim extends Stim{
 	public String getText() {
 		return "Speed up";
 	}
+
+	@Override
+	protected void updateApply(float dTime) {
+		apply();
+	}
 }

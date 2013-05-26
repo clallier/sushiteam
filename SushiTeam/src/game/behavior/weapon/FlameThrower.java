@@ -10,7 +10,6 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
-import game.entity.Bullet;
 import game.entity.Flame;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -73,6 +72,30 @@ public class FlameThrower extends Weapon{
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);
+			Temporary t = (Temporary) bullet.createBehavior(new Temporary());
+			t.setTimer(range/power);
+		}
+		if(special){
+			if(MathUtils.random.nextFloat() < 0.1){
+				for (int i = 0;i < nbFrag*5;i++) {
+					a = MathUtils.random(angle)-angle/2;
+					d = MathUtils.random(maxDist); //Distance from origin
+					Vector2 p = new Vector2();
+					float cos = MathUtils.cos(ma+a);
+					float sin = MathUtils.sin(ma+a);
+					p.x = ent.x + firePoint.getPoint(mEntity.getOrient()).x+d*cos; 
+					p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
+					Flame bullet = (Flame) mSimController.createEntity(new Flame(), 0, 0);
+					Body src = mEntity.getBody();
+					Body b = bullet.getBody();
+					b.setTransform(p, src.getAngle());
+					Vector2 vel = new Vector2((float)(power*cos)*2,(float)(power*sin)*2);	
+					b.setLinearVelocity(vel);
+					bullets.add(bullet);
+					Temporary t = (Temporary) bullet.createBehavior(new Temporary());
+					t.setTimer(range/power*8);
+				}
+			}
 		}
 
 		return bullets;
@@ -80,10 +103,8 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		for (Bullet b  : getFiredBullet()) { //todo Particle pool
-			Temporary t = (Temporary) b.createBehavior(new Temporary());
-			t.setTimer(range/power);
-		}
+		getFiredBullet();
+			
 		return true;
 	}
 	
@@ -110,7 +131,6 @@ public class FlameThrower extends Weapon{
 		}
 		if(getAmmo().isEmpty())
 			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
-
 	}
 
 	@Override

@@ -7,7 +7,7 @@ import game.Textures;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 public class Bullet extends Projectile{
-
+	TextureRenderer r;
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
@@ -20,7 +20,7 @@ public class Bullet extends Projectile{
 		super.initActions();
 		d.setDestroyedOnCollision(true);
 		d.setSound(Sounds.bulletHit);
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.bullet);
 	}
 

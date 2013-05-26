@@ -22,6 +22,8 @@ public abstract class Stim extends Temporary{
 
 	protected abstract void apply();
 	
+	protected abstract void updateApply(float dTime);
+
 	protected abstract void remove();
 	
 	@Override
@@ -33,9 +35,11 @@ public abstract class Stim extends Temporary{
 	@Override
 	public void update(float dTime) {
 		if(applied){
+			updateApply(dTime);
 			super.update(dTime); //Decrement timer;
 		}
 	}
+
 
 	public String getText() {
 		return "Stim";

@@ -42,6 +42,15 @@ public abstract class Consumable extends Weapon{
 		}
 		return false;
 	}
+	
+	@Override
+	public void specialOff() {
+		
+	}
+	
+	public void specialOn() {
+		
+	};
 
 	protected abstract boolean use();
 

@@ -12,9 +12,6 @@ public class Attacking extends EntityState {
 	private Entity target;
 	float PI2 = MathUtils.PI * 2;
 
-	public Attacking() {
-		super();
-	}
 
 	public Attacking(Entity e,FOV fov){
 		super(e);
@@ -35,26 +32,25 @@ public class Attacking extends EntityState {
 
 	@Override
 	public void onUpdate(float dTime) {
-		if(target != null){
-			Vector2 pos = target.getBody().getPosition();
-			Vector2 mypos = mEntity.getBody().getPosition();
-			pos.x -= mypos.x;
-			pos.y -= mypos.y;
-			float a = MathUtils.atan2(pos.y, pos.x);
-			float a0 = mEntity.getBody().getAngle();
-			if(a < 0)
-				a += PI2;
-			float diff = a-a0;
-			if(diff > MathUtils.PI || diff < -MathUtils.PI){
-				if(diff > 0)
-					diff -= PI2;
-				else
-					diff = PI2 - diff;
-			}
-			mEntity.getBody().setAngularVelocity(PI2*diff);
-			
-		}
-		mEntity.updateOrient(mEntity.getBody().getAngle());
+//		if(target != null){
+//			Vector2 pos = target.getBody().getPosition();
+//			Vector2 mypos = mEntity.getBody().getPosition();
+//			pos.x -= mypos.x;
+//			pos.y -= mypos.y;
+//			float a = MathUtils.atan2(pos.y, pos.x);
+//			float a0 = mEntity.getBody().getAngle();
+//			if(a < 0)
+//				a += PI2;
+//			float diff = a-a0;
+//			if(diff > MathUtils.PI || diff < -MathUtils.PI){
+//				if(diff > 0)
+//					diff -= PI2;
+//				else
+//					diff = PI2 - diff;
+//			}
+//			mEntity.getBody().setAngularVelocity(PI2*diff);
+//		}
+//		mEntity.updateOrient(mEntity.getBody().getAngle());
 
 	}
 

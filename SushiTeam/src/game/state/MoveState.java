@@ -24,10 +24,6 @@ public abstract class MoveState extends EntityState{
 		super(e);
 	}
 
-	public MoveState() {
-		super();
-	}
-
 	public abstract MoveState getClone();
 
 	@Override

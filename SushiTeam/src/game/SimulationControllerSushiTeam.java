@@ -1,13 +1,7 @@
 package game;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.lang.reflect.Field;
-import java.util.HashMap;
-
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
@@ -44,55 +38,59 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public SimulationControllerSushiTeam(ILeaderboard l){
 		this.board = l;
 	}
-	int max = 0;
-	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
-		HashMap<Integer, String> keyNames = new HashMap<Integer, String>();
-		for (Field f : Keys.class.getFields()) {
-			String st =f.getName();
-			try {
-				if(!st.contains("META")){
-					int value = (Integer) f.getInt(null);
-					if(value > max)
-						max = value;
-					keyNames.put(value, st);
-				}
-			} catch (IllegalArgumentException e) {
-				e.printStackTrace();
-			} catch (IllegalAccessException e) {
-				e.printStackTrace();
-			} catch (SecurityException e) {
-				e.printStackTrace();
-			}
-		}
-		FileWriter w = new FileWriter(file);
-		w.write("import java.util.HashMap;\n");
-		w.write("public class KeyNames {\n");
-		w.write("private static HashMap<Integer,String>keyNames = new HashMap<Integer,String>();\n");
-		for (int i = 0 ;i < max; i++) {
-			if(keyNames.containsKey(i)){
-				if(i == -1){
-					w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
-				}else{
-					w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
-				}
-			}
-		}
-		w.write("public void init(){\n");
-		for (Integer i : keyNames.keySet()) {
-			if(i == -1){
-				w.write("keyNames.put("+i+",AnyKey);\n");
-			}
-			else{
-				w.write("keyNames.put("+i+",Key"+i+");\n");
-			}
-		}
-		w.write("}\n");
-
-		w.write("public static String getName(int key){return keyNames.get(key);};\n");
-
-		w.write("}\n");
-		w.close();
-	}
+	
+	/**
+	 * Keep here, used to generate correpondance between keys and string
+	 */
+//	int max = 0;
+//	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
+//		HashMap<Integer, String> keyNames = new HashMap<Integer, String>();
+//		for (Field f : Keys.class.getFields()) {
+//			String st =f.getName();
+//			try {
+//				if(!st.contains("META")){
+//					int value = (Integer) f.getInt(null);
+//					if(value > max)
+//						max = value;
+//					keyNames.put(value, st);
+//				}
+//			} catch (IllegalArgumentException e) {
+//				e.printStackTrace();
+//			} catch (IllegalAccessException e) {
+//				e.printStackTrace();
+//			} catch (SecurityException e) {
+//				e.printStackTrace();
+//			}
+//		}
+//		FileWriter w = new FileWriter(file);
+//		w.write("import java.util.HashMap;\n");
+//		w.write("public class KeyNames {\n");
+//		w.write("private static HashMap<Integer,String>keyNames = new HashMap<Integer,String>();\n");
+//		for (int i = 0 ;i < max; i++) {
+//			if(keyNames.containsKey(i)){
+//				if(i == -1){
+//					w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
+//				}else{
+//					w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
+//				}
+//			}
+//		}
+//		w.write("public void init(){\n");
+//		for (Integer i : keyNames.keySet()) {
+//			if(i == -1){
+//				w.write("keyNames.put("+i+",AnyKey);\n");
+//			}
+//			else{
+//				w.write("keyNames.put("+i+",Key"+i+");\n");
+//			}
+//		}
+//		w.write("}\n");
+//
+//		w.write("public static String getName(int key){return keyNames.get(key);};\n");
+//
+//		w.write("}\n");
+//		w.close();
+//	}
 
 	@Override
 	public void init(String file) {
@@ -100,11 +98,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
 		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
 
-		try {
-			printKeysToFile("KeyNames.java");
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+//		try {
+//			printKeysToFile("KeyNames.java");
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//		}
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -171,6 +169,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
+		clearGameScreen();
+
 		launched = true;
 		this.infos = infos;
 		// mapfe
@@ -197,12 +197,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 		if(Constants.mobDebug){
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
-			m.initFsm(new MoveGene(new RandomMotion(),0), null);
+			m.initFsm(new MoveGene(new RandomMotion(m),0), null);
 			m.setValues(waves, 5, 70, 70);
 		}
 		if(Constants.bossDebug){
 			Boss b = (Boss) createEntity(new Boss(), 10, 10);
-			b.initFsm(new MoveGene(new RandomMotion(),0), null);
+			b.initFsm(new MoveGene(new RandomMotion(b),0), null);
 			b.setValues(waves, 5, 70, 70);
 		}
 		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));

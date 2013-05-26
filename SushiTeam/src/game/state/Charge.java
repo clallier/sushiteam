@@ -13,16 +13,12 @@ public class Charge extends MoveState{
 	Array<Vector2> mPath;
 	float chargeSpeed = 0.3f;
 	int mCurrent;
-
-	public Charge(){
-		super();
-		mDirection = new Vector2();
-		mPath = new Array<Vector2>();
-		mCurrent = 0;
-	}
 	
 	public Charge(Entity e){
 		super(e);
+		mDirection = new Vector2();
+		mPath = new Array<Vector2>();
+		mCurrent = 0;
 	}
 	
 	@Override
@@ -69,6 +65,6 @@ public class Charge extends MoveState{
 
 	@Override
 	public MoveState getClone() {
-		return new Charge();
+		return new Charge(mEntity);
 	}
 }

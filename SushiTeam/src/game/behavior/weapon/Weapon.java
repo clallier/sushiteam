@@ -20,26 +20,29 @@ import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
 import game.message.LockRotMessage;
+import game.message.SpecialModeMsg;
 import game.message.SpeedStimMsg;
+import game.message.SushiMessageType;
 
 public abstract class Weapon extends Behavior{
 
-	private boolean continuousFire = true;
 	private float fireTimer;
 	private float fireTime;
 	private float reloadTimer = 2000;
 	protected float reloadTime = 0;
 	public HotPoint firePoint;
-
 	private boolean toggled;
 	private Ammo ammo;
 	public boolean disabled = false;
 	private boolean useAmmo = true;
 	private boolean primary = true;
+	public boolean special = false;
+	private boolean continuousFire = true;
+
 	protected String weaponTexture = Textures.def;
 	protected OrientedAnim oriented = Models.gun;
 	protected String reloadSound = Sounds.bullet;
-	
+
 	public float width;
 	public float weaponW;
 	public float height;
@@ -69,7 +72,7 @@ public abstract class Weapon extends Behavior{
 	public void setShotPerSec(float nb){
 		fireTimer = 1000/nb;
 	}
-	
+
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -99,6 +102,13 @@ public abstract class Weapon extends Behavior{
 				FireToggled(false);
 			}
 			return true;
+		}
+		if(msg.messageType == SushiMessageType.WeaponSpecial){
+			SpecialModeMsg m = (SpecialModeMsg) msg;
+			if(m.special)
+				specialOn();
+			else
+				specialOff();
 		}
 		return false;
 	}
@@ -191,7 +201,16 @@ public abstract class Weapon extends Behavior{
 
 	protected abstract boolean fire();
 
+	public void specialOn(){
+		special = true;
+	}
+
+	public void specialOff(){
+		special = false;
+	}
+
 	public boolean isUp() {
+		System.out.println(fireTime);
 		return fireTime >= fireTimer;
 	}
 

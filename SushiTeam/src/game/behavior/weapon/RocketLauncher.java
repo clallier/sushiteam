@@ -11,6 +11,7 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.entity.Rocket;
+import game.entity.SpecialRocket;
 
 public class RocketLauncher extends Weapon{
 
@@ -56,7 +57,10 @@ public class RocketLauncher extends Weapon{
 		Vector2 pos = new Vector2(src.getPosition());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
-		createProjectile(pos, new Rocket(), power, range, 0);
+		if(special)
+			createProjectile(pos, new SpecialRocket(), power, range, 0);
+		else
+			createProjectile(pos, new Rocket(), power, range, 0);
 		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 		return true;
 	}
