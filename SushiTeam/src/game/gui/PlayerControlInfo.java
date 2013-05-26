@@ -1,8 +1,10 @@
 package game.gui;
 
+import engine.KeyNames;
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
 import game.Constants;
+import game.Textures;
 import game.gui.ControlGUI.InputData;
 
 import java.io.FileNotFoundException;
@@ -19,14 +21,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 
 public class PlayerControlInfo extends Table{
 	InputData data;
-	
+
 	ControlGUI controler;
 	SimulationController sim;
-	Label anykeytext;
 	Table binds;
 	Table buttons;
 	Array<Label> bindsText = new Array<Label>();
@@ -35,6 +35,8 @@ public class PlayerControlInfo extends Table{
 	boolean ready = true;
 	boolean rebind = false;
 	int focus = -1;
+
+	private Label typeLabel;
 
 	public void bind(int key){
 		if(key < 0)
@@ -71,7 +73,7 @@ public class PlayerControlInfo extends Table{
 		this.data = d;
 		if(data == null){
 			try {
-				setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+				setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
 			} catch (FileNotFoundException e) {
 				e.printStackTrace();
 			}
@@ -88,15 +90,18 @@ public class PlayerControlInfo extends Table{
 
 	private void updateInputs() {
 		int i = 0;
-		for (Entry<Action, Integer> e : data.binds.entries()) {
-			Label l = bindsText.get(i);
-			if(i == focus){
-				l.setColor(Color.BLACK);
-			}else
-				l.setColor(Color.WHITE);
-			l.setText(e.key.name() + " : " + e.value);
-			l.setFontScale(0.5f);
-			i++;
+		typeLabel.setText(data.type.name());
+		for (Action a : data.actions) {
+			if(data.binds.containsKey(a)){
+				Label l = bindsText.get(i);
+				if(i == focus){
+					l.setColor(Color.RED);
+				}else
+					l.setColor(Color.WHITE);
+				l.setText(a + " : " + KeyNames.getName(data.type,data.binds.get(a)));
+				l.setFontScale(0.5f);
+				i++;
+			}
 		}
 		for(;i < bindsText.size;i++){
 			bindsText.get(i).setVisible(false);
@@ -104,7 +109,6 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void createPlayerGUI(){
-		
 		add(createBindView()).width(Constants.screenw/2);
 		try {
 			add(createButtons());
@@ -126,6 +130,7 @@ public class PlayerControlInfo extends Table{
 		TextureRegionDrawable up = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("valid"));
 		TextureRegionDrawable down = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("button"));
 		TextButtonStyle check = new TextButtonStyle(up,down,down);
+		check.over = down;
 		TextButtonStyle s = new TextButtonStyle(up,down,up);
 		s.font = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
 		check.font = s.font;
@@ -156,12 +161,16 @@ public class PlayerControlInfo extends Table{
 	private Actor createBindView() {
 		binds = new Table();
 		try {
-			binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+			binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+		typeLabel = new Label("",s);
+		typeLabel.setFontScale(0.5f);
+		binds.add(typeLabel).colspan(2).center();
+		binds.row();
 		for(int i = 0;i < 8;i++){
 			if(i%2 == 0)
 				binds.row();
@@ -176,6 +185,9 @@ public class PlayerControlInfo extends Table{
 	public void updateGUI(float dt){
 		if(data != null)
 			updateInputs();
+		else{
+			typeLabel.setText(Constants.anyKeyText);
+		}
 	}
 
 }

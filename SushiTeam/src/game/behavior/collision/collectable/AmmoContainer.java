@@ -6,10 +6,14 @@ import game.Ammo;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
+import game.gui.BouncingNotification;
+import game.gui.Notification;
 
 public class AmmoContainer extends Collectable{
 
 	Ammo.AmmoType type;
+	private boolean interact;
+	private int id;
 
 	public void setAmmo(Ammo.AmmoType type){
 		this.type = type;
@@ -21,14 +25,21 @@ public class AmmoContainer extends Collectable{
 
 	@Override
 	public void interact(Entity from) {
-		if(from.hasBehaviour(HeroTAG.class)){
+		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.getPrimary() != null){
 				Ammo a = h.getPrimary().getAmmo();
 				if(type == a.getType()){
-					a.addCharger();
-					mSimController.removeEntity(mEntity.getId());
-					mSimController.sendMessage(new SoundMessage(Sounds.take));
+					if(!a.isFull()){
+						a.addCharger();
+						mSimController.removeEntity(mEntity.getId());
+						mSimController.sendMessage(new SoundMessage(Sounds.take));
+						mSimController.createEntity(new Notification("+1 Loader",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+					}else{
+						mSimController.createEntity(new BouncingNotification("Full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+					}
+				}else{
+					mSimController.createEntity(new BouncingNotification("Wrong ammo",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 				}
 			}
 		}
@@ -36,7 +47,8 @@ public class AmmoContainer extends Collectable{
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
-		interact(mSimController.getEntity(otherId));
+		interact = true;
+		id = otherId;
 	}
 
 	@Override
@@ -46,7 +58,11 @@ public class AmmoContainer extends Collectable{
 
 	@Override
 	public void update(float dTime) {
-
+		if(interact){
+			interact(mSimController.getEntity(id));
+			id = -1;
+			interact = false;
+		}
 	}
 
 }

@@ -23,7 +23,6 @@ public class AmmoBox extends Box{
 			textureName = Textures.rocketCrate;
 		else if(container.getAmmoType() == Ammo.AmmoType.Shell)
 			textureName = Textures.shellCrate;
-
 		r.setTexture(textureName);
 	}
 

@@ -10,7 +10,7 @@ public class Models {
 
 	public static OrientedAnim DragonNinja, WinterShield, BlackRonin, TheFurry;
 	public static OrientedAnim DragonNinjaStop, WinterShieldStop, BlackRoninStop, TheFurryStop;
-	
+
 	public static OrientedAnim gun;
 	public static OrientedAnim smg;
 	public static OrientedAnim shotgun ;
@@ -23,10 +23,10 @@ public class Models {
 	public static OrientedAnim mine;
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
-	
+
 	public static void load(Assets a){
 		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
-		
+
 		DragonNinja = new OrientedAnim( 		Anims.NickySutterB,  		Anims.NickySutterF, 		Anims.NickySutterR,  		Anims.NickySutterL);
 		DragonNinjaStop = new OrientedAnim( 	Anims.NickySutterBStop,  	Anims.NickySutterFStop, 	Anims.NickySutterRStop,  	Anims.NickySutterLStop);
 		WinterShield = new OrientedAnim( 		Anims.NatachaPowersB,  		Anims.NatachaPowersF, 		Anims.NatachaPowersR,  		Anims.NatachaPowersL);  
@@ -35,46 +35,74 @@ public class Models {
 		BlackRoninStop = new OrientedAnim( 		Anims.JackFisherBStop,  	Anims.JackFisherFStop, 		Anims.JackFisherRStop,  	Anims.JackFisherLStop);
 		TheFurry = new OrientedAnim( 			Anims.SamFurryB,  			Anims.SamFurryF, 			Anims.SamFurryR,  			Anims.SamFurryL);  
 		TheFurryStop = new OrientedAnim( 		Anims.SamFurryBStop,  		Anims.SamFurryFStop, 		Anims.SamFurryRStop,  		Anims.SamFurryLStop);
-		
+
 
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossR, Anims.bossR,  Anims.bossR); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossRStop, Anims.bossRStop,  Anims.bossRStop); 
-		
-		mob = new OrientedAnim( Anims.mobL,  Anims.mobL, Anims.mobL,  Anims.mobL);
-		
-		Vector2 v = new Vector2(-1,0);
-		gun = new OrientedAnim(a,Textures.gun,Textures.gun,Textures.gun,Textures.gun,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(-3,2);
-		smg = new OrientedAnim(a,Textures.smg,Textures.smg,Textures.smg,Textures.smg,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(-1,1);
-		shotgun = new OrientedAnim(a,Textures.shotgun,Textures.shotgun,Textures.shotgun,Textures.shotgun,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(-2,2);
-		rocketLauncher = new OrientedAnim(a,Textures.launcher,Textures.launcher,Textures.launcher,Textures.launcher,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(0,6);
-		flameThrower = new OrientedAnim(a,Textures.flameThrower,Textures.flameThrower,Textures.flameThrower,Textures.flameThrower,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(0,6);
-		minigun = new OrientedAnim(a,Textures.minigun,Textures.minigun,Textures.minigun,Textures.minigun,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(-1,0);
-		dualgun = new OrientedAnim(a,Textures.dualgun,Textures.dualgun,Textures.dualgun,Textures.dualgun,new HotPoint(v,v,v,v));
-		
-		v = new Vector2(-2,-1);
-		laserRiffle = new OrientedAnim(a,Textures.laserRifle,Textures.laserRifle,Textures.laserRifle,Textures.laserRifle,new HotPoint(v,v,v,v));
 
-		Vector2 p = new Vector2(18,19);
-		DragonNinja.addMod("weapon", new HotPoint(p,p,p,p));
-		DragonNinjaStop.addMod("weapon", new HotPoint(p,p,p,p));
-		WinterShield.addMod("weapon", new HotPoint(p,p,p,p));
-		WinterShieldStop.addMod("weapon", new HotPoint(p,p,p,p));
-		BlackRonin.addMod("weapon", new HotPoint(p,p,p,p));
-		BlackRoninStop.addMod("weapon", new HotPoint(p,p,p,p));
-		TheFurry.addMod("weapon", new HotPoint(p,p,p,p));
-		TheFurryStop.addMod("weapon", new HotPoint(p,p,p,p));
+		mob = new OrientedAnim( Anims.mobL,  Anims.mobL, Anims.mobL,  Anims.mobL);
+
+		Vector2 E = new Vector2(-1,0);
+		Vector2 W = new Vector2(-1,0);
+		Vector2 N = new Vector2(-1,0);
+		Vector2 S = new Vector2(-1,0);
+
+		gun = new OrientedAnim(a,Textures.none,Textures.none,Textures.gun,Textures.gunL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(-3,2);
+		W = new Vector2(4,2);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		smg = new OrientedAnim(a,Textures.none,Textures.none,Textures.smg,Textures.smgL,new HotPoint(N,S,E,W));
+		
+		E = new Vector2(-1,1);
+		W = new Vector2(+8,+1);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		shotgun = new OrientedAnim(a,Textures.none,Textures.none,Textures.shotgun,Textures.shotgunL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(-2,2);
+		W = new Vector2(+10,+1);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		rocketLauncher = new OrientedAnim(a,Textures.none,Textures.none,Textures.launcher,Textures.launcherL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(+12,6);
+		W = new Vector2(0,+6);
+		N = new Vector2(18,19);
+		S = new Vector2(18,19);
+		flameThrower = new OrientedAnim(a,Textures.none,Textures.none,Textures.flameThrower,Textures.flameThrowerL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(0,6);
+		W = new Vector2(+13,+6);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		minigun = new OrientedAnim(a,Textures.none,Textures.none,Textures.minigun,Textures.minigunL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(-1,0);
+		W = new Vector2(-1,+0);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		dualgun = new OrientedAnim(a,Textures.none,Textures.none,Textures.dualgun,Textures.dualgunL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(-2,-1);
+		W = new Vector2(+8,-1);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		laserRiffle = new OrientedAnim(a,Textures.none,Textures.none,Textures.laserRifle,Textures.laserRifleL,new HotPoint(N,S,E,W));
+
+		E = new Vector2(18,19);
+		W = new Vector2(-2,+19);
+		N = new Vector2(0,0);
+		S = new Vector2(18,19);
+		DragonNinja.addMod("weapon", new HotPoint(N,S,E,W));
+		DragonNinjaStop.addMod("weapon", new HotPoint(N,S,E,W));
+		WinterShield.addMod("weapon", new HotPoint(N,S,E,W));
+		WinterShieldStop.addMod("weapon", new HotPoint(N,S,E,W));
+		BlackRonin.addMod("weapon", new HotPoint(N,S,E,W));
+		BlackRoninStop.addMod("weapon", new HotPoint(N,S,E,W));
+		TheFurry.addMod("weapon", new HotPoint(N,S,E,W));
+		TheFurryStop.addMod("weapon", new HotPoint(N,S,E,W));
 	}
-	
+
 }

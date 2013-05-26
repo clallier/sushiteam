@@ -7,6 +7,7 @@ import game.message.InteractionMessage;
 import game.message.SushiMessageType;
 
 public abstract class Collectable extends Collision{
+	
 
 	
 	@Override

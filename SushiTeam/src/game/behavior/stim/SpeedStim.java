@@ -14,4 +14,9 @@ public class SpeedStim extends Stim{
 	protected void remove() {
 		mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(),1.0f));
 	}
+	
+	@Override
+	public String getText() {
+		return "Speed up";
+	}
 }

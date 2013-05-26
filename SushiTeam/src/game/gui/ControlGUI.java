@@ -38,7 +38,6 @@ public class ControlGUI extends LayoutBehavior{
 	String v = Constants.version;
 
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
-	private Label anykeytext;
 	private Button hard;
 	private Button easy;
 	public static class InputData{
@@ -49,8 +48,9 @@ public class ControlGUI extends LayoutBehavior{
 
 		public InputData(int id,InputType t,ObjectMap<Action, Integer> bind) {
 			this.binds = bind;
-			for (Action a  : bind.keys()) {
-				actions.add(a);
+			for (Action a  : Action.values()) {
+				if(bind.containsKey(a))
+					actions.add(a);
 			}
 			this.type = t;
 			this.playerId = id;
@@ -58,8 +58,9 @@ public class ControlGUI extends LayoutBehavior{
 
 		public InputData(int id,InputType t) {
 			this.binds = getBind(t);
-			for (Action a  : binds.keys()) {
-				actions.add(a);
+			for (Action a  : Action.values()) {
+				if(binds.containsKey(a))
+					actions.add(a);
 			}
 			this.type = t;
 			this.playerId = id;
@@ -110,7 +111,6 @@ public class ControlGUI extends LayoutBehavior{
 	public void initGUI() {
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-		anykeytext = new Label("Press anykey Numpad/Keyboard/Gamepad",s);
 		version = new Label("v"+v,s);
 		try {
 			TextureRegionDrawable up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("valid"));
@@ -130,29 +130,31 @@ public class ControlGUI extends LayoutBehavior{
 		difficulty.add(hard).width(64);
 		layout.add(difficulty).colspan(2);
 		layout.row();
-		layout.add(anykeytext).colspan(2);
-		layout.row();
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
-			Label l = new Label(""+i,s);
-			layout.add();
 			
 			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
 			layout.row();
 		}
-		layout.setPosition(Constants.screenw/2, Constants.screenh/2);
+		layout.setPosition(0,0);
 	}
 
 	@Override
 	protected void updateGUI(float dt) {
 		if(easy.isPressed()){
-			hard.setChecked(false);
 			Constants.hard = false;
 		}
 		if(hard.isPressed()){
-			easy.setChecked(false);
 			Constants.hard = true;
+		}
+		
+		if(Constants.hard){
+			hard.setChecked(true);
+			easy.setChecked(false);
+		}else{
+			hard.setChecked(false);
+			easy.setChecked(true);
 		}
 		
 		checkNewPlayer(dt);
@@ -265,7 +267,7 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.A,Keys.Q);
 				binds.put(Action.B,Keys.E);
 				binds.put(Action.Interact,Keys.SPACE);
-				binds.put(Action.Unlock,Keys.R);
+				binds.put(Action.Unlock,Keys.SPACE);
 
 
 				break;

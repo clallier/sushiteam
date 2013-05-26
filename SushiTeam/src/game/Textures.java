@@ -21,15 +21,35 @@ public class Textures {
 	public static String GUILife25			= "weapon/life25_ico";
 	public static String GUILife5			= "weapon/life5_ico";
 	
+	
+	
 	//Weapons ig
+	public static String none = "";
+	
 	public static String gun 			= "weapon/gun";
+	public static String gunL 			= "weapon/gunL";
+
 	public static String flameThrower 	= "weapon/flameThrower";
+	public static String flameThrowerL 	= "weapon/flameThrowerL";
+
 	public static String launcher 		= "weapon/launcher";
+	public static String launcherL 		= "weapon/launcherL";
+
 	public static String laserRifle 	= "weapon/laserRifle";
+	public static String laserRifleL 	= "weapon/laserRifleL";
+
 	public static String smg 			= "weapon/smg";
+	public static String smgL 			= "weapon/smgL";
+
 	public static String minigun 		= "weapon/minigun";
+	public static String minigunL 		= "weapon/minigunL";
+
 	public static String shotgun		= "weapon/shotgun";
+	public static String shotgunL		= "weapon/shotgunL";
+
 	public static String dualgun 		= "weapon/dualgun";
+	public static String dualgunL 		= "weapon/dualgunL";
+
 	public static String turret			= "weapon/turret";
 	public static String pheromon 		= "weapon/pheromon";
 	public static String barricade 		= "weapon/barricade_ico";

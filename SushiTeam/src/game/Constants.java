@@ -50,19 +50,19 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean wavesActive = true;
 	public static final boolean mobDebug = false;
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
-	public static final boolean lockRot = false;
+	public static final boolean lockRot = true;
 
 	
-	public static final float mobDrop = 1f/10f;
+	public static final float mobDrop = 1/12f;
 	public static final int healbox = 1;
-	public static final float textProba = 0.3f;
+	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
 	
 	//Hard mode game constants
@@ -87,11 +87,13 @@ public class Constants {
 	//minigun
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
+	public static final float FireSlowFactor = 0.5f;
 
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
+	public static CharSequence anyKeyText = "Press anykey Numpad/Keyboard/Gamepad";
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();

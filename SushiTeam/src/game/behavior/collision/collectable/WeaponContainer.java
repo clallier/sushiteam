@@ -1,34 +1,44 @@
 package game.behavior.collision.collectable;
 
 import engine.Entity;
+import engine.InputController.InputType;
+import engine.KeyNames;
+import engine.input.KeyInputProcessor.Action;
 import engine.message.SoundMessage;
 import game.Sounds;
+import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
+import game.gui.BouncingNotification;
+import game.gui.Notification;
+
+import com.badlogic.gdx.utils.Array;
 
 public class WeaponContainer extends Collectable{
 	Weapon weapon;
 	boolean primary = true;
+	Notification pressNotif;
 	@Override
 	public void interact(Entity from) {
 		Hero h = (Hero) from; 
-
 		Weapon w = (Weapon) h.createBehavior(weapon);
 		if(primary){
 			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
 				h.getPrimary().getAmmo().addCharger();
 				mSimController.removeEntity(mEntity.getId());
+				removePressNotif();
+				heroes.clear();
 				return;
 			}
 			h.setPrimaryWeapon(w);
-			
 		}
 		else
 			h.setSecondaryWeapon(w);
-
 		mSimController.sendMessage(new SoundMessage(Sounds.take));
-		System.out.println("take " + weapon.getClass().getName());
 		mSimController.removeEntity(mEntity.getId());
+		removePressNotif();
+		heroes.clear();
+		
 	}
 
 	public Weapon getWeapon() {
@@ -46,20 +56,66 @@ public class WeaponContainer extends Collectable{
 	public void setPrimary(boolean primary) {
 		this.primary = primary;
 	}
-
+	
+	Array<Hero> heroes = new Array<Hero>();
+	private InputType bind;
+	
 	@Override
 	protected void onCollisionBegin(int otherId) {
-
+		Entity e = mSimController.getEntity(otherId);
+		if(e.hasBehaviour(HeroTAG.class)){
+			Hero h = (Hero)e;
+			heroes.add(h);
+			if(isPrimary() && h.getPrimary() == null){
+				interact(h);
+			}
+			if(!isPrimary() && h.getSecondary() == null){
+				interact(h);
+			}
+		}
 	}
+
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
+		Entity e = mSimController.getEntity(otherId);
+		if(e.hasBehaviour(HeroTAG.class)){
+			heroes.removeValue((Hero) e, true);
+		}
 
 	}
 
+
 	@Override
 	public void update(float dTime) {
+		if(heroes.size >0){
+			addPressNotif();
+		}else{
+			removePressNotif();
+		}
+	}
+	
+	protected void addPressNotif() {
+		Hero h = heroes.get(0);
+		bind = mSimController.getInputs().getInputType(h.getId());
+		if(pressNotif == null){
+			pressNotif = (Notification) mSimController.createEntity(new BouncingNotification("X to switch"),
+					(int) mEntity.getBody().getPosition().x,(int) mEntity.getBody().getPosition().y);
+		}
+		if(bind == null)
+			return;
+		int key = mSimController.getInputs().inputs.get(bind).getBind().get(Action.Interact);
+		if(isPrimary())
+			pressNotif.setText(KeyNames.getName(bind, key)+ "\nswitch weapon");
+		else
+			pressNotif.setText(KeyNames.getName(bind, key)+ "\nswitch consumable");
+	}
 
+	private void removePressNotif() {
+		if(pressNotif != null){
+			mSimController.removeEntity(pressNotif.getId());
+			pressNotif = null;
+		}
 	}
 
 }
