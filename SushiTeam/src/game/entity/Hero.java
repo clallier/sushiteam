@@ -82,7 +82,7 @@ public class Hero extends Entity{
 		
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(HeroIdentity.JackFisher)));
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.createRandom()));
 		swapper.setMod("weapon", Models.gun);
 
 	}

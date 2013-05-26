@@ -165,7 +165,7 @@ public abstract class Weapon extends Behavior{
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
 		mSimController.sendMessage(new SoundMessage(reloadSound)); 
-		mSimController.createEntity(new Notification("reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+		mSimController.createEntity(new Notification("Second! I reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 	}
 
 	protected void onToggledOff(){

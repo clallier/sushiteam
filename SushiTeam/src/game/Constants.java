@@ -57,7 +57,7 @@ public class Constants {
 	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
-	public static final boolean lockRot = true;
+	public static final boolean lockRot = false;
 
 	
 	public static final float mobDrop = 1/12f;
