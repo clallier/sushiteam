@@ -141,8 +141,10 @@ public class Hero extends Entity{
 			if(!ccp){
 				ccp = true;
 				dammageable.setValues(100000, 100000);
-				if(getPrimary() != null)
-				getPrimary().setUseAmmo(false);
+				if(getPrimary() != null){
+					getPrimary().setUseAmmo(false);
+					getPrimary().specialOn();
+				}
 			}
 		}
 		
