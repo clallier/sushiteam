@@ -36,7 +36,7 @@ public class TheLaser extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Energy,120,4);
+		return new Ammo(AmmoType.Energy,250,2);
 	}
 
 	@Override
@@ -95,6 +95,7 @@ public class TheLaser extends Weapon{
 		t%=p;
 		super.update(dTime);
 	}
+	
 
 	@Override
 	public void specialOn() {

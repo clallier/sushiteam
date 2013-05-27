@@ -117,4 +117,11 @@ public class FOV extends Collision{
 	public boolean hasAllied() {
 		return allied.size > 0 || leaders.size > 0;
 	}
+
+	public void clearFov() {
+		leaders.clear();
+		ennemies.clear();
+		allied.clear();
+		
+	}
 }

@@ -34,6 +34,6 @@ public class TimeTransition extends Transition{
 	
 	@Override
 	public void exec(State src, State target) {
-		
+		super.exec(src, target);
 	}
 }

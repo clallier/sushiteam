@@ -1,0 +1,75 @@
+package game.behavior.weapon;
+
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+
+import engine.Entity;
+import engine.HotPoint;
+import engine.Entity.Orientation;
+import engine.SimulationController;
+import game.behavior.Acceleration;
+import game.behavior.Oscilate;
+import game.entity.EnergyBullet;
+
+public class BossLaser extends TheLaser{
+	
+	private int acc;
+
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		setUseAmmo(false);
+		power = 0;
+		acc = 5;
+	}
+	
+	@Override
+	public HotPoint initFirePoint() {
+		return super.initFirePoint();
+	}
+	
+	@Override
+	protected boolean fire() {
+		float init = 3;
+		float amp = 100;
+		float dec = 0.1f;
+	
+		Body src = mEntity.getBody();
+		Vector2 pos = new Vector2(src.getPosition());
+		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
+		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
+		
+		Entity e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		Acceleration a = (Acceleration) e.createBehavior(new Acceleration());
+		a.setAngle(mEntity.getAngle());
+		a.setAcc(acc);
+		if(special){
+			amp = 100;
+			init = 10;
+		}
+		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
+			e.createBehavior(new Oscilate(pos,false, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(0,init),e.getBody().getLocalCenter());
+		}
+		else{
+			e.createBehavior(new Oscilate(pos,true, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter());
+		}
+
+		e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		a = (Acceleration) e.createBehavior(new Acceleration());
+		a.setAngle(mEntity.getAngle());
+		a.setAcc(acc);
+		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
+			e.createBehavior(new Oscilate(pos,false, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(0,-init),e.getBody().getLocalCenter());
+		}
+		else{
+			e.createBehavior(new Oscilate(pos,true, amp, dec));
+			e.getBody().applyLinearImpulse(new Vector2(-init,0),e.getBody().getLocalCenter());
+		}
+		
+		return true;
+	}
+	
+}

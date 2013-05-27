@@ -1,0 +1,10 @@
+package game;
+
+public class Strings {
+
+	public static final String BossTarFound = "Target acquired.\n Egg... Egg... Exterminate!";
+	public static final String BossTarLost = "Error: Abort,Retry,Fail?";
+
+	
+	
+}

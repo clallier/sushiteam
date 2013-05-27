@@ -20,10 +20,11 @@ import com.badlogic.gdx.utils.Array;
 public class FlameThrower extends Weapon{
 
 	public float angle = MathUtils.PI/6;
-	public int nbFrag = 8;
+	public int nbFrag = 4;
 	public float maxDist = 2;
 	public float range = 20000;
 	public float power = 100;
+	private int burstTime;
 
 
 	public FlameThrower(){
@@ -73,7 +74,8 @@ public class FlameThrower extends Weapon{
 			t.setTimer(range/power);
 		}
 		if(special){
-			if(MathUtils.random.nextFloat() < 0.1){
+			if(burstTime <= 0){
+				burstTime = 500;
 				for (int i = 0;i < nbFrag*5;i++) {
 					a = MathUtils.random(angle)-angle/2;
 					d = MathUtils.random(maxDist); //Distance from origin
@@ -121,6 +123,9 @@ public class FlameThrower extends Weapon{
 	@Override
 	public void onUpdateWhileToggled(float dt) {
 		super.onUpdateWhileToggled(dt);
+		if(burstTime >0 ){
+			burstTime -= dt;
+		}
 		if(canFire()){
 			fire();
 			cooldown();

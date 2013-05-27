@@ -7,7 +7,6 @@ import com.badlogic.gdx.physics.box2d.Body;
 import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Behavior;
-import game.entity.Bullet;
 import game.entity.EnergyBullet;
 
 
@@ -38,11 +37,12 @@ public class LaserSource extends Behavior{
 	public void update(float dTime) {
 		float step = MathUtils.PI*2/(nbPperStep);
 		float a = 0;
-		float angle = mEntity.getAngle();
+		float angle = mEntity.getBody().getAngle();
 		for(int i = 0;i < nbPperStep;i++){
 			Vector2 pos = new Vector2(mEntity.getBody().getPosition());
 			float cos = MathUtils.cos(a+angle);
 			float sin = MathUtils.sin(a+angle);
+			System.out.println(angle);
 			pos.add(cos*0.2f,sin*0.2f);
 			createProjectile(pos,a+angle, new EnergyBullet(), 20, 10000,0);
 			a+=step;
