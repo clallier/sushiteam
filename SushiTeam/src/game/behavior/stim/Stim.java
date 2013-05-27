@@ -44,4 +44,6 @@ public abstract class Stim extends Temporary{
 	public String getText() {
 		return "Stim";
 	}
+
+	public abstract String getTextureName();
 }

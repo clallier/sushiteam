@@ -1,10 +1,7 @@
 package game.entity.boxes;
 
-import game.Textures;
 import game.behavior.collision.collectable.StimContainer;
 import game.behavior.stim.Stim;
-
-import com.badlogic.gdx.graphics.Color;
 
 public class StimBox extends Box{
 	
@@ -16,7 +13,7 @@ public class StimBox extends Box{
 		super.initActions();
 		cont = (StimContainer) createBehavior(new StimContainer());
 		setStim(s);
-		r.setTexture(Textures.laserCrate);
+		r.setTexture(s.getTextureName());
 	}
 	
 	
@@ -25,17 +22,7 @@ public class StimBox extends Box{
 		this.s = s;
 		if(cont != null){
 			cont.setStim(s);
-			setColor();
+			//r.setTexture(s.getTextureName());
 		}
-	}
-
-
-
-	private void setColor() {
-		if(s.getText().contains("overdrive"))
-			r.setColor(Color.RED);
-		else
-			r.setColor(Color.YELLOW);
-	}
-	
+	}	
 }

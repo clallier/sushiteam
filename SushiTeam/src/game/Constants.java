@@ -25,10 +25,10 @@ public class Constants {
 
 	
 	/*Graphics*/
-	public static int screenw = 600;
-	public static int screenh = 600;
-	public static int viewportw = 600;
-	public static int viewporth = 600;
+	public static int screenw = 800;
+	public static int screenh = 800;
+	public static int viewportw = 800;
+	public static int viewporth = 800;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
@@ -37,6 +37,7 @@ public class Constants {
 
 	public static final int chainReleaseTime = 2000; //in ms 
 	public static final float chainBonus = 0.22f; // in %
+	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
 	public static final int BaseBudget = 100;
 	public static final int BossIncBudget = 20;
@@ -51,16 +52,16 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
-	public static final boolean bossDebug = true;
+	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
-	public static final boolean lockRot = true;
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
+	public static final boolean lockRot = false;
 
 	
 	public static final float mobDrop = 1/12f;

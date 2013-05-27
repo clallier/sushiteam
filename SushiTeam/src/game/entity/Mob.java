@@ -1,5 +1,6 @@
 package game.entity;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
@@ -62,6 +63,7 @@ public class Mob extends Entity {
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mob);
+		r.setColor(Color.GREEN);
 		createBehavior(new EnnemyTAG());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());

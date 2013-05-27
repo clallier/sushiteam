@@ -261,15 +261,15 @@ public abstract class Weapon extends Behavior{
 	public String getAmmoTexture(){
 		switch (ammo.getType()) {
 		case Bullet:
-			return Textures.bullet;
+			return Textures.bullet_gui;
 		case Energy:
-			return Textures.laser;
+			return Textures.laser_gui;
 		case Oil:
-			return Textures.oil;
+			return Textures.oil_gui;
 		case Rocket:
-			return Textures.rocket;
+			return Textures.rocket_gui;
 		case Shell:
-			return Textures.shell;
+			return Textures.shell_gui;
 		default:
 			break;
 		}

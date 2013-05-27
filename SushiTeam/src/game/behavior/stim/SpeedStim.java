@@ -1,5 +1,6 @@
 package game.behavior.stim;
 
+import game.Textures;
 import game.message.SpeedStimMsg;
 
 public class SpeedStim extends Stim{
@@ -23,5 +24,10 @@ public class SpeedStim extends Stim{
 	@Override
 	protected void updateApply(float dTime) {
 		apply();
+	}
+
+	@Override
+	public String getTextureName() {
+		return Textures.speedCrate;
 	}
 }
