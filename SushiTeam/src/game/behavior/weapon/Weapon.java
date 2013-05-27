@@ -142,8 +142,7 @@ public abstract class Weapon extends Behavior{
 				if(!Constants.lockRot)
 					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 				mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), Constants.FireSlowFactor));
-			}
-			else{
+			}else{
 				onToggledOff();
 				if(!Constants.lockRot)
 					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));

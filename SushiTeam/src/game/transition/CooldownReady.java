@@ -1,5 +1,7 @@
 package game.transition;
 
+import com.sun.org.apache.bcel.internal.generic.ISUB;
+
 import engine.fsm.State;
 import engine.fsm.Transition;
 import game.behavior.skill.Skill;
@@ -17,6 +19,7 @@ public class CooldownReady extends Transition{
 
 	@Override
 	public boolean isVerified() {
+		System.out.println(skill.toString() + " " + skill.isUp());
 		if(skill == null)
 			return false;
 		return skill.isUp();

@@ -25,6 +25,10 @@ public class ChargeToTarget extends ChargeTo {
 			pos.y = Constants.worldw/2;
 		}
 	}
+	
+	@Override
+	public void onExit() {
+	}
 
 
 }

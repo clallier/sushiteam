@@ -8,6 +8,7 @@ import game.behavior.AnimSwapper;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Skill;
 import game.behavior.weapon.BossScanner;
+import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 import game.genetics.MoveGene;
 import game.gui.Notification;
@@ -18,6 +19,7 @@ import game.state.ExecSkill;
 import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TargetFound;
+import game.transition.TargetLost;
 import game.transition.isAroundPoint;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -60,24 +62,33 @@ public class Boss extends Mob{
 		Vector2 charge = new Vector2(p.x,Constants.worldw/2);
 		c.setPos(charge);
 		Weapon l =  (Weapon) createBehavior(new BossScanner());
-		FireWeapon rot = (FireWeapon) createBehavior(new FireWeapon());
-		rot.setCooldown(5000);
-		rot.setExecTime(1000);
-		rot.setweapon(l);
-		State skill = fsm.createState(new ExecSkill(this,rot));
+		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
+		fire.setCooldown(5000);
+		fire.setExecTime(1000);
+		fire.setweapon(l);
+		State skill = fsm.createState(new ExecSkill(this,fire));
 		
 		isAroundPoint t = (isAroundPoint) fsm.createTransition(new isAroundPoint(this), c.getId(), skill.getId());
 		t.setPoint(charge);
 		
 		State roam = fsm.createState(new ChargeTowardCenter(this));
-		fsm.createTransition(new OnCooldown(rot), skill.getId(), roam.getId());
-		fsm.createTransition(new CooldownReady(rot),roam.getId(),skill.getId());
+		fsm.createTransition(new OnCooldown(fire), skill.getId(), roam.getId());
+		fsm.createTransition(new CooldownReady(fire),roam.getId(),skill.getId());
 		
 		ChargeToTarget totarget = (ChargeToTarget) fsm.createState(new ChargeToTarget(this,fov));
 		
 		fsm.createTransition(new TargetFound(fov),roam.getId(),totarget.getId());
-		isAroundPoint around = (isAroundPoint) fsm.createTransition(new isAroundPoint(this), totarget.getId(), roam.getId());
-		around.setPoint(totarget.getPos());
+		fsm.createTransition(new TargetLost(fov), totarget.getId(), roam.getId());
+		
+		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
+		TheLaser las = (TheLaser) createBehavior(new TheLaser());
+		fireLaser.setCooldown(3000);
+		fireLaser.setExecTime(2500);
+		fireLaser.setweapon(las);
+		
+		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));
+		fsm.createTransition(new CooldownReady(fireLaser), totarget.getId(), sk.getId());
+		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), roam.getId());
 
 	}
 

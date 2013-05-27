@@ -10,8 +10,6 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
-import engine.message.SoundMessage;
-import engine.message.SoundMessage.Order;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
@@ -205,7 +203,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			b.initFsm(new MoveGene(new RandomMotion(b),0), null);
 			b.setValues(waves, 5, 70, 70);
 		}
-		sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
+		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}
 
 	@Override

@@ -34,4 +34,9 @@ public class FireWeapon extends Skill{
 	public void update(float dTime) {
 		super.update(dTime);
 	}
+	
+	@Override
+	public String toString() {
+		return weapon.getClass().getSimpleName();
+	}
 }
