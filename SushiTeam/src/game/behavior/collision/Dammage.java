@@ -52,4 +52,8 @@ public class Dammage extends Collision{
 		this.dammage = dammage;
 	}
 
+	public float getDammage() {
+		return dammage;
+	}
+
 }

@@ -2,13 +2,15 @@ package game.entity;
 
 import engine.OrientedAnim;
 import engine.fsm.State;
+import engine.fsm.test.EntityAction;
 import game.Constants;
 import game.Models;
+import game.Strings;
 import game.behavior.AnimSwapper;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Skill;
+import game.behavior.weapon.BossLaser;
 import game.behavior.weapon.BossScanner;
-import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 import game.genetics.MoveGene;
 import game.gui.Notification;
@@ -20,9 +22,9 @@ import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
+import game.transition.TimeTransition;
 import game.transition.isAroundPoint;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -77,28 +79,45 @@ public class Boss extends Mob{
 		
 		ChargeToTarget totarget = (ChargeToTarget) fsm.createState(new ChargeToTarget(this,fov));
 		
-		fsm.createTransition(new TargetFound(fov),roam.getId(),totarget.getId());
-		fsm.createTransition(new TargetLost(fov), totarget.getId(), roam.getId());
+		TargetFound found = (TargetFound) fsm.createTransition(new TargetFound(fov),roam.getId(),totarget.getId());
+		found.addAction(new EntityAction(this) {
+			@Override
+			public void exec() {
+				e.getSimulation().createEntity(new Notification(Strings.BossTarFound), e.getBody().getPosition());
+			}
+		});
 		
+		TargetLost lost = (TargetLost)fsm.createTransition(new TargetLost(fov), totarget.getId(), roam.getId());
+		lost.addAction(new EntityAction(this) {
+			@Override
+			public void exec() {
+				e.getSimulation().createEntity(new Notification(Strings.BossTarLost), e.getBody().getPosition());
+			}
+		});
 		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
-		TheLaser las = (TheLaser) createBehavior(new TheLaser());
-		fireLaser.setCooldown(3000);
+		BossLaser las = (BossLaser) createBehavior(new BossLaser());
+		fireLaser.setCooldown(4000);
 		fireLaser.setExecTime(2500);
 		fireLaser.setweapon(las);
 		
 		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));
 		fsm.createTransition(new CooldownReady(fireLaser), totarget.getId(), sk.getId());
-		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), roam.getId());
+		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), totarget.getId());
+		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(5000), totarget.getId(), totarget.getId());
+		timer.addAction(new EntityAction(this) {
+			@Override
+			public void exec() {
+				Boss b = (Boss) e;
+				b.fov.clearFov();
+			}
+		});
 
 	}
 
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(MathUtils.random.nextFloat() < Constants.textProba/100){
-			int i = MathUtils.random.nextInt(Constants.bossTexts.size);
-			mSimController.createEntity(new Notification(Constants.bossTexts.get(i)), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
-		}
+
 	}
 
 }

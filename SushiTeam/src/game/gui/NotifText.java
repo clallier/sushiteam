@@ -14,7 +14,7 @@ public class NotifText extends LayoutBehavior{
 	Label text;
 	String s;
 	
-	public NotifText(String s ){
+	public NotifText(String s){
 		this.s = s;
 		relative = false;
 	}
@@ -25,6 +25,10 @@ public class NotifText extends LayoutBehavior{
 		LabelStyle st = new LabelStyle(fnt,Color.WHITE);
 		text = new Label(s, st);
 		text.setAlignment(Align.center);
+		if(!relative){
+			layout.setTransform(true);
+			layout.setScale(mSimController.mSimulationRenderer.getScale());
+		}
 		layout.add(text).width(32).height(32).center();
 	}
 

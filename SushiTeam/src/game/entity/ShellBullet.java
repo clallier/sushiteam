@@ -11,4 +11,9 @@ public class ShellBullet extends Bullet {
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.shell);
 	}
+	
+	@Override
+	protected float getDammage() {
+		return 0.5f;
+	}
 }

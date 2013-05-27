@@ -1,10 +1,12 @@
 package game.behavior.skill;
 
-import com.badlogic.gdx.math.MathUtils;
-
+import engine.Entity;
 import engine.Entity.Orientation;
-
 import game.behavior.weapon.Weapon;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 public class FireWeapon extends Skill{
 
@@ -21,7 +23,11 @@ public class FireWeapon extends Skill{
 	}
 
 	private void selectOrientation() {
-		mEntity.setOrient(Orientation.values()[MathUtils.random(3)]);
+		Array<Entity> players = mSimController.getPlayers();
+		Entity p = players.get(MathUtils.random.nextInt(players.size));
+		Vector2 pos = p.getBody().getPosition();
+		mEntity.lookAt(pos);
+		//mEntity.setOrient(Orientation.values()[MathUtils.random(3)]);
 	}
 
 	@Override
