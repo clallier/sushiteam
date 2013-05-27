@@ -1100,6 +1100,13 @@ SamFurry_right7
   orig: 26, 40
   offset: 0, 0
   index: -1
+none
+  rotate: false
+  xy: 649, 474
+  size: 1, 1
+  orig: 1, 1
+  offset: 0, 0
+  index: -1
 
 game3.png
 format: RGBA8888
@@ -1285,51 +1292,79 @@ weapon/turret
   orig: 16, 20
   offset: 0, 0
   index: -1
+weapon/turretB
+  rotate: false
+  xy: 73, 11
+  size: 16, 20
+  orig: 16, 20
+  offset: 0, 0
+  index: -1
+weapon/turretF
+  rotate: false
+  xy: 91, 11
+  size: 16, 20
+  orig: 16, 20
+  offset: 0, 0
+  index: -1
+weapon/turretL
+  rotate: false
+  xy: 109, 11
+  size: 16, 20
+  orig: 16, 20
+  offset: 0, 0
+  index: -1
 weapon/flameThrower
   rotate: false
-  xy: 73, 20
+  xy: 127, 20
   size: 22, 11
   orig: 22, 11
   offset: 0, 0
   index: -1
 weapon/flameThrowerL
   rotate: false
-  xy: 97, 20
+  xy: 151, 20
   size: 22, 11
   orig: 22, 11
   offset: 0, 0
   index: -1
 weapon/minigun
   rotate: false
-  xy: 121, 21
+  xy: 175, 21
   size: 23, 10
   orig: 23, 10
   offset: 0, 0
   index: -1
 weapon/minigunL
   rotate: false
-  xy: 146, 21
+  xy: 200, 21
   size: 23, 10
   orig: 23, 10
   offset: 0, 0
   index: -1
+weapon/flameThrowerB
+  rotate: false
+  xy: 39, 1
+  size: 10, 7
+  orig: 10, 7
+  offset: 0, 0
+  index: -1
 weapon/launcher
   rotate: false
-  xy: 171, 22
+  xy: 225, 22
   size: 18, 9
   orig: 18, 9
   offset: 0, 0
   index: -1
 weapon/launcherL
   rotate: false
-  xy: 191, 22
+  xy: 245, 22
   size: 18, 9
   orig: 18, 9
   offset: 0, 0
   index: -1
 weapon/knife
   rotate: false
-  xy: 211, 16
+  xy: 265, 16
   size: 15, 15
   orig: 15, 15
   offset: 0, 0
@@ -1348,192 +1383,248 @@ weapon/smgL
   orig: 11, 8
   offset: 0, 0
   index: -1
-weapon/laserRifle
-  rotate: false
-  xy: 228, 27
-  size: 16, 4
-  orig: 16, 4
-  offset: 0, 0
-  index: -1
-weapon/laserRifleL
-  rotate: false
-  xy: 73, 14
-  size: 16, 4
-  orig: 16, 4
-  offset: 0, 0
-  index: -1
 weapon/barricade_ico
   rotate: false
-  xy: 228, 17
+  xy: 81, 1
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/defib_ico
   rotate: false
-  xy: 238, 17
+  xy: 91, 1
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/dualgun
   rotate: false
-  xy: 81, 4
+  xy: 101, 1
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/dualgunL
   rotate: false
-  xy: 91, 10
+  xy: 111, 1
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/dualgun_ico
   rotate: false
-  xy: 101, 10
+  xy: 121, 1
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
+weapon/laserRifle
+  rotate: false
+  xy: 282, 27
+  size: 16, 4
+  orig: 16, 4
+  offset: 0, 0
+  index: -1
+weapon/laserRifleL
+  rotate: false
+  xy: 127, 14
+  size: 16, 4
+  orig: 16, 4
+  offset: 0, 0
+  index: -1
 weapon/flamethrower_ico
   rotate: false
-  xy: 111, 10
+  xy: 282, 17
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/gun
   rotate: false
-  xy: 121, 11
+  xy: 292, 17
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
+weapon/minigunF
+  rotate: false
+  xy: 302, 18
+  size: 7, 13
+  orig: 7, 13
+  offset: 0, 0
+  index: -1
+weapon/launcherF
+  rotate: false
+  xy: 311, 18
+  size: 6, 13
+  orig: 6, 13
+  offset: 0, 0
+  index: -1
 weapon/gunL
   rotate: false
-  xy: 121, 1
+  xy: 319, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/gun_ico
   rotate: false
-  xy: 131, 11
+  xy: 329, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/laserRifle_ico
   rotate: false
-  xy: 131, 1
+  xy: 339, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/launcher_ico
   rotate: false
-  xy: 141, 11
+  xy: 349, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/life100_ico
   rotate: false
-  xy: 141, 1
+  xy: 359, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/life25_ico
   rotate: false
-  xy: 151, 11
+  xy: 369, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/life50_ico
   rotate: false
-  xy: 151, 1
+  xy: 379, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/life5_ico
   rotate: false
-  xy: 161, 11
+  xy: 389, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/life75_ico
   rotate: false
-  xy: 161, 1
+  xy: 399, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/mine0
   rotate: false
-  xy: 171, 12
+  xy: 409, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/mine1
   rotate: false
-  xy: 181, 12
+  xy: 419, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/mine_ico
   rotate: false
-  xy: 171, 2
+  xy: 429, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/minigun_ico
   rotate: false
-  xy: 191, 12
+  xy: 439, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/pheromon_ico
   rotate: false
-  xy: 201, 12
+  xy: 449, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/shotgun_ico
   rotate: false
-  xy: 181, 2
+  xy: 459, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/smg_ico
   rotate: false
-  xy: 191, 2
+  xy: 469, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 weapon/turret_ico
   rotate: false
-  xy: 201, 2
+  xy: 479, 23
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
+weapon/smgF
+  rotate: false
+  xy: 489, 24
+  size: 8, 7
+  orig: 8, 7
+  offset: 0, 0
+  index: -1
+weapon/flameThrowerF
+  rotate: false
+  xy: 131, 2
+  size: 4, 10
+  orig: 4, 10
+  offset: 0, 0
+  index: -1
+weapon/shotgunF
+  rotate: false
+  xy: 137, 2
+  size: 4, 10
+  orig: 4, 10
+  offset: 0, 0
+  index: -1
+weapon/gunF
+  rotate: false
+  xy: 499, 26
+  size: 6, 5
+  orig: 6, 5
+  offset: 0, 0
+  index: -1
 weapon/pheromon
   rotate: false
-  xy: 211, 6
+  xy: 507, 23
   size: 4, 8
   orig: 4, 8
+  offset: 0, 0
+  index: -1
+weapon/dualgunF
+  rotate: false
+  xy: 145, 14
+  size: 6, 4
+  orig: 6, 4
+  offset: 0, 0
+  index: -1
+weapon/laserRifleF
+  rotate: false
+  xy: 143, 5
+  size: 3, 7
+  orig: 3, 7
   offset: 0, 0
   index: -1

@@ -63,7 +63,7 @@ public class Mob extends Entity {
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mob);
-		r.setColor(Color.GREEN);
+
 		createBehavior(new EnnemyTAG());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
