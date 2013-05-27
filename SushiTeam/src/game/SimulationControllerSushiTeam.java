@@ -199,7 +199,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			m.setValues(waves, 5, 70, 70);
 		}
 		if(Constants.bossDebug){
-			Boss b = (Boss) createEntity(new Boss(), 10, 10);
+			Boss b = (Boss) createEntity(new Boss(10), 10, 10);
 			b.initFsm(new MoveGene(new RandomMotion(b),0), null);
 			b.setValues(waves, 5, 70, 70);
 		}

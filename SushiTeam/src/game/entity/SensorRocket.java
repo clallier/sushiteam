@@ -9,10 +9,12 @@ import game.behavior.collision.SensorWave;
 public class SensorRocket extends EnergyBullet{
 
 	private Vector2 pos;
-	public SensorRocket(Vector2 pos, Entity src) {
+	private int nbWave;
+	public SensorRocket(Vector2 pos, int nbWave, Entity src) {
 		super();
 		this.pos = pos;
 		this.src = src;
+		this.nbWave = nbWave;
 	}
 
 	private Entity src;
@@ -25,7 +27,7 @@ public class SensorRocket extends EnergyBullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new SensorWave(pos, src));
+		createBehavior(new SensorWave(nbWave,pos, src));
 	}
 
 }

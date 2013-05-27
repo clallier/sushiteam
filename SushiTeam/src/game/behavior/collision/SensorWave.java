@@ -23,10 +23,11 @@ public class SensorWave extends Explode{
 	Array<Array<Projectile>> waves = new Array<Array<Projectile>>();
 	private Entity src; 
 	
-	public SensorWave(Vector2 loc,Entity src) {
+	public SensorWave(int nbWave, Vector2 loc,Entity src) {
 		super();
 		this.loc = loc;
 		this.src = src;
+		this.nbWave = nbWave;
 	}
 	
 	@Override

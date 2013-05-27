@@ -32,7 +32,12 @@ import com.badlogic.gdx.utils.ObjectMap;
 public class Boss extends Mob{
 
 	private AnimSwapper swapper;
+	private int bossId = 1;
 
+	public Boss(int bossID){
+		this.bossId  = bossID;
+	}
+	
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
@@ -50,7 +55,7 @@ public class Boss extends Mob{
 	protected void initActions() {
 		super.initActions();
 		score = 5009;
-		getDammage().setValues(40, 0);
+		getDammage().setValues(30+20*bossId, 0);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",Models.bossStop);
 		anims.put("running",Models.boss);
@@ -63,7 +68,7 @@ public class Boss extends Mob{
 		Vector2 p = getBody().getPosition();
 		Vector2 charge = new Vector2(p.x,Constants.worldw/2);
 		c.setPos(charge);
-		Weapon l =  (Weapon) createBehavior(new BossScanner());
+		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId,2*(1+bossId)));
 		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
 		fire.setCooldown(5000);
 		fire.setExecTime(1000);
@@ -103,7 +108,7 @@ public class Boss extends Mob{
 		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));
 		fsm.createTransition(new CooldownReady(fireLaser), totarget.getId(), sk.getId());
 		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), totarget.getId());
-		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(5000), totarget.getId(), totarget.getId());
+		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(10000+bossId*5000), totarget.getId(), totarget.getId());
 		timer.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {
