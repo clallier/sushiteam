@@ -1,14 +1,13 @@
 package game.entity;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
-
 import engine.behavior.TextureRenderer;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Acceleration;
 import game.behavior.collision.Explode;
+
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 public class Rocket extends Projectile{
 
@@ -37,24 +36,6 @@ public class Rocket extends Projectile{
 		d.setSound(Sounds.rocketHit);
 	}
 
-	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-		Vector2 v = getBody().getLinearVelocity();
-		float a = 0;
-		if(Math.abs(v.x) > Math.abs(v.y)){
-			if(v.x > 0)
-				a = 0;
-			if(v.x < 0)
-				a = MathUtils.PI;
-		}else{
-			if(v.y > 0)
-				a = MathUtils.PI/2;
-			if(v.y < 0)
-				a = MathUtils.PI*3/2;
-		}
-		acc.setAngle(a);
-	}
 
 	@Override
 	protected float getDammage() {

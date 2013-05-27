@@ -49,12 +49,25 @@ public abstract class Weapon extends Behavior{
 	public float height;
 	public float weaponH;
 
+	public Entity createProjectile(Vector2 pos,float a, Entity type,float power,float range,float deviation) {
+		Entity bullet = mSimController.createEntity(type, 0, 0);
+		Body b = bullet.getBody();
+		b.setTransform(pos, mEntity.getAngle());
+		float cos = MathUtils.cos(a);
+		float sin = MathUtils.sin(a);
+		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
+		b.setLinearVelocity(vel);
+		Temporary t = (Temporary) bullet.createBehavior(new Temporary());
+		t.setTimer(range/power);
+		return bullet;
+	}
+
 	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, 0, 0);
 		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getBody().getAngle());
-		float cos = MathUtils.cos(mEntity.getBody().getAngle()+deviation);
-		float sin = MathUtils.sin(mEntity.getBody().getAngle()+deviation);
+		b.setTransform(pos, mEntity.getAngle());
+		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
+		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		b.setLinearVelocity(vel);
 		Temporary t = (Temporary) bullet.createBehavior(new Temporary());
@@ -78,15 +91,18 @@ public abstract class Weapon extends Behavior{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		fireTimer = 1000/getShotPerSec();
+		width = mEntity.getSize().x;
+		height = mEntity.getSize().y;
 		firePoint = initFirePoint();
 		ammo = initAmmo();
+
 	}
 
 	protected  HotPoint initFirePoint(){
-		Vector2 e = new Vector2(width+weaponW,height+weaponH);
+		Vector2 e = new Vector2(width+weaponW,weaponH);
 		Vector2 w = e.cpy().mul(-1,1);
-		Vector2 n = new Vector2(e.y,e.x);
-		Vector2 s = n.cpy().mul(1,-1);
+		Vector2 n = new Vector2(0,height+weaponW);
+		Vector2 s = n.cpy().mul(0,-1);
 		return new HotPoint(n,s,e,w);
 	}
 
@@ -212,7 +228,6 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public boolean isUp() {
-		System.out.println(fireTime);
 		return fireTime >= fireTimer;
 	}
 

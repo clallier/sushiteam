@@ -11,7 +11,7 @@ public class ChargeTo extends EntityState{
 		super(e);
 	}
 
-	Vector2 pos;
+	protected Vector2 pos;
 
 	
 	@Override
@@ -21,7 +21,8 @@ public class ChargeTo extends EntityState{
 	
 	@Override
 	public void onExit() {
-		
+		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(0,0),false,false));
+
 	}
 
 	@Override

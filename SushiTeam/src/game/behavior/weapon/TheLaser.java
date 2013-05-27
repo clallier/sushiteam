@@ -1,18 +1,18 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-
 import engine.Entity;
 import engine.Entity.Orientation;
 import engine.HotPoint;
 import game.Ammo;
+import game.Ammo.AmmoType;
 import game.Models;
 import game.Textures;
-import game.Ammo.AmmoType;
 import game.behavior.Oscilate;
 import game.entity.EnergyBullet;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
 
 public class TheLaser extends Weapon{
 
@@ -24,8 +24,6 @@ public class TheLaser extends Weapon{
 	
 	@Override
 	public HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 2.0f;
 		weaponH = 0.2f;
 		return super.initFirePoint();

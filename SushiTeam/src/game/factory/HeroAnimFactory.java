@@ -1,12 +1,12 @@
 package game.factory;
 
-import engine.OrientedAnim;
-import game.Constants.HeroIdentity;
-import game.Constants;
-import game.Models;
-
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ObjectMap;
+
+import engine.OrientedAnim;
+import game.Constants;
+import game.Constants.HeroIdentity;
+import game.Models;
 
 public class HeroAnimFactory {
 	public static ObjectMap<String, OrientedAnim> create(HeroIdentity hero) {

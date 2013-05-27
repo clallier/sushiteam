@@ -8,7 +8,6 @@ import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;
 import game.behavior.tags.AllyTag;
-import game.behavior.tags.HeroTAG;
 import game.behavior.tags.Leader;
 import game.message.RallyingMessage;
 import game.message.SushiMessageType;
@@ -89,10 +88,6 @@ public class FOV extends Collision{
 	
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		if(mEntity.hasBehaviour(HeroTAG.class)){
-			if(ennemies.contains(otherId, false))
-			System.out.println(ennemies + "rm " + otherId);
-		}
 		allied.removeValue(otherId, false);
 		leaders.removeValue(otherId, false);
 		ennemies.removeValue(otherId,false);

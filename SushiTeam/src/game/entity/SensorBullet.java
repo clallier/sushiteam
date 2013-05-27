@@ -1,0 +1,19 @@
+package game.entity;
+
+import engine.Entity;
+import game.behavior.collision.Sensor;
+
+public class SensorBullet extends EnergyBullet{
+	
+	private Entity src;
+
+	public SensorBullet(Entity src){
+		this.src = src;
+	}
+	
+	@Override
+	protected void initActions() {
+		super.initActions();
+		createBehavior(new Sensor(src));
+	}
+}

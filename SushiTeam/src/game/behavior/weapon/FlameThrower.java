@@ -38,8 +38,6 @@ public class FlameThrower extends Weapon{
 	
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 2f;
 		weaponH = 0.1f;
 		return super.initFirePoint();
@@ -55,7 +53,7 @@ public class FlameThrower extends Weapon{
 		float a = 0;
 		float d = 0;
 		Vector2 ent = mEntity.getBody().getPosition();
-		float ma = mEntity.getBody().getAngle();
+		float ma = mEntity.getAngle();
 		for (int i = 0;i < nbFrag;i++) {
 			a = MathUtils.random(angle)-angle/2;
 			d = MathUtils.random(maxDist); //Distance from origin
@@ -66,9 +64,8 @@ public class FlameThrower extends Weapon{
 			p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 
 			Flame bullet = (Flame) mSimController.createEntity(new Flame(), 0, 0);
-			Body src = mEntity.getBody();
 			Body b = bullet.getBody();
-			b.setTransform(p, src.getAngle());
+			b.setTransform(p, mEntity.getAngle());
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
 			b.setLinearVelocity(vel);
 			bullets.add(bullet);

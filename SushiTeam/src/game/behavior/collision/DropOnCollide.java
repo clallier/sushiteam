@@ -20,7 +20,7 @@ public class DropOnCollide extends Explode{
 	protected void explode() {
 		for (Entity s : entitiesToDrop) {
 			Entity e = mSimController.createEntity(s, 0, 0);
-			e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getBody().getAngle());
+			e.getBody().setTransform(mEntity.getBody().getPosition(), mEntity.getAngle());
 		}
 	}
 

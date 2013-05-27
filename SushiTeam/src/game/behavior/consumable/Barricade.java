@@ -20,8 +20,8 @@ public class Barricade extends Consumable{
 			Body src = mEntity.getBody();
 			Body b = e.getBody();
 			Vector2 pos = src.getPosition();
-			double cos = MathUtils.cos(src.getAngle());
-			double sin = MathUtils.sin(src.getAngle());
+			double cos = MathUtils.cos(mEntity.getAngle());
+			double sin = MathUtils.sin(mEntity.getAngle());
 			pos.x += (mEntity.getSize().x+ 1 + e.getSize().x)*cos;
 			pos.y += (mEntity.getSize().y+1+ e.getSize().y)*sin;
 			b.setTransform(pos, src.getAngle()+MathUtils.PI/2);

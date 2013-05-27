@@ -37,8 +37,6 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 1.7f;
 		weaponH = 0.4f;
 		return super.initFirePoint();
@@ -50,7 +48,7 @@ public class Shotgun extends Weapon{
 		float a = 0;
 		float d = 0;
 		Vector2 ent = mEntity.getBody().getPosition();
-		float ma = mEntity.getBody().getAngle();
+		float ma = mEntity.getAngle();
 
 		for (int i = 0;i < nbFrag;i++) {
 			a = MathUtils.random(angle)-angle/2;

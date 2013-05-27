@@ -23,8 +23,6 @@ public class Laser extends Weapon {
 
 	@Override
 	public HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 2.0f;
 		weaponH = 0.2f;
 		return super.initFirePoint();
@@ -48,9 +46,9 @@ public class Laser extends Weapon {
 		Body src = mEntity.getBody();
 		Body b = beam.getBody();
 		Vector2 pos = new Vector2(src.getPosition());
-		System.out.println("laser angle " + src.getAngle());
-		pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(src.getAngle());
-		pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(src.getAngle());
+		System.out.println("laser angle " + mEntity.getAngle());
+		pos.x += firePoint.getPoint(mEntity.getOrient()).x + (beam.getW())*MathUtils.cos(mEntity.getAngle());
+		pos.y += firePoint.getPoint(mEntity.getOrient()).y + (beam.getW())*MathUtils.sin(mEntity.getAngle());
 		b.setTransform(pos, src.getAngle());
 		Temporary t = (Temporary) beam.createBehavior(new Temporary());
 		t.setTimer(beamTimer);

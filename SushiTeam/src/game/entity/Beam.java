@@ -1,14 +1,14 @@
 package game.entity;
 
-import engine.SimulationController;
-import engine.behavior.TextureRenderer;
-import game.Textures;
-import game.behavior.collision.Dammage;
-
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+
+import engine.SimulationController;
+import engine.behavior.TextureRenderer;
+import game.Textures;
+import game.behavior.collision.Dammage;
 
 public class Beam extends Projectile{
 

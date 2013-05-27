@@ -14,14 +14,14 @@ public class Constants {
 	public static final float bodyScale = 10;
 	public static final float GUIIconSize = 32;
 
-	public static final Vector2 heroSize = new Vector2(0.5f,1.7f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
+	public static final Vector2 heroSize = new Vector2(0.5f,1.3f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 boxSize = new Vector2(1f,1f);
 	public static final Vector2 buildinSize = new Vector2(1.7f,1.2f);
-	public static final Vector2 bossSize =  new Vector2(1.1f*2,2.3f*2);
+	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "0.21";
+	public static final String version = "0.25";
 
 	
 	/*Graphics*/
@@ -49,15 +49,18 @@ public class Constants {
 
 	public static final String font = "data/font/default.fnt";
 	
+	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
-	public static final boolean wavesActive = true;
-	public static final boolean mobDebug = false;
-	public static final boolean showGUIScreen = true;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
-	public static final boolean lockRot = false;
+	public static final boolean mobDebug = false;
+
+	//Should be true
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
+	public static final boolean lockRot = true;
 
 	
 	public static final float mobDrop = 1/12f;

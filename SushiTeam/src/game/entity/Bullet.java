@@ -1,10 +1,10 @@
 package game.entity;
 
+import com.badlogic.gdx.physics.box2d.CircleShape;
+
 import engine.behavior.TextureRenderer;
 import game.Sounds;
 import game.Textures;
-
-import com.badlogic.gdx.physics.box2d.CircleShape;
 
 public class Bullet extends Projectile{
 	TextureRenderer r;

@@ -13,8 +13,6 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 2.1f;
 		weaponH = -0.35f;
 		return super.initFirePoint();

@@ -27,8 +27,6 @@ public class DualGun extends BaseGun{
 
 	@Override
 	protected HotPoint initFirePoint() {
-		width = mEntity.getSize().x/2;
-		height = 0;
 		weaponW = 1f;
 		weaponH = 0.2f;
 		return super.initFirePoint();
@@ -54,8 +52,8 @@ public class DualGun extends BaseGun{
 	private Vector2 getGunPos() {
 		Body src = mEntity.getBody();
 		Vector2 pos = src.getPosition().cpy();
-		double cos = MathUtils.cos(src.getAngle());
-		double sin = MathUtils.sin(src.getAngle());
+		double cos = MathUtils.cos(mEntity.getAngle());
+		double sin = MathUtils.sin(mEntity.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()*oscil);
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;

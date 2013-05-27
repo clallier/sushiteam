@@ -28,8 +28,6 @@ public class SMG extends BaseGun {
 	
 	@Override
 	protected HotPoint initFirePoint() {
-		 width = mEntity.getSize().x/2;
-		 height = 0;
 		 weaponW = 1.6f;
 		 weaponH = 0.2f;
 		return super.initFirePoint();

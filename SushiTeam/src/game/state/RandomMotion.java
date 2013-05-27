@@ -62,7 +62,6 @@ public class RandomMotion extends MoveState{
 				mPath.add(new Vector2(pos.x,pos.y));
 			}
 		}
-		System.out.println("new tar " + tar);
 	}
 
 	@Override

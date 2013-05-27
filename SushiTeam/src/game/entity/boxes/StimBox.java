@@ -1,10 +1,10 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.graphics.Color;
-
 import game.Textures;
 import game.behavior.collision.collectable.StimContainer;
 import game.behavior.stim.Stim;
+
+import com.badlogic.gdx.graphics.Color;
 
 public class StimBox extends Box{
 	

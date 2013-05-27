@@ -13,7 +13,6 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
-import game.Constants.HeroIdentity;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;

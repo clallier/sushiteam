@@ -8,7 +8,6 @@ public class OnCooldown extends Transition{
 	
 	Skill s;
 	
-	
 	public OnCooldown(){
 		super();
 	}

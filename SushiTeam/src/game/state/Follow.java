@@ -1,9 +1,9 @@
 package game.state;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.Entity;
 import game.entity.Mob;
-
-import com.badlogic.gdx.math.Vector2;
 
 public class Follow extends RandomMotion{
 	
