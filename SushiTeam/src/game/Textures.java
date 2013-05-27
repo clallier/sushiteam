@@ -64,6 +64,13 @@ public class Textures {
 	public static String shell 	= "ammo/shell";
 	
 	//Loader gui
+	public static String bullet_gui 	= "ammo/bullet_one_ico";
+	public static String oil_gui 		= "ammo/oil_one_ico";
+	public static String rocket_gui 	= "ammo/rocket_one_ico";
+	public static String laser_gui 		= "ammo/energy_one_ico";
+	public static String shell_gui 		= "ammo/shell_one_ico";
+	
+	//ammo gui
 	public static String bulletLoader 	= "ammo/bullet_ico";
 	public static String oilLoader 		= "ammo/oil_ico";
 	public static String rocketLoader 	= "ammo/rocket_ico";

@@ -17,7 +17,7 @@ ammo/rockets
   orig: 6, 4
   offset: 0, 0
   index: -1
-ammo/bullet_ico2
+ammo/bullet_one_ico
   rotate: false
   xy: 11, 7
   size: 8, 8
@@ -45,7 +45,7 @@ ammo/oil_ico
   orig: 8, 8
   offset: 0, 0
   index: -1
-ammo/oil_ico2
+ammo/oil_one_ico
   rotate: false
   xy: 51, 7
   size: 8, 8
@@ -73,7 +73,7 @@ ammo/shell_ico
   orig: 8, 8
   offset: 0, 0
   index: -1
-ammo/shell_ico2
+ammo/shell_one_ico
   rotate: false
   xy: 91, 7
   size: 8, 8
