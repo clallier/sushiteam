@@ -90,6 +90,8 @@ public class Textures {
 	public static String defibCrate			= "crates/crate_defib";									
 	public static String turretkitCrate		= "crates/crate_turretkit";
 	public static String lifeCrate			= "crates/crate_life";
+	public static String speedCrate			= "crates/crate_stim_speed";
+	public static String quadCrate			= "crates/crate_quad";
 
 	//puddle
 	public static String puddle	= "puddle"; 

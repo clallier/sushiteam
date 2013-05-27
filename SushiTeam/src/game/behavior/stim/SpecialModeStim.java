@@ -1,5 +1,6 @@
 package game.behavior.stim;
 
+import game.Textures;
 import game.entity.Hero;
 public class SpecialModeStim extends Stim{
 	float slow = 0.33f;
@@ -31,6 +32,11 @@ public class SpecialModeStim extends Stim{
 	@Override
 	protected void updateApply(float dTime) {
 		apply();
+	}
+
+	@Override
+	public String getTextureName() {
+		return Textures.quadCrate;
 	}
 	
 }

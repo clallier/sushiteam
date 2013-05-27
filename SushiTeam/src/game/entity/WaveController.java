@@ -325,7 +325,7 @@ public class WaveController extends Entity {
 
 	public float updateChainModifier(float modifier) {
 		float v = 1f + chainModifier * Constants.chainBonus;
-		if((modifier <0 &&chainModifier > 0) || (modifier >0 && chainModifier < 10))
+		if((modifier <0 &&chainModifier > 0) || (modifier >0 && chainModifier < Constants.maxChain))
 			chainModifier += modifier;
 		chainModifierTime = Constants.chainReleaseTime;
 		return v;
