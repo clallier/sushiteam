@@ -18,7 +18,6 @@ public class Sensor extends Collision{
 		if(id >= 0){
 			Entity tar = mSimController.getEntity(id);
 			if(tar != null && tar.hasBehaviour(Dammageable.class)){
-				System.out.println("sensor collide with " + id);
 				mSimController.sendMessage(new CollisionMessage(src.getId(),MessageType.BeginCollision, id, true));//collision by proxy or new msg?
 				id=-1;	
 			}

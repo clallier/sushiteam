@@ -75,8 +75,7 @@ public class Boss extends Mob{
 		fire.setweapon(l);
 		State skill = fsm.createState(new ExecSkill(this,fire));
 		
-		isAroundPoint t = (isAroundPoint) fsm.createTransition(new isAroundPoint(this), c.getId(), skill.getId());
-		t.setPoint(charge);
+		fsm.createTransition(new CooldownReady(fire), c.getId(), skill.getId());
 		
 		State roam = fsm.createState(new ChargeTowardCenter(this));
 		fsm.createTransition(new OnCooldown(fire), skill.getId(), roam.getId());
@@ -107,6 +106,8 @@ public class Boss extends Mob{
 		
 		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));
 		fsm.createTransition(new CooldownReady(fireLaser), totarget.getId(), sk.getId());
+		fsm.createTransition(new CooldownReady(fire), totarget.getId(), skill.getId());
+
 		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), totarget.getId());
 		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(10000+bossId*5000), totarget.getId(), totarget.getId());
 		timer.addAction(new EntityAction(this) {

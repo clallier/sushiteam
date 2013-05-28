@@ -94,16 +94,23 @@ ammo/bullet
   orig: 3, 3
   offset: 0, 0
   index: -1
-ammo/shell
+ammo/particle
   rotate: false
   xy: 15, 2
   size: 3, 3
   orig: 3, 3
   offset: 0, 0
   index: -1
+ammo/shell
+  rotate: false
+  xy: 101, 7
+  size: 3, 3
+  orig: 3, 3
+  offset: 0, 0
+  index: -1
 ammo/laser
   rotate: false
-  xy: 101, 8
+  xy: 106, 13
   size: 2, 2
   orig: 2, 2
   offset: 0, 0

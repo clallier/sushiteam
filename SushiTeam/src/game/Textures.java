@@ -2,6 +2,7 @@ package game;
 
 
 public class Textures {
+	
 	//Weapons gui
 	public static String GUIgun 			= "weapon/gun_ico";
 	public static String GUIflameThrower 	= "weapon/flamethrower_ico";
@@ -55,6 +56,8 @@ public class Textures {
 	public static String barricade 		= "weapon/barricade";
 	public static String mine0 			= "weapon/mine0";
 	public static String mine1 			= "weapon/mine1";
+	
+	public static final String particle = "ammo/particle";
 	
 	//Ammo gui
 	public static String bullet = "ammo/bullet";

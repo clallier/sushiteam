@@ -6,7 +6,15 @@ public class Temporary extends Behavior{
 
 	/* Time in millis */
 	protected float timer = 100;
+	public Temporary() {
+		super();
+	}
 	
+	public Temporary(float ttl) {
+		super();
+		timer = ttl;
+	}
+
 	public float getTimer() {
 		return timer;
 	}

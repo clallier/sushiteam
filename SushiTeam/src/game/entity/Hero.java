@@ -18,6 +18,7 @@ import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveController;
+import game.behavior.SayanAura;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.AllyTag;
 import game.behavior.tags.HeroTAG;
@@ -57,6 +58,7 @@ public class Hero extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
+		createBehavior(new SayanAura());
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		if(Constants.simulation){
 			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
