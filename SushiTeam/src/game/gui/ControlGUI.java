@@ -185,7 +185,7 @@ public class ControlGUI extends LayoutBehavior{
 		}
 		System.out.println("launching game");
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
-		s.removeEntity(mEntity.getId());
+		mEntity.destroy();
 		s.createGameScreen(infos);
 	}
 

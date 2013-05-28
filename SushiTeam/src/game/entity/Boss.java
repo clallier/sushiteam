@@ -23,7 +23,6 @@ import game.transition.OnCooldown;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
 import game.transition.TimeTransition;
-import game.transition.isAroundPoint;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -68,7 +67,7 @@ public class Boss extends Mob{
 		Vector2 p = getBody().getPosition();
 		Vector2 charge = new Vector2(p.x,Constants.worldw/2);
 		c.setPos(charge);
-		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId,2*(1+bossId)));
+		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId,(1+bossId)));
 		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
 		fire.setCooldown(5000);
 		fire.setExecTime(1000);
@@ -98,6 +97,7 @@ public class Boss extends Mob{
 				e.getSimulation().createEntity(new Notification(Strings.BossTarLost), e.getBody().getPosition());
 			}
 		});
+		
 		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
 		BossLaser las = (BossLaser) createBehavior(new BossLaser());
 		fireLaser.setCooldown(4000);

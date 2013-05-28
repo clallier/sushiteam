@@ -25,7 +25,7 @@ public class WeaponContainer extends Collectable{
 		if(primary){
 			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
 				h.getPrimary().getAmmo().addCharger();
-				mSimController.removeEntity(mEntity.getId());
+				mEntity.destroy();
 				removePressNotif();
 				heroes.clear();
 				return;
@@ -35,7 +35,7 @@ public class WeaponContainer extends Collectable{
 		else
 			h.setSecondaryWeapon(w);
 		mSimController.sendMessage(new SoundMessage(Sounds.take));
-		mSimController.removeEntity(mEntity.getId());
+		mEntity.destroy();
 		removePressNotif();
 		heroes.clear();
 		
@@ -112,7 +112,7 @@ public class WeaponContainer extends Collectable{
 
 	private void removePressNotif() {
 		if(pressNotif != null){
-			mSimController.removeEntity(pressNotif.getId());
+			pressNotif.destroy();
 			pressNotif = null;
 		}
 	}

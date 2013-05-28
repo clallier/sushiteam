@@ -3,6 +3,7 @@ package game;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
@@ -18,8 +19,10 @@ import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
 import game.entity.Hero;
+import game.entity.LaserMine;
 import game.entity.Mob;
 import game.entity.ScoreScreen;
+import game.entity.SensorRocket;
 import game.entity.SimulationMap;
 import game.entity.WaveController;
 import game.genetics.MoveGene;
@@ -199,9 +202,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			m.setValues(waves, 5, 70, 70);
 		}
 		if(Constants.bossDebug){
-			Boss b = (Boss) createEntity(new Boss(10), 10, 10);
+			Boss b = (Boss) createEntity(new Boss(5), 10, 10);
 			b.initFsm(new MoveGene(new RandomMotion(b),0), null);
+			
 			b.setValues(waves, 5, 70, 70);
+			//createEntity(new SensorRocket(100000, new Vector2(10,10), 100, getPlayers().get(0)), 10,10);
 		}
 		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}

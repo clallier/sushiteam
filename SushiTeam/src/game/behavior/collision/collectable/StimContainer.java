@@ -15,7 +15,7 @@ public class StimContainer extends Collectable{
 	public void interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			from.createBehavior(stim);
-			mSimController.removeEntity(mEntity.getId());
+			mEntity.destroy();
 			mSimController.sendMessage(new SoundMessage(Sounds.take));
 			mSimController.createEntity(new Notification(stim.getText(),2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 		}

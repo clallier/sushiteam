@@ -12,6 +12,10 @@ import game.behavior.collision.Dammage;
 
 public class Beam extends Projectile{
 
+	public Beam(float ttl) {
+		super(ttl);
+	}
+
 	private float maxW = 4f;
 	private float maxH = 0.3f;
 	private Fixture beam;

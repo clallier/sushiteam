@@ -32,7 +32,7 @@ public class AmmoContainer extends Collectable{
 				if(type == a.getType()){
 					if(!a.isFull()){
 						a.addCharger();
-						mSimController.removeEntity(mEntity.getId());
+						mEntity.destroy();
 						mSimController.sendMessage(new SoundMessage(Sounds.take));
 						mSimController.createEntity(new Notification("+1 Loader",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 					}else{

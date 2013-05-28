@@ -1,20 +1,21 @@
 package game.entity;
 
-import com.badlogic.gdx.math.Vector2;
-
-import engine.Entity;
-import engine.behavior.TextureRenderer;
-import game.Textures;
 import game.behavior.collision.Dammage;
 
-public abstract class Projectile extends Entity{
+import com.badlogic.gdx.math.Vector2;
+
+public abstract class Projectile extends Particle{
+
+
+	public Projectile(float ttl) {
+		super(ttl);
+	}
+
 	public Dammage d;
 
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.def);
 		d = (Dammage) createBehavior(new Dammage());
 		d.setDammage(getDammage());
 	}

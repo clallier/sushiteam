@@ -1,8 +1,13 @@
 package game.entity;
 
+import engine.behavior.TextureRenderer;
 import game.Textures;
 
 public class EnergyBullet extends Bullet{
+
+	public EnergyBullet(float ttl) {
+		super(ttl);
+	}
 
 	private float dec=0.95f;
 	private float frac = 1;
@@ -10,7 +15,7 @@ public class EnergyBullet extends Bullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		r.setTexture(Textures.laser);
+		((TextureRenderer) getRenderer()).setTexture(Textures.laser);
 	}
 
 	@Override
@@ -22,6 +27,8 @@ public class EnergyBullet extends Bullet{
 	public void update(float dTime) {
 		super.update(dTime);
 		frac -= dec*dTime/1000;
+		if(frac < 0)
+			frac = 0;
 		d.setDammage(dam*frac);
 	}
 	

@@ -2,12 +2,17 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
+import engine.behavior.ImageBehavior;
 import engine.behavior.TextureRenderer;
 import game.Sounds;
 import game.Textures;
 
 public class Bullet extends Projectile{
-	TextureRenderer r;
+	public Bullet(float ttl) {
+		super(ttl);
+		// TODO Auto-generated constructor stub
+	}
+
 	@Override
 	protected void initFixture() {
 		CircleShape c = new CircleShape();
@@ -20,8 +25,8 @@ public class Bullet extends Projectile{
 		super.initActions();
 		d.setDestroyedOnCollision(true);
 		d.setSound(Sounds.bulletHit);
-		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.bullet);
+		ImageBehavior r = getRenderer();
+		((TextureRenderer) r).setTexture(Textures.bullet);
 	}
 
 	@Override

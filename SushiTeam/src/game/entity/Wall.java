@@ -24,7 +24,7 @@ public class Wall extends Entity {
 			Vector2 v = getBody().getPosition();
 			if(a.x < v.x && a.width+a.x > v.x){
 				if(a.y < v.y && a.height + a.y > v.y){
-					mSimController.removeEntity(getId());
+					destroy();
 				}
 			}
 			return true;

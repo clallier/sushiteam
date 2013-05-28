@@ -9,6 +9,10 @@ import com.badlogic.gdx.graphics.Color;
 
 public class Flame extends Bullet{
 
+	public Flame(float ttl) {
+		super(ttl);
+	}
+
 	@Override
 	protected void initActions() {
 		super.initActions();

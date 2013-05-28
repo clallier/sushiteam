@@ -1,6 +1,5 @@
 package game.entity;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
@@ -10,12 +9,16 @@ import game.behavior.Temporary;
 
 public class Particle extends Entity{
 
-	private Color color;
 	private float ttl;
+	private Temporary tmp;
 
-	public Particle(float s,Color c, float ttl) {
+	public Particle(float s, float ttl) {
 		setmScale(new Vector2(s,s));
-		this.color = c;
+		this.ttl = ttl;
+	}
+	
+	public Particle(float ttl) {
+		setmScale(new Vector2(1,1));
 		this.ttl = ttl;
 	}
 
@@ -25,12 +28,25 @@ public class Particle extends Entity{
 	}
 	
 	@Override
+	public void destroy() {
+		mSimController.removeParticle(getId());
+	}
+	
+	public void setTTL(float ttl){
+		this.ttl = ttl;
+		if(tmp != null)
+			tmp.setTimer(ttl);
+		else
+			tmp = (Temporary)createBehavior(new Temporary(ttl));
+	}
+	
+	@Override
 	protected void initActions() {
 		super.initActions();
 		TextureRenderer t = (TextureRenderer) setRenderer(new TextureRenderer());
 		t.setTexture(Textures.particle);
-		t.setColor(color);
-		createBehavior(new Temporary(ttl));
+		if(ttl > 0)
+			tmp = (Temporary)createBehavior(new Temporary(ttl));
 	}
 
 }

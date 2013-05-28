@@ -19,6 +19,7 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
+import game.entity.Particle;
 import game.gui.Notification;
 import game.message.LockRotMessage;
 import game.message.SpecialModeMsg;
@@ -62,16 +63,27 @@ public abstract class Weapon extends Behavior{
 		return bullet;
 	}
 
-	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
-		Entity bullet = mSimController.createEntity(type, 0, 0);
+	public Entity createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
+		Particle bullet = mSimController.createParticle(type, new Vector2());
 		Body b = bullet.getBody();
 		b.setTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
 		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		b.setLinearVelocity(vel);
-		Temporary t = (Temporary) bullet.createBehavior(new Temporary());
-		t.setTimer(range/power);
+		bullet.setTTL(range/power);
+		return bullet;
+	}
+	
+	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
+		Entity bullet = mSimController.createEntity(type, new Vector2());
+		Body b = bullet.getBody();
+		b.setTransform(pos, mEntity.getAngle());
+		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
+		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
+		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
+		b.setLinearVelocity(vel);
+		bullet.createBehavior(new Temporary(range/power));
 		return bullet;
 	}
 

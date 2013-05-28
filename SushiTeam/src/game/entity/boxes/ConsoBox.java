@@ -8,11 +8,11 @@ import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.FlameThrower;
-import game.behavior.weapon.Laser;
 import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
+import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 
 public class ConsoBox extends Box{
@@ -35,7 +35,7 @@ public class ConsoBox extends Box{
 
 		if(w instanceof FlameThrower)
 			textureName = Textures.flameThrowerCrate;
-		else if(w instanceof Laser)
+		else if(w instanceof TheLaser)
 			textureName = Textures.laserCrate;
 		else if(w instanceof MiniGun)
 			textureName = Textures.minigunCrate;
