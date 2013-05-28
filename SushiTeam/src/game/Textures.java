@@ -24,34 +24,48 @@ public class Textures {
 	
 	
 	
-	//Weapons ig
-	public static String none = "";
+	//Weapons igs
+	public static String none = "none";
 	
 	public static String gun 			= "weapon/gun";
 	public static String gunL 			= "weapon/gunL";
+	public static String gunF 			= "weapon/gunF";
 
 	public static String flameThrower 	= "weapon/flameThrower";
 	public static String flameThrowerL 	= "weapon/flameThrowerL";
+	public static String flameThrowerF 	= "weapon/flameThrowerF";
+	public static String flameThrowerB 	= "weapon/flameThrowerB";
 
 	public static String launcher 		= "weapon/launcher";
 	public static String launcherL 		= "weapon/launcherL";
-
+	public static String launcherF 		= "weapon/launcherF";
+	
 	public static String laserRifle 	= "weapon/laserRifle";
 	public static String laserRifleL 	= "weapon/laserRifleL";
+	public static String laserRifleF 	= "weapon/laserRifleF";
 
 	public static String smg 			= "weapon/smg";
 	public static String smgL 			= "weapon/smgL";
+	public static String smgF 			= "weapon/smgF";
 
 	public static String minigun 		= "weapon/minigun";
 	public static String minigunL 		= "weapon/minigunL";
+	public static String minigunF 		= "weapon/minigunF";
 
 	public static String shotgun		= "weapon/shotgun";
 	public static String shotgunL		= "weapon/shotgunL";
+	public static String shotgunF		= "weapon/shotgunF";
 
 	public static String dualgun 		= "weapon/dualgun";
 	public static String dualgunL 		= "weapon/dualgunL";
-
+	public static String dualgunF 		= "weapon/dualgunF";
+	
 	public static String turret			= "weapon/turret";
+	public static String turretB 		= "weapon/turretB";
+	public static String turretL 		= "weapon/turretL";
+	public static String turretF 		= "weapon/turretF";
+	
+	
 	public static String pheromon 		= "weapon/pheromon";
 	public static String barricade 		= "weapon/barricade";
 	public static String mine0 			= "weapon/mine0";
@@ -267,5 +281,4 @@ public class Textures {
 	public static String pressed = "button";
 	public static String def = "ammo/bullet";
 	public static String knob = "knob";
-
 }

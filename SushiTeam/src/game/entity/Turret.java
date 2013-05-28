@@ -26,14 +26,16 @@ public class Turret extends Entity{
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(1.5f, 1.5f);
-		getBody().createFixture(c,1);
+		getBody().createFixture(c,100f);
 		PolygonShape s = createFov(16, MathUtils.PI/6);
 		getBody().createFixture(s,1).setSensor(true);
 		
 		PolygonShape s1 = new PolygonShape();
 		s1.setAsBox(1f, .1f);
 		getBody().createFixture(s1,0);
-		getBody().setType(BodyType.KinematicBody);
+		getBody().setLinearDamping(5f);
+		getBody().setFixedRotation(true);
+		getBody().setType(BodyType.DynamicBody);
 	}
 
 	@Override

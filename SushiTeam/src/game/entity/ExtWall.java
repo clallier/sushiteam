@@ -4,8 +4,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.TextureRenderer;
-import game.Textures;
 
 public class ExtWall extends Entity{
 	PolygonShape wall;
@@ -25,8 +23,6 @@ public class ExtWall extends Entity{
 	
 	@Override
 	protected void initActions() {
-		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.barricade);
 	}
 
 	
