@@ -29,7 +29,7 @@ public class Dammage extends Collision{
 			mSimController.sendMessage( new SoundMessage(sound));
 		e.sendMessage(new DammageMessage(e.getId(),dammage));
 		if(destroyedOnCollision && e.hasBehaviour(Dammageable.class))
-			mSimController.removeEntity(mEntity.getId());
+			mEntity.destroy();
 	}
 
 	@Override

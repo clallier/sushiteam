@@ -61,9 +61,8 @@ public class Constants {
 	//Should be true
 	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = false;
-	public static final boolean lockRot = true;
+	public static final boolean lockRot = false;
 
-	
 	public static final float mobDrop = 1/12f;
 	public static final int healbox = 1;
 	public static final float textProba = 0.2f;
@@ -91,7 +90,7 @@ public class Constants {
 	//minigun
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
-	public static final float FireSlowFactor = 0.5f;
+	public static final float FireSlowFactor = 1f;
 
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

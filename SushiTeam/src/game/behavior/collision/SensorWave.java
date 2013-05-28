@@ -4,7 +4,6 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import game.Sounds;
-import game.behavior.Temporary;
 import game.entity.Bullet;
 import game.entity.Projectile;
 import game.entity.SensorBullet;
@@ -41,7 +40,7 @@ public class SensorWave extends Explode{
 		float a = MathUtils.PI*2/(nbBullet);
 		float angle = mEntity.getBody().getAngle();
 		for(int i = 0;i < nbBullet;i++){
-			Bullet bullet = (Bullet) mSimController.createEntity(new SensorBullet(src), 0, 0);
+			Bullet bullet = (Bullet) mSimController.createParticle(new SensorBullet(src,-1), new Vector2());
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
@@ -74,8 +73,7 @@ public class SensorWave extends Explode{
 			Vector2 pos = src.getPosition();
 			pos.add(b.getPosition());
 			b.setTransform(pos, mEntity.getAngle());
-			Temporary t = (Temporary) bullet.createBehavior(new Temporary());
-			t.setTimer(400);
+			bullet.setTTL(400);
 		}
 		mSimController.sendMessage(new SoundMessage(Sounds.rocketBlast));
 
@@ -83,17 +81,15 @@ public class SensorWave extends Explode{
 	
 	@Override
 	public void update(float dTime) {
-		super.update(dTime);
 		time -= dTime;
-		
-		if(mEntity.getBody().getPosition().dst(loc) < 0.1f && nbWave > 0 && time <= 0){
+		if(mEntity.getBody().getPosition().dst(loc) < 0.1f && waves.size > 0 && time <= 0){
 			mEntity.getBody().setLinearVelocity(0,0);
 			explode();
 			nbWave--;
 			time = 400;
 		}
 		if(nbWave <= 0){
-			mSimController.removeEntity(mEntity.getId());
+			mSimController.removeParticle(mEntity.getId());
 		}
 	}
 	

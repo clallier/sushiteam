@@ -138,7 +138,7 @@ public class SpawnPoint extends Trigger{
 	public void clear(){
 		for (Entity e : spawned) {
 			if(e != null)
-				mSimController.removeEntity(e.getId());
+				e.destroy();
 		}
 		spawned.clear();
 	}

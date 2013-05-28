@@ -58,7 +58,7 @@ public class Hero extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new SayanAura());
+		//createBehavior(new SayanAura());
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		if(Constants.simulation){
 			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		

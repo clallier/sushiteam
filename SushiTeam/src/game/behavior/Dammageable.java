@@ -60,7 +60,7 @@ public class Dammageable extends Behavior {
 			if(mEntity instanceof Hero)
 				mEntity.createBehavior(new KO());
 			else{
-				mSimController.removeEntity(mEntity.getId());
+				mEntity.destroy();
 			}
 		}
 		if(mPV > mPVMax)

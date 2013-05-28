@@ -5,6 +5,10 @@ import game.Textures;
 
 public class ShellBullet extends Bullet {
 
+	public ShellBullet(float ttl) {
+		super(ttl);
+	}
+
 	@Override
 	protected void initActions() {
 		super.initActions();

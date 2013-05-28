@@ -17,7 +17,7 @@ public class LifeContainer extends Collectable{
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
-				mSimController.removeEntity(mEntity.getId());
+				mEntity.destroy();
 				mSimController.sendMessage(new DammageMessage(h.getId(),-heal));
 				mSimController.createEntity(new Notification("+1 HP",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 			}else{

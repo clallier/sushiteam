@@ -1,27 +1,22 @@
 package game.behavior.collision;
 
-import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Gdx;
+import engine.Entity;
+import engine.SimulationController;
+import engine.message.SoundMessage;
+import game.Sounds;
+import game.entity.Bullet;
+import game.entity.Projectile;
+
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
-import engine.SimulationController;
-import engine.message.SoundMessage;
-import game.Sounds;
-import game.behavior.Temporary;
-import game.entity.Bullet;
-import game.entity.Projectile;
-
-
 public class Explode extends Collision{
-	boolean triggered = false;
-	int nbBullet = 30;
-	Array<Projectile> bullets;
-	float power = 25;
-	
+	protected boolean triggered = false;
+	protected int nbBullet = 30;
+	protected Array<Projectile> bullets;
+	protected float power = 25;
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
@@ -32,17 +27,13 @@ public class Explode extends Collision{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		bullets = new Array<Projectile>();
-		if(Gdx.app.getType() == ApplicationType.WebGL){
-			power = 80;
-			nbBullet = 30;
-		}
 		createBullets();
 	}
 
 	protected void createBullets() {
 		float a = MathUtils.PI*2/(nbBullet);
 		for(int i = 0;i < nbBullet;i++){
-			Bullet bullet = (Bullet) mSimController.createEntity(new Bullet(), 0, 0);
+			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1), new Vector2());
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
@@ -64,7 +55,7 @@ public class Explode extends Collision{
 	@Override
 	public void update(float dTime) {
 		if(triggered){
-			mSimController.removeEntity(mEntity.getId());
+			mEntity.destroy();
 			explode();
 		}
 
@@ -78,8 +69,7 @@ public class Explode extends Collision{
 			Vector2 pos = src.getPosition();
 			pos.add(b.getPosition());
 			b.setTransform(pos, mEntity.getAngle());
-			Temporary t = (Temporary) bullet.createBehavior(new Temporary());
-			t.setTimer(400);
+			bullet.setTTL(400);
 		}
 		mSimController.sendMessage(new SoundMessage(Sounds.rocketBlast));
 

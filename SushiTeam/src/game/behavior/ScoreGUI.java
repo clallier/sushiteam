@@ -213,7 +213,7 @@ public class ScoreGUI extends LayoutBehavior{
 			if(!submited)
 				s.getBoard().submitScore("test", name.getText().toString(), (int) score);	
 			submited = true;
-			s.removeEntity(mEntity.getId());
+			mEntity.destroy();
 			s.restart();
 		}
 	}

@@ -1,18 +1,19 @@
 package game.entity;
 
+import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Acceleration;
+import game.behavior.collision.Dammage;
 import game.behavior.collision.Explode;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-public class Rocket extends Projectile{
-
+public class Rocket extends Entity{
 	protected Acceleration acc;
-	protected TextureRenderer r;
+	public Dammage d;
 
 	@Override
 	protected void initFixture() {
@@ -29,15 +30,16 @@ public class Rocket extends Projectile{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		r = (TextureRenderer) setRenderer(new TextureRenderer());
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.rocket);
 		createBehavior(new Explode());
 		acc = (Acceleration)createBehavior(new Acceleration());
+		d = (Dammage) createBehavior(new Dammage());
+		d.setDammage(getDammage());
 		d.setSound(Sounds.rocketHit);
+
 	}
 
-
-	@Override
 	protected float getDammage() {
 		return 5;
 	}

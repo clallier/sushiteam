@@ -30,19 +30,19 @@ public class MoveController extends Behavior{
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		
+
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mXY.x;
 			m.y = me.mXY.y;
 			return true;
 		}
-		
+
 		if(msg.messageType == SushiMessageType.speedStim){
 			SpeedStimMsg s = (SpeedStimMsg) msg;
 			factor=s.speedup;
 		}
-		
+
 		if(msg.messageType == SushiMessageType.LockRotation){
 			LockRotMessage m = (LockRotMessage) msg;
 			lockRotation(m.lock);
@@ -55,27 +55,27 @@ public class MoveController extends Behavior{
 	@Override
 	public void update(float dTime) {
 		float s = speed*factor;
-//		if(rotationLocked)
-//			s = s/2;
+
 		Vector2 v = m.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
-//		if(m.x != 0){
-//			vel = new Vector2(m.x*s,0);
-//		}
-		if(m.x != 0 || m.y != 0)
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
-		else
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
 		
-		mEntity.getBody().setLinearVelocity(vel);
+		if(!Constants.lockRot || rotationLocked){
+			if(m.x != 0 || m.y != 0)
+				mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
+			else
+				mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
+			mEntity.getBody().setLinearVelocity(vel);
+		}else{
+			mEntity.getBody().setLinearVelocity(0,0);
+		}
+
+		
 		if(m.y != 0 && !rotationLocked){
 			mEntity.updateOrient((float) (Math.signum(m.y)*Math.PI/2));
 		}
 		if(m.x != 0 && !rotationLocked){
 			mEntity.updateOrient((float) (-Math.PI/2 + Math.signum(m.x)*Math.PI/2));
 		}
-
-		
 	}
 
 	public void lockRotation(boolean b) {

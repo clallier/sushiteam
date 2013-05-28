@@ -61,7 +61,7 @@ public class TheLaser extends Weapon{
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		
-		Entity e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		Entity e = createProjectile(pos, new EnergyBullet(-1), power, range,0);
 		if(special){
 			amp = 100;
 			init = 10;
@@ -75,7 +75,7 @@ public class TheLaser extends Weapon{
 			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter());
 		}
 
-		e = createProjectile(pos, new EnergyBullet(), power, range,0);
+		e = createProjectile(pos, new EnergyBullet(-1), power, range,0);
 		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
 			e.createBehavior(new Oscilate(pos,false, amp, dec));
 			e.getBody().applyLinearImpulse(new Vector2(0,-init),e.getBody().getLocalCenter());
