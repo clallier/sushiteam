@@ -1,6 +1,7 @@
 package game.behavior.consumable;
 
 import game.Textures;
+import game.entity.BarricadeWall;
 import game.entity.ExtWall;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -15,7 +16,7 @@ public class Barricade extends Consumable{
 	
 	@Override
 	protected boolean use() {
-			ExtWall e = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0); 
+			BarricadeWall e = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 0, 0); 
 			e.setSize(3, 1);
 			Body src = mEntity.getBody();
 			Body b = e.getBody();
