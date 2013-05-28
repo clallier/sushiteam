@@ -134,7 +134,7 @@ public class WaveController extends Entity {
 			timer = 0;
 
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			g = genc.getWave(computeBudget(), 1);
+			g = genc.getBossWave(computeBudget(), 1);
 			float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
 			float y = 0;
 			if(MathUtils.randomBoolean()){
@@ -160,8 +160,9 @@ public class WaveController extends Entity {
 			p.y = Constants.worldh/2;
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
-			w.init(this, g,offset,g.repartition.get(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
-			offset += g.repartition.get(areaid);
+			w.init(this, g,offset,g.getRepartition(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
+			
+			offset += g.getRepartition(areaid);
 			addWave(w);
 			areaid++;
 		}
@@ -175,14 +176,16 @@ public class WaveController extends Entity {
 	}
 
 	private float computeBudget() {
+		float w = 1f*id/cycle;
+
 		if(isBoss()){
-			return Constants.BossBaseBudget+Constants.BossIncBudget*(id/cycle);
+			return Constants.BossBaseBudget+Constants.BossIncBudget*(w);
 		}
-		return Constants.BaseBudget+Constants.IncBudget*(id/cycle);
+		return Constants.BaseBudget+Constants.IncBudget*(w);
 	}
 
 	private float getWaveSpeed() {
-		return (6+id/cycle);
+		return 6;//(6+id/cycle);
 	}
 
 	public void drop()  {

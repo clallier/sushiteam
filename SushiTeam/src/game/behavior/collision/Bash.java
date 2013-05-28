@@ -20,8 +20,7 @@ public class Bash extends Collision {
 		if(wait <= 0) {
 			Entity other = mSimController.getEntity(otherId);
 			if(other.hasBehaviour(HeroTAG.class)) {
-				mSimController.
-				sendMessage(new ScoreMessage(1));
+				mSimController.sendMessage(new ScoreMessage(1));
 				other.sendMessage(new DammageMessage(otherId, 1));
 				mSimController.sendMessage(new SoundMessage(Sounds.bashHit));
 				wait = cd;

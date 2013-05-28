@@ -271,4 +271,11 @@ public class GeneticController {
 	}
 
 
+	@Override
+	public WaveGenome getBossWave(float computeBudget, int i) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
 }

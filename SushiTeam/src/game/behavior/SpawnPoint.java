@@ -120,8 +120,9 @@ public class SpawnPoint extends Trigger{
 					drop.addDrop(s);
 				}
 		}
+		
 		spawned.add(mob);	
-		SkillSet genes = genome.popSkills.get(offset + id);
+		SkillSet genes = genome.getPopSkills(offset + id);
 		initMob(mob,genes);
 	}
 

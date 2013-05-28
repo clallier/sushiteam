@@ -7,8 +7,8 @@ import com.badlogic.gdx.utils.OrderedMap;
 
 public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 	public Array<SkillSetInfo> popInfos;
-	public Array<SkillSet> popSkills;
-	public Array<Integer> repartition;
+	protected Array<SkillSet> popSkills;
+	protected Array<Integer> repartition;
 	public float score;
 	public float bugdet;
 
@@ -185,6 +185,18 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 
 	public void setBugdet(int bugdet) {
 		this.bugdet = bugdet;
+	}
+
+	public int getRepartition(int i) {
+		if(i<repartition.size)
+			return repartition.get(i);
+		else return -1;
+	}
+
+	public SkillSet getPopSkills(int i) {
+		if(i<popSkills.size)
+			return popSkills.get(i);
+		else return new SkillSet();
 	}
 
 	@Override
