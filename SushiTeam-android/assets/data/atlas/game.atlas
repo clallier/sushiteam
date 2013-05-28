@@ -1623,8 +1623,8 @@ weapon/dualgunF
   index: -1
 weapon/laserRifleF
   rotate: false
-  xy: 143, 5
-  size: 3, 7
-  orig: 3, 7
+  xy: 143, 4
+  size: 3, 8
+  orig: 3, 8
   offset: 0, 0
   index: -1
