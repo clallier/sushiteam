@@ -13,12 +13,18 @@ import game.entity.SensorRocket;
 public class BossScanner extends Weapon{
 	float range = 20000;
 	int nb = 3;
-	
+	private int nbWave = 3;
+
+	public BossScanner(int nb, int wave) {
+		this.nb = nb;
+		this.nbWave  = wave;
+	}
+
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 	}
-	
+
 	@Override
 	public float getShotPerSec() {
 		return 2;
@@ -30,7 +36,7 @@ public class BossScanner extends Weapon{
 		weaponW = 1;
 		return super.initFirePoint();
 	}
-	
+
 	@Override
 	protected Ammo initAmmo() {
 		setUseAmmo(false);
@@ -53,7 +59,7 @@ public class BossScanner extends Weapon{
 			pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 
 			Vector2 tar = mEntity.getBody().getPosition().cpy().add((d+mEntity.getSize().y)*MathUtils.cos(aa),(d+mEntity.getSize().y)*MathUtils.sin(aa));
-			SensorRocket r = (SensorRocket) mSimController.createEntity(new SensorRocket(tar, mEntity), 0, 0);
+			SensorRocket r = (SensorRocket) mSimController.createEntity(new SensorRocket(tar,nbWave, mEntity), 0, 0);
 			r.getBody().setTransform(pos, 0);
 			r.getBody().applyLinearImpulse(new Vector2((tar.x-pos.x)/10,(tar.y-pos.y)/10), r.getBody().getLocalCenter());		
 		}
