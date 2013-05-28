@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
@@ -44,18 +45,19 @@ public class HeroInfo extends Table{
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
-		
+		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
-		add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		add(lifeCnt);
-		row();
+	
 		primary = createPrimary(); 
-		add(primary).colspan(2);
+		add(primary).colspan(3);
 		row();
 		secondary =  createSecondary();
-		add(secondary).colspan(2);
-		row();	
+		add(secondary).colspan(2);	
+		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.add(lifeCnt);
+		add(lifeT);
+		row();
 	}
 
 	private Drawable getLifeIcon() {
@@ -88,14 +90,14 @@ public class HeroInfo extends Table{
 			e.printStackTrace();
 		}
 		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.row();
-		t.add(secLabel);
-
+		//t.row();
+		//t.add(secLabel);
 		return t;
 	}
 
 	private Actor createPrimary() {
 		Table t = new Table();
+		t.align(Align.left);
 		try {
 			weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 			ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
@@ -108,11 +110,11 @@ public class HeroInfo extends Table{
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.row();
+		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize).pad(5);
 		t.add(ammo);
 		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
+		t.add();
 		t.add(loaders);
 		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		return t;

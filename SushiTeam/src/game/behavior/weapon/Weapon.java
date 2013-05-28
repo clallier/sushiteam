@@ -63,7 +63,7 @@ public abstract class Weapon extends Behavior{
 		return bullet;
 	}
 
-	public Entity createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
+	public Particle createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
 		Body b = bullet.getBody();
 		b.setTransform(pos, mEntity.getAngle());
@@ -75,7 +75,7 @@ public abstract class Weapon extends Behavior{
 		return bullet;
 	}
 	
-	public Entity createProjectile(Vector2 pos,Entity type,float power,float range,float deviation) {
+	public Entity createEntityProj(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, new Vector2());
 		Body b = bullet.getBody();
 		b.setTransform(pos, mEntity.getAngle());

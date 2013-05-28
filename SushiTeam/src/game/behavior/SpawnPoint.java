@@ -130,7 +130,7 @@ public class SpawnPoint extends Trigger{
 			Mob b = (Mob)mob;
 			Skill s = genes.createSkill(b);
 			genes.createBehavior(b);
-			b.initFsm(genes.mv,s);
+			b.initFsm(genes.mv,s,waveController.getWaveId());
 			b.setValues(waveController, speed, direction.x, direction.y);
 		}
 	}

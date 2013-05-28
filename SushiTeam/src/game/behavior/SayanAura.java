@@ -9,7 +9,7 @@ import game.entity.Particle;
 public class SayanAura extends Behavior{
 	int nbP = 10;
 	float p = 0.3f;
-	float time = 300;
+	float time = 30000000;
 	@Override
 	public void update(float dTime) {
 		if(time < 0){
@@ -25,7 +25,7 @@ public class SayanAura extends Behavior{
 				float f = MathUtils.random.nextFloat()*20 - 10f;
 				v.x = f;
 
-				Particle pa = (Particle) mSimController.createEntity(new Particle(0.7f,200),p);
+				Particle pa = (Particle) mSimController.createParticle(new Particle(0.5f,200),p);
 				pa.getBody().setLinearVelocity(mEntity.getBody().getLinearVelocity());
 				Acceleration a = (Acceleration) pa.createBehavior(new Acceleration());
 				a.setAcc(150);

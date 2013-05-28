@@ -11,10 +11,13 @@ public class isAroundPoint extends Transition {
 	Entity e;
 	float error = 0.1f;
 	
+	public isAroundPoint(Entity e ,Vector2 pos){
+		this.e = e;
+		point = pos;
+	}
 	public isAroundPoint(Entity e ){
 		this.e = e;
 	}
-	
 	@Override
 	public boolean isVerified() {
 		Vector2 p = e.getBody().getPosition();

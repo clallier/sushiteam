@@ -3,7 +3,6 @@ package game;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
@@ -19,10 +18,8 @@ import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
 import game.entity.Hero;
-import game.entity.LaserMine;
 import game.entity.Mob;
 import game.entity.ScoreScreen;
-import game.entity.SensorRocket;
 import game.entity.SimulationMap;
 import game.entity.WaveController;
 import game.genetics.MoveGene;
@@ -97,7 +94,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public void init(String file) {
 		Constants.viewporth = (int) (Constants.worldh*Constants.bodyScale);
 		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
-		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
+		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth+Constants.menuH); //TODO temporary for gui scaling, need to find how not to scale gui! 
 
 //		try {
 //			printKeysToFile("KeyNames.java");
@@ -198,13 +195,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 		if(Constants.mobDebug){
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
-			m.initFsm(new MoveGene(new RandomMotion(m),0), null);
+			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
 		}
 		if(Constants.bossDebug){
-			Boss b = (Boss) createEntity(new Boss(5), 10, 10);
-			b.initFsm(new MoveGene(new RandomMotion(b),0), null);
-			
+			Boss b = (Boss) createEntity(new Boss(20), 10, 10);
+			b.initFsm(new MoveGene(new RandomMotion(b),0), null,20);
 			b.setValues(waves, 5, 70, 70);
 			//createEntity(new SensorRocket(100000, new Vector2(10,10), 100, getPlayers().get(0)), 10,10);
 		}

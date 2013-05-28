@@ -24,7 +24,7 @@ public class ChargeTowardCenter extends ChargeTo{
 		pos.y = Constants.worldh/2;
 		Vector2 c = mEntity.getBody().getPosition();
 		float a = MathUtils.atan2(pos.y-c.y, pos.x-c.x); //Angle of the trajectory;
-		float d = 10;
+		float d = 20*MathUtils.random();
 		pos.add(d*MathUtils.cos(a),d*MathUtils.sin(a));
 	}
 	
