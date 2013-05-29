@@ -175,7 +175,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
-			createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2,
+			createPlayer(new Hero(), 0 /*Constants.worldw/2*/, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
 		}else{
 			for (PlayerControlInfo info : infos) {
@@ -190,6 +190,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
+		
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}
