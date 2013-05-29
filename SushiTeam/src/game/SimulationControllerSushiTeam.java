@@ -92,9 +92,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	@Override
 	public void init(String file) {
-		Constants.viewporth = (int) (Constants.worldh*Constants.bodyScale);
-		Constants.viewportw = (int) ((Constants.worldw)*Constants.bodyScale);
-		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth+Constants.menuH); //TODO temporary for gui scaling, need to find how not to scale gui! 
+		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
 
 //		try {
 //			printKeysToFile("KeyNames.java");

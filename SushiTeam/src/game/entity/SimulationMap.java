@@ -27,6 +27,7 @@ public class SimulationMap extends Entity {
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
+		setmScale(new Vector2(Constants.worldw/40f,Constants.worldh/40f));
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
 	}

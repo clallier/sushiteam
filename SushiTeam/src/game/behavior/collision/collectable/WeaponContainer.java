@@ -13,6 +13,7 @@ import game.gui.BouncingNotification;
 import game.gui.Notification;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class WeaponContainer extends Collectable{
 	Weapon weapon;
@@ -103,7 +104,10 @@ public class WeaponContainer extends Collectable{
 		}
 		if(bind == null)
 			return;
-		int key = mSimController.getInputs().inputs.get(bind).getBind().get(Action.Interact);
+		ObjectMap<Action, Integer> binds = mSimController.getInputs().inputs.get(bind).getBind();
+		if(binds == null)
+			binds = mSimController.getInputs().joysticks.get(bind).getBind();
+		int key = binds.get(Action.Fire);
 		if(isPrimary())
 			pressNotif.setText(KeyNames.getName(bind, key)+ "\nswitch weapon");
 		else

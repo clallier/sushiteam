@@ -21,21 +21,20 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "0.25";
+	public static final String version = "0.3";
 
 	
 	/*Graphics*/
 	public static int screenw = 800;
-	public static int screenh = 900;
+	public static int screenh = 800;
 	public static int menuH = 50;
-	public static int viewportw = 200;
-	public static int viewporth = 200;
-	public static float zoom = 1.5f;
+	public static int viewportw = 400;
+	public static int viewporth = 400;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
 	public static int worldw = 40;
-	public static int worldh = 40;
+	public static int worldh = 35;
 	
 	public static final int waveCycle = 5; //in ms 
 	public static final int chainReleaseTime = 2000; //in ms 
@@ -55,19 +54,19 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
 
+	public static boolean lockRot = false;
 	//Should be true
 	public static final boolean showGUIScreen = true;
 	public static final boolean wavesActive = true;
-	public static final boolean lockRot = false;
 
 	
-	public static final float mobDrop = 1/12f;
+	public static final float mobDrop = 1/10f;
 	public static final int healbox = 1;
 	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
@@ -94,7 +93,7 @@ public class Constants {
 	//minigun
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
-	public static final float FireSlowFactor = 0.5f;
+	public static final float FireSlowFactor = 0.8f;
 
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

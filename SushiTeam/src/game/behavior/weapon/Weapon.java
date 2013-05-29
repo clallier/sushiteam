@@ -124,6 +124,8 @@ public abstract class Weapon extends Behavior{
 			return false;
 		if(msg.messageType == MessageType.Input){
 			InputMessage m = (InputMessage) msg;
+			if(m.used)
+				return false;
 			if(isPrimary()) //Toggled primary or secondary weapon?
 				FireToggled(m.mAAction);
 			else{

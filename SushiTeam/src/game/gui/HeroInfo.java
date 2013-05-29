@@ -56,7 +56,6 @@ public class HeroInfo extends Table{
 		lifeT.row();
 		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		add(lifeT);
-		
 		primary = createPrimary(); 
 		add(primary).colspan(1);
 		
@@ -164,14 +163,26 @@ public class HeroInfo extends Table{
 			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
 			
-			primary.setVisible(true);
+			showPrimary(true);
 		}else{
-			primary.setVisible(false);
+			showPrimary(false);
 		}
 		if(h.secondary == null)
-			secondary.setVisible(false);
+			showSecondary(false);
 		else{
-			secondary.setVisible(true);
+			showSecondary(true);
 		}
+	}
+
+	private void showSecondary(boolean b) {
+		secondary.setVisible(b);
+	}
+
+	private void showPrimary(boolean b) {
+		weapon.setVisible(b);
+		ammo.setVisible(b);
+		ammoImg.setVisible(b);
+		loaders.setVisible(b);
+		loader.setVisible(b);
 	}
 }

@@ -92,13 +92,15 @@ public class PlayerControlInfo extends Table{
 		int i = 0;
 		typeLabel.setText(data.type.name());
 		for (Action a : data.actions) {
+
 			if(data.binds.containsKey(a)){
 				Label l = bindsText.get(i);
 				if(i == focus){
 					l.setColor(Color.RED);
 				}else
 					l.setColor(Color.WHITE);
-				l.setText(a + " : " + KeyNames.getName(data.type,data.binds.get(a)));
+				String text = getActionText(a);
+				l.setText(text + " : " + KeyNames.getName(data.type,data.binds.get(a)));
 				l.setFontScale(0.5f);
 				i++;
 			}
@@ -108,11 +110,39 @@ public class PlayerControlInfo extends Table{
 		}
 	}
 
+	private String getActionText(Action a) {
+		switch (a){
+		case Down:
+			return "Down";
+		case Fire:
+			return "Primary Fire";
+		case Fire2:
+			return "Secondary fire";
+		case Left:
+			return "Left";
+		case Right:
+			return "Right";
+		case Unlock:
+			return "Unlock rotation";
+		case Up:
+			return "Up";
+		default:
+			break;
+		}
+		return "";
+	}
+
 	public void createPlayerGUI(){
+		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+		typeLabel = new Label("",s);
+		typeLabel.setFontScale(0.5f);
+		add(typeLabel);
+		row();
 		add(createBindView()).width(Constants.screenw/2);
 		try {
 			add(createButtons());
-			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("default")));
+			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -167,10 +197,7 @@ public class PlayerControlInfo extends Table{
 		}
 		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-		typeLabel = new Label("",s);
-		typeLabel.setFontScale(0.5f);
-		binds.add(typeLabel).colspan(2).center();
-		binds.row();
+
 		for(int i = 0;i < 8;i++){
 			if(i%2 == 0)
 				binds.row();
