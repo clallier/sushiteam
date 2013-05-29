@@ -35,7 +35,7 @@ public class Pheromon extends Consumable{
 
 	@Override
 	public String getName() {
-		return "(9.99$)\nLeak love juice";
+		return "Leak\n love juice";
 	}
 	
 }

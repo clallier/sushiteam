@@ -32,6 +32,7 @@ public class HeroInfo extends Table{
 	private SimulationController sim;
 	private Image ammoImg;
 	private Image weapon;
+	private Image portrait;
 	private Image loader;
 	private Image secWeapon;
 	private Skin skin;
@@ -40,6 +41,7 @@ public class HeroInfo extends Table{
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
+		portrait = new Image(h.getPortrait());
 		skin = new Skin();
 		skin.add("default", sim.mSimulationRenderer.mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
@@ -48,16 +50,17 @@ public class HeroInfo extends Table{
 		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
-	
-		primary = createPrimary(); 
-		add(primary).colspan(3);
-		row();
-		secondary =  createSecondary();
-		add(secondary).colspan(2);	
-		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.add(portrait).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.row();
 		lifeT.add(lifeCnt);
+		lifeT.row();
+		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		add(lifeT);
-		row();
+		
+		primary = createPrimary(); 
+		add(primary).colspan(1);
+		
+	
 	}
 
 	private Drawable getLifeIcon() {
@@ -90,7 +93,6 @@ public class HeroInfo extends Table{
 			e.printStackTrace();
 		}
 		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		//t.row();
 		//t.add(secLabel);
 		return t;
 	}
@@ -111,12 +113,16 @@ public class HeroInfo extends Table{
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
 		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize).pad(5);
+		secondary =  createSecondary();
+		t.add(secondary).width(Constants.GUIIconSize).height(Constants.GUIIconSize);	
+		t.row();
+
 		t.add(ammo);
 		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
-		t.add();
 		t.add(loaders);
 		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		t.row();
 		return t;
 	}
 

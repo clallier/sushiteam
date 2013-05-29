@@ -1,11 +1,15 @@
 package game.entity;
 
 
+import java.io.FileNotFoundException;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 import engine.Entity;
 import engine.behavior.Behavior;
@@ -13,6 +17,7 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
+import game.Constants.HeroIdentity;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
@@ -38,6 +43,7 @@ public class Hero extends Entity{
 	public Weapon backup; 
 	public Dammageable dammageable;
 	private AnimSwapper swapper;
+	private HeroIdentity heroId;
 	
 	@Override
 	protected void initFixture() {
@@ -81,7 +87,9 @@ public class Hero extends Entity{
 		
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.createRandom()));
+		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
+		heroId = Constants.HeroIdentity.values()[r];
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 
 	}
@@ -108,6 +116,7 @@ public class Hero extends Entity{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
+	private String portraitTexture;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -237,6 +246,15 @@ public class Hero extends Entity{
 
 		if(changed)
 			sendMessage();
+	}
+
+	public Drawable getPortrait() {
+		try {
+			return mSimController.mSimulationRenderer.mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		return null;
 	}
 
 }
