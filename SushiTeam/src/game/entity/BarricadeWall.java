@@ -6,6 +6,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
+import game.behavior.Dammageable;
 
 public class BarricadeWall extends Entity {
 
@@ -23,11 +24,13 @@ public class BarricadeWall extends Entity {
 		getBody().setLinearDamping(5f);
 		getBody().setAngularDamping(2000f);
 		getBody().setType(BodyType.DynamicBody);
-		wall = (PolygonShape) getBody().createFixture(s , 1000).getShape();
+		wall = (PolygonShape) getBody().createFixture(s ,1000).getShape();
 	}
 
 	@Override
 	protected void initActions() {
+		Dammageable b = (Dammageable) createBehavior(new Dammageable());
+		b.setValues(200, 0); //rock solid !
 		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
 	}
