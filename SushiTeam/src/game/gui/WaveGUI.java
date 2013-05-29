@@ -1,7 +1,5 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -10,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import engine.behavior.LayoutBehavior;
 import game.Constants;
-import game.Textures;
 import game.entity.WaveController;
 
 public class WaveGUI extends LayoutBehavior{
@@ -28,11 +25,11 @@ public class WaveGUI extends LayoutBehavior{
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
-		try {
-			layout.setBackground(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
-		}
+//		try {
+//			layout.setBackground(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
+//		} catch (FileNotFoundException e1) {
+//			e1.printStackTrace();
+//		}
 		timer = new Label(" " ,s);
 		fps = new Label(" " ,s);
 		id = new Label(" ", s);

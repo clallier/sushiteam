@@ -35,7 +35,7 @@ public class WaveController extends Entity {
 	Array<Rectangle> areas = new Array<Rectangle>();
 	GeneticController genc = new GeneticController();
 	int id = 1;
-	int cycle = 5;
+	int cycle = Constants.waveCycle;
 	int score = 0;
 	int maxLvl = 100;
 

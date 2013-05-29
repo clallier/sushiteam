@@ -88,7 +88,7 @@ public class Mob extends Entity {
 		}
 	}
 
-	public void initFsm(MoveGene mv, Skill s) {
+	public void initFsm(MoveGene mv, Skill s, int waveId) {
 		// seeking
 		mv.behaviour.setEntity(this);
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);

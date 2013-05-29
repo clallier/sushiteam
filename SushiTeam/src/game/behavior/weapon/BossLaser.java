@@ -19,8 +19,9 @@ public class BossLaser extends TheLaser{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		setUseAmmo(false);
-		power = 0;
+		power = 10f;
 		acc = 5;
+		range = 10000;
 	}
 	
 	@Override

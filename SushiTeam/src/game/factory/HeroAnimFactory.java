@@ -7,6 +7,7 @@ import engine.OrientedAnim;
 import game.Constants;
 import game.Constants.HeroIdentity;
 import game.Models;
+import game.Textures;
 
 public class HeroAnimFactory {
 	public static ObjectMap<String, OrientedAnim> create(HeroIdentity hero) {
@@ -29,6 +30,23 @@ public class HeroAnimFactory {
 			anims.put("running",Models.TheFurry);
 		}
 		return anims;
+	}
+	
+	public static String getPortrait(HeroIdentity hero){
+		if(hero == HeroIdentity.NatachaPowers) {
+			return Textures.NatachaPowersPortrait;
+		}
+		else if(hero == HeroIdentity.NickySutter) {
+			return Textures.NickySutterPortrait;
+		}
+		else if(hero == HeroIdentity.JackFisher) {
+			return Textures.JackFisherPortrait;
+		}
+		else if(hero == HeroIdentity.SamFurry) {
+			return Textures.SamFurryPortrait;
+
+		}
+		return "";
 	}
 	
 	public static ObjectMap<String, OrientedAnim> createFromInt(int i) {

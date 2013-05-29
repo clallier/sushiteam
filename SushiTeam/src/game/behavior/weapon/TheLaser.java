@@ -15,7 +15,14 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 public class TheLaser extends Weapon{
-
+	
+	float t = 0;
+	float p = MathUtils.PI*2;
+	float power = 23;
+	float range = 20000;
+	float basePow = power;
+	float baseRange = range;
+	
 	public TheLaser(){
 		super();
 		weaponTexture = Textures.GUIlaserRifle;
@@ -31,7 +38,7 @@ public class TheLaser extends Weapon{
 
 	@Override
 	public float getShotPerSec() {
-		return 50;
+		return 10;
 	}
 
 	@Override
@@ -43,12 +50,7 @@ public class TheLaser extends Weapon{
 	protected int getAmmoConsumed(float dt) {
 		return 1;
 	}
-	float t = 0;
-	float p = MathUtils.PI*2;
-	float power = 23;
-	float range = 20000;
-	float basePow = power;
-	float baseRange = range;
+
 	
 	@Override
 	protected boolean fire() {

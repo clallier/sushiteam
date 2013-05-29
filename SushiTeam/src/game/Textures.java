@@ -193,6 +193,14 @@ public class Textures {
 	public static String JackFisherB5 	= "JackFisher_back5";
 	public static String JackFisherB6 	= "JackFisher_back6";
 	public static String JackFisherB7 	= "JackFisher_back7";
+	
+	//portrait
+	public static final String SamFurryPortrait = "SamFurryP";
+	public static final String JackFisherPortrait = "JackFisherP";
+	public static final String NatachaPowersPortrait = "NatachaPowersP";
+	public static final String NickySutterPortrait = "NickySutterP";
+
+	
 	//NatachaPowers
 	public static String NatachaPowersR0 	= "NatachaPowers_right0";
 	public static String NatachaPowersR1 	= "NatachaPowers_right1";

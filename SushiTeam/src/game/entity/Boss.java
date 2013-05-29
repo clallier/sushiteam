@@ -41,7 +41,7 @@ public class Boss extends Mob{
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(Constants.bossSize.x, Constants.bossSize.y);
-		getBody().createFixture(c,1);
+		getBody().createFixture(c,5);
 		getBody().setFixedRotation(true);
 	}
 
@@ -61,23 +61,31 @@ public class Boss extends Mob{
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("weapon", Models.gun);
 	}
-
-	public void initFsm(MoveGene mv, Skill s){
-		ChargeTo c = (ChargeTo) fsm.createState(new ChargeTo(this));
+	
+	@Override
+	public void initFsm(MoveGene mv, Skill s,int waveId){
+		bossId = waveId/Constants.waveCycle;
 		Vector2 p = getBody().getPosition();
-		Vector2 charge = new Vector2(p.x,Constants.worldw/2);
-		c.setPos(charge);
-		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId,(1+bossId)));
+		Vector2 c = new Vector2(p.x,Constants.worldw/2);
+		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId, bossId));
+		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
+
+		//Charge to center lane
+		ChargeTo charge = (ChargeTo) fsm.createState(new ChargeTo(this));
+		charge.setPos(c);
+		
+		//Fire boss scanner on cooldown
 		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
 		fire.setCooldown(5000);
 		fire.setExecTime(1000);
 		fire.setweapon(l);
 		State skill = fsm.createState(new ExecSkill(this,fire));
+		fsm.createTransition(new CooldownReady(fire), charge.getId(), skill.getId());
 		
-		fsm.createTransition(new CooldownReady(fire), c.getId(), skill.getId());
-		
+		//Roam in the center while no target is found
 		State roam = fsm.createState(new ChargeTowardCenter(this));
 		fsm.createTransition(new OnCooldown(fire), skill.getId(), roam.getId());
+
 		fsm.createTransition(new CooldownReady(fire),roam.getId(),skill.getId());
 		
 		ChargeToTarget totarget = (ChargeToTarget) fsm.createState(new ChargeToTarget(this,fov));
@@ -98,7 +106,6 @@ public class Boss extends Mob{
 			}
 		});
 		
-		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
 		BossLaser las = (BossLaser) createBehavior(new BossLaser());
 		fireLaser.setCooldown(4000);
 		fireLaser.setExecTime(2500);

@@ -19,14 +19,22 @@
   ga('send', 'pageview');
 
 </script>
-	</head>
+<script>
+window.addEventListener("keydown", function(e) {
+    // space and arrow keys
+    if([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+        e.preventDefault();
+    }
+}, false);
+</script>
+</head>
 	
 	<body>
-		<div align="center" id="embed-game.GwtDefinition"></div>
+		<div align="center" id="embed-game.GwtDefinition" >
 		<script type="text/javascript" src="game.GwtDefinition/game.GwtDefinition.nocache.js"></script>
 		<p align="center">
 			<b>
-				v0.25 | Default keys </br>
+				v0.27 | Default keys </br>
 				Q : Fire </br>
 				E : Use secondary weapon </br>
 				Space : Unlock character orientation

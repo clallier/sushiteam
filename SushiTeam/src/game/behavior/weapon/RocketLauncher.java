@@ -56,9 +56,9 @@ public class RocketLauncher extends Weapon{
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
 		if(special)
-			createProjectile(pos, new SpecialRocket(), power, range, 0);
+			createEntityProj(pos, new SpecialRocket(), power, range, 0);
 		else
-			createProjectile(pos, new Rocket(), power, range, 0);
+			createEntityProj(pos, new Rocket(), power, range, 0);
 		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 		return true;
 	}

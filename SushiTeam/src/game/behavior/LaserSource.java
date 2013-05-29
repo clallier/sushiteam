@@ -18,6 +18,7 @@ public class LaserSource extends Behavior{
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
+		mEntity.getBody().setAngularVelocity(5);
 	}
 	
 	public Entity createProjectile(Vector2 pos,float a, Projectile type,float power,float range,float deviation) {
