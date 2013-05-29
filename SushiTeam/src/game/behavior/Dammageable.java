@@ -1,5 +1,7 @@
 package game.behavior;
 
+import com.badlogic.gdx.graphics.Color;
+
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import game.behavior.tags.KO;
@@ -12,6 +14,7 @@ public class Dammageable extends Behavior {
 	protected float mPVMax;
 	protected float mPV;
 	protected float mRegenFactor;
+	protected float mHitTimerMax = 100, mHitTimer=0; 
 
 	public void setValues(float PVMax, float regenFactor) {
 		mPVMax = mPV = PVMax;
@@ -32,6 +35,15 @@ public class Dammageable extends Behavior {
 			mPV += dTime * mRegenFactor;
 		if(mPV > mPVMax)
 			mPV = mPVMax;
+		
+		if(mHitTimer > 0)
+			mHitTimer -= dTime;
+		
+		if(mHitTimer < 0) {
+			mHitTimer = 0;
+			mEntity.getRenderer().setColor(Color.WHITE);
+			System.out.println(mEntity.toString() + " WHITE");
+		}
 	}
 
 	public boolean sendMessage(BaseMessage msg) {
@@ -55,6 +67,10 @@ public class Dammageable extends Behavior {
 
 	protected void hit (float hitPoints) {
 		mPV -= hitPoints;
+		mEntity.getRenderer().setColor(Color.RED);
+		mHitTimer = mHitTimerMax;
+		System.out.println(mEntity.toString() + " RED");
+		
 		if(mPV <= 0){
 			mPV = 0;
 			if(mEntity instanceof Hero)

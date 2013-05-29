@@ -1,5 +1,5 @@
 package game.genetics;
-import game.Constants;
+
 import game.behavior.skill.Dodge;
 import game.behavior.skill.Rally;
 import game.behavior.tags.Leader;
@@ -10,10 +10,9 @@ import game.state.RandomMotion;
 import java.util.Comparator;
 import java.util.HashMap;
 
-import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+
 
 
 public class GeneticController {
@@ -54,8 +53,10 @@ public class GeneticController {
 				return 1;
 			}
 		};
+		/*
 		if(Gdx.app.getType() !=ApplicationType.WebGL)
 			loadGenomes();
+			*/
 	}
 
 
@@ -118,7 +119,7 @@ public class GeneticController {
 		}
 		System.out.println(currentPop.size + " " + currentPop);
 	}
-
+/*
 	public WaveGenome getWave(float budget,int nbSpot) {
 		if(Constants.simulation){
 			if(currentPop.size == 0){
@@ -140,6 +141,23 @@ public class GeneticController {
 			return randGenome(budget,nbSpot);
 		}
 	}
+*/
+	public WaveGenome getWave(float budget,int nbSpot) {			
+		return debugRandGenome(budget,nbSpot);
+	}
+
+	private WaveGenome debugRandGenome(float budget,int nbSpot) {
+		if(currentPop.size != 0)
+			return new WaveGenome();
+		
+		WaveGenome g = new WaveGenome();
+		g.init(budget);
+		
+		g.createRandomSkillSet(this, g);
+		g.randRepartition(nbSpot);
+		currentPop.add(g);
+		return g;
+	}
 
 
 	private WaveGenome randGenome(float budget,int nbSpot) {
@@ -150,7 +168,7 @@ public class GeneticController {
 			budget -= g.createRandomSkillSet(this, g);
 		}
 		
-		g.repartition = randRepartition(nbSpot,g.popInfos.size);
+		g.randRepartition(nbSpot);
 		return g;
 	}
 
@@ -180,8 +198,8 @@ public class GeneticController {
 	int cnt = 0;
 
 	public void submitWave(WaveGenome g, int score) {
-		if(cnt > 1){
-			saveGenomes();
+		if(cnt > 100){
+			//saveGenomes();
 			cnt = 0;
 		}
 		else
@@ -202,6 +220,7 @@ public class GeneticController {
 		System.out.println(idx + " " + gens.size + " best : " + gens.get(0));
 	}
 
+	/*
 	public void saveGenomes() {
 		System.out.println("Saving genomes");
 //		Preferences prefs = Gdx.app.getPreferences(GenomeLibrary);
@@ -242,7 +261,7 @@ public class GeneticController {
 				}
 			}
 	}
-
+*/
 
 	public BehaviorGene getBehavior(int bid) {
 		if(bid == -1 )
@@ -271,11 +290,8 @@ public class GeneticController {
 	}
 
 
-	@Override
 	public WaveGenome getBossWave(float computeBudget, int i) {
-		// TODO Auto-generated method stub
+		// TODO
 		return null;
 	}
-
-
 }
