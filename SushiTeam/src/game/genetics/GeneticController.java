@@ -143,7 +143,11 @@ public class GeneticController {
 	}
 */
 	public WaveGenome getWave(float budget,int nbSpot) {			
+		//*
 		return debugRandGenome(budget,nbSpot);
+		/*/
+		return randGenome(budget,nbSpot);
+		//*/
 	}
 
 	private WaveGenome debugRandGenome(float budget,int nbSpot) {

@@ -29,6 +29,24 @@ public class SimulationMap extends Entity {
 		r.setTexture("ground");	
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
+		generateWaypoints();
+	}
+
+	private void generateWaypoints() {
+		int w = Constants.worldw, h = Constants.worldh;
+		float o=7.5f;
+		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-(w/3f), h/2f);
+		wp.setValues(new Vector2(0, -1));
+		/*
+		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), o, o);
+		wp.setValues(new Vector2(0, -1));
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-o, o);
+		wp.setValues(5f, new Vector2(0, -1));
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-o, h-o);
+		wp.setValues(5f, new Vector2(0, -1));
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), o, h-o);
+		wp.setValues(5f, new Vector2(0, -1));
+		*/
 	}
 
 	protected void generateLimits(float w, float h) {

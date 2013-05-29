@@ -15,6 +15,7 @@ import game.Models;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveController;
+import game.behavior.WaypointListener;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
@@ -43,6 +44,7 @@ public class Mob extends Entity {
 	protected float score = 17;
 	private Dammageable dammage;
 	protected OrientedTextureRenderer r;
+	private WaypointListener waypointListener;
 
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -62,13 +64,16 @@ public class Mob extends Entity {
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mob);
-
+		// TAG
 		createBehavior(new EnnemyTAG());
+		// WayPointListener
+		waypointListener = (WaypointListener) createBehavior(new WaypointListener());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(2f, 0f);
 		//Move random
 		move = (MoveController) createBehavior(new MoveController());
+		//Bash
 		createBehavior(new Bash());
 		// FOV
 		fov = (FOV) createBehavior(new PheromonFOV());
@@ -76,6 +81,8 @@ public class Mob extends Entity {
 		// FSMBehvior
 		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
+		
+		// GUI
 		createBehavior(new MobGUI());
 	}
 
@@ -94,6 +101,7 @@ public class Mob extends Entity {
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
 		ms = move;
 		ms.setFov(fov);
+		ms.setWaypoint(waypointListener);
 		
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
