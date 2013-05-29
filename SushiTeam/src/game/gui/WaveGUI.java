@@ -68,7 +68,7 @@ public class WaveGUI extends LayoutBehavior{
 	protected void updateChainScore() {
 		float chainModif = w.getChainModifier();
 		chainScore.setText(""+(int)chainModif);
-		chainScore.setFontScale(0.5f+(chainModif/10f));
+		chainScore.setFontScale(0.5f+(chainModif/50f));
 	}
 
 }

@@ -99,11 +99,7 @@ public class SpawnPoint extends Trigger{
 			if(MathUtils.randomBoolean() && h.getPrimary() != null){
 				//Drop ammo
 				AmmoBox ammo = new AmmoBox();
-				if(h.getPrimary() != null){
-					ammo.setAmmo(h.getPrimary().getAmmo().getType());
-				}else{
-					ammo.setAmmo(AmmoType.Bullet);
-				}
+				ammo.setAmmo(h.getPrimary().getAmmo().getType());
 				drop.addDrop(ammo);
 			}else
 				if(MathUtils.randomBoolean()){
@@ -116,8 +112,10 @@ public class SpawnPoint extends Trigger{
 					if(MathUtils.randomBoolean())
 						s.setStim(new SpeedStim());
 					else
-					s.setStim(new SpecialModeStim());
-					drop.addDrop(s);
+						if(h.getPrimary() != null ){
+							s.setStim(new SpecialModeStim());
+							drop.addDrop(s);
+						}
 				}
 		}
 		

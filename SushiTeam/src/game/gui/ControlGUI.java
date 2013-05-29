@@ -117,18 +117,21 @@ public class ControlGUI extends LayoutBehavior{
 			TextureRegionDrawable down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("button"));
 			TextButtonStyle check = new TextButtonStyle(up,down,down);
 			check.font = fnt;
-			hard = new TextButton("Hard",check);
+			hard = new TextButton("On",check);
 			hard.setChecked(true);
-			easy = new TextButton("Easy",check);
+			easy = new TextButton("Off",check);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		layout.add(version);
 		layout.row();
-		Table difficulty = new Table();
-		difficulty.add(easy).width(64).pad(5);
-		difficulty.add(hard).width(64);
-		layout.add(difficulty).colspan(2);
+		Table rotation = new Table();
+		Label rotLockText = new Label("Enable rotation locked by default.",s);
+		rotation.add(rotLockText).colspan(2);
+		rotation.row();
+		rotation.add(easy).width(64).pad(5);
+		rotation.add(hard).width(64);
+		layout.add(rotation).colspan(2);
 		layout.row();
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
@@ -143,13 +146,13 @@ public class ControlGUI extends LayoutBehavior{
 	@Override
 	protected void updateGUI(float dt) {
 		if(easy.isPressed()){
-			Constants.hard = false;
+			Constants.lockRot = false;
 		}
 		if(hard.isPressed()){
-			Constants.hard = true;
+			Constants.lockRot = true;
 		}
 		
-		if(Constants.hard){
+		if(Constants.lockRot){
 			hard.setChecked(true);
 			easy.setChecked(false);
 		}else{
@@ -232,30 +235,26 @@ public class ControlGUI extends LayoutBehavior{
 			binds = new ObjectMap<Action, Integer>();
 			switch(t){
 			case J1:
-				binds.put(Action.A,0);
-				binds.put(Action.B,1);
-				binds.put(Action.Interact,2);
+				binds.put(Action.Fire,0);
+				binds.put(Action.Fire2,1);
 				binds.put(Action.Unlock,3);
 
 				break;
 			case J2:
-				binds.put(Action.A,0);
-				binds.put(Action.B,1);
-				binds.put(Action.Interact,2);
+				binds.put(Action.Fire,0);
+				binds.put(Action.Fire2,1);
 				binds.put(Action.Unlock,3);
 
 				break;
 			case J3:
-				binds.put(Action.A,0);
-				binds.put(Action.B,1);
-				binds.put(Action.Interact,2);
+				binds.put(Action.Fire,0);
+				binds.put(Action.Fire2,1);
 				binds.put(Action.Unlock,3);
 
 				break;
 			case J4:
-				binds.put(Action.A,0);
-				binds.put(Action.B,1);
-				binds.put(Action.Interact,2);
+				binds.put(Action.Fire,0);
+				binds.put(Action.Fire2,1);
 				binds.put(Action.Unlock,3);
 
 				break;
@@ -264,9 +263,8 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.Down,Keys.DOWN);
 				binds.put(Action.Left,Keys.LEFT);
 				binds.put(Action.Right,Keys.RIGHT);
-				binds.put(Action.A,Keys.Q);
-				binds.put(Action.B,Keys.E);
-				binds.put(Action.Interact,Keys.SPACE);
+				binds.put(Action.Fire,Keys.Q);
+				binds.put(Action.Fire2,Keys.E);
 				binds.put(Action.Unlock,Keys.SPACE);
 
 
@@ -276,9 +274,8 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.Down,Keys.NUM_5);
 				binds.put(Action.Left,Keys.NUM_4);
 				binds.put(Action.Right,Keys.NUM_6);
-				binds.put(Action.A,Keys.NUM_7);
-				binds.put(Action.B,Keys.NUM_9);
-				binds.put(Action.Interact,Keys.NUM_0);
+				binds.put(Action.Fire,Keys.NUM_7);
+				binds.put(Action.Fire2,Keys.NUM_9);
 				binds.put(Action.Unlock,Keys.NUM_1);
 
 

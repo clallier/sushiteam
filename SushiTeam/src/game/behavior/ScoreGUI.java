@@ -55,7 +55,7 @@ public class ScoreGUI extends LayoutBehavior{
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		if(!Constants.hard)
-			scoreLabel = new Label("PONEY" + " pts. No score for you, easy player!" ,s);
+			scoreLabel = new Label("000" + " pts. No score for you, easy player!" ,s);
 		else
 			scoreLabel = new Label((int)(score) + " pts.",s);
 		name = new Label("_ _ _",s);

@@ -5,10 +5,10 @@ import com.badlogic.gdx.utils.Array;
 import engine.Entity;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
+import engine.message.InputMessage;
 import engine.message.MessageType;
 import game.behavior.tags.CollectableTag;
 import game.message.InteractionMessage;
-import game.message.SushiMessageType;
 
 public class Interaction extends Collision{
 
@@ -17,9 +17,10 @@ public class Interaction extends Collision{
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		boolean b =  super.sendMessage(msg);
-		if(msg.messageType == SushiMessageType.Interact){
-			if(contacts.size > 0){
-				System.out.println("interact with " + mEntity.getId());
+		if(msg.messageType == MessageType.Input){
+			InputMessage m = (InputMessage) msg;
+			if(!m.used && m.mAAction && contacts.size > 0){
+				m.used = true;
 				mSimController.sendMessage(new InteractionMessage(mEntity.getId(),contacts.get(0)));
 				b = true;
 			}
