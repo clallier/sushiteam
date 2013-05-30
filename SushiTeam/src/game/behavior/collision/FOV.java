@@ -109,6 +109,12 @@ public class FOV extends Collision{
 			return -1;
 	}
 
+	public int getFirstLeader(){
+		if(leaders.size > 0)
+			return leaders.get(0);
+		else
+			return -1;
+	}
 
 	public boolean hasTarget() {
 		return ennemies.size > 0;

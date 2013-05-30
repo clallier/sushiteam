@@ -172,7 +172,7 @@ public class Mob extends Entity {
 		CircleShape circle = new CircleShape();
 		circle.setRadius(radius);
 		if(Constants.hard)
-			circle.setRadius(radius*1.1f);
+			circle.setRadius(radius*1.5f);
 		getBody().createFixture(circle, 0).setSensor(true);
 	}
 }

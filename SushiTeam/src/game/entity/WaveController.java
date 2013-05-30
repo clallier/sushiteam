@@ -146,7 +146,7 @@ public class WaveController extends Entity {
 			Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 			p.x -= r.x;
 			p.y -= r.y;
-			//w.init(this, g,0,g.getRepartition(1),r, MobDrop.Boss,1,p,getWaveSpeed());
+			w.init(this, g,0,g.getRepartition(1),r, MobDrop.Boss,1,p,getWaveSpeed());
 			addWave(w);
 			mSimController.sendMessage(new DestroyWall(r));
 		}
