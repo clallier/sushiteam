@@ -4,6 +4,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
+import game.behavior.tags.WallTAG;
 
 public class ExtWall extends Entity{
 	PolygonShape wall;
@@ -23,6 +24,7 @@ public class ExtWall extends Entity{
 	
 	@Override
 	protected void initActions() {
+		createBehavior(new WallTAG());
 	}
 
 	

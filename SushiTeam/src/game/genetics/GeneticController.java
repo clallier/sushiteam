@@ -35,8 +35,8 @@ public class GeneticController {
 
 	public GeneticController() {
 		moves.add(new MoveGene(new RandomMotion(null), 1));
-		moves.add(new MoveGene(new Follow(null),2));
-		moves.add(new MoveGene(new Charge(null), 4));
+		//moves.add(new MoveGene(new Follow(null),2));
+		//moves.add(new MoveGene(new Charge(null), 4));
 
 		skills.add(new SkillGene(new Rally(),10));
 		skills.add(new SkillGene(new Dodge(),2));
@@ -143,7 +143,7 @@ public class GeneticController {
 	}
 */
 	public WaveGenome getWave(float budget,int nbSpot) {			
-		//*
+		/*
 		return debugRandGenome(budget,nbSpot);
 		/*/
 		return randGenome(budget,nbSpot);
@@ -158,6 +158,8 @@ public class GeneticController {
 		g.init(budget);
 		
 		g.createRandomSkillSet(this, g);
+		g.createRandomSkillSet(this, g);
+		
 		g.randRepartition(nbSpot);
 		currentPop.add(g);
 		return g;

@@ -15,11 +15,12 @@ import game.Models;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveController;
-import game.behavior.WaypointListener;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
+import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
+import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
@@ -44,7 +45,8 @@ public class Mob extends Entity {
 	protected float score = 17;
 	private Dammageable dammage;
 	protected OrientedTextureRenderer r;
-	private WaypointListener waypointListener;
+	private MobCollider collider;
+	private WaypointListener listener;
 
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -66,8 +68,9 @@ public class Mob extends Entity {
 		r.setOrientedTexture(Models.mob);
 		// TAG
 		createBehavior(new EnnemyTAG());
-		// WayPointListener
-		waypointListener = (WaypointListener) createBehavior(new WaypointListener());
+		// CollisionListener
+		listener = (WaypointListener) createBehavior(new WaypointListener());
+		collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(2f, 0f);
@@ -101,7 +104,7 @@ public class Mob extends Entity {
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
 		ms = move;
 		ms.setFov(fov);
-		ms.setWaypoint(waypointListener);
+		ms.setColliders(listener, collider);
 		
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
@@ -138,11 +141,6 @@ public class Mob extends Entity {
 		p.setAsBox(Constants.mobSize.x,Constants.mobSize.y);
 		getBody().createFixture(p,1f);
 		getBody().setFixedRotation(true);
-		CircleShape circle = new CircleShape();
-		circle.setRadius(5f);
-		if(Constants.hard)
-			circle.setRadius(7.5f);
-		getBody().createFixture(circle, 0).setSensor(true);
 	}
 
 	/**
@@ -168,5 +166,13 @@ public class Mob extends Entity {
 				mSimController.sendMessage(new GameScoreMsg(s));
 			}
 		}
+	}
+	
+	public void setValues(float radius) {
+		CircleShape circle = new CircleShape();
+		circle.setRadius(radius);
+		if(Constants.hard)
+			circle.setRadius(radius*1.1f);
+		getBody().createFixture(circle, 0).setSensor(true);
 	}
 }

@@ -7,6 +7,7 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 import game.behavior.Dammageable;
+import game.behavior.tags.WallTAG;
 
 public class BarricadeWall extends Entity {
 
@@ -31,6 +32,8 @@ public class BarricadeWall extends Entity {
 	protected void initActions() {
 		Dammageable b = (Dammageable) createBehavior(new Dammageable());
 		b.setValues(200, 0); //rock solid !
+		
+		createBehavior(new WallTAG());
 		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
 	}

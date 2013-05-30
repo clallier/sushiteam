@@ -35,19 +35,35 @@ public class SimulationMap extends Entity {
 
 	private void generateWaypoints() {
 		int w = Constants.worldw, h = Constants.worldh;
-		float o=7.5f;
-		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-(w/3f), h/2f);
-		wp.setValues(new Vector2(0, -1));
+		Waypoint wp;
 		/*
-		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), o, o);
-		wp.setValues(new Vector2(0, -1));
-		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-o, o);
-		wp.setValues(5f, new Vector2(0, -1));
-		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-o, h-o);
-		wp.setValues(5f, new Vector2(0, -1));
-		wp = (Waypoint) mSimController.createEntity(new Waypoint(), o, h-o);
-		wp.setValues(5f, new Vector2(0, -1));
+		// center right 
+		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-(w/3f), h/2f);
+		wp.setValues(new Vector2(-1, 0));
+		// center left
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w/3f, h/2f);
+		wp.setValues(new Vector2(1, 0));
 		*/
+		// SW
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, 4);
+		wp.setValues(new Vector2(0, 1));
+		
+		// Center W
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, h/2f);
+		wp.setValues(new Vector2(1, 0));
+		
+		// NW
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, h-4);
+		wp.setValues(new Vector2(0, -1));
+
+		// SE
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-3, 4);
+		wp.setValues(new Vector2(-1, 0));
+		
+		// NE
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-3, h-4);
+		wp.setValues(new Vector2(-1, 0));
+		//*/
 	}
 
 	protected void generateLimits(float w, float h) {
