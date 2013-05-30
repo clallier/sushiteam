@@ -91,6 +91,7 @@ public class SpawnPoint extends Trigger{
 		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 		int id = mobs - nbMob;
 		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
+		mob.setValues(6f);
 		if(MathUtils.random.nextFloat() <= Constants.mobDrop){
 			DropOnDeath drop = (DropOnDeath) mob.createBehavior(new DropOnDeath());
 			int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
@@ -118,8 +119,9 @@ public class SpawnPoint extends Trigger{
 						}
 				}
 		}
+		
 		spawned.add(mob);	
-		SkillSet genes = genome.popSkills.get(offset + id);
+		SkillSet genes = genome.getPopSkills(offset + id);
 		initMob(mob,genes);
 	}
 

@@ -5,10 +5,10 @@ import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.OrderedMap;
 
 
-public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
-	public Array<SkillSetInfo> popInfos;
-	public Array<SkillSet> popSkills;
-	public Array<Integer> repartition;
+public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable */ {
+	//public Array<SkillSetInfo> popInfos;
+	protected Array<SkillSet> popSkills;
+	protected Array<Integer> repartition;
 	public float score;
 	public float bugdet;
 
@@ -22,7 +22,7 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 
 	public WaveGenome() {
 		super();
-		popInfos = new Array<SkillSetInfo>();
+		//popInfos = new Array<SkillSetInfo>();
 		popSkills = new Array<SkillSet>();
 		repartition = new Array<Integer>();
 	}
@@ -31,21 +31,21 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		this.bugdet = bugdet;
 	}
 
-	public void init(float bugdet, Array<SkillSetInfo> pop, Array<Integer> repartition) {
+	public void init(float bugdet, Array<SkillSet> pop, Array<Integer> repartition) {
 		this.bugdet = bugdet;
-		this.popInfos = pop;
+		this.popSkills = pop;
 		this.repartition = repartition;
 	}
 
 	public WaveGenome mutate(float factor, GeneticController g){
 		// copy the current WaveGenome
 		WaveGenome gen = new WaveGenome();
-		gen.init(factor, popInfos, repartition);
+		gen.init(factor, popSkills, repartition);
 		
 		// remove a part (given by factor) of popInfos 
-		for(int i = 0 ; i < gen.popInfos.size*factor;i++){
-			int k = MathUtils.random.nextInt(gen.popInfos.size);
-			gen.popInfos.removeIndex(k);
+		for(int i = 0 ; i < gen.popSkills.size*factor;i++){
+			int k = MathUtils.random.nextInt(gen.popSkills.size);
+			gen.popSkills.removeIndex(k);
 		}
 		
 		// get the actual cost of the new WaveGenome
@@ -58,8 +58,8 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		}
 		
 		// set the new repartition of the new WaveGenome
-		gen.repartition = g.randRepartition(repartition.size, gen.popInfos.size);
-		if(gen.popInfos.size == 0)
+		gen.randRepartition(repartition.size);
+		if(gen.popSkills.size == 0)
 			System.out.println();
 		
 		return gen;
@@ -75,24 +75,22 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		// add new random skill sets (based on parent ones) in order to fit the max cost
 		while(cost < bugdet){
 			int i;	
-			SkillSetInfo sInfos = new SkillSetInfo();
+			//SkillSetInfo sInfos = new SkillSetInfo();
 			SkillSet sSet = new SkillSet();
 			
 			// Take from "father"
 			if(MathUtils.random.nextBoolean()){
-				i = MathUtils.random.nextInt(popInfos.size);
-				sInfos.init(popInfos.get(i));
+				i = MathUtils.random.nextInt(popSkills.size);
+				sSet.init(g, popSkills.get(i));
 			}	
 			
 			// Take from "mother"			
 			else{
-				i = MathUtils.random.nextInt(gen.popInfos.size);
-				sInfos.init(gen.popInfos.get(i));
+				i = MathUtils.random.nextInt(gen.popSkills.size);
+				sSet.init(g, gen.popSkills.get(i));
 			}
 			
-			//init skills and add to child
-			sSet.initSkills(g, sInfos);
-			cross.popInfos.add(sInfos);
+			// add to child
 			cross.popSkills.add(sSet);
 			cost+=sSet.getCost();
 		}
@@ -100,7 +98,7 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		// cross repartition on child
 		crossRepartition(gen,cross);
 		
-		if(cross.popInfos.size == 0)
+		if(cross.popSkills.size == 0)
 			System.out.println();
 		return cross;
 	}
@@ -108,13 +106,13 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 	private void crossRepartition(WaveGenome gen, WaveGenome cross) {
 		int cnt = 0;
 		int i = 0;
-		while (cnt < cross.popInfos.size){
+		while (cnt < cross.popSkills.size){
 			int c = 0;
 			
 			// take c from "father" (this) or child (cross)
 			if(MathUtils.random.nextBoolean() || gen.repartition.size <= i){
 				if(repartition.size <= i){
-					c = cross.popInfos.size;
+					c = cross.popSkills.size;
 				}else
 					c = repartition.get(i);
 			}
@@ -123,43 +121,45 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 				c = gen.repartition.get(i);
 			}
 			i++;
-			if(cnt + c > cross.popInfos.size)
-				c = cross.popInfos.size-cnt;
+			if(cnt + c > cross.popSkills.size)
+				c = cross.popSkills.size-cnt;
 			cnt += c;
 			
 			// add c to child
 			cross.repartition.add(c);
 		}
 	}
-
-	protected float createRandomSkillSet(GeneticController g, WaveGenome gen) {
-		SkillSetInfo sInfos = getRandomSkillSetInfo(g);
-		SkillSet sSet = new SkillSet();
-		sSet.initSkills(g, sInfos);
-		gen.popInfos.add(sInfos);
-		gen.popSkills.add(sSet);
-		return sSet.getCost();
-	}
 	
-	public SkillSetInfo getRandomSkillSetInfo(GeneticController g) {
-		int mv = g.getRandomMove();
-		int skill = -1;
-		int b = -1;
-		if(MathUtils.randomBoolean()){
-			skill = g.getRandomSkill();
-		}
-		if(MathUtils.randomBoolean()){
-			b = g.getRandomBehavior();
+	protected float createRandomSkillSet(GeneticController g, WaveGenome gen) {
+		SkillSet set = new SkillSet();
+		set.initRandom(g);
+		gen.popSkills.add(set);
+		return set.getCost();
+	}
+
+	public void randRepartition(int nbSpot) {
+		repartition.clear();
+		int cnt = 0;
+		int size = popSkills.size;
+		
+		for(int i = 0;i < nbSpot-1;i++){
+			int nb = 0;
+			if(size - cnt > 0)
+				nb = MathUtils.random.nextInt(size-cnt);
+			repartition.add(nb);
+			cnt += nb;
 		}
 		
-		return newSkillSetInfo(mv, skill, b);
+		repartition.add(size-cnt);
 	}
-
-	private SkillSetInfo newSkillSetInfo(int mv, int skill, int b) {
-		SkillSetInfo sInfos = new SkillSetInfo();
+	
+	/*
+	private SkillSetInfo newSkillSet(int mv, int skill, int b) {
+		//SkillSetInfo sInfos = new SkillSetInfo();
 		sInfos.init(mv,skill,b);
 		return sInfos;
 	}
+	*/
 
 	public void fill(int nbSpot) {
 		for(int i = repartition.size;i < nbSpot;i++){
@@ -187,12 +187,25 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 		this.bugdet = bugdet;
 	}
 
+	public int getRepartition(int i) {
+		if(i<repartition.size)
+			return repartition.get(i);
+		else return -1;
+	}
+
+	public SkillSet getPopSkills(int i) {
+		if(i<popSkills.size)
+			return popSkills.get(i);
+		else return new SkillSet();
+	}
+
 	@Override
 	public String toString() {
 		String s = "b " + bugdet +" s " + score;
 		return s;
 	}
 
+	/*
 	@Override
 	public void write(Json json) {
 //		json.writeValue("score", score);
@@ -214,4 +227,5 @@ public class WaveGenome implements Comparable<WaveGenome>, Json.Serializable {
 //			popInfos.add(i);
 //		}
 	}
+	*/
 }

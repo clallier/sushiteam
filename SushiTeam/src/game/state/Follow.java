@@ -22,7 +22,7 @@ public class Follow extends RandomMotion{
 
 	@Override
 	public void onUpdate(float dTime) {
-		leader = (Mob) getSimulation().getEntity(fov.getFirstAlly());
+		leader = (Mob) getSimulation().getEntity(fov.getFirstLeader());
 		if(leader != null){
 			Vector2 diff = leader.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy();
 			diff = diff.nor();

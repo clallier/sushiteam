@@ -30,6 +30,40 @@ public class SimulationMap extends Entity {
 		setmScale(new Vector2(Constants.worldw/40f,Constants.worldh/40f));
 		generateLimits(w, h);
 		generateBuildings(s, w, h);
+		generateWaypoints();
+	}
+
+	private void generateWaypoints() {
+		int w = Constants.worldw, h = Constants.worldh;
+		Waypoint wp;
+		/*
+		// center right 
+		Waypoint wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-(w/3f), h/2f);
+		wp.setValues(new Vector2(-1, 0));
+		// center left
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w/3f, h/2f);
+		wp.setValues(new Vector2(1, 0));
+		*/
+		// SW
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, 4);
+		wp.setValues(new Vector2(0, 1));
+		
+		// Center W
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, h/2f);
+		wp.setValues(new Vector2(1, 0));
+		
+		// NW
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, h-4);
+		wp.setValues(new Vector2(0, -1));
+
+		// SE
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-3, 4);
+		wp.setValues(new Vector2(-1, 0));
+		
+		// NE
+		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w-3, h-4);
+		wp.setValues(new Vector2(-1, 0));
+		//*/
 	}
 
 	protected void generateLimits(float w, float h) {

@@ -10,6 +10,7 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import engine.message.BaseMessage;
 import game.Constants;
+import game.behavior.tags.WallTAG;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
@@ -43,6 +44,7 @@ public class Wall extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
+		createBehavior(new WallTAG());
 		//*
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("building2");

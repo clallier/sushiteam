@@ -194,6 +194,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
 			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
 		}
+		
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}
