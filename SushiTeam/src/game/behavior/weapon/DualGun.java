@@ -28,7 +28,7 @@ public class DualGun extends BaseGun{
 	@Override
 	protected HotPoint initFirePoint() {
 		weaponW = 1f;
-		weaponH = 0.2f;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 

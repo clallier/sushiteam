@@ -21,14 +21,13 @@ public class ChargeTo extends EntityState{
 	
 	@Override
 	public void onExit() {
-		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(0,0),false,false));
-
+		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(0,0),new Vector2(0,0),false,false));
 	}
 
 	@Override
 	public void onUpdate(float dTime) {
 		Vector2 p = mEntity.getBody().getPosition();
-		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(pos.x-p.x,pos.y-p.y),false,false));
+		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(pos.x-p.x,pos.y-p.y),new Vector2(pos.x-p.x,pos.y-p.y),false,false));
 	}
 
 	public Vector2 getPos() {

@@ -32,7 +32,7 @@ public class TheLaser extends Weapon{
 	@Override
 	public HotPoint initFirePoint() {
 		weaponW = 2.0f;
-		weaponH = 0.2f;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 

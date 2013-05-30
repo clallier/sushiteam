@@ -74,7 +74,7 @@ public abstract class Weapon extends Behavior{
 		bullet.setTTL(range/power);
 		return bullet;
 	}
-	
+
 	public Entity createEntityProj(Vector2 pos,Entity type,float power,float range,float deviation) {
 		Entity bullet = mSimController.createEntity(type, new Vector2());
 		Body b = bullet.getBody();
@@ -111,9 +111,9 @@ public abstract class Weapon extends Behavior{
 	}
 
 	protected  HotPoint initFirePoint(){
-		Vector2 e = new Vector2(width+weaponW,weaponH);
+		Vector2 e = new Vector2(width+weaponW,0);
 		Vector2 w = e.cpy().mul(-1,1);
-		Vector2 n = new Vector2(0,height+weaponW);
+		Vector2 n = new Vector2(0,height+weaponH);
 		Vector2 s = n.cpy().mul(0,-1);
 		return new HotPoint(n,s,e,w);
 	}
@@ -153,13 +153,11 @@ public abstract class Weapon extends Behavior{
 			toggled = t;
 			if(toggled){
 				onToggledOn();
-				if(!Constants.lockRot)
-					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 				mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), Constants.FireSlowFactor));
 			}else{
 				onToggledOff();
-				if(!Constants.lockRot)
-					mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
+				mSimController.sendMessage(new LockRotMessage(mEntity.getId(),false));
 				mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), 1f));
 			}
 		}
@@ -213,6 +211,7 @@ public abstract class Weapon extends Behavior{
 
 	public void	onUpdateWhileToggled(float dt){
 		if(continuousFire && canFire()){
+			mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 			fire();
 			consumeAmmo(getAmmoConsumed(dt));
 			cooldown();

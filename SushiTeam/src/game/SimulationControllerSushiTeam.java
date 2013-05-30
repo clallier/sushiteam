@@ -1,6 +1,7 @@
 package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -111,7 +112,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		if(Constants.ScoreDebug){
-			buildScoreScreen(0);
+			buildScoreScreen(0,0,0);
 		}else{
 			if(Constants.showGUIScreen){
 				createControlScreen();
@@ -128,6 +129,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		if(Constants.cheatEnabled && Gdx.input.isButtonPressed(Keys.K) && waves != null)
+			waves.gameScore+=100000;
 		if(!launched)
 			return;
 		for (Entity e : getPlayers()) {
@@ -140,14 +143,16 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(!score){
 			score = true;
 			float s = waves.gameScore;
+			float t = waves.time/1000f;
+			float maxT = waves.timeAtMax/1000f;
 			clearGameScreen();
-			buildScoreScreen(s);
+			buildScoreScreen(s,t,maxT);
 		}
 	}
 
-	private void buildScoreScreen(float s) {
+	private void buildScoreScreen(float s, float t, float maxT) {
 		board.getLeaderboard("test");
-		createEntity(new ScoreScreen(s),0,0);
+		createEntity(new ScoreScreen(s),t,maxT);
 	}
 
 	private void clearGameScreen() {
@@ -173,13 +178,13 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
-			createPlayer(new Hero(), 0 /*Constants.worldw/2*/, Constants.worldh/2,
+			createPlayer(new Hero(true,false), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
 		}else{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();
 				if(d != null)
-					createPlayer(new Hero(), Constants.worldw/2, Constants.worldh/2, d);
+					createPlayer(new Hero(d.mouseRot,d.lockRot), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
 		getPlayers().get(0).createBehavior(new FollowCam());
@@ -201,7 +206,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			Boss b = (Boss) createEntity(new Boss(20), 10, 10);
 			b.initFsm(new MoveGene(new RandomMotion(b),0), null,20);
 			b.setValues(waves, 5, 70, 70);
-			//createEntity(new SensorRocket(100000, new Vector2(10,10), 100, getPlayers().get(0)), 10,10);
 		}
 		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 	}

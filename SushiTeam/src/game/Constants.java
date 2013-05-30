@@ -21,9 +21,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "0.3";
-
-	
+	public static final String version = "0.36";
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
@@ -60,7 +58,6 @@ public class Constants {
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
 
-	public static boolean lockRot = false;
 	//Should be true
 	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = true;
@@ -99,7 +96,7 @@ public class Constants {
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
-	public static CharSequence anyKeyText = "Press anykey Numpad/Keyboard/Gamepad";
+	public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();

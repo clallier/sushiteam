@@ -22,10 +22,8 @@ public abstract class Leaderboard implements ILeaderboard{
 
 	protected static final String url = "http://qilin-scoreboard.appspot.com/scoreboard";
 	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
-	
-	Array<String> names ;
-	Array<String> scores ;
-	private SimulationController sim;
+
+	Array<PlayerScore> scores;
 	public static String nameValueSeparator = "=";
 	public static String parameterSeparator = "&";
 	public static String defaultEncoding = "UTF-8";
@@ -37,7 +35,6 @@ public abstract class Leaderboard implements ILeaderboard{
 	protected abstract String encode(String content, String encoding);
 
 	public void init(SimulationController sim){
-		this. sim = sim;
 	}
 
 	public  String convertHttpParameters (Map<String, String> parameters) {
@@ -54,13 +51,17 @@ public abstract class Leaderboard implements ILeaderboard{
 	}
 
 	@Override
-	public void submitScore(String leaderboard, String name, int score) {
+	public void submitScore(String leaderboard, PlayerScore player) {
 		if(!Constants.hard)
 			return;
 		HashMap<String,String> parameters = new HashMap<String, String>();
 		parameters.put("game", "lonestars-"+leaderboard);
-		parameters.put("name", name);
-		parameters.put("score", ""+score);
+		parameters.put("name", player.name);
+		parameters.put("score", ""+ player.score);
+		parameters.put("comboTime", ""+ player.maxComboTime);
+		parameters.put("time", ""+ player.time);
+		parameters.put("level", ""+ player.lvl);
+
 		HttpRequest r = new HttpRequest(HttpMethods.POST);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));
@@ -102,7 +103,6 @@ public abstract class Leaderboard implements ILeaderboard{
 			@Override
 			public void handleHttpResponse(HttpResponse arg0) {
 				System.out.println("result status code" + arg0.getStatus().getStatusCode());
-				newNotif("result " + arg0.getResultAsString(), notifpos1);
 				leaderBoardCallback(true, arg0.getResultAsString());
 			}
 			@Override
@@ -116,8 +116,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	public void leaderBoardCallback(boolean success, String data) {
 		if(success){
 			//hnewNotif(data,notifpos2);
-			scores = new Array<String>();
-			names = new Array<String>();
+			scores = new Array<PlayerScore>();
 			JsonReader reader = new JsonReader();
 			@SuppressWarnings("unchecked")
 			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(data);
@@ -126,23 +125,20 @@ public abstract class Leaderboard implements ILeaderboard{
 				Array<OrderedMap<String, Object>> jsonArray = (Array<OrderedMap<String, Object>>) o.get("data");
 				if(jsonArray != null){
 					for (OrderedMap<String, Object> object : jsonArray) {
-						names.add((String) object.get("name"));
-						scores.add((String) object.get("score"));
+						PlayerScore p = new PlayerScore();
+						p.read(object);
+						scores.add(p);
 					}
 				}
 			}
 		}else{
-			newNotif("error loading scores \n" + data,notifpos);
+			//newNotif("error loading scores \n" + data,notifpos);
 		}
 	}
-
+	
 	@Override
-	public Array<String> getNames() {
-		return names;
-	}
-
-	@Override
-	public Array<String> getScores() {
+	public Array<PlayerScore> getScores() {
 		return scores;
 	}
+
 }

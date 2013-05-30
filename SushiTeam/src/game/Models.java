@@ -87,13 +87,13 @@ public class Models {
 		E = new Vector2(-2,-1);
 		W = new Vector2(+8,-1);
 		N = new Vector2(0,0);
-		S = new Vector2(6,7);
+		S = new Vector2(6,10);
 		laserRiffle = new OrientedAnim(a,Textures.none,Textures.laserRifleF,Textures.laserRifle,Textures.laserRifleL,new HotPoint(N,S,E,W));
 
 		E = new Vector2(18,19);
 		W = new Vector2(-2,+19);
 		N = new Vector2(0,0);
-		S = new Vector2(18,13);
+		S = new Vector2(18,20);
 		DragonNinja.addMod("weapon", new HotPoint(N,S,E,W));
 		DragonNinjaStop.addMod("weapon", new HotPoint(N,S,E,W));
 		WinterShield.addMod("weapon", new HotPoint(N,S,E,W));

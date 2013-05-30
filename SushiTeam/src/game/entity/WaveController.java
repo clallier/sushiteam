@@ -45,6 +45,9 @@ public class WaveController extends Entity {
 	public float timeLimit = Constants.waveTimeLimit;
 	private float transitionTime = Constants.waveTransition;
 
+	public float timeAtMax = 0;
+	public float time = 0;
+	
 	float consoDrop = Constants.consoPerCycle/cycle;
 	private WaveGenome g;
 
@@ -84,7 +87,9 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
+		time += dTime;
+		if(chainModifier == 50)
+			timeAtMax += dTime;
 		if(timeLimit >0)
 			timeLimit -= dTime;
 
