@@ -44,6 +44,7 @@ public class SimulationMap extends Entity {
 		wp = (Waypoint) mSimController.createEntity(new Waypoint(), w/3f, h/2f);
 		wp.setValues(new Vector2(1, 0));
 		*/
+		//*
 		// SW
 		wp = (Waypoint) mSimController.createEntity(new Waypoint(), 3, 4);
 		wp.setValues(new Vector2(0, 1));

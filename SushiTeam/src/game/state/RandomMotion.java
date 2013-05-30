@@ -17,8 +17,8 @@ public class RandomMotion extends MoveState {
 
 	@Override
 	public void onEnter() {
-		Vector2 v = mEntity.getBody().getPosition().cpy();
-		Vector2 v2 = v.sub(Constants.worldw/2f,Constants.worldh/2f);
+		Vector2 v = new Vector2(Constants.worldw/2f,Constants.worldh/2f);
+		Vector2 v2 = v.sub(mEntity.getBody().getPosition());  
 		Vector2 v3 = v2.nor();
 		mDirection = v3;
 		mDelay = mDelayMax;
@@ -34,28 +34,35 @@ public class RandomMotion extends MoveState {
 	@Override
 	public void onUpdate(float dTime) {		
 
-		if((mDelay -= dTime) > 0)
-			return; 
-			
-		if(mWaypointListener != null && mWaypointListener.isColliding()) {	
-			mDirection = mWaypointListener.getDir();
-			mWaypointListener.setColliding(false);
-			mDelay = mDelayMax;
+		if((mDelay -= dTime) <= 0) {
+			if(mWaypointListener != null && mWaypointListener.isColliding()) {	
+				mDirection = mWaypointListener.getDir();
+				mWaypointListener.setColliding(false);
+				mDelay = mDelayMax;
+			}
+			else if(mCollider != null && mCollider.isColliding()){
+				//System.out.println("Mob "+ mEntity.getId() + " collide a friend");
+				mDirection = mCollider.getDir();
+				//changeDirection();
+				mDelay = mDelayMax;
+			}
+			else if(mCollider != null && mCollider.isWallColliding()){
+				//System.out.println("Mob "+ mEntity.getId() + " bouncing on wall");
+				changeDirection();
+				mDelay = mDelayMax;
+			}
 		}
-		else if(mCollider != null && mCollider.isColliding()){
-			mDirection = mCollider.getDir();
-			mDelay = mDelayMax;
-		}
-		else if(mCollider != null && mCollider.isWallColliding()){
-			if(mEntity.getBody().getPosition().y > Constants.worldh/2f)
-				mDirection.rotate(90f);
-			else 
-				mDirection.rotate(-90f);
-			mDelay = mDelayMax;
-		}
-			
+		
+		//System.out.println("Mob "+ mEntity.getId() + " goto " + mDirection);
 		sendMessage(mDirection, false, false);
 		
+	}
+
+	protected void changeDirection() {
+		if(mEntity.getBody().getPosition().y > Constants.worldh/2f)
+			mDirection.rotate(90f);
+		else 
+			mDirection.rotate(-90f);
 	}
 
 	@Override

@@ -24,12 +24,15 @@ public class MobCollider extends Collision {
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		
+
 		// walls and other mobs
 		if(other.hasBehaviour(EnnemyTAG.class)) {
 			isColliding = true;
-			mDir = changeDir();
-			other.sendMessage(new MobCollideMessage(otherId, mDir));
+			
+			Vector2 d = other.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy().nor();
+			mDir = d.rotate(-90);
+			Vector2 o = d.rotate(90);
+			other.sendMessage(new MobCollideMessage(otherId, o));
 		} else if (other.hasBehaviour(WallTAG.class)) {
 			isWallColliding = true;
 		}
@@ -55,7 +58,8 @@ public class MobCollider extends Collision {
 	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-		if(msg.messageType == SushiMessageType.MobCollide) {
+		if(msg.messageType == SushiMessageType.MobCollide && 
+				msg.destEntityID == mEntity.getId()) {
 			MobCollideMessage m = (MobCollideMessage)msg; 
 			isColliding = true;
 			mDir = m.mDir;
