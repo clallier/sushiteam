@@ -51,7 +51,7 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static final boolean box2DDebug = true;
+	public static final boolean box2DDebug = false;
 	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
@@ -59,7 +59,7 @@ public class Constants {
 	public static final boolean mobDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean wavesActive = true;
 
 	
