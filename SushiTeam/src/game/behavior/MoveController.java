@@ -6,8 +6,6 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import game.Constants;
-import game.message.LockRotMessage;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
 import game.message.SwitchAnim;
@@ -18,7 +16,6 @@ public class MoveController extends Behavior{
 	private float speed = 10;
 	private float factor = 1;
 
-	private boolean rotationLocked = Constants.lockRot;
 
 	public float getSpeed() {
 		return speed;
@@ -30,7 +27,6 @@ public class MoveController extends Behavior{
 
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
-
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mXY.x;
@@ -43,12 +39,6 @@ public class MoveController extends Behavior{
 			factor=s.speedup;
 		}
 
-		if(msg.messageType == SushiMessageType.LockRotation){
-			LockRotMessage m = (LockRotMessage) msg;
-			lockRotation(m.lock);
-			return true;
-		}
-
 		return false;
 	}
 
@@ -58,28 +48,13 @@ public class MoveController extends Behavior{
 
 		Vector2 v = m.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
-		
-		if(!Constants.lockRot || rotationLocked){
-			if(m.x != 0 || m.y != 0)
-				mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
-			else
-				mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
-			mEntity.getBody().setLinearVelocity(vel);
-		}else{
-			mEntity.getBody().setLinearVelocity(0,0);
-		}
 
-		
-		if(m.y != 0 && !rotationLocked){
-			mEntity.updateOrient((float) (Math.signum(m.y)*Math.PI/2));
-		}
-		if(m.x != 0 && !rotationLocked){
-			mEntity.updateOrient((float) (-Math.PI/2 + Math.signum(m.x)*Math.PI/2));
-		}
-	}
+		if(m.x != 0 || m.y != 0)
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
+		else
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
+		mEntity.getBody().setLinearVelocity(vel);
 
-	public void lockRotation(boolean b) {
-		rotationLocked = b;
 	}
 
 }

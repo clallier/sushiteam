@@ -17,11 +17,13 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.message.InputMessage;
 import game.Constants;
+import game.OrientController;
 import game.Constants.HeroIdentity;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
+import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.AllyTag;
@@ -44,7 +46,14 @@ public class Hero extends Entity{
 	public Dammageable dammageable;
 	private AnimSwapper swapper;
 	private HeroIdentity heroId;
+	private boolean mouse = true;
+	private boolean lock;
 	
+	public Hero(boolean mouseRot, boolean lockRot) {
+		this.mouse = mouseRot;
+		this.lock = lockRot;
+	}
+
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
@@ -72,6 +81,12 @@ public class Hero extends Entity{
 			s.setOrientation(0, 1);
 		}else{
 			createBehavior(new MoveController());
+			if(mouse){
+				createBehavior(new MouseOrientController());
+			}else{
+				createBehavior(new OrientController(lock));
+
+			}
 			dammageable.setValues(Constants.heroHp, 0f);
 			if(Constants.hard)
 				dammageable.setValues(Constants.HHp, 0);
@@ -116,7 +131,6 @@ public class Hero extends Entity{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
-	private String portraitTexture;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -221,8 +235,7 @@ public class Hero extends Entity{
 	/*Method for touchpad*/
 	
 	public void sendMessage(){
-		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir, A, B));
-
+		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,dir, A, B));
 	}
 	
 	public void setDir(Vector2 dir) {

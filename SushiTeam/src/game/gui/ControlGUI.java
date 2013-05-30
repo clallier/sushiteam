@@ -2,14 +2,13 @@ package game.gui;
 
 import java.io.FileNotFoundException;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -29,23 +28,26 @@ public class ControlGUI extends LayoutBehavior{
 	int nbPlayer = 0;
 	int currentSlot = 0;
 	AllKeyListener in;
-	Float time = 400f;
+	Float time = 1f;
 	Array<Float> timer = new Array<Float>();
 	Array<InputData> inputs = new Array<ControlGUI.InputData>();
 	boolean slots[];
 	boolean taken[];
-	Label version ; 
-	String v = Constants.version;
 
+	Label version ; 
+	PlayerControlInfo numpadInfo;
+	PlayerControlInfo keyboardInfo;
 	Array<PlayerControlInfo> infos = new Array<PlayerControlInfo>();
-	private Button hard;
-	private Button easy;
+
+	private int max;
 	public static class InputData{
 		public ObjectMap<Action, Integer> binds;
 		public Array<Action> actions = new Array<Action>();
 		public InputType type;
 		public int playerId;
-
+		public boolean mouseRot;
+		public boolean lockRot;
+		
 		public InputData(int id,InputType t,ObjectMap<Action, Integer> bind) {
 			this.binds = bind;
 			for (Action a  : Action.values()) {
@@ -85,11 +87,18 @@ public class ControlGUI extends LayoutBehavior{
 				return null;
 			return actions.get(focus);
 		}
+
 	}
 
 	public ControlGUI(){
+		if(Gdx.app.getType() == ApplicationType.WebGL){
+			max = 2;
+		}else{
+			max = 4;
+		}
 		taken = new boolean[InputType.values().length];
-		slots = new boolean[4];
+
+		slots = new boolean[max];
 		for(int i = 0; i < slots.length;i++){
 			slots[i] = false;
 		}
@@ -111,33 +120,23 @@ public class ControlGUI extends LayoutBehavior{
 	public void initGUI() {
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-		version = new Label("v"+v,s);
+		version = new Label("v"+Constants.version,s);
 		try {
 			TextureRegionDrawable up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("valid"));
 			TextureRegionDrawable down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("button"));
 			TextButtonStyle check = new TextButtonStyle(up,down,down);
 			check.font = fnt;
-			hard = new TextButton("On",check);
-			hard.setChecked(true);
-			easy = new TextButton("Off",check);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		layout.add(version);
 		layout.row();
-		Table rotation = new Table();
-		Label rotLockText = new Label("Enable rotation locked by default.",s);
-		rotation.add(rotLockText).colspan(2);
-		rotation.row();
-		rotation.add(easy).width(64).pad(5);
-		rotation.add(hard).width(64);
-		layout.add(rotation).colspan(2);
-		layout.row();
+
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
-			
-			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/5);
+
+			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4.2f);
 			layout.row();
 		}
 		layout.setPosition(0,0);
@@ -145,21 +144,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	protected void updateGUI(float dt) {
-		if(easy.isPressed()){
-			Constants.lockRot = false;
-		}
-		if(hard.isPressed()){
-			Constants.lockRot = true;
-		}
-		
-		if(Constants.lockRot){
-			hard.setChecked(true);
-			easy.setChecked(false);
-		}else{
-			hard.setChecked(false);
-			easy.setChecked(true);
-		}
-		
+
 		checkNewPlayer(dt);
 		startCheck();
 		setBind();
@@ -182,7 +167,7 @@ public class ControlGUI extends LayoutBehavior{
 			return;
 
 		for (PlayerControlInfo info : infos) {
-			if(!info.isReady()){
+			if(info.data != null && !info.isReady()){
 				return;
 			}
 		}
@@ -192,9 +177,6 @@ public class ControlGUI extends LayoutBehavior{
 		s.createGameScreen(infos);
 	}
 
-	public void resetInput(InputData data){
-		data.clearBinds();
-	}
 
 	private void checkNewPlayer(float dt) {
 		for (InputType t : InputType.values()) {
@@ -225,6 +207,18 @@ public class ControlGUI extends LayoutBehavior{
 			inputs.insert(currentSlot,new InputData(currentSlot,t,getBind(t)));
 			infos.get(currentSlot).setData(inputs.get(currentSlot));
 			nbPlayer++;
+			if(t == InputType.Keyboard){
+				keyboardInfo = infos.get(currentSlot);
+				if(numpadInfo != null){
+					keyboardInfo.numpadUsed = true;
+
+				}
+			}
+			if(t == InputType.NumpadMouse){
+				numpadInfo = infos.get(currentSlot);
+				if(keyboardInfo != null)
+					keyboardInfo.numpadUsed = true;
+			}
 		}
 	}
 
@@ -237,46 +231,43 @@ public class ControlGUI extends LayoutBehavior{
 			case J1:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-				binds.put(Action.Unlock,3);
 
 				break;
 			case J2:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-				binds.put(Action.Unlock,3);
 
 				break;
 			case J3:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-				binds.put(Action.Unlock,3);
 
 				break;
 			case J4:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-				binds.put(Action.Unlock,3);
 
 				break;
 			case Keyboard:
-				binds.put(Action.Up,Keys.UP);
-				binds.put(Action.Down,Keys.DOWN);
-				binds.put(Action.Left,Keys.LEFT);
-				binds.put(Action.Right,Keys.RIGHT);
-				binds.put(Action.Fire,Keys.Q);
-				binds.put(Action.Fire2,Keys.E);
-				binds.put(Action.Unlock,Keys.SPACE);
+				binds.put(Action.rotUp,Keys.I);
+				binds.put(Action.rotDown,Keys.K);
+				binds.put(Action.rotLeft,Keys.J);
+				binds.put(Action.rotRight,Keys.L);
 
+				binds.put(Action.Up,Keys.Z);
+				binds.put(Action.Down,Keys.S);
+				binds.put(Action.Left,Keys.Q);
+				binds.put(Action.Right,Keys.D);
+				binds.put(Action.Fire,Keys.A);
+				binds.put(Action.Fire2,Keys.E);
 
 				break;
-			case Numpad:
+			case NumpadMouse:
 				binds.put(Action.Up,Keys.NUM_8);
 				binds.put(Action.Down,Keys.NUM_5);
 				binds.put(Action.Left,Keys.NUM_4);
 				binds.put(Action.Right,Keys.NUM_6);
-				binds.put(Action.Fire,Keys.NUM_7);
-				binds.put(Action.Fire2,Keys.NUM_9);
-				binds.put(Action.Unlock,Keys.NUM_1);
+
 
 
 				break;

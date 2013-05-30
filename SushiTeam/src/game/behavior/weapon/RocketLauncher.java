@@ -21,7 +21,7 @@ public class RocketLauncher extends Weapon{
 	@Override
 	protected HotPoint initFirePoint() {
 		weaponW = 2.1f;
-		weaponH = 0.5f;
+		weaponH = 0.7f;
 		return super.initFirePoint();
 	}
 

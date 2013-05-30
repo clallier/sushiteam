@@ -39,8 +39,8 @@ public class FlameThrower extends Weapon{
 	
 	@Override
 	protected HotPoint initFirePoint() {
-		weaponW = 2f;
-		weaponH = 0.1f;
+		weaponW = 1f;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 	

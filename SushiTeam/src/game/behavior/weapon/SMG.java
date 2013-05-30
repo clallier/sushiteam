@@ -29,7 +29,7 @@ public class SMG extends BaseGun {
 	@Override
 	protected HotPoint initFirePoint() {
 		 weaponW = 1.6f;
-		 weaponH = 0.2f;
+		 weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 

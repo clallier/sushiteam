@@ -14,7 +14,7 @@ public class MiniGun extends BaseGun{
 	@Override
 	protected HotPoint initFirePoint() {
 		weaponW = 2.1f;
-		weaponH = -0.35f;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 	

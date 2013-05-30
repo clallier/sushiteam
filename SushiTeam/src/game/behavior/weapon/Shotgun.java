@@ -13,7 +13,6 @@ import game.entity.ShellBullet;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.utils.Array;
 
 public class Shotgun extends Weapon{
@@ -38,7 +37,7 @@ public class Shotgun extends Weapon{
 	@Override
 	protected HotPoint initFirePoint() {
 		weaponW = 1.7f;
-		weaponH = 0.4f;
+		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 
