@@ -253,12 +253,12 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.rotDown,Keys.K);
 				binds.put(Action.rotLeft,Keys.J);
 				binds.put(Action.rotRight,Keys.L);
-
+				
 				binds.put(Action.Up,Keys.Z);
 				binds.put(Action.Down,Keys.S);
 				binds.put(Action.Left,Keys.Q);
 				binds.put(Action.Right,Keys.D);
-				binds.put(Action.Fire,Keys.A);
+				binds.put(Action.Fire,Keys.SPACE);
 				binds.put(Action.Fire2,Keys.E);
 
 				break;
@@ -267,8 +267,7 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.Down,Keys.NUM_5);
 				binds.put(Action.Left,Keys.NUM_4);
 				binds.put(Action.Right,Keys.NUM_6);
-
-
+				binds.put(Action.Fire2,Keys.NUM_7);
 
 				break;
 			default:

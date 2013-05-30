@@ -3,6 +3,7 @@ package game.gui;
 import engine.SimulationController;
 import game.Constants;
 import game.Textures;
+import game.behavior.weapon.Weapon;
 import game.entity.Hero;
 
 import java.io.FileNotFoundException;
@@ -58,8 +59,8 @@ public class HeroInfo extends Table{
 		add(lifeT);
 		primary = createPrimary(); 
 		add(primary).colspan(1);
-		
-	
+
+
 	}
 
 	private Drawable getLifeIcon() {
@@ -74,7 +75,7 @@ public class HeroInfo extends Table{
 			texture = Textures.GUILife25;
 		else if(r<0.05)
 			texture = Textures.GUILife5;
-		
+
 		try {
 			return new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(texture));
 		} catch (FileNotFoundException e) {
@@ -85,6 +86,7 @@ public class HeroInfo extends Table{
 
 	private Actor createSecondary() {
 		Table t = new Table();
+		t.setTransform(true);
 		try {
 			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
 			secLabel = new Label("secondary",new LabelStyle(skin.getFont("default"), Color.WHITE));
@@ -150,19 +152,26 @@ public class HeroInfo extends Table{
 		if(h.secondary != null)
 			refreshSecondary();
 	}
-
-	public void update(){
+	int blinkt = 500;
+	int time = blinkt;
+	private boolean newPrim;
+	private boolean newSec = true;
+	private boolean lowLife;
+	private boolean reload;
+	private boolean overload;
+	public void update(float dt){
+		time -= dt;
 		life.setDrawable(getLifeIcon());
-		lifeCnt.setText(""+(int)(h.dammageable.getPV()));
+		lifeCnt.setText(""+(int)(h.dammageable.getPV())+"hp");
 		refreshWeapons();
 		if(h.primary != null){
 			if(h.getPrimary().usesAmmo()){
 				ammo.setText(""+h.primary.getAmmo().getAmmo());
 			}else{
-				ammo.setText("--");
+				ammo.setText("9999");
 			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
-			
+
 			showPrimary(true);
 		}else{
 			showPrimary(false);
@@ -172,6 +181,66 @@ public class HeroInfo extends Table{
 		else{
 			showSecondary(true);
 		}
+		if(h.getPrimary()!= null){
+			Weapon p = h.getPrimary();
+			reload = p.getAmmo().getAmmoRatio() < 0.2f;
+			overload = p.special;	
+		}else{
+			reload = false;
+			overload = false;
+		}
+
+		lowLife = h.dammageable.getRatio() < 0.5f;
+
+		blink(dt);
+	}
+
+	private void blink(float dt) {
+		if(newSec){
+			if(time < 250){
+				secWeapon.setColor(Color.RED);
+			}else{
+				secWeapon.setColor(Color.WHITE);
+			}
+		}
+		if(newPrim){
+			if(time < 250){
+				weapon.setColor(Color.RED);
+			}else{
+				weapon.setColor(Color.WHITE);
+			}
+		}
+		if(lowLife){
+			if(time < 250){
+				lifeCnt.setColor(Color.RED);
+				life.setColor(Color.RED);
+				portrait.setColor(Color.RED);
+			}else{
+				lifeCnt.setColor(Color.WHITE);
+				life.setColor(Color.WHITE);
+				portrait.setColor(Color.WHITE);
+			}
+		}
+
+		if(reload){
+			if(time < 250){
+				ammo.setColor(Color.RED);
+			}else{
+				ammo.setColor(Color.WHITE);
+			}
+		}
+
+		if(overload){
+			if(time < 250){
+				ammo.setColor(Color.GREEN);
+			}else{
+				ammo.setColor(Color.WHITE);
+			}
+		}
+
+		time -= dt;
+		if(time < 0)
+			time = blinkt;
 	}
 
 	private void showSecondary(boolean b) {
@@ -185,4 +254,5 @@ public class HeroInfo extends Table{
 		loaders.setVisible(b);
 		loader.setVisible(b);
 	}
-}
+} 
+

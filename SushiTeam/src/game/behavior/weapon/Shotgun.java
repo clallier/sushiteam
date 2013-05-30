@@ -8,7 +8,10 @@ import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
+import game.entity.Beam;
 import game.entity.Bullet;
+import game.entity.Particle;
+import game.entity.Projectile;
 import game.entity.ShellBullet;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -23,6 +26,7 @@ public class Shotgun extends Weapon{
 	public float power = 30;
 	public float speedVar = 0.5f;
 	private float baseRange;
+	private float basePower;
 	public Shotgun() {
 		super();
 		weaponTexture = Textures.GUIshotgun;
@@ -32,6 +36,7 @@ public class Shotgun extends Weapon{
 			power = Constants.HShotgPower;
 		}
 		baseRange = range;
+		basePower = power;
 	}
 
 	@Override
@@ -57,8 +62,12 @@ public class Shotgun extends Weapon{
 			float sin = MathUtils.sin(ma+a);
 			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x+ (d)*cos;
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y+ (d)*sin;
-
-			createProjectile(p, new ShellBullet(-1), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+			if(special){
+				Particle e = (Projectile) createProjectile(p, new Beam(-1,4), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+				e.getBody().setTransform(e.getBody().getPosition(), mEntity.getAngle()+a);
+			}else{
+				createProjectile(p, new ShellBullet(-1), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+			}
 		}
 		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
 		return bullets;
@@ -90,12 +99,16 @@ public class Shotgun extends Weapon{
 	public void specialOn() {
 		super.specialOn();
 		range = baseRange*10;
+		power = basePower*4;
+		setShotPerSec(getShotPerSec()*2);
 	}
 
 	@Override
 	public void specialOff() {
 		super.specialOff();
 		range = baseRange;
+		power = basePower;
+		setShotPerSec(getShotPerSec());
 	}
 
 }

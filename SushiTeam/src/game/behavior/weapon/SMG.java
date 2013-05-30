@@ -1,12 +1,21 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import engine.message.SoundMessage;
 import game.Constants;
 import game.Models;
+import game.Sounds;
 import game.Textures;
+import game.entity.SensorRocket;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 
 
 public class SMG extends BaseGun {
+
+	private float baseRange;
+	private float baseP;
 
 	public SMG(){
 		super();
@@ -19,6 +28,45 @@ public class SMG extends BaseGun {
 			range = Constants.HSMGRange;
 			power = Constants.HSMGPower;
 		}
+		baseRange = range;
+		baseP = power;
+	}
+	
+	@Override
+	protected boolean fire() {
+		if(!special){
+			return super.fire();
+		}else{
+			for (Vector2 p : getFirePosition()) {
+				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
+				float r = MathUtils.random()*0.5f+0.5f;
+				createProjectile(p, new SensorRocket((range/power)*r,new Vector2(0,0),1,mEntity,2), power, range,d);
+				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+			}
+			incrementDev();
+			return true;
+		}
+	}
+	
+	
+	@Override
+	public void specialOn() {
+		super.specialOn();
+		range = baseRange*4;
+		power = baseP*4;
+		setShotPerSec(getShotPerSec()*2);
+		maxDeviation= 0.6f;
+	}
+	
+	
+	@Override
+	public void specialOff() {
+		super.specialOff();
+		setShotPerSec(getShotPerSec());
+		maxDeviation= 0.3f;
+		range = baseRange;
+		power = baseP;
+
 	}
 	
 	@Override

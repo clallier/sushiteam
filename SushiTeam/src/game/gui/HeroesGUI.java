@@ -43,7 +43,7 @@ public class HeroesGUI extends LayoutBehavior {
 	@Override
 	protected void updateGUI(float dt) {
 		for (HeroInfo i : infos) {
-			i.update();
+			i.update(dt);
 		}
 		
 	}

@@ -1,8 +1,8 @@
 package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
@@ -112,7 +112,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
 		if(Constants.ScoreDebug){
-			buildScoreScreen(0,0,0);
+			buildScoreScreen(0,0,0,0);
 		}else{
 			if(Constants.showGUIScreen){
 				createControlScreen();
@@ -145,14 +145,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			float s = waves.gameScore;
 			float t = waves.time/1000f;
 			float maxT = waves.timeAtMax/1000f;
+			int w = waves.getWaveId();
 			clearGameScreen();
-			buildScoreScreen(s,t,maxT);
+			buildScoreScreen(s,w,t,maxT);
 		}
 	}
 
-	private void buildScoreScreen(float s, float t, float maxT) {
+	private void buildScoreScreen(float s, int w,float t, float maxT) {
 		board.getLeaderboard("test");
-		createEntity(new ScoreScreen(s),t,maxT);
+		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
 	}
 
 	private void clearGameScreen() {

@@ -12,14 +12,14 @@ import game.behavior.collision.Dammage;
 
 public class Beam extends Projectile{
 
-	public Beam(float ttl) {
+	private int w;
+
+	public Beam(float ttl,int w) {
 		super(ttl);
+		this.w = w;
+		setmScale(new Vector2(w,0.5f));
 	}
 
-	private float maxW = 4f;
-	private float maxH = 0.3f;
-	private Fixture beam;
-	private float charge;
 	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
@@ -27,35 +27,18 @@ public class Beam extends Projectile{
 		createBehavior(new Dammage());
 	}
 	
-	public void setCharge(float charge) {
-		this.charge = charge;
-		if(charge > 1)
-			charge = 1;
-		PolygonShape s = (PolygonShape) beam.getShape();
-		s.setAsBox(maxW, charge*maxH);
-		setSize(maxW, charge*maxH);
-		setmScale(new Vector2(maxW*getScaleFactor(),  charge*maxH*getScaleFactor()));
-	}
-	
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(maxW, 0.1f);
-		beam = getBody().createFixture(s,1.0f);
+		s.setAsBox(w, 0.1f);
+		Fixture beam = getBody().createFixture(s,1.0f);
 		beam.setSensor(true);
-		getBody().setType(BodyType.StaticBody);
-	}
-
-	public float getW() {
-		return maxW;
-	}
-	public float getH() {
-		return maxW*charge;
+		getBody().setType(BodyType.DynamicBody);
 	}
 
 	@Override
 	protected float getDammage() {
-		return 5;
+		return 1;
 	}
 
 	protected void initActions() {

@@ -53,7 +53,7 @@ public class Dammageable extends Behavior {
 		return false;
 	}
 
-	protected void hit (float hitPoints) {
+	public void hit (float hitPoints) {
 		mPV -= hitPoints;
 		if(mPV <= 0){
 			mPV = 0;

@@ -1,9 +1,12 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import engine.message.SoundMessage;
 import game.Constants;
 import game.Models;
+import game.Sounds;
 import game.Textures;
+import game.entity.Beam;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -15,7 +18,7 @@ public class DualGun extends BaseGun{
 	public DualGun(){
 		super();
 		range*=1.5;
-		maxDeviation = 0.1f;
+		maxDeviation = 0.0f;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
 		if(Constants.hard){
@@ -23,6 +26,7 @@ public class DualGun extends BaseGun{
 			power = Constants.HDGunPower;
 		}
 		baseRange = range;
+		basePower = power;
 	}
 
 	@Override
@@ -35,6 +39,7 @@ public class DualGun extends BaseGun{
 	float gun = 1;
 	float doubleShotRate = 0.2f;
 	float space = 0.15f;
+	private float basePower;
 
 	@Override
 	public Array<Vector2> getFirePosition() {
@@ -47,6 +52,22 @@ public class DualGun extends BaseGun{
 			gun*=-1;
 		}
 		return poss;
+	}
+
+	@Override
+	protected boolean fire() {
+		if(!special){
+			return super.fire();
+		}
+		else{
+			for (Vector2 p : getFirePosition()) {
+				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
+				createProjectile(p, new Beam(-1,4), power, range,d);
+				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+			}
+			incrementDev();
+			return true;
+		}
 	}
 
 	private Vector2 getGunPos() {
@@ -72,14 +93,16 @@ public class DualGun extends BaseGun{
 	@Override
 	public void specialOn() {
 		super.specialOn();
-		range = baseRange*2;
-		setShotPerSec(getShotPerSec()*2);
+		range = baseRange*4;
+		power = basePower*2;
+		//setShotPerSec(getShotPerSec()*2);
 	}
 
 	@Override
 	public void specialOff() {
 		super.specialOff();
 		range=baseRange;
+		power = basePower;
 		setShotPerSec(getShotPerSec());
 	}
 

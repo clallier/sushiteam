@@ -9,7 +9,7 @@ import game.behavior.Temporary;
 
 public class Particle extends Entity{
 
-	private float ttl;
+	protected float ttl;
 	private Temporary tmp;
 
 	public Particle(float s, float ttl) {

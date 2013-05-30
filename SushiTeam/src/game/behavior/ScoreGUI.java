@@ -24,7 +24,6 @@ import game.SimulationControllerSushiTeam;
 import game.Textures;
 
 public class ScoreGUI extends LayoutBehavior{
-	int wave, boss;
 	int nbline = 10;
 	Array<scoreRow> scoreTable = new Array<scoreRow>();
 	Label end ;
@@ -80,11 +79,13 @@ public class ScoreGUI extends LayoutBehavior{
 		}
 	}
 	
-	public ScoreGUI(float score,int w,int bossKill){ //TODO Put info somewhere else
+	
+	public ScoreGUI(float score,int w,int time,int combo){ //TODO Put info somewhere else
 		this.player = new PlayerScore();
 		this.player.score = (int) score;
-		this.wave = w;
-		this.boss = bossKill;
+		player.lvl = w;
+		player.time = time;
+		player.maxComboTime = combo;
 	}
 
 	@Override
@@ -295,11 +296,20 @@ public class ScoreGUI extends LayoutBehavior{
 		int m = (int) (time/60f);
 		time -= m*60;
 		int s = time%60;
-		return h+":"+m+":"+s;
+		String hh = ""+h;
+		String mm = ""+h;
+		String ss = ""+h;
+		if(h < 10)
+			hh = "0"+h;
+		if(m < 10)
+			mm = "0"+m;
+		if(s < 10)
+			ss = "0"+s;
+		return hh+":"+mm+":"+ss;
 	}
 
 	private boolean isAccepted(Character c) {
-		return Character.isLetterOrDigit(c);
+		return Character.isLetterOrDigit(c) || c.equals(' ');
 	}
 
 }

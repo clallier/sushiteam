@@ -20,11 +20,13 @@ public class SensorWave extends Explode{
 	float power = 5;
 	float time = 0;
 	Array<Array<Projectile>> waves = new Array<Array<Projectile>>();
-	private Entity src; 
+	private Entity src;
+	private float ttl; 
 	
-	public SensorWave(int nbWave, Vector2 loc,Entity src) {
+	public SensorWave(float ttl, int nbWave, Vector2 loc,Entity src) {
 		super();
 		this.loc = loc;
+		this.ttl = ttl;
 		this.src = src;
 		this.nbWave = nbWave;
 	}
@@ -82,12 +84,14 @@ public class SensorWave extends Explode{
 	@Override
 	public void update(float dTime) {
 		time -= dTime;
-		if(mEntity.getBody().getPosition().dst(loc) < 0.1f && waves.size > 0 && time <= 0){
+		ttl-=dTime;
+		if((ttl < 0 ||mEntity.getBody().getPosition().dst(loc) < 0.1f) && waves.size > 0 && time <= 0){
 			mEntity.getBody().setLinearVelocity(0,0);
 			explode();
 			nbWave--;
 			time = 400;
 		}
+		
 		if(nbWave <= 0){
 			mSimController.removeParticle(mEntity.getId());
 		}

@@ -41,7 +41,7 @@ public class Constants {
 	public static final int IncBudget = 50;
 	public static final int BaseBudget = 100;
 	public static final int BossIncBudget = 20;
-	public static final int BossBaseBudget = 40;
+	public static final int BossBaseBudget = 0;
 	public static final int waveTransition = 5000;
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
@@ -52,7 +52,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
@@ -64,6 +64,7 @@ public class Constants {
 
 	
 	public static final float mobDrop = 1/10f;
+	
 	public static final int healbox = 1;
 	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;

@@ -3,6 +3,7 @@ package game.behavior.consumable;
 import engine.Entity;
 import game.Textures;
 import game.behavior.tags.KO;
+import game.entity.Hero;
 import game.message.DammageMessage;
 
 public class Revive extends Consumable{
@@ -10,7 +11,7 @@ public class Revive extends Consumable{
 	public Revive() {
 		weaponTexture = Textures.GUIrevive;
 	}
-	
+
 	@Override
 	protected boolean use() {
 		for (Entity e : mSimController.getPlayers()) {
@@ -20,9 +21,13 @@ public class Revive extends Consumable{
 				return true;
 			}
 		}
+		Hero h = (Hero) mEntity;
+		if(h.dammageable.getRatio() < 1){
+			h.dammageable.hit(10);
+		}
 		return false;
 	}
-	
+
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -34,5 +39,5 @@ public class Revive extends Consumable{
 	public String getName() {
 		return "Defibrilator";
 	}
-	
+
 }

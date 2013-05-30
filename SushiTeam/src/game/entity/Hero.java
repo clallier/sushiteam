@@ -10,16 +10,20 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
+import engine.InputController.InputType;
+import engine.KeyNames;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
+import engine.input.KeyInputProcessor.Action;
 import engine.message.InputMessage;
 import game.Constants;
-import game.OrientController;
 import game.Constants.HeroIdentity;
 import game.Models;
+import game.OrientController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -32,10 +36,11 @@ import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
+import game.gui.BouncingNotification;
 import game.state.Charge;
 
 public class Hero extends Entity{
-	
+
 	private boolean A;	
 	private boolean B;
 	private Vector2 dir = new Vector2();
@@ -48,7 +53,7 @@ public class Hero extends Entity{
 	private HeroIdentity heroId;
 	private boolean mouse = true;
 	private boolean lock;
-	
+
 	public Hero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
 		this.lock = lockRot;
@@ -94,12 +99,12 @@ public class Hero extends Entity{
 		createBehavior(new HeroTAG());
 		createBehavior(new AllyTag());
 		createBehavior(new Interaction());
-		
-		
+
+
 		backup = (Weapon) createBehavior(new Gun());
 		backup.setUseAmmo(false);
 		backup.setPrimary(true);
-		
+
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
@@ -120,8 +125,10 @@ public class Hero extends Entity{
 	}
 
 	public void setPrimaryWeapon(Weapon w){
-		if(primary != null)
+		if(primary != null){
 			removeBehavior(primary);
+			primary.dispose();
+		}
 		primary = w;
 		primary.setPrimary(true);
 		swapper.setMod("weapon", primary.getOrientedTexture());
@@ -136,7 +143,22 @@ public class Hero extends Entity{
 		super.update(dTime);
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
-		checkCheat();
+			checkCheat();
+
+		if(primary != null && primary.usesAmmo() && primary.getAmmo().getAmmo() == 0 && primary.getAmmo().getLoaders() > 0){
+			if(n == null || n.isDead()){
+				InputType bind = mSimController.getInputs().getInputType(getId());
+				ObjectMap<Action, Integer> binds = mSimController.getInputs().inputs.get(bind).getBind();
+				if(binds == null)
+					binds = mSimController.getInputs().joysticks.get(bind).getBind();
+				int key = binds.get(Action.Fire);
+				String s = KeyNames.getName(bind,key);
+				if(bind == InputType.NumpadMouse)
+					s = "Left mouse";
+				n = new BouncingNotification(s + ": Reload");
+				mSimController.createEntity(n, getBody().getPosition());
+			}
+		}
 	}
 
 	private void checkCheat() {
@@ -158,7 +180,7 @@ public class Hero extends Entity{
 			if(primary != null)
 				getPrimary().getAmmo().addCharger();
 		}
-		
+
 		if(Gdx.input.isKeyPressed(Keys.B)){
 			if(!ccp){
 				ccp = true;
@@ -169,32 +191,35 @@ public class Hero extends Entity{
 				}
 			}
 		}
-		
+
 		if(Gdx.input.isKeyPressed(Keys.G)){
 			if(!ccp){
 				ccp = true;
 				cc ++;
 				if(cc >= Constants.ConsoDrop.values().length)
 					cc = 0;
-				
+
 				setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
-				System.out.println("equip " + getSecondary().toString());
 			}
 		}else
 			ccp = false;
 	}
 
+	BouncingNotification n ;
 	private void checkForBackupWeapon() {
 		if(backup.disabled){
 			if(primary == null){
 				useBackup(true);
 			}else{
 				if(primary.getAmmo().isEmpty()){
+
 					useBackup(true);	
 				}
 			}
 		}else{
 			if(primary != null && !primary.getAmmo().isEmpty()){
+				if(n != null)
+					n.destroy();
 				useBackup(false);
 			}
 		}
@@ -231,13 +256,13 @@ public class Hero extends Entity{
 	public void setB(boolean b) {
 		B = b;
 	}
-	
+
 	/*Method for touchpad*/
-	
+
 	public void sendMessage(){
 		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,dir, A, B));
 	}
-	
+
 	public void setDir(Vector2 dir) {
 		if(dir.x != this.dir.x || dir.y != this.dir.y){
 			this.dir = dir.cpy();

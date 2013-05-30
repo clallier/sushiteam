@@ -76,4 +76,11 @@ public class Ammo {
 		
 		return loaders.size >= maxLoader;
 	}
+
+	public float getAmmoRatio() {
+		if(capacity == 0)
+			return 1;
+		float c = current;
+		return c/capacity;
+	}
 }

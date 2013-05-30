@@ -10,8 +10,9 @@ public class SensorRocket extends EnergyBullet{
 
 	private Vector2 pos;
 	private int nbWave;
-	public SensorRocket(float ttl,Vector2 pos, int nbWave, Entity src) {
+	public SensorRocket(float ttl,Vector2 pos, int nbWave, Entity src,int scale) {
 		super(ttl);
+		setmScale(new Vector2(scale,scale));
 		this.pos = pos;
 		this.src = src;
 		this.nbWave = nbWave;
@@ -27,7 +28,7 @@ public class SensorRocket extends EnergyBullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new SensorWave(nbWave,pos, src));
+		createBehavior(new SensorWave(ttl,nbWave,pos, src));
 	}
 
 }

@@ -6,8 +6,6 @@ import engine.Entity;
 import game.entity.Mob;
 
 public class Follow extends RandomMotion{
-	
-	
 	public Follow(Entity e) {
 		super(e);
 	}

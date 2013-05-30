@@ -17,7 +17,7 @@ public abstract class BaseGun extends Weapon {
 	protected float power = 20;
 	protected float range = 50000;
 	protected float maxDeviation = 0.01f; //max
-	private float deviation = 0; //current value
+	protected float deviation = 0; //current value
 	protected float oscil = 0f;
 
 	public BaseGun(){
@@ -49,7 +49,7 @@ public abstract class BaseGun extends Weapon {
 		return true;
 	}
 
-	private void incrementDev() {
+	protected void incrementDev() {
 		if(deviation < maxDeviation)
 			deviation += 0.1f;
 	}
