@@ -1,6 +1,7 @@
 package game.behavior.consumable;
 
 import engine.Entity;
+import game.Constants;
 import game.Textures;
 import game.behavior.tags.KO;
 import game.entity.Hero;
@@ -23,7 +24,8 @@ public class Revive extends Consumable{
 		}
 		Hero h = (Hero) mEntity;
 		if(h.dammageable.getRatio() < 1){
-			h.dammageable.hit(10);
+			h.dammageable.hit(-Constants.heroHp);
+			return true;
 		}
 		return false;
 	}

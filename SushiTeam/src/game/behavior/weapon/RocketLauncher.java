@@ -7,6 +7,7 @@ import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -29,8 +30,8 @@ public class RocketLauncher extends Weapon{
 		super();
 		weaponTexture = Textures.GUIlauncher;
 		oriented = Models.rocketLauncher;
-		power = 20;
-		range = 100000;
+		power = 20*Constants.powerScale;
+		range = 100000*Constants.rangeScale;
 	}
 
 	@Override

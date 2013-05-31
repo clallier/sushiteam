@@ -22,8 +22,8 @@ public class DualGun extends BaseGun{
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
 		if(Constants.hard){
-			range = Constants.HDGunRange;
-			power = Constants.HDGunPower;
+			range = Constants.HDGunRange*Constants.rangeScale;
+			power = Constants.HDGunPower*Constants.powerScale;
 		}
 		baseRange = range;
 		basePower = power;
@@ -31,8 +31,8 @@ public class DualGun extends BaseGun{
 
 	@Override
 	protected HotPoint initFirePoint() {
-		weaponW = 1f;
-		weaponH = 0.5f;
+		weaponW = 1.5f;
+		weaponH = 1f;
 		return super.initFirePoint();
 	}
 

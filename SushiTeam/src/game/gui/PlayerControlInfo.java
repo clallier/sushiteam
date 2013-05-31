@@ -122,7 +122,7 @@ public class PlayerControlInfo extends Table{
 				mouse.setChecked(true);
 			}
 			if(data.type == InputType.NumpadMouse){
-				hint.setText("Fire : Mouse1  Secondary : Mouse2");
+				hint.setText("Fire : Mouse1 ");
 			}
 			setBinds();
 		}

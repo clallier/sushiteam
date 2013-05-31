@@ -9,9 +9,11 @@ import engine.behavior.Behavior;
 public class DropOnDeath extends Behavior{
 
 	Array<Entity> entitiesToDrop = new Array<Entity>();
-	Vector2 pos = new Vector2(); 
+	Vector2 pos = new Vector2();
+	public boolean dropped; 
 
 	protected void drop() {		
+		dropped = true;
 		for (Entity s : entitiesToDrop) {
 			mSimController.createEntity(s, 0, 0);
 			s.getBody().setTransform(pos, 0);
@@ -25,7 +27,7 @@ public class DropOnDeath extends Behavior{
 	@Override
 	public void dispose() {
 		/*Called on entity death?*/
-		if(mEntity.isDead()){
+		if(mEntity.isDead() && ! dropped){
 			drop();
 		}
 	}

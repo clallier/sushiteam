@@ -14,9 +14,9 @@ import game.message.SushiMessageType;
 
 public class FOV extends Collision{
 
-	protected Array<Integer> allied = new Array<Integer>();
+	public Array<Integer> allied = new Array<Integer>();
 	protected Array<Integer> leaders = new Array<Integer>();
-	protected Array<Integer> ennemies = new Array<Integer>();
+	public Array<Integer> ennemies = new Array<Integer>();
 	boolean ennemy = false;
 
 	@Override

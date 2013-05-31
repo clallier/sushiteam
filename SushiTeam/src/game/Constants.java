@@ -3,6 +3,8 @@ package game;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
+import engine.message.IMessageType;
+
 public class Constants {
 
 	public enum Drop {Ammo,Conso,Turret,Weapon};
@@ -21,7 +23,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "0.36";
+	public static final String version = "0.4";
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
@@ -52,7 +54,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
@@ -63,7 +65,7 @@ public class Constants {
 	public static final boolean wavesActive = true;
 
 	
-	public static final float mobDrop = 1/10f;
+	public static final float mobDrop = 1/8f;
 	
 	public static final int healbox = 1;
 	public static final float textProba = 0.2f;
@@ -84,7 +86,7 @@ public class Constants {
 	public static final float HSMGPower = 40;
 	//shotgun
 	public static final float HShotgRange = 5000;
-	public static final float HShotgPower = 40;
+	public static final float HShotgPower = 65;
 	//FT
 	public static final float HFthrowerRange = 5000;
 	public static final float HFthrowerPower = 15;
@@ -92,7 +94,13 @@ public class Constants {
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
 	public static final float FireSlowFactor = 0.8f;
-
+	//
+	public static final float rangeScale = 1.5f;
+	public static final float powerScale = 1.2f;
+	public static final float rate = 1f;
+	public static final float HasteAuraSpeed = 1.5f;
+	public static final float acidDammage = 0.6f;
+	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();

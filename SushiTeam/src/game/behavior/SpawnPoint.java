@@ -9,18 +9,11 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Entity;
 import engine.Trigger;
-import game.Ammo.AmmoType;
 import game.Constants;
 import game.Constants.MobDrop;
 import game.behavior.skill.Skill;
-import game.behavior.stim.SpecialModeStim;
-import game.behavior.stim.SpeedStim;
-import game.entity.Hero;
 import game.entity.Mob;
 import game.entity.WaveController;
-import game.entity.boxes.AmmoBox;
-import game.entity.boxes.LifeBox;
-import game.entity.boxes.StimBox;
 import game.factory.MobFactory;
 import game.genetics.SkillSet;
 import game.genetics.WaveGenome;
@@ -93,31 +86,7 @@ public class SpawnPoint extends Trigger{
 		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
 		mob.setValues(6f);
 		if(MathUtils.random.nextFloat() <= Constants.mobDrop){
-			DropOnDeath drop = (DropOnDeath) mob.createBehavior(new DropOnDeath());
-			int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
-			Hero h = (Hero) mSimController.getPlayers().get(player);
-
-			if(MathUtils.randomBoolean() && h.getPrimary() != null){
-				//Drop ammo
-				AmmoBox ammo = new AmmoBox();
-				ammo.setAmmo(h.getPrimary().getAmmo().getType());
-				drop.addDrop(ammo);
-			}else
-				if(MathUtils.randomBoolean()){
-					//Drop life
-					LifeBox l = new LifeBox();
-					drop.addDrop(l);
-				}else{
-					//Drop stim
-					StimBox s = new StimBox();
-					if(MathUtils.randomBoolean())
-						s.setStim(new SpeedStim());
-					else
-						if(h.getPrimary() != null ){
-							s.setStim(new SpecialModeStim());
-							drop.addDrop(s);
-						}
-				}
+			mob.createBehavior(new MobDropOnDeath());
 		}
 		
 		spawned.add(mob);	

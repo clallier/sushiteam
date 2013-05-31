@@ -25,9 +25,9 @@ public class Turret extends Entity{
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
-		c.setAsBox(1.5f, 1.5f);
+		c.setAsBox(1.0f, 1.0f);
 		getBody().createFixture(c,100f);
-		PolygonShape s = createFov(16, MathUtils.PI/6);
+		PolygonShape s = createFov(8, MathUtils.PI/8);
 		getBody().createFixture(s,1).setSensor(true);
 		
 		PolygonShape s1 = new PolygonShape();
@@ -68,6 +68,7 @@ public class Turret extends Entity{
 		
 		FlameThrower l = (FlameThrower) createBehavior(new FlameThrower());
 		l.setUseAmmo(false);
+		l.angle = MathUtils.PI/8;
 		l.weaponH = 0;
 		l.weaponW = 0;
 		FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());

@@ -9,7 +9,7 @@ public class EnergyBullet extends Bullet{
 		super(ttl);
 	}
 
-	private float dec=0.95f;
+	private float dec=0.4f;
 	private float frac = 1;
 	float dam = 0.5f;
 	@Override

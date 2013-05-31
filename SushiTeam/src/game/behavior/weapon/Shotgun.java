@@ -32,11 +32,11 @@ public class Shotgun extends Weapon{
 		weaponTexture = Textures.GUIshotgun;
 		oriented = Models.shotgun;
 		if(Constants.hard){
-			range = Constants.HShotgRange;
-			power = Constants.HShotgPower;
+			range = Constants.HShotgRange*Constants.rangeScale;
+			power = Constants.HShotgPower*Constants.powerScale;
 		}
-		baseRange = range;
-		basePower = power;
+		baseRange = range*Constants.rangeScale;
+		basePower = power*Constants.powerScale;
 	}
 
 	@Override
@@ -86,7 +86,7 @@ public class Shotgun extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Shell,8,4);
+		Ammo a = new Ammo(AmmoType.Shell,16,4);
 		return a;
 	}
 
