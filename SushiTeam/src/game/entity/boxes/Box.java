@@ -31,7 +31,7 @@ public class Box extends Entity {
 		t.setTimer(40000);
 		createBehavior(new CollectableTag());
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setLayer(Layer.Actors0);
+		r.setLayer(Layer.ActorBG);
 	}
 
 	@Override

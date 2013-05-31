@@ -1,0 +1,28 @@
+package game.entity;
+
+import com.badlogic.gdx.physics.box2d.CircleShape;
+
+import engine.Entity;
+import engine.behavior.TextureRenderer;
+import game.Textures;
+import game.behavior.DropOnDeath;
+
+public class AcidSpit extends Entity{
+
+	@Override
+	protected void initActions() {
+		super.initActions();
+		DropOnDeath c = (DropOnDeath) createBehavior(new DropOnDeath());
+		c.addDrop(new AcidPuddle());
+		TextureRenderer r = (TextureRenderer) setRenderer( new TextureRenderer());
+		r.setTexture(Textures.pheromon);
+	}
+
+	@Override
+	protected void initFixture() {
+		CircleShape c = new CircleShape();
+		c.setRadius(.2f);
+		getBody().createFixture(c,1f).setSensor(false);
+	}
+	
+}

@@ -3,6 +3,8 @@ package game;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
+import engine.message.IMessageType;
+
 public class Constants {
 
 	public enum Drop {Ammo,Conso,Turret,Weapon};
@@ -96,6 +98,8 @@ public class Constants {
 	public static final float rangeScale = 1.5f;
 	public static final float powerScale = 1.2f;
 	public static final float rate = 1f;
+	public static final float HasteAuraSpeed = 1.5f;
+	public static final float acidDammage = 0.6f;
 	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

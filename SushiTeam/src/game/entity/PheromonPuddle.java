@@ -30,7 +30,7 @@ public class PheromonPuddle extends Entity {
 		createBehavior(new PheromonBeacon());
 		
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setLayer(Layer.Actors0);
+		r.setLayer(Layer.ActorBG);
 		r.setTexture(Textures.puddle);
 	}
 }
