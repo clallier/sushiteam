@@ -30,7 +30,7 @@ public class Beam extends Projectile{
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(w, 0.1f);
+		s.setAsBox(w/8f, 0.1f);
 		Fixture beam = getBody().createFixture(s,1.0f);
 		beam.setSensor(true);
 		getBody().setType(BodyType.DynamicBody);

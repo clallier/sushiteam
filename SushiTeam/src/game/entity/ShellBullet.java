@@ -14,6 +14,7 @@ public class ShellBullet extends Bullet {
 		super.initActions();
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.shell);
+		d.setDestroyedOnCollision(false);
 	}
 	
 	@Override

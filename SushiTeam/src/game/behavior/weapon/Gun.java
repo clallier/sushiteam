@@ -7,15 +7,14 @@ public class Gun extends BaseGun {
 
 	public Gun(){
 		if(Constants.hard){
-			range = Constants.HGunRange;
-			power = Constants.HGunPower;
+			range = Constants.HGunRange*Constants.rangeScale;
+			power = Constants.HGunPower*Constants.powerScale;
 		}
 	}
 	
 	@Override
 	protected HotPoint initFirePoint() {
 		 weaponW = 1.0f;
-		 
 		 weaponH = 0.5f;
 		return super.initFirePoint();
 	}

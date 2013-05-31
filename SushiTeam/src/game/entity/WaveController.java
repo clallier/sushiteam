@@ -47,7 +47,7 @@ public class WaveController extends Entity {
 
 	public float timeAtMax = 0;
 	public float time = 0;
-	
+
 	float consoDrop = Constants.consoPerCycle/cycle;
 	private WaveGenome g;
 
@@ -78,7 +78,7 @@ public class WaveController extends Entity {
 		if(msg.messageType == SushiMessageType.GameScore){
 			GameScoreMsg m = (GameScoreMsg) msg;
 			gameScore+=m.score;
-			
+
 			return true;
 		}
 		return super.sendMessage(msg);
@@ -105,7 +105,7 @@ public class WaveController extends Entity {
 				transitionTime -= dTime;
 			}
 		}
-		
+
 		chainModifierTime -= dTime;
 		if(chainModifierTime <= 0 && chainModifier > 1)
 			updateChainModifier(-1);
@@ -166,7 +166,7 @@ public class WaveController extends Entity {
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
 			w.init(this, g,offset,g.getRepartition(areaid),a, MobDrop.Mob,0.2,p,getWaveSpeed());
-			
+
 			offset += g.getRepartition(areaid);
 			addWave(w);
 			areaid++;
@@ -205,11 +205,7 @@ public class WaveController extends Entity {
 
 		double r = MathUtils.random.nextDouble();
 		if(isBoss()){
-			float drop = 1-Constants.bossConsoDrop;
-			if(r >= drop){
-				drop(Drop.Turret);
-			}else
-				drop(Drop.Weapon);
+			drop(Drop.Weapon);
 		}else{
 			float drop = 1-Constants.weaponDrop;
 			if(r >= drop){

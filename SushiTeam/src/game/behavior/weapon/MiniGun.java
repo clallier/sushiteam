@@ -27,8 +27,8 @@ public class MiniGun extends BaseGun{
 		weaponTexture = Textures.GUIminigun;
 		oriented = Models.minigun;
 		if(Constants.hard){
-			range = Constants.HMinigunRange;
-			power = Constants.HMinigunPower;
+			range = Constants.HMinigunRange*Constants.rangeScale;
+			power = Constants.HMinigunPower*Constants.powerScale;
 		}
 		baseRange = range;
 		basePower = power;

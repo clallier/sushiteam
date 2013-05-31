@@ -11,6 +11,7 @@ import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
 import game.entity.Flame;
+import game.entity.Particle;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -32,8 +33,8 @@ public class FlameThrower extends Weapon{
 		weaponTexture = Textures.GUIflameThrower;
 		oriented = Models.flameThrower;
 		if(Constants.hard){
-			range = Constants.HFthrowerRange;
-			power = Constants.HFthrowerPower;
+			range = Constants.HFthrowerRange*Constants.rangeScale;
+			power = Constants.HFthrowerPower*Constants.powerScale;
 		}
 	}
 	
@@ -49,8 +50,8 @@ public class FlameThrower extends Weapon{
 		return 20;
 	}
 
-	private Array<Flame> getFiredBullet() {
-		Array<Flame> bullets = new Array<Flame>();
+	private Array<Particle> getFiredBullet() {
+		Array<Particle> bullets = new Array<Particle>();
 		float a = 0;
 		float d = 0;
 		Vector2 ent = mEntity.getBody().getPosition();

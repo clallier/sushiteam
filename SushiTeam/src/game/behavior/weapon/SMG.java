@@ -25,8 +25,8 @@ public class SMG extends BaseGun {
 		oscil = 0.3f;
 		maxDeviation = 0.3f;
 		if(Constants.hard){
-			range = Constants.HSMGRange;
-			power = Constants.HSMGPower;
+			range = Constants.HSMGRange*Constants.rangeScale;
+			power = Constants.HSMGPower*Constants.powerScale;
 		}
 		baseRange = range;
 		baseP = power;

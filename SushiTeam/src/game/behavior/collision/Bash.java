@@ -3,6 +3,7 @@ package game.behavior.collision;
 import engine.Entity;
 import engine.message.SoundMessage;
 import game.Sounds;
+import game.behavior.tags.AllyTag;
 import game.behavior.tags.HeroTAG;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
@@ -43,7 +44,7 @@ public class Bash extends Collision {
 	
 	protected void sendDamages(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		if(other.hasBehaviour(HeroTAG.class)) {
+		if(other.hasBehaviour(AllyTag.class)) {
 			mTarget = other;
 			sendDamages();
 		}

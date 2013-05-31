@@ -18,9 +18,9 @@ public class Box extends Entity {
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(1, 1);
-		getBody().createFixture(s,100);
+		getBody().createFixture(s,10);
 		getBody().setFixedRotation(true);
-		getBody().setLinearDamping(5f);
+		getBody().setLinearDamping(100f);
 		getBody().setType(BodyType.DynamicBody);
 	}
 	

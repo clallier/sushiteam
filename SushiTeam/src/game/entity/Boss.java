@@ -126,6 +126,10 @@ public class Boss extends Mob{
 		});
 
 	}
+	
+	@Override
+	public void setValues(float radius) {
+	}
 
 	@Override
 	public void update(float dTime) {
