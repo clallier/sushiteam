@@ -3,7 +3,7 @@ package game.genetics;
 import game.behavior.skill.Dodge;
 import game.behavior.skill.Rally;
 import game.behavior.tags.Leader;
-import game.state.RandomMotion;
+import game.state.Follow;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -32,8 +32,8 @@ public class GeneticController {
 	public static final String GenomeLibrary = "genomes.txt";
 
 	public GeneticController() {
-		moves.add(new MoveGene(new RandomMotion(null), 1));
-		//moves.add(new MoveGene(new Follow(null),2));
+		//moves.add(new MoveGene(new RandomMotion(null), 1));
+		moves.add(new MoveGene(new Follow(null),2));
 		//moves.add(new MoveGene(new Charge(null), 4));
 
 		skills.add(new SkillGene(new Rally(),10));
