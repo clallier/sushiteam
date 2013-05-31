@@ -283,6 +283,7 @@ public class Textures {
 	public static String building 	= "building2";
 	public static String ground 	= "ground";
 	public static String mobL  		= "mob";
+	public static String moblife  	= "moblife";
 	
 	//UI
 	public static String valid = "valid";

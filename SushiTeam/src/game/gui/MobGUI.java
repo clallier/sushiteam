@@ -35,7 +35,7 @@ public class MobGUI extends LayoutBehavior{
 		relative = false;
 		TextureRegionDrawable life = null;
 		try {
-			life = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
+			life = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.moblife));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -44,7 +44,7 @@ public class MobGUI extends LayoutBehavior{
 		ms = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
 //		layout.add(ms);
 //		layout.row();	
-		layout.add(lifebar).height(5);
+		layout.add(lifebar).height(2);
 		
 	}
 	

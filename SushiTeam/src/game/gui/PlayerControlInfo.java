@@ -21,7 +21,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.ObjectMap;
 
 public class PlayerControlInfo extends Table{
@@ -48,7 +48,6 @@ public class PlayerControlInfo extends Table{
 	TextButton def,mouse,dual;
 
 	private TextButtonStyle style;
-
 	private TextButtonStyle check;
 
 	private LabelStyle labelstyle;
@@ -106,11 +105,7 @@ public class PlayerControlInfo extends Table{
 	public void setData(InputData d){
 		this.data = d;
 		if(data == null){
-			try {
-				setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
-			} catch (FileNotFoundException e) {
-				e.printStackTrace();
-			}
+			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
 			binds.setVisible(false);
 			options.setVisible(false);
 			buttons.setVisible(false);
@@ -190,14 +185,9 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void createPlayerGUI(){
-		TextureRegionDrawable up = null,down = null;
-		try {
-			up = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("valid"));
-
-			down = new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture("button"));
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
-		}
+		NinePatchDrawable up = null,down = null;
+		up = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
+		down = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
 		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
 		labelstyle = new LabelStyle(fnt,Color.WHITE);
 		hint = new Label("",labelstyle);
@@ -220,7 +210,7 @@ public class PlayerControlInfo extends Table{
 		add(body);
 		try {
 			add(createButtons());
-			setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -294,11 +284,7 @@ public class PlayerControlInfo extends Table{
 	
 	private Actor createBindView() {
 		binds = new Table();
-		try {
-			binds.setBackground(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(Textures.valid)));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		binds.setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
 		return binds;
 	}
 

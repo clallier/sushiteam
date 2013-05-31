@@ -1,7 +1,5 @@
 package game.behavior;
 
-import java.io.FileNotFoundException;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
@@ -13,7 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
 import engine.behavior.LayoutBehavior;
@@ -110,15 +108,8 @@ public class ScoreGUI extends LayoutBehavior{
 		end2.setAlignment(Align.center);
 		layout.add(version);
 		layout.row();
-		TextureRegionDrawable up = null;
-		TextureRegionDrawable down = null;
-		
-		try {
-			up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
-			down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.pressed));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
 		layout.setPosition(0,0);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;

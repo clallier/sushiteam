@@ -16,13 +16,13 @@ public class Main {
 		//TODO only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
 		//TODO take a list of images and give "game.atlas" texture atlas 
 		//TODO https://code.google.com/p/libgdx-texturepacker-gui/
-		/*
+		//*
 		String pathToTextures = "bin/data/texture";
 		String pathToAtlasDesktop = "bin/data/Atlas";
 		String pathToAtlasAndroid = "../SushiTeam-android/assets/data/atlas/";
 		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
 		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
-		*/
+		//*/
 		new LwjglApplication(new SushiGame(new DesktopLeaderboard()), cfg);
 	}
 }
