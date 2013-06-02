@@ -55,6 +55,7 @@ public class Anims {
 	public static Anim mine = null;
 	public static Anim bossR = null, bossL = null;
 	public static Anim bossRStop = null;
+	public static Anim acidePuddle = null;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
@@ -366,6 +367,15 @@ public class Anims {
 		bossL  = new Anim(a,array, 500);
 		array.clear();
 		
+		// Acid puddle
+		array.add(Textures.acidPuddle0);
+		array.add(Textures.acidPuddle1);
+		array.add(Textures.acidPuddle2);
+		array.add(Textures.acidPuddle3);
+		array.add(Textures.acidPuddle4);
+		acidePuddle   = new Anim(a,array, 300);
+		array.clear();
+				
 		
 		// Stops 
 		bossRStop  = new Anim(a,Textures.bossR0);
