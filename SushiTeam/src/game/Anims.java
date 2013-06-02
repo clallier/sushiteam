@@ -6,9 +6,18 @@ import engine.Assets;
 import engine.behavior.Anim;
 
 public class Anims {
-	public static Anim mobL;
-	public static Anim mobR;
-	public static Anim mobBash;
+	public static Anim mobL, mobR, mobLAttack, mobRAttack;
+	public static Anim mobLStop,mobRStop;
+
+	
+	public static Anim mushhL, mushhR, mushhLAttack, mushhRAttack;
+	public static Anim mushhStopL, mushhStopR;
+
+	public static Anim masherL, masherR, masherLAttack, masherRAttack;
+	public static Anim masherStopL, masherStopR;
+
+	public static Anim splattcherL, splattcherR, splattcherLAttack, splattcherRAttack;
+	public static Anim splattcherStopL, splattcherStopR;
 
 	public static Anim NickySutterR;
 	public static Anim NickySutterL;
@@ -52,8 +61,9 @@ public class Anims {
 	
 	
 	public static Anim mine = null;
-	public static Anim bossR = null;
+	public static Anim bossR = null, bossL = null;
 	public static Anim bossRStop = null;
+	public static Anim acidePuddle = null;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
@@ -239,19 +249,159 @@ public class Anims {
 		NatachaPowersB = new Anim(a, array, 200);
 		array.clear();
 
+		
+		// base mob
+		array.add(Textures.mobL0);
+		array.add(Textures.mobL1);
+		array.add(Textures.mobL2);
+		array.add(Textures.mobL3);
+		mobL = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.mobR0);
+		array.add(Textures.mobR1);
+		array.add(Textures.mobR2);
+		array.add(Textures.mobR3);
+		mobR = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.mobLAttack0);
+		array.add(Textures.mobLAttack1);
+		array.add(Textures.mobLAttack2);
+		array.add(Textures.mobLAttack3);
+		array.add(Textures.mobLAttack4);
+		mobLAttack = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.mobRAttack0);
+		array.add(Textures.mobRAttack1);
+		array.add(Textures.mobRAttack2);
+		array.add(Textures.mobRAttack3);
+		array.add(Textures.mobRAttack4);
+		mobRAttack = new Anim(a, array, 200);
+		array.clear();
+		
+		mobRStop = new Anim(a,Textures.mobR0);
+		mobLStop = new Anim(a,Textures.mobL0);
+		array.clear();
+		
+		// mushh (acid thrower)
+		array.add(Textures.mushhL0);
+		array.add(Textures.mushhL1);
+		array.add(Textures.mushhL2);
+		array.add(Textures.mushhL3);
+		mushhL = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.mushhR0);
+		array.add(Textures.mushhR1);
+		array.add(Textures.mushhR2);
+		array.add(Textures.mushhR3);
+		mushhR = new Anim(a, array, 200);
+		array.clear();
+		
+		mushhStopL = new Anim(a,Textures.mushhL0);
+		mushhStopR = new Anim(a,Textures.mushhR0);
+		
+		array.add(Textures.mushhLAttack0);
+		array.add(Textures.mushhLAttack1);
+		array.add(Textures.mushhLAttack2);
+		array.add(Textures.mushhLAttack3);
+		array.add(Textures.mushhLAttack4);
+		mushhLAttack = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.mushhRAttack0);
+		array.add(Textures.mushhRAttack1);
+		array.add(Textures.mushhRAttack2);
+		array.add(Textures.mushhRAttack3);
+		array.add(Textures.mushhRAttack4);
+		mushhRAttack = new Anim(a, array, 200);
+		array.clear();
+		
+		
+		// masher (smoker boy)
+		array.add(Textures.masherL0);
+		array.add(Textures.masherL1);
+		array.add(Textures.masherL2);
+		array.add(Textures.masherL3);
+		masherL = new Anim(a, array, 200);
+		array.clear();
+		
+		array.add(Textures.masherR0);
+		array.add(Textures.masherR1);
+		array.add(Textures.masherR2);
+		array.add(Textures.masherR3);
+		masherR = new Anim(a, array, 200);
+		array.clear();
+		
+		masherStopL = new Anim(a,Textures.masherL0);
+		masherStopR = new Anim(a,Textures.masherR0);
+		
+		array.add(Textures.masherLAttack0);
+		array.add(Textures.masherLAttack1);
+		array.add(Textures.masherLAttack2);
+		array.add(Textures.masherLAttack3);
+		array.add(Textures.masherLAttack4);
+		masherLAttack = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.masherRAttack0);
+		array.add(Textures.masherRAttack1);
+		array.add(Textures.masherRAttack2);
+		array.add(Textures.masherRAttack3);
+		array.add(Textures.masherRAttack4);
+		masherRAttack = new Anim(a, array, 200);
+		array.clear();
+		
+		// splattcher (exploder)
+		array.add(Textures.splattcherL0);
+		array.add(Textures.splattcherL1);
+		array.add(Textures.splattcherL2);
+		array.add(Textures.splattcherL3);
+		splattcherL = new Anim(a, array, 200);
+		array.clear();
+		
+		splattcherStopL = new Anim(a,Textures.splattcherL0);
+		splattcherStopR = new Anim(a,Textures.splattcherR0);
 
 		
+		array.add(Textures.splattcherR0);
+		array.add(Textures.splattcherR1);
+		array.add(Textures.splattcherR2);
+		array.add(Textures.splattcherR3);
+		splattcherR = new Anim(a, array, 200);
+		array.clear();		
 		
-		Array<String> boss = new Array<String>();
 		
-		boss.add(Textures.bossR0);
-		boss.add(Textures.bossR1);
-		boss.add(Textures.bossR2);
-		boss.add(Textures.bossR3);
-
-		bossR  = new Anim(a,boss, 500);
+		// Mech'arot
+		array.add(Textures.bossR0);
+		array.add(Textures.bossR1);
+		array.add(Textures.bossR2);
+		array.add(Textures.bossR3);
+		bossR  = new Anim(a,array, 500);
+		array.clear();
+		
+		array.add(Textures.bossL0);
+		array.add(Textures.bossL1);
+		array.add(Textures.bossL2);
+		array.add(Textures.bossL3);
+		bossL  = new Anim(a,array, 500);
+		array.clear();
+		
+		// Acid puddle
+		array.add(Textures.acidPuddle0);
+		array.add(Textures.acidPuddle1);
+		array.add(Textures.acidPuddle2);
+		array.add(Textures.acidPuddle3);
+		array.add(Textures.acidPuddle4);
+		acidePuddle   = new Anim(a,array, 300);
+		array.clear();
+				
+		
+		// Stops 
 		bossRStop  = new Anim(a,Textures.bossR0);
-
+		
 		NickySutterRStop = new Anim(a,Textures.NickySutterR3);    
 		NickySutterLStop = new Anim(a,Textures.NickySutterL3);    
 		NickySutterFStop = new Anim(a,Textures.NickySutterF3);    
@@ -270,12 +420,8 @@ public class Anims {
 		NatachaPowersRStop = new Anim(a,Textures.NatachaPowersR3);  
 		NatachaPowersLStop = new Anim(a,Textures.NatachaPowersL3);  
 		NatachaPowersFStop = new Anim(a,Textures.NatachaPowersF3);  
-		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);  
+		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);
 		
-		mobL = new Anim(a,Textures.mobL);
-		mobR = new Anim(a,Textures.mobR);
-		mobBash = new Anim(a,Textures.mobBash);
-
 		array.clear();
 		array.add(Textures.mine0);
 		array.add(Textures.mine1);

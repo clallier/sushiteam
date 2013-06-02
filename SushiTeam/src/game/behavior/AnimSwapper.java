@@ -35,13 +35,19 @@ public class AnimSwapper extends Behavior{
 	}
 
 	private void switchAnim(String state, int count) {
+		if(this.count > 0)
+			return;
 		if(count > 0)
 			this.count = count;
 		if(state != current){
 			current = state;
 			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
 			switchMods(animations.get(state));
-			b.setOrientedTexture(animations.get(state));
+			if(animations.containsKey(state)){
+				b.setOrientedTexture(animations.get(state));
+			}else{
+				throw new IllegalArgumentException("state " +state + " does not exist");
+			}
 		}
 	}
 
@@ -61,6 +67,7 @@ public class AnimSwapper extends Behavior{
 	public void update(float dTime) {
 		OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
 		if(count > 0 && b.animCounter >= count){
+			count = -1;
 			switchAnim("default", -1);
 		}
 	}

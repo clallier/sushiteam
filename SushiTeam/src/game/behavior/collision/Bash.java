@@ -43,7 +43,7 @@ public class Bash extends Collision {
 	protected void sendDamages(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
 		if(other.hasBehaviour(AllyTag.class)) {
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "attack", 1));
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "bash", 1));
 			mTarget = other;
 			sendDamages();
 		}

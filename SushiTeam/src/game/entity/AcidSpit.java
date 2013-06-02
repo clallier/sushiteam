@@ -1,6 +1,5 @@
 package game.entity;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.Entity;
@@ -20,8 +19,7 @@ public class AcidSpit extends Entity{
 		d.setDestroyedOnCollision(true);
 		c.addDrop(new AcidPuddle());
 		TextureRenderer r = (TextureRenderer) setRenderer( new TextureRenderer());
-		r.setTexture(Textures.laser);
-		r.setColor(Color.GREEN);
+		r.setTexture(Textures.acidThrow);
 	}
 
 	@Override

@@ -5,7 +5,6 @@ import engine.SimulationController;
 import game.behavior.collision.Collision;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
-import game.entity.Flame;
 import game.entity.Particle;
 
 import com.badlogic.gdx.graphics.Color;

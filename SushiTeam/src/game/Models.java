@@ -22,12 +22,26 @@ public class Models {
 	
 	
 	public static OrientedAnim mob;
+	public static OrientedAnim mobStop;
 	public static OrientedAnim mobBash;
 
 	public static OrientedAnim mine;
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
-
+	
+	public static OrientedAnim mush;
+	public static OrientedAnim mushStop;
+	public static OrientedAnim mushBash;
+	
+	public static OrientedAnim masher;
+	public static OrientedAnim masherStop;
+	public static OrientedAnim masherBash;
+	
+	public static OrientedAnim Splatcher;
+	public static OrientedAnim SplatcherStop;
+	public static OrientedAnim SplatcherBash;
+	public static OrientedAnim acidPuddle;
+	
 	public static void load(Assets a){
 		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
 
@@ -44,8 +58,21 @@ public class Models {
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossR, Anims.bossR,  Anims.bossR); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossRStop, Anims.bossRStop,  Anims.bossRStop); 
 
-		mob = new OrientedAnim( Anims.mobL,  Anims.mobL, Anims.mobL,  Anims.mobL);
-		mobBash = new OrientedAnim(Anims.mobB)
+		mob = new OrientedAnim( Anims.bossR,  Anims.bossL, Anims.mobR,  Anims.mobL);
+		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);
+		mobStop = new OrientedAnim(Anims.mobRStop, Anims.mobLStop, Anims.mobRStop, Anims.mobLStop);
+		
+		mush = new OrientedAnim(Anims.mushhL,Anims.mushhL,Anims.mushhR,Anims.mushhL);
+		mushStop = new OrientedAnim(Anims.mushhStopL,Anims.mushhStopR,Anims.mushhStopR,Anims.mushhStopL);
+		mushBash = new OrientedAnim(Anims.mushhLAttack,Anims.mushhLAttack,Anims.mushhRAttack,Anims.mushhLAttack);
+		
+		masher = new OrientedAnim(Anims.masherL,Anims.masherL,Anims.masherR,Anims.masherL);
+		masherStop = new OrientedAnim(Anims.masherStopL,Anims.masherStopR,Anims.masherStopR,Anims.masherStopL);
+		masherBash = new OrientedAnim(Anims.masherLAttack,Anims.masherLAttack,Anims.masherRAttack,Anims.masherLAttack);
+
+		Splatcher = new OrientedAnim(Anims.splattcherL,Anims.splattcherL,Anims.splattcherR,Anims.splattcherL);
+		SplatcherStop = new OrientedAnim(Anims.splattcherStopL,Anims.splattcherStopR,Anims.splattcherStopR,Anims.splattcherStopL);
+		SplatcherBash = new OrientedAnim(Anims.splattcherLAttack,Anims.splattcherLAttack,Anims.splattcherRAttack,Anims.splattcherLAttack);
 		Vector2 E = new Vector2(-1,0);
 		Vector2 W = new Vector2(-1,0);
 		Vector2 N = new Vector2(-1,0);
@@ -98,6 +125,9 @@ public class Models {
 		W = new Vector2(-2,+19);
 		N = new Vector2(0,0);
 		S = new Vector2(18,20);
+		
+		acidPuddle = new OrientedAnim(Anims.acidePuddle,Anims.acidePuddle,Anims.acidePuddle,Anims.acidePuddle);
+		
 		DragonNinja.addMod("weapon", new HotPoint(N,S,E,W));
 		DragonNinjaStop.addMod("weapon", new HotPoint(N,S,E,W));
 		WinterShield.addMod("weapon", new HotPoint(N,S,E,W));

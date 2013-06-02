@@ -16,7 +16,6 @@ public class MoveController extends Behavior{
 	private float speed = 10;
 	private float factor = 1;
 
-
 	public float getSpeed() {
 		return speed;
 	}
@@ -49,10 +48,12 @@ public class MoveController extends Behavior{
 		Vector2 v = m.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
 
-		if(m.x != 0 || m.y != 0)
+		if(m.x != 0 || m.y != 0){
 			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running",-1));
-		else
+		}
+		else{
 			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default",-1));
+		}
 		mEntity.getBody().setLinearVelocity(vel);
 
 	}

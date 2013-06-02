@@ -19,6 +19,7 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
+import game.entity.AcidSpit;
 import game.entity.Particle;
 import game.gui.Notification;
 import game.message.LockRotMessage;
@@ -50,19 +51,6 @@ public abstract class Weapon extends Behavior{
 	public float height;
 	public float weaponH;
 
-	public Entity createProjectile(Vector2 pos,float a, Entity type,float power,float range,float deviation) {
-		Entity bullet = mSimController.createEntity(type, 0, 0);
-		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getAngle());
-		float cos = MathUtils.cos(a);
-		float sin = MathUtils.sin(a);
-		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-		b.setLinearVelocity(vel);
-		Temporary t = (Temporary) bullet.createBehavior(new Temporary());
-		t.setTimer(range/power);
-		return bullet;
-	}
-
 	public Particle createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
 		Body b = bullet.getBody();
@@ -76,16 +64,23 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public Entity createEntityProj(Vector2 pos,Entity type,float power,float range,float deviation) {
+		return createEntityProj(pos, type, power, range, deviation,0);
+	}
+	
+
+	public Entity createEntityProj(Vector2 pos, Entity type, float power,
+			float range, float dev, float angle) {
 		Entity bullet = mSimController.createEntity(type, new Vector2());
 		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getAngle());
-		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
-		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
+		b.setTransform(pos, angle);
+		float cos = MathUtils.cos(mEntity.getAngle()+dev);
+		float sin = MathUtils.sin(mEntity.getAngle()+dev);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		b.setLinearVelocity(vel);
 		bullet.createBehavior(new Temporary(range/power));
 		return bullet;
 	}
+
 
 	public boolean isPrimary() {
 		return primary;

@@ -209,9 +209,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			f.setCooldown(10000);
 			f.setExecTime(100);
 			f.setweapon(w);
-			m.createBehavior(new HasteAura());
+			//m.createBehavior(new HasteAura());
 
-			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
+			m.initFsm(new MoveGene(new RandomMotion(m),0), f,0);
 			m.setValues(waves, 5, 70, 70);
 			m.setValues(5);
 		}

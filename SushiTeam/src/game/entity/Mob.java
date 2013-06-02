@@ -3,18 +3,19 @@ package game.entity;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
 import engine.OrientedAnim;
-import engine.behavior.Anim;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
 import game.Constants;
 import game.Models;
+import game.OrientController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -26,7 +27,8 @@ import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
 import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
-import game.factory.HeroAnimFactory;
+import game.behavior.weapon.MobSuicide;
+import game.behavior.weapon.Spit;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
 import game.gui.Notification;
@@ -52,6 +54,7 @@ public class Mob extends Entity {
 	protected OrientedTextureRenderer r;
 	private MobCollider collider;
 	private WaypointListener listener;
+	private PolygonShape box;
 
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -87,13 +90,9 @@ public class Mob extends Entity {
 		fov = (FOV) createBehavior(new PheromonFOV());
 		fov.setEnnemy(true);
 		// FSMBehvior
+		createBehavior(new OrientController(false));
 		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
-		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-		anims.put("default", Models.mob);
-		anims.put("bash", Models.mobBash);
-		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-		// GUI
 		createBehavior(new MobGUI());
 	}
 
@@ -107,6 +106,7 @@ public class Mob extends Entity {
 	}
 
 	public void initFsm(MoveGene mv, Skill s, int waveId) {
+		
 		// seeking
 		mv.behaviour.setEntity(this);
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
@@ -131,7 +131,33 @@ public class Mob extends Entity {
 		ts.add(cd);
 		ts.add(t);
 		fsm.createTransition(new ComposedTransition(ts), f.getId(), skill.getId());
+		initTexture();
 
+	}
+
+	private void initTexture() {
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+
+		if(hasBehaviour(Spit.class)){
+			box.setAsBox(Constants.mushSize.x, Constants.mushSize.y);
+			setSize(Constants.mushSize.x, Constants.mushSize.y);
+			anims.put("default", Models.mushStop);
+			anims.put("running", Models.mush);
+			anims.put("bash", Models.mushBash);
+		}else{
+			if(hasBehaviour(MobSuicide.class)){
+				removeBehavior(Bash.class);
+				anims.put("default", Models.SplatcherStop);
+				anims.put("running", Models.Splatcher);
+			}else{
+				anims.put("default", Models.mobStop);
+				anims.put("running", Models.mob);
+				anims.put("bash", Models.mobBash);
+			}
+		}
+		createBehavior(new AnimSwapper(anims));
+
+		
 	}
 
 	public MoveState getMs() {
@@ -144,11 +170,10 @@ public class Mob extends Entity {
 
 	@Override
 	protected void initFixture() {
-		setmScale(0.8f,0.8f);
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(Constants.mobSize.x,Constants.mobSize.y);
-		getBody().createFixture(p,1f);
+		p.setAsBox(Constants.mushSize.x,Constants.mushSize.y);
+		box = (PolygonShape) getBody().createFixture(p,1f).getShape();
 		getBody().setFixedRotation(true);
 	}
 

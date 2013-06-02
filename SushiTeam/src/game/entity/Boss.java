@@ -7,6 +7,7 @@ import game.Constants;
 import game.Models;
 import game.Strings;
 import game.behavior.AnimSwapper;
+import game.behavior.collision.Bash;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Skill;
 import game.behavior.weapon.BossLaser;
@@ -53,6 +54,7 @@ public class Boss extends Mob{
 	@Override
 	protected void initActions() {
 		super.initActions();
+		removeBehavior(Bash.class);
 		score = 5009;
 		getDammage().setValues(40+40*bossId, 0);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
