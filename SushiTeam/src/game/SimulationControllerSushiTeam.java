@@ -16,6 +16,7 @@ import game.behavior.HasteAura;
 import game.behavior.TouchpadGUI;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
+import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
 import game.behavior.weapon.Weapon;
 import game.entity.Boss;
@@ -204,14 +205,14 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
 			FireWeapon f = (FireWeapon) new FireWeapon();
 			m.createBehavior(f);
-			//Weapon w = (Weapon) m.createBehavior(new MobSuicide());
-			Weapon w = (Weapon) m.createBehavior(new Spit());
-			f.setCooldown(10000);
-			f.setExecTime(100);
-			f.setweapon(w);
+			m.createBehavior(new MobSuicide());
+//			Weapon w = (Weapon) m.createBehavior(new Spit());
+//			f.setCooldown(10000);
+//			f.setExecTime(100);
+//			f.setweapon(w);
 			//m.createBehavior(new HasteAura());
 
-			m.initFsm(new MoveGene(new RandomMotion(m),0), f,0);
+			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
 			m.setValues(5);
 		}

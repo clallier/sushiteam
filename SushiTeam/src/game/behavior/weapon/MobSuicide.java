@@ -19,6 +19,7 @@ public class MobSuicide extends Collision{
 	private Array<Particle> bullets = new Array<Particle>();
 	private int blinkTime;
 	private boolean triggered;
+	private boolean exploded;
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
@@ -27,7 +28,7 @@ public class MobSuicide extends Collision{
 		createBullets();
 	}
 
-	
+
 	protected void createBullets() {
 		float a = MathUtils.PI*2/(nbBullet );
 		for(int i = 0;i < nbBullet;i++){
@@ -60,7 +61,7 @@ public class MobSuicide extends Collision{
 		if(blinkTime < 0)
 			blinkTime = 500;
 	}
-	
+
 	@Override
 	public void dispose() {
 		super.dispose();
@@ -68,16 +69,19 @@ public class MobSuicide extends Collision{
 	}
 
 	private void explode() {
-		mEntity.destroy();
-		mEntity.getBody().setActive(false);
-		for (Particle bullet : bullets) {
-			bullet.getBody().setActive(true);
-			Body b = bullet.getBody();
-			Body src = mEntity.getBody();
-			Vector2 pos = b.getPosition();
-			pos.add(src.getPosition());
-			b.setTransform(pos, mEntity.getAngle());
-			bullet.setTTL(400);
+		if(!exploded){
+			exploded = true;
+			mEntity.getBody().setActive(false);
+			for (Particle bullet : bullets) {
+				bullet.getBody().setActive(true);
+				Body b = bullet.getBody();
+				Body src = mEntity.getBody();
+				Vector2 pos = b.getPosition();
+				pos.add(src.getPosition());
+				b.setTransform(pos, mEntity.getAngle());
+				bullet.setTTL(400);
+			}
+			mEntity.destroy();
 		}
 	}
 
@@ -91,7 +95,7 @@ public class MobSuicide extends Collision{
 
 	@Override
 	protected void onCollisionEnd(int otherId) {
-		
+
 	}
 
 }

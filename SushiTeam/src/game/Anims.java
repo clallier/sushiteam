@@ -62,6 +62,8 @@ public class Anims {
 	
 	public static Anim mine = null;
 	public static Anim bossR = null, bossL = null;
+	public static Anim bossLStop;
+
 	public static Anim bossRStop = null;
 	public static Anim acidePuddle = null;
 	
@@ -401,7 +403,8 @@ public class Anims {
 		
 		// Stops 
 		bossRStop  = new Anim(a,Textures.bossR0);
-		
+		bossLStop  = new Anim(a,Textures.bossL0);
+
 		NickySutterRStop = new Anim(a,Textures.NickySutterR3);    
 		NickySutterLStop = new Anim(a,Textures.NickySutterL3);    
 		NickySutterFStop = new Anim(a,Textures.NickySutterF3);    

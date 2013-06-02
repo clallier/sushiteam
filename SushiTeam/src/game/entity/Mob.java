@@ -149,10 +149,16 @@ public class Mob extends Entity {
 				removeBehavior(Bash.class);
 				anims.put("default", Models.SplatcherStop);
 				anims.put("running", Models.Splatcher);
+				box.setAsBox(Constants.splatcherSize.x, Constants.splatcherSize.y);
+				setSize(Constants.splatcherSize.x, Constants.splatcherSize.y);
+
 			}else{
 				anims.put("default", Models.mobStop);
 				anims.put("running", Models.mob);
 				anims.put("bash", Models.mobBash);
+				box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+				setSize(Constants.mobSize.x, Constants.mobSize.y);
+
 			}
 		}
 		createBehavior(new AnimSwapper(anims));

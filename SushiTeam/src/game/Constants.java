@@ -17,7 +17,7 @@ public class Constants {
 	public static final Vector2 heroSize = new Vector2(0.5f,1.3f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 mushSize = new Vector2(1.1f,1.5f);
-	public static final Vector2 splatcherSize = new Vector2(1.1f,2.3f);
+	public static final Vector2 splatcherSize = new Vector2(2f,2f);
 	public static final Vector2 masherrSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 boxSize = new Vector2(0.8f,0.8f);
 	public static final Vector2 buildinSize = new Vector2(1.15f,1.15f);
@@ -59,11 +59,11 @@ public class Constants {
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
-	public static final boolean mobDebug = true;
+	public static final boolean mobDebug = false;
 
 	//Should be true
 	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;
