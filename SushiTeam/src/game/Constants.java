@@ -59,7 +59,7 @@ public class Constants {
 	public static final boolean mobDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean wavesActive = true;
 
 	
