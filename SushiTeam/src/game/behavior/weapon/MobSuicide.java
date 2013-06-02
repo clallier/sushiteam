@@ -8,6 +8,7 @@ import game.entity.Bullet;
 import game.entity.Flame;
 import game.entity.Particle;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -16,7 +17,9 @@ import com.badlogic.gdx.utils.Array;
 public class MobSuicide extends Weapon{
 	private float nbBullet = 10;
 	private float power = 10;
-	private Array<Particle> bullets;
+	private Array<Particle> bullets = new Array<Particle>();
+	private boolean fired = false;
+	private int blinkTime;
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
@@ -28,6 +31,7 @@ public class MobSuicide extends Weapon{
 	public float getShotPerSec() {
 		return 1;
 	}
+	
 	protected void createBullets() {
 		float a = MathUtils.PI*2/(nbBullet );
 		for(int i = 0;i < nbBullet;i++){
@@ -47,6 +51,7 @@ public class MobSuicide extends Weapon{
 	}
 	@Override
 	protected Ammo initAmmo() {
+		setUseAmmo(false);
 		return new Ammo(AmmoType.Bullet,0,0);
 	}
 
@@ -57,17 +62,35 @@ public class MobSuicide extends Weapon{
 
 	@Override
 	protected boolean fire() {
+		if(fired)
+			return false;
+		fired = true;
 		mEntity.destroy();
+		mEntity.getBody().setActive(false);
 		for (Particle bullet : bullets) {
 			bullet.getBody().setActive(true);
 			Body b = bullet.getBody();
 			Body src = mEntity.getBody();
-			Vector2 pos = src.getPosition();
-			pos.add(b.getPosition());
+			Vector2 pos = b.getPosition();
+			System.out.println("1 "+ pos);
+			pos.add(src.getPosition());
+			System.out.println("2 "+ pos);
 			b.setTransform(pos, mEntity.getAngle());
-			bullet.setTTL(200);
+			bullet.setTTL(1000);
 		}
 		return true;
+	}
+	
+	@Override
+	public void update(float dTime) {
+		blinkTime -= dTime;
+		if(blinkTime <= 250)
+			mEntity.getRenderer().setColor(Color.RED);
+		else
+			mEntity.getRenderer().setColor(Color.WHITE);
+		if(blinkTime < 0)
+			blinkTime = 500;
+		super.update(dTime);
 	}
 	
 	@Override

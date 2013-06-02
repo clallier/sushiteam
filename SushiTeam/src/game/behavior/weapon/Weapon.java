@@ -97,12 +97,14 @@ public abstract class Weapon extends Behavior{
 
 	public void setShotPerSec(float nb){
 		fireTimer = 1000/nb;
+		fireTime = fireTimer;
 	}
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		fireTimer = 1000/getShotPerSec();
+		fireTime = fireTimer;
 		width = mEntity.getSize().x;
 		height = mEntity.getSize().y;
 		firePoint = initFirePoint();

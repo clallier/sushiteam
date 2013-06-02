@@ -1,5 +1,7 @@
 package game.behavior.skill;
 
+import com.badlogic.gdx.graphics.Color;
+
 import engine.Entity;
 import engine.SimulationController;
 import game.entity.RallyPoint;
@@ -10,6 +12,7 @@ public class Rally extends Skill{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		cooldown = 10000;
+		entity.getRenderer().setColor(Color.BLUE);
 	}
 
 	@Override

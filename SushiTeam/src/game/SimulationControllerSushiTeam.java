@@ -2,7 +2,6 @@ package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
@@ -13,8 +12,12 @@ import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
+import game.behavior.HasteAura;
 import game.behavior.TouchpadGUI;
+import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
+import game.behavior.weapon.Spit;
+import game.behavior.weapon.Weapon;
 import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.GUI;
@@ -129,8 +132,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(Constants.cheatEnabled && Gdx.input.isButtonPressed(Keys.K) && waves != null)
-			waves.gameScore+=100000;
+
 		if(!launched)
 			return;
 		for (Entity e : getPlayers()) {
@@ -200,8 +202,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		}
 		if(Constants.mobDebug){
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
+			FireWeapon f = (FireWeapon) new FireWeapon();
+			m.createBehavior(f);
+			//Weapon w = (Weapon) m.createBehavior(new MobSuicide());
+			Weapon w = (Weapon) m.createBehavior(new Spit());
+			f.setCooldown(10000);
+			f.setExecTime(100);
+			f.setweapon(w);
+			m.createBehavior(new HasteAura());
+
 			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
+			m.setValues(5);
 		}
 		if(Constants.bossDebug){
 			Boss b = (Boss) createEntity(new Boss(20), 10, 10);

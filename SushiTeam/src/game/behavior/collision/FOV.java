@@ -17,7 +17,7 @@ public class FOV extends Collision{
 	public Array<Integer> allied = new Array<Integer>();
 	protected Array<Integer> leaders = new Array<Integer>();
 	public Array<Integer> ennemies = new Array<Integer>();
-	boolean ennemy = false;
+	protected boolean ennemy = false;
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {

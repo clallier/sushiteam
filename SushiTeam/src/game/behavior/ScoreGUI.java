@@ -160,8 +160,8 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(end);
 		layout.row();
 		layout.add(end2);
-		layout.row();
-		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/7);
+		layout.row().pad(5);
+		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/10);
 		//layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
@@ -286,10 +286,10 @@ public class ScoreGUI extends LayoutBehavior{
 		time -= h*3600;
 		int m = (int) (time/60f);
 		time -= m*60;
-		int s = time%60;
+		int s = time;
 		String hh = ""+h;
-		String mm = ""+h;
-		String ss = ""+h;
+		String mm = ""+m;
+		String ss = ""+s;
 		if(h < 10)
 			hh = "0"+h;
 		if(m < 10)

@@ -1,6 +1,5 @@
 package game.entity;
 
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
@@ -64,7 +63,4 @@ public class BarricadeWall extends Entity {
 		}
 	}
 
-	private void setmScale(float f, float g) {
-		setmScale(new Vector2(f,g));
-	}
 }

@@ -10,7 +10,6 @@ import game.Textures;
 public class Bullet extends Projectile{
 	public Bullet(float ttl) {
 		super(ttl);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override

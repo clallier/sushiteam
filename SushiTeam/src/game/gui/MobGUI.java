@@ -42,8 +42,6 @@ public class MobGUI extends LayoutBehavior{
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
 		ms = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
-//		layout.add(ms);
-//		layout.row();	
 		layout.add(lifebar).height(2);
 		
 	}
@@ -52,7 +50,7 @@ public class MobGUI extends LayoutBehavior{
 	protected void updateGUI(float dt) {
 		float size = m.getSize().y;
 		float scale = m.getScaleFactor();
-		float w = size*scale*m.getDammage().getRatio()*2;
+		float w = size*scale*m.getDammage().getRatio();
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
 		Vector2 v = m.getBody().getPosition();

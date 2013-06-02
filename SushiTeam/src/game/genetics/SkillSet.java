@@ -10,8 +10,14 @@ public class SkillSet {
 	public MoveGene mv;
 	public SkillGene sk;
 	public BehaviorGene b;
-	public int mId,sId,bId;
+	public int mId = -1,sId = -1,bId = -1;
 
+	public void init(GeneticController c, MoveGene m, SkillGene s,BehaviorGene b) {
+		mv = m;
+		sk = s;
+		this.b = b;
+	}
+	
 	public void init(GeneticController c, int mid, int sid,int bid) {
 		mId = mid; 
 		sId = sid;

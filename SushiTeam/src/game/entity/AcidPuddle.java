@@ -1,7 +1,7 @@
 package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.SimulationRenderer.Layer;
@@ -18,8 +18,8 @@ public class AcidPuddle extends Entity{
 	@Override
 	protected void initFixture() {
 		setmScale(new Vector2(8,8));
-		CircleShape s = new CircleShape();
-		s.setRadius(4);
+		PolygonShape s = new PolygonShape();
+		s.setAsBox(3, 2);
 		getBody().createFixture(s,1).setSensor(true);
 		
 	}
@@ -31,6 +31,7 @@ public class AcidPuddle extends Entity{
 		r.setTexture(Textures.puddle);
 		r.setLayer(Layer.ActorBG);
 		fov = (FOV) createBehavior(new FOV());
+		fov.setEnnemy(true);
 		createBehavior(new AcidDammage(fov));
 		createBehavior(new Temporary(6000));
 	}

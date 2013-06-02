@@ -1,20 +1,40 @@
 package game.behavior;
 
-import engine.behavior.Behavior;
+import engine.Entity;
+import engine.SimulationController;
 import game.Constants;
 import game.behavior.collision.FOV;
 import game.message.SpeedStimMsg;
 
-public class HasteAura extends Behavior{
-	FOV fov;
-	public HasteAura(FOV fov){
-		this.fov = fov;
+public class HasteAura extends FOV{
+
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		ennemy = true;
+		askSensor = false;
+		mSimController.sendMessage(new SpeedStimMsg(mEntity.getId(), Constants.HasteAuraSpeed));
+
 	}
+	
+	@Override
+	protected void onCollisionBegin(int otherId) {
+		super.onCollisionBegin(otherId);
+		if(allied.contains(otherId,false))
+			mSimController.sendMessage(new SpeedStimMsg(otherId, Constants.HasteAuraSpeed));
+	}
+	
+	@Override
+	protected void onCollisionEnd(int otherId) {
+		super.onCollisionEnd(otherId);
+		if(!allied.contains(otherId,false))
+			mSimController.sendMessage(new SpeedStimMsg(otherId, 1));
+	}
+	
 	@Override
 	public void update(float dTime) {
-		for (Integer e : fov.allied) {
-			sendMessage(new SpeedStimMsg(e, Constants.HasteAuraSpeed));
-		}
+		
 	}
+
 
 }

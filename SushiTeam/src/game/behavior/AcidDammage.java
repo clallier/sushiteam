@@ -15,7 +15,8 @@ public class AcidDammage extends Behavior{
 	@Override
 	public void update(float dTime) {
 		for(int i : fov.ennemies){
-			fov.sendMessage(new DammageMessage(i,Constants.acidDammage*dTime/1000f));
+			float d = Constants.acidDammage*(dTime/1000f);
+  			mSimController.sendMessage(new DammageMessage(i,d));
 		}
 	}
 	
