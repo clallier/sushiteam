@@ -274,16 +274,102 @@ public class Textures {
 	public static String SamFurryB6 	= "SamFurry_back6";
 	public static String SamFurryB7 	= "SamFurry_back7";
 	
+	// Mech'Arot
+	public static String bossL0 = "carot_left0";
+	public static String bossL1 = "carot_left1";
+	public static String bossL2 = "carot_left2";
+	public static String bossL3 = "carot_left3";
 	public static String bossR0 = "carot_right0";
 	public static String bossR1 = "carot_right1";
 	public static String bossR2 = "carot_right2";
 	public static String bossR3 = "carot_right3";
 
+	// basic mob
+	public static String mobL0 		= "mob_left0";
+	public static String mobL1		= "mob_left1";
+	public static String mobL2 		= "mob_left2";
+	public static String mobL3 		= "mob_left3";
+	public static String mobLAttack0 	= "mob_left_attack0";
+	public static String mobLAttack1	= "mob_left_attack1";
+	public static String mobLAttack2	= "mob_left_attack2";
+	public static String mobLAttack3	= "mob_left_attack3";
+	public static String mobLAttack4	= "mob_left_attack4";
+
+	public static String mobR0 		= "mob_right0";
+	public static String mobR1		= "mob_right1";
+	public static String mobR2 		= "mob_right2";
+	public static String mobR3 		= "mob_right3";
+	public static String mobRAttack0 	= "mob_right_attack0";
+	public static String mobRAttack1	= "mob_right_attack1";
+	public static String mobRAttack2	= "mob_right_attack2";
+	public static String mobRAttack3	= "mob_right_attack3";
+	public static String mobRAttack4	= "mob_right_attack4";
+	
+	// mushh (acid thrower)
+	public static String mushhL0 		= "mushh_left0";
+	public static String mushhL1		= "mushh_left1";
+	public static String mushhL2 		= "mushh_left2";
+	public static String mushhL3 		= "mushh_left3";
+	public static String mushhLAttack0 	= "mushh_left_attack0";
+	public static String mushhLAttack1	= "mushh_left_attack1";
+	public static String mushhLAttack2	= "mushh_left_attack2";
+	public static String mushhLAttack3	= "mushh_left_attack3";
+	public static String mushhLAttack4	= "mushh_left_attack4";
+
+	public static String mushhR0 		= "mushh_right0";
+	public static String mushhR1		= "mushh_right1";
+	public static String mushhR2 		= "mushh_right2";
+	public static String mushhR3 		= "mushh_right3";
+	public static String mushhRAttack0 	= "mushh_right_attack0";
+	public static String mushhRAttack1	= "mushh_right_attack1";
+	public static String mushhRAttack2	= "mushh_right_attack2";
+	public static String mushhRAttack3	= "mushh_right_attack3";
+	public static String mushhRAttack4	= "mushh_right_attack4";
+	
+	// masher (smoker boy)
+	public static String masherL0 		= "masher_left0";
+	public static String masherL1		= "masher_left1";
+	public static String masherL2 		= "masher_left2";
+	public static String masherL3 		= "masher_left3";
+	public static String masherLAttack0 = "masher_left_attack0";
+	public static String masherLAttack1	= "masher_left_attack1";
+	public static String masherLAttack2	= "masher_left_attack2";
+	public static String masherLAttack3	= "masher_left_attack3";
+	public static String masherLAttack4	= "masher_left_attack4";
+
+	public static String masherR0 		= "masher_right0";
+	public static String masherR1		= "masher_right1";
+	public static String masherR2 		= "masher_right2";
+	public static String masherR3 		= "masher_right3";
+	public static String masherRAttack0 = "masher_right_attack0";
+	public static String masherRAttack1	= "masher_right_attack1";
+	public static String masherRAttack2	= "masher_right_attack2";
+	public static String masherRAttack3	= "masher_right_attack3";
+	public static String masherRAttack4	= "masher_right_attack4";
+	
+	// splattcher (exploder)
+	public static String splattcherL0 		= "splattcher_left0";
+	public static String splattcherL1		= "splattcher_left1";
+	public static String splattcherL2 		= "splattcher_left2";
+	public static String splattcherL3 		= "splattcher_left3";
+	public static String splattcherR0 		= "splattcher_right0";
+	public static String splattcherR1		= "splattcher_right1";
+	public static String splattcherR2 		= "splattcher_right2";
+	public static String splattcherR3 		= "splattcher_right3";
+	
+	// acide puddle
+	public static String acidThrow 		= "acid_throw";
+	public static String acidPuddle0 	= "acid_puddle0";
+	public static String acidPuddle1	= "acid_puddle1";
+	public static String acidPuddle2 	= "acid_puddle2";
+	public static String acidPuddle3 	= "acid_puddle3";
+	public static String acidPuddle4 	= "acid_puddle4";
+	
+	public static String moblife  	= "moblife";
 	
 	public static String building 	= "building2";
 	public static String ground 	= "ground";
-	public static String mobL  		= "mob";
-	public static String moblife  	= "moblife";
+	public static String shadow		= "shadow";
 	
 	//UI
 	public static String valid = "valid";
