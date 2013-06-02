@@ -7,8 +7,8 @@ import com.badlogic.gdx.utils.OrderedMap;
 
 public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable */ {
 	//public Array<SkillSetInfo> popInfos;
-	protected Array<SkillSet> popSkills;
-	protected Array<Integer> repartition;
+	public Array<SkillSet> popSkills;
+	public Array<Integer> repartition;
 	public float score;
 	public float bugdet;
 

@@ -6,12 +6,15 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
 import engine.Trigger;
 import game.Constants;
-import game.Constants.MobDrop;
+import game.Constants.MobType;
+import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.skill.Skill;
+import game.entity.Boss;
 import game.entity.Mob;
 import game.entity.WaveController;
 import game.factory.MobFactory;
@@ -22,29 +25,42 @@ public class SpawnPoint extends Trigger{
 
 	int nbMob;
 	int mobs;
-	int offset;
 	double mobPerStep;
 	float speed;
 	boolean init;
 	Rectangle area;
 	Vector2 direction;
-	Array<MobDrop> spawns = new Array<MobDrop>();
+	Array<MobType> spawns = new Array<MobType>();
 	Array<Entity> spawned = new Array<Entity>();
 	WaveGenome genome;
 	WaveController waveController;
 
-	public void init(WaveController waveController, WaveGenome genome,int offset,int nbMob,Rectangle area,MobDrop spawn,double d,Vector2 dir, float speed){
+	ObjectMap<Integer, dropType> drops = new ObjectMap<Integer, MobDropOnDeath.dropType>();
+
+	public void init(WaveController waveController, WaveGenome genome,Rectangle area,MobType spawn,double mobPerStep,Vector2 dir, float speed){
 		this.waveController = waveController;
 		this.area = area;
-		this.offset = offset;
 		this.genome = genome;
 		this.spawns.add(spawn);
-		this.mobPerStep = d;
-		this.nbMob = nbMob;
+		this.mobPerStep = mobPerStep;
+		nbMob = genome.getRepartition(0);
 		this.mobs = nbMob;
 		this.direction = dir.cpy();
 		this.speed = speed;
 		this.init =  true;
+
+		/*Initialize drop*/
+		int id = MathUtils.random(nbMob-1);
+		drops.put(id, dropType.stim);
+		id = MathUtils.random(nbMob-1);
+		drops.put(id, dropType.overdrive);
+
+		id = MathUtils.random(nbMob-1);
+		drops.put(id, dropType.life);
+
+		id = MathUtils.random(nbMob-1);
+		drops.put(id, dropType.ammo);
+
 	}
 
 
@@ -64,8 +80,7 @@ public class SpawnPoint extends Trigger{
 		}
 		double r = MathUtils.random.nextFloat()*mobPerStep;
 		if(r < 1){
-			if(MathUtils.random.nextFloat() > r)
-				r = 1;
+			r = 1;
 		}
 		if(Constants.simulation)
 			r = nbMob;
@@ -83,24 +98,29 @@ public class SpawnPoint extends Trigger{
 		int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
 		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 		int id = mobs - nbMob;
-		Mob mob = (Mob) mSimController.createEntity(MobFactory.create(spawns.get(e)), x, y);
+		Mob mob = (MobFactory.create(spawns.get(e)));
+		mSimController.createEntity(mob, x, y);
 		mob.setValues(6f);
-		if(MathUtils.random.nextFloat() <= Constants.mobDrop){
-			mob.createBehavior(new MobDropOnDeath());
+		if(drops.containsKey(id)){
+			mob.createBehavior(new MobDropOnDeath(drops.get(id)));
 		}
-		
 		spawned.add(mob);	
-		SkillSet genes = genome.getPopSkills(offset + id);
+		SkillSet genes = genome.getPopSkills(id);
 		initMob(mob,genes);
 	}
 
 	protected void initMob(Entity mob,SkillSet genes) {
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
-			Skill s = genes.createSkill(b);
-			genes.createBehavior(b);
-			b.initFsm(genes.mv,s,waveController.getWaveId());
-			b.setValues(waveController, speed, direction.x, direction.y);
+			if(mob instanceof Boss){
+				b.initFsm(genes.mv,null,waveController.getWaveId()/Constants.waveCycle);
+				b.setValues(waveController, speed, direction.x, direction.y);
+			}else{
+				Skill s = genes.createSkill(b);
+				genes.createBehavior(b);
+				b.initFsm(genes.mv,s,waveController.getWaveId());
+				b.setValues(waveController, speed, direction.x, direction.y);
+			}
 		}
 	}
 

@@ -21,7 +21,7 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
-		float s = Constants.buildinSize.x*2-1;
+		float s = Constants.buildinSize.x*2;
 		float w = getSize().x;
 		float h = getSize().y;
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
@@ -90,7 +90,7 @@ public class SimulationMap extends Entity {
 		for(int i = 0 ; i <nbW+1; ++i ){
 
 			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),0);
+			wall.getBody().setTransform(new Vector2(i*s,s/2),0);
 			wall.getR().setLayer(Layer.ActorFG);
 			
 			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);

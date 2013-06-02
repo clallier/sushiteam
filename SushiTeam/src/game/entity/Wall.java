@@ -36,7 +36,7 @@ public class Wall extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(Constants.boxSize.x, Constants.boxSize.y);
+		p.setAsBox(Constants.buildinSize.x, Constants.buildinSize.y);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 	}
@@ -48,9 +48,7 @@ public class Wall extends Entity {
 		//*
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("building2");
-		/*/
-		setRenderer(Box2DRenderer()); 
-		//*/
+	
 	}
 
 	@Override

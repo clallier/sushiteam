@@ -1,9 +1,10 @@
 package game.behavior.skill;
 
 import engine.Entity;
-import engine.Entity.Orientation;
+import engine.SimulationController;
 import game.behavior.weapon.Weapon;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -12,10 +13,26 @@ public class FireWeapon extends Skill{
 
 	Weapon weapon;
 	
+	public FireWeapon(){
+		super();
+	}
+	
+	public FireWeapon(Weapon w){
+		setweapon(w);
+	}
+	
 	public void setweapon(Weapon weapon) {
 		this.weapon = weapon;
 	}
 
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		if(weapon != null)
+			entity.createBehavior(weapon);
+		entity.getRenderer().setColor(Color.GREEN);
+	}
+	
 	@Override
 	public void execute() {
 		selectOrientation();
@@ -24,10 +41,11 @@ public class FireWeapon extends Skill{
 
 	private void selectOrientation() {
 		Array<Entity> players = mSimController.getPlayers();
+		if(players.size == 0)
+			return;
 		Entity p = players.get(MathUtils.random.nextInt(players.size));
 		Vector2 pos = p.getBody().getPosition();
 		mEntity.lookAt(pos);
-		//mEntity.setOrient(Orientation.values()[MathUtils.random(3)]);
 	}
 
 	@Override
@@ -35,10 +53,11 @@ public class FireWeapon extends Skill{
 		weapon.FireToggled(false);
 		mEntity.getBody().setAngularVelocity(0);
 	}
-	
+	float blinkTime = 500;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+
 	}
 
 }

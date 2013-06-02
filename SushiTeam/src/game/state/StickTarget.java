@@ -47,22 +47,11 @@ public class StickTarget extends EntityState{
 			Vector2 pos = getEntity().getBody().getPosition();
 			Vector2 tar = t.getBody().getPosition(); 
 			pos = pos.add(-tar.x,-tar.y);
-			float x = Math.abs(pos.x);
-			float y = Math.abs(pos.y);
-			
-			if(x >= y && (dir.x == 0 ||pos.x/dir.x <= 0)){
-				//Change dir to x
-				dir.x = -Math.signum(pos.x);
-				dir.y = 0;
-				sendMessage(dir, false, false);
-			}else{
-				if(dir.y == 0 || pos.y/dir.y < 0){
-					//Change dir to y
-					dir.x = 0;
-					dir.y = -Math.signum(pos.y);
-					sendMessage(dir, false, false);
-				}
-			}
+
+			dir.x = -Math.signum(pos.x);
+			dir.y = -Math.signum(pos.y);
+
+			sendMessage(dir, false, false);
 		}
 	}
 
@@ -81,9 +70,9 @@ public class StickTarget extends EntityState{
 	public void setTarget(int target) {
 		this.target = target;
 	}
-	
+
 	public boolean targetHero() {
-	Entity e = getSimulation().getEntity(target);
+		Entity e = getSimulation().getEntity(target);
 		return e != null && e.hasBehaviour(HeroTAG.class);
 	}
 

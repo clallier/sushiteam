@@ -41,7 +41,7 @@ public class Mob extends Entity {
 	protected WaveController wave;
 	public MoveState ms;
 	protected FSM fsm;
-	protected FOV fov;
+	public FOV fov;
 	protected float score = 17;
 	private Dammageable dammage;
 	protected OrientedTextureRenderer r;
@@ -136,6 +136,7 @@ public class Mob extends Entity {
 
 	@Override
 	protected void initFixture() {
+		setmScale(0.8f,0.8f);
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.mobSize.x,Constants.mobSize.y);

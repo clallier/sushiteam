@@ -13,7 +13,7 @@ public class Spit extends Weapon{
 	
 	@Override
 	public float getShotPerSec() {
-		return 0.33f;
+		return 0.1f;
 	}
 
 	@Override

@@ -63,7 +63,7 @@ public class Hero extends Entity{
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
-		getBody().createFixture(s,10f);
+		getBody().createFixture(s,100f);
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);

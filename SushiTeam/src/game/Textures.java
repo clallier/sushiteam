@@ -98,7 +98,7 @@ public class Textures {
 	public static String bulletCrate 		= "crates/crate_ammo";
 	public static String oilCrate 			= "crates/crate_oil";
 	public static String rocketCrate 		= "crates/crate_rocket";
-	public static String laserCrate 		= "crates/crate_cell";
+	public static String laserCrate 		= "crates/crate_riffle";
 	public static String shellCrate 		= "crates/crate_shell";
 	public static String gunCrate 			= "crates/crate_gun";
 	public static String flameThrowerCrate 	= "crates/crate_flamethrower";

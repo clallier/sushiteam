@@ -8,10 +8,13 @@ import engine.SimulationController;
 
 public class Dodge extends Skill{
 
+	
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		cooldown = 2000;
+		entity.setmScale(0.8f,0.8f);
 	}
 	
 	@Override
@@ -30,6 +33,7 @@ public class Dodge extends Skill{
 		}
 		mEntity.getBody().applyLinearImpulse(dir, mEntity.getBody().getLocalCenter());
 	}
+	
 	@Override
 	protected void end() {
 		
