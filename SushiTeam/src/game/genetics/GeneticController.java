@@ -41,8 +41,8 @@ public class GeneticController {
 
 
 		skills.add(new SkillGene(new Rally(),10));
-		skills.add(new SkillGene(new FireWeapon(new MobSuicide()),10));
 		skills.add(new SkillGene(new FireWeapon(new Spit()),10));
+		behaviors.add(new BehaviorGene(new MobSuicide(),4));
 
 		behaviors.add(new BehaviorGene(new HasteAura(),4));
 		behaviors.add(new BehaviorGene(new Leader(),4));
@@ -85,7 +85,6 @@ public class GeneticController {
 	private void nextGen() {
 		System.out.println("===== NEXT GENERATION ====");
 		if(genomes.size() == 0){
-			System.out.println("init random pop");
 			for(int i = 0; i < popSize;i++){
 				int lvl = MathUtils.random(9)+1;
 				int spot = MathUtils.random(9)+1;
@@ -99,7 +98,6 @@ public class GeneticController {
 				currentPop.add(randGenome(lvl*budgetSlice,spot));
 			}
 			for(;i < popSize;i++){
-				System.out.println(i);
 				int lvl = MathUtils.random(9)+1;
 				int spot = MathUtils.random(9)+1;
 				if(genomes.containsKey(lvl) && genomes.get(lvl).size > 10){
@@ -109,16 +107,13 @@ public class GeneticController {
 					WaveGenome g = gens.get(g1);
 					WaveGenome c = gens.get(g2);
 					WaveGenome n = g.cross(c, this);
-					System.out.println("crossed");
 					n = n.mutate(mutation,this);
-					System.out.println("mut");
 					currentPop.add(n);
 				}else{
 					currentPop.add(randGenome(lvl,spot));
 				}
 			}
 		}
-		System.out.println(currentPop.size + " " + currentPop);
 	}
 	/*
 	public WaveGenome getWave(float budget,int nbSpot) {
@@ -179,7 +174,12 @@ public class GeneticController {
 				}else{
 					if(MathUtils.random() < 0.3f){
 						b = new BehaviorGene(new HasteAura(),0);
+					}else{
+						if(MathUtils.random() < 0.2f){
+							b = new BehaviorGene(new MobSuicide(),0);
+						}
 					}
+					
 				}
 				s.init(this, new MoveGene(new Follow(null),0), sk,b);//Group
 				g.popSkills.add(s);

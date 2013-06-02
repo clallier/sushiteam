@@ -54,7 +54,7 @@ public class Boss extends Mob{
 	protected void initActions() {
 		super.initActions();
 		score = 5009;
-		getDammage().setValues(30+20*bossId, 0);
+		getDammage().setValues(40+40*bossId, 0);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",Models.bossStop);
 		anims.put("running",Models.boss);

@@ -59,8 +59,6 @@ public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable 
 		
 		// set the new repartition of the new WaveGenome
 		gen.randRepartition(repartition.size);
-		if(gen.popSkills.size == 0)
-			System.out.println();
 		
 		return gen;
 	}
@@ -98,8 +96,6 @@ public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable 
 		// cross repartition on child
 		crossRepartition(gen,cross);
 		
-		if(cross.popSkills.size == 0)
-			System.out.println();
 		return cross;
 	}
 

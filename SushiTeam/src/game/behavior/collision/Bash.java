@@ -4,9 +4,9 @@ import engine.Entity;
 import engine.message.SoundMessage;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
-import game.behavior.tags.HeroTAG;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
+import game.message.SwitchAnim;
 
 public class Bash extends Collision {
 	float cd = 3000;
@@ -38,13 +38,12 @@ public class Bash extends Collision {
 		}
 		else 
 			wait -= dTime;
-		
-		
 	}
 	
 	protected void sendDamages(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
 		if(other.hasBehaviour(AllyTag.class)) {
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "attack", 1));
 			mTarget = other;
 			sendDamages();
 		}
@@ -54,7 +53,6 @@ public class Bash extends Collision {
 		if(mTarget == null)
 			return;
 		
-		//System.out.println("SendDamage on entity");
 		mSimController.sendMessage(new ScoreMessage(1));
 		mTarget.sendMessage(new DammageMessage(mTarget.getId(), 1));
 		mSimController.sendMessage(new SoundMessage(Sounds.bashHit));

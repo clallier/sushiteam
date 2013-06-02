@@ -5,13 +5,17 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
+import engine.OrientedAnim;
+import engine.behavior.Anim;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
 import game.Constants;
 import game.Models;
+import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.MoveController;
@@ -22,6 +26,7 @@ import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
 import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
+import game.factory.HeroAnimFactory;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
 import game.gui.Notification;
@@ -84,7 +89,10 @@ public class Mob extends Entity {
 		// FSMBehvior
 		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
-		
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		anims.put("default", Models.mob);
+		anims.put("bash", Models.mobBash);
+		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		// GUI
 		createBehavior(new MobGUI());
 	}

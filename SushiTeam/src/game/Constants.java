@@ -39,7 +39,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 100;
-	public static final int BaseBudget = 100;
+	public static final int BaseBudget = 200;
 	public static final int BossIncBudget = 50;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -91,9 +91,9 @@ public class Constants {
 	//minigun
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
-	public static final float FireSlowFactor = 0.8f;
-	public static final float rangeScale = 1.5f;
-	public static final float powerScale = 1.2f;
+	public static final float FireSlowFactor = 0.6f;
+	public static final float rangeScale = 1.3f;
+	public static final float powerScale = 1.5f;
 	
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
@@ -114,7 +114,7 @@ public class Constants {
 		weaponsTiers.add(t2);
 		weaponsTiers.add(t3);
 		t1.add(WeaponDrop.DualGun);
-		t2.add(WeaponDrop.SMG);
+		t1.add(WeaponDrop.SMG);
 		t2.add(WeaponDrop.FlameThrower);
 		t2.add(WeaponDrop.Shotgun);
 		t3.add(WeaponDrop.MiniGun);

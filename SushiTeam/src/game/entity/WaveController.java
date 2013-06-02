@@ -15,6 +15,7 @@ import game.Constants.Drop;
 import game.Constants.MobType;
 import game.Constants.WeaponDrop;
 import game.Sounds;
+import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.SpawnPoint;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.Weapon;
@@ -127,8 +128,11 @@ public class WaveController extends Entity {
 			if(getWaveId() >= maxLvl)
 				id = 0;
 		}else{
-			drop();
+			for (Entity p  : mSimController.getPlayers()) {
+				drop();	
+			}
 		}
+		id++;
 
 		timeLimit = Constants.waveTimeLimit;
 		transitionTime = Constants.waveTransition;
@@ -151,10 +155,14 @@ public class WaveController extends Entity {
 			Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
 			p.x -= r.x;
 			p.y -= r.y;
-			w.init(this, g,r, MobType.Boss,1,p,getWaveSpeed());
+			Array<dropType> drops = new Array<dropType>();
+			drops.add(dropType.life);
+			w.init(this, g,r, MobType.Boss,1,p,getWaveSpeed(),drops);
 			addWave(w);
 			mSimController.sendMessage(new DestroyWall(r));
 		}
+		int  area = 0;
+		
 		for (Rectangle a : areas) {
 			g = genc.getWave(computeBudget()/areas.size);
 			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
@@ -163,11 +171,21 @@ public class WaveController extends Entity {
 			p.y = Constants.worldh/2;
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
-			w.init(this, g,a, MobType.Mob,g.getRepartition(0)/10f,p,getWaveSpeed());
+			
+			Array<dropType> drops = new Array<dropType>();
+			drops.add(dropType.life);
+			drops.add(dropType.ammo);
+			if(area == 0){
+				drops.add(dropType.stim);
+				if((getWaveId()-2)%5 == 0){//
+					drops.add(dropType.overdrive);
+				}
+			}
+			area ++;
+			w.init(this, g,a, MobType.Mob,g.getRepartition(0)/10f,p,getWaveSpeed(),drops);
 			addWave(w);
 		}
 		addScore(137);
-		id++;
 	}
 
 
@@ -176,14 +194,11 @@ public class WaveController extends Entity {
 	}
 
 	private float computeBudget() {
-		float w = 1f*id/cycle;
-		
-		
-		
+		float w = (1f*id)/cycle;
 		if(isBoss()){
-			return Constants.BossBaseBudget+Constants.BossIncBudget*(w-1);
+			return mSimController.getPlayers().size*Constants.BossBaseBudget+mSimController.getPlayers().size*Constants.BossIncBudget*(w-1);
 		}
-		return Constants.BaseBudget+Constants.IncBudget*(w);
+		return mSimController.getPlayers().size*Constants.BaseBudget+mSimController.getPlayers().size*Constants.IncBudget*(w);
 	}
 
 	private float getWaveSpeed() {

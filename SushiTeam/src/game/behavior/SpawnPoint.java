@@ -37,7 +37,7 @@ public class SpawnPoint extends Trigger{
 
 	ObjectMap<Integer, dropType> drops = new ObjectMap<Integer, MobDropOnDeath.dropType>();
 
-	public void init(WaveController waveController, WaveGenome genome,Rectangle area,MobType spawn,double mobPerStep,Vector2 dir, float speed){
+	public void init(WaveController waveController, WaveGenome genome,Rectangle area,MobType spawn,double mobPerStep,Vector2 dir, float speed,Array<dropType> drop){
 		this.waveController = waveController;
 		this.area = area;
 		this.genome = genome;
@@ -50,17 +50,10 @@ public class SpawnPoint extends Trigger{
 		this.init =  true;
 
 		/*Initialize drop*/
-		int id = MathUtils.random(nbMob-1);
-		drops.put(id, dropType.stim);
-		id = MathUtils.random(nbMob-1);
-		drops.put(id, dropType.overdrive);
-
-		id = MathUtils.random(nbMob-1);
-		drops.put(id, dropType.life);
-
-		id = MathUtils.random(nbMob-1);
-		drops.put(id, dropType.ammo);
-
+		for (dropType d : drop) {
+			int id = MathUtils.random(nbMob-1);
+			drops.put(id, d);
+		}
 	}
 
 
@@ -113,7 +106,7 @@ public class SpawnPoint extends Trigger{
 		if(mob instanceof Mob) {
 			Mob b = (Mob)mob;
 			if(mob instanceof Boss){
-				b.initFsm(genes.mv,null,waveController.getWaveId()/Constants.waveCycle);
+				b.initFsm(genes.mv,null,waveController.getWaveId());
 				b.setValues(waveController, speed, direction.x, direction.y);
 			}else{
 				Skill s = genes.createSkill(b);

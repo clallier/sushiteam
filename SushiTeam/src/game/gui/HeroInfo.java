@@ -202,6 +202,8 @@ public class HeroInfo extends Table{
 			}else{
 				secWeapon.setColor(Color.WHITE);
 			}
+		}else{
+			secWeapon.setColor(Color.WHITE);
 		}
 		if(newPrim){
 			if(time < 250){
@@ -209,6 +211,8 @@ public class HeroInfo extends Table{
 			}else{
 				weapon.setColor(Color.WHITE);
 			}
+		}else{
+			weapon.setColor(Color.WHITE);
 		}
 		if(lowLife){
 			if(time < 250){
@@ -220,6 +224,10 @@ public class HeroInfo extends Table{
 				life.setColor(Color.WHITE);
 				portrait.setColor(Color.WHITE);
 			}
+		}else{
+			lifeCnt.setColor(Color.WHITE);
+			life.setColor(Color.WHITE);
+			portrait.setColor(Color.WHITE);
 		}
 
 		if(reload){
@@ -228,6 +236,8 @@ public class HeroInfo extends Table{
 			}else{
 				ammo.setColor(Color.WHITE);
 			}
+		}else{
+			ammo.setColor(Color.WHITE);
 		}
 
 		if(overload){
@@ -236,6 +246,8 @@ public class HeroInfo extends Table{
 			}else{
 				ammo.setColor(Color.WHITE);
 			}
+		}else{
+			ammo.setColor(Color.WHITE);
 		}
 
 		time -= dt;

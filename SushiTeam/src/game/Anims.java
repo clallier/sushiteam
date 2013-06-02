@@ -6,7 +6,10 @@ import engine.Assets;
 import engine.behavior.Anim;
 
 public class Anims {
-	public static Anim mobL = null;
+	public static Anim mobL;
+	public static Anim mobR;
+	public static Anim mobBash;
+
 	public static Anim NickySutterR;
 	public static Anim NickySutterL;
 	public static Anim NickySutterF;
@@ -270,7 +273,9 @@ public class Anims {
 		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);  
 		
 		mobL = new Anim(a,Textures.mobL);
-		
+		mobR = new Anim(a,Textures.mobR);
+		mobBash = new Anim(a,Textures.mobBash);
+
 		array.clear();
 		array.add(Textures.mine0);
 		array.add(Textures.mine1);

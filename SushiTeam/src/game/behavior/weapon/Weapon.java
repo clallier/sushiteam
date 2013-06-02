@@ -97,7 +97,6 @@ public abstract class Weapon extends Behavior{
 
 	public void setShotPerSec(float nb){
 		fireTimer = 1000/nb;
-		fireTime = fireTimer;
 	}
 
 	@Override

@@ -7,6 +7,7 @@ import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 import game.behavior.DropOnDeath;
+import game.behavior.collision.Dammage;
 
 public class AcidSpit extends Entity{
 
@@ -14,6 +15,9 @@ public class AcidSpit extends Entity{
 	protected void initActions() {
 		super.initActions();
 		DropOnDeath c = (DropOnDeath) createBehavior(new DropOnDeath());
+		Dammage d = (Dammage) createBehavior(new Dammage());
+		d.setDammage(1f);
+		d.setDestroyedOnCollision(true);
 		c.addDrop(new AcidPuddle());
 		TextureRenderer r = (TextureRenderer) setRenderer( new TextureRenderer());
 		r.setTexture(Textures.laser);

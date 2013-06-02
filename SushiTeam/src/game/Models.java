@@ -19,7 +19,11 @@ public class Models {
 	public static OrientedAnim minigun ;
 	public static OrientedAnim dualgun;
 	public static OrientedAnim laserRiffle;
+	
+	
 	public static OrientedAnim mob;
+	public static OrientedAnim mobBash;
+
 	public static OrientedAnim mine;
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
@@ -41,7 +45,7 @@ public class Models {
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossRStop, Anims.bossRStop,  Anims.bossRStop); 
 
 		mob = new OrientedAnim( Anims.mobL,  Anims.mobL, Anims.mobL,  Anims.mobL);
-
+		mobBash = new OrientedAnim(Anims.mobB)
 		Vector2 E = new Vector2(-1,0);
 		Vector2 W = new Vector2(-1,0);
 		Vector2 N = new Vector2(-1,0);

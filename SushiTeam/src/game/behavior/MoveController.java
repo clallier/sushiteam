@@ -50,9 +50,9 @@ public class MoveController extends Behavior{
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
 
 		if(m.x != 0 || m.y != 0)
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running"));
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running",-1));
 		else
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default"));
+			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default",-1));
 		mEntity.getBody().setLinearVelocity(vel);
 
 	}

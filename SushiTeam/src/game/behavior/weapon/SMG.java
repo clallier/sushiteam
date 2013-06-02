@@ -54,7 +54,7 @@ public class SMG extends BaseGun {
 		super.specialOn();
 		range = baseRange*4;
 		power = baseP*4;
-		setShotPerSec(getShotPerSec()*2);
+		setShotPerSec(getShotPerSec()*4);
 		maxDeviation= 0.6f;
 	}
 	

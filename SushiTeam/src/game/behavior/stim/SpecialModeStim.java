@@ -3,7 +3,6 @@ package game.behavior.stim;
 import game.Textures;
 import game.entity.Hero;
 public class SpecialModeStim extends Stim{
-	float slow = 0.33f;
 
 	@Override
 	protected void apply() {
@@ -19,7 +18,6 @@ public class SpecialModeStim extends Stim{
 		Hero h = (Hero) mEntity;
 		if(h.getPrimary() != null){
 			h.getPrimary().setUseAmmo(true);
-			h.getPrimary().setShotPerSec(h.getPrimary().getShotPerSec());
 			h.getPrimary().specialOff();
 		}
 	}

@@ -40,7 +40,6 @@ public class Follow extends RandomMotion{
 			diff = diff.nor();
 			float d = leader.getBody().getPosition().dst(mEntity.getBody().getPosition());
 			if(d >= 4*mEntity.getSize().x+2*leader.getSize().x){
-				System.out.println("Mob "+ mEntity.getId() + " follow his leader " + leader.getId());
 				sendMessage(diff, false, false);
 			}else
 				super.onUpdate(dTime);

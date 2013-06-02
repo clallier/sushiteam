@@ -15,6 +15,7 @@ public class AnimSwapper extends Behavior{
 	ObjectMap<String,OrientedAnim> mods = new ObjectMap<String, OrientedAnim>();
 	
 	String current = null;
+	public int count;
 	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
 		this.animations.putAll(anims);
@@ -28,12 +29,14 @@ public class AnimSwapper extends Behavior{
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.switchAnim){
 			SwitchAnim s = (SwitchAnim) msg;
-			switchAnim(s.state);
+			switchAnim(s.state,s.count);
 		}
 		return false;
 	}
 
-	private void switchAnim(String state) {
+	private void switchAnim(String state, int count) {
+		if(count > 0)
+			this.count = count;
 		if(state != current){
 			current = state;
 			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
@@ -56,7 +59,10 @@ public class AnimSwapper extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-
+		OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
+		if(count > 0 && b.animCounter >= count){
+			switchAnim("default", -1);
+		}
 	}
 
 }

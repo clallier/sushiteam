@@ -42,7 +42,6 @@ public class Dammageable extends Behavior {
 		if(mHitTimer < 0) {
 			mHitTimer = 0;
 			mEntity.getRenderer().setColor(Color.WHITE);
-			//System.out.println(mEntity.toString() + " WHITE");
 		}
 	}
 
@@ -69,7 +68,6 @@ public class Dammageable extends Behavior {
 		mPV -= hitPoints;
 		mEntity.getRenderer().setColor(Color.ORANGE);
 		mHitTimer = mHitTimerMax;
-		//System.out.println(mEntity.toString() + " RED");
 		
 		if(mPV <= 0){
 			mPV = 0;
