@@ -2,9 +2,6 @@ package game;
 import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
-import com.badlogic.gdx.tools.imagepacker.TexturePacker2;
-
-import engine.Assets;
 
 public class Main {
 	public static void main(String[] args) {
@@ -20,7 +17,7 @@ public class Main {
 			cfg.fullscreen = false;
 		}
 		else {
-			cfg.width = Constants.screenw;
+			cfg.width = Constants.screenw;    
 			cfg.height = Constants.screenh;
 		}
 		//TODO only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
@@ -30,8 +27,8 @@ public class Main {
 		String pathToTextures = "bin/data/texture";
 		String pathToAtlasDesktop = "bin/data/Atlas";
 		String pathToAtlasAndroid = "../SushiTeam-android/assets/data/atlas/";
-		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
-		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
+//		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
+//		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
 		//*/
 		new LwjglApplication(new SushiGame(new DesktopLeaderboard()), cfg);
 	}

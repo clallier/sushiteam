@@ -120,6 +120,8 @@ public class GeneticController {
 				s.init(this, new MoveGene(new Follow(null),0), null,null);
 				g.popSkills.add(s);
 			}
+			g.repartition.add(size);
+
 			break;
 		default:
 			break;
