@@ -1,5 +1,6 @@
 package game.entity;
 
+import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 import game.behavior.Acceleration;
@@ -9,8 +10,8 @@ import com.badlogic.gdx.graphics.Color;
 
 public class Flame extends Bullet{
 
-	public Flame(float ttl) {
-		super(ttl);
+	public Flame(float ttl,Entity src) {
+		super(ttl,src);
 	}
 
 	@Override

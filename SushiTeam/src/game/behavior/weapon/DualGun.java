@@ -62,7 +62,7 @@ public class DualGun extends BaseGun{
 		else{
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
-				createProjectile(p, new Beam(-1,4), power, range,d);
+				createProjectile(p, new Beam(-1,4,mEntity), power, range,d);
 				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 			}
 			incrementDev();

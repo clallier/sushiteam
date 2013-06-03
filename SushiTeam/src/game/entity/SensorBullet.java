@@ -8,7 +8,7 @@ public class SensorBullet extends EnergyBullet{
 	private Entity src;
 
 	public SensorBullet(Entity src,float ttl){
-		super(ttl);
+		super(ttl,src);
 		this.src = src;
 	}
 	

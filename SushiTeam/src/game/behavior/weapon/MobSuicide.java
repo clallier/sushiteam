@@ -15,7 +15,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class MobSuicide extends Collision{
 	private float nbBullet = 10;
-	private float power = 20;
+	private float power = 15;
 	private Array<Particle> bullets = new Array<Particle>();
 	private int blinkTime;
 	private boolean triggered;
@@ -32,14 +32,15 @@ public class MobSuicide extends Collision{
 	protected void createBullets() {
 		float a = MathUtils.PI*2/(nbBullet );
 		for(int i = 0;i < nbBullet;i++){
-			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1), new Vector2());
+			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1,mEntity), new Vector2());
+			bullet.d.friendlyFire=true;
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i);
 			float sin = MathUtils.sin(a*i);
-			pos.x += (1)*cos;
-			pos.y += (1)*sin;
+			pos.x += (2)*cos;
+			pos.y += (2)*sin;
 			Vector2 vel = new Vector2((float)(power *cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			b.setTransform(pos, a);
@@ -64,8 +65,8 @@ public class MobSuicide extends Collision{
 
 	@Override
 	public void dispose() {
-		super.dispose();
 		explode();
+		super.dispose();
 	}
 
 	private void explode() {
@@ -73,13 +74,14 @@ public class MobSuicide extends Collision{
 			exploded = true;
 			mEntity.getBody().setActive(false);
 			for (Particle bullet : bullets) {
-				bullet.getBody().setActive(true);
 				Body b = bullet.getBody();
 				Body src = mEntity.getBody();
 				Vector2 pos = b.getPosition();
 				pos.add(src.getPosition());
 				b.setTransform(pos, mEntity.getAngle());
 				bullet.setTTL(400);
+				bullet.getBody().setActive(true);
+
 			}
 			mEntity.destroy();
 		}

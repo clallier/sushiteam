@@ -15,6 +15,11 @@ import game.entity.Projectile;
 
 public class LaserSource extends Behavior{
 	
+	private Entity src;
+	public LaserSource(Entity src) {
+		this.src = src;
+	}
+
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -44,7 +49,7 @@ public class LaserSource extends Behavior{
 			float cos = MathUtils.cos(a+angle);
 			float sin = MathUtils.sin(a+angle);
 			pos.add(cos*0.2f,sin*0.2f);
-			createProjectile(pos,a+angle, new EnergyBullet(-1), 20, 10000,0);
+			createProjectile(pos,a+angle, new EnergyBullet(-1,src), 20, 10000,0);
 			a+=step;
 		}
 		

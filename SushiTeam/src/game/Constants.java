@@ -44,7 +44,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
-	public static final int BaseBudget = 200;
+	public static final int BaseBudget =  100;
 	public static final int BossIncBudget = 50;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -52,7 +52,11 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 2;
 	public static final float heroHp = 10;
-
+	public static int SpitterWave = 4;
+	public static int SplatcherWave = 9;
+	public static int HasteWave = 12;
+	public static int MasherWave = 14;
+	public static int RallyWave = 17;
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
@@ -65,8 +69,8 @@ public class Constants {
 	public static final boolean fullScreenDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = true;
-	public static final boolean wavesActive = true;
+	public static final boolean showGUIScreen = false;
+	public static final boolean wavesActive = false;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -106,6 +110,17 @@ public class Constants {
 	public static final float acidDammage = 1f;
 	public static final float leaderHP = 4;
 	public static final float FogSlow = 0.5f;
+	public static final boolean fullScreenDebug = false;
+	public static final float mobSpeed = 8;
+	
+	//Waves ,
+	public static final int bomberWave = 9;
+	public static final int hordeWave = 11;
+	
+	public static final float bomberBudget = 10;
+	public static final float hordeBudget = 2;
+	public static final float leaderBudget = 100;
+	public static final float mobBudget = 10;
 	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

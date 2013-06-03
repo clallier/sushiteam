@@ -48,8 +48,8 @@ public class StickTarget extends EntityState{
 			Vector2 tar = t.getBody().getPosition(); 
 			pos = pos.add(-tar.x,-tar.y);
 
-			dir.x = -Math.signum(pos.x);
-			dir.y = -Math.signum(pos.y);
+			dir.x = -pos.x;
+			dir.y = -pos.y;
 
 			sendMessage(dir, false, false);
 		}

@@ -2,14 +2,15 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
+import engine.Entity;
 import engine.behavior.ImageBehavior;
 import engine.behavior.TextureRenderer;
 import game.Sounds;
 import game.Textures;
 
 public class Bullet extends Projectile{
-	public Bullet(float ttl) {
-		super(ttl);
+	public Bullet(float ttl,Entity src) {
+		super(ttl,src);
 	}
 
 	@Override

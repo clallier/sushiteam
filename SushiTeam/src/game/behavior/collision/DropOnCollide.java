@@ -7,6 +7,10 @@ import engine.SimulationController;
 
 public class DropOnCollide extends Explode{
 
+	public DropOnCollide(Entity src) {
+		super(src);
+	}
+
 	Array<Entity> entitiesToDrop;
 	
 	@Override

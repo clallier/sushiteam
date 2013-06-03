@@ -47,7 +47,6 @@ public class MoveController extends Behavior{
 
 		Vector2 v = m.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
-
 		if(m.x != 0 || m.y != 0){
 			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running",-1));
 		}

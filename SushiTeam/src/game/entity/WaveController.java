@@ -4,6 +4,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.sun.corba.se.impl.orbutil.closure.Constant;
+import com.sun.xml.internal.bind.v2.runtime.reflect.opt.Const;
 
 import engine.Entity;
 import engine.SimulationController;
@@ -35,7 +37,7 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> waves = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
 	GeneticController genc = new GeneticController();
-	int id = 1;
+	int id = 0;
 	int cycle = Constants.waveCycle;
 	int score = 0;
 	int maxLvl = 100;
@@ -114,7 +116,7 @@ public class WaveController extends Entity {
 	}
 
 	private void addScore(float f) {
-		gameScore += (id-1)*f;
+		gameScore += (id)*f;
 	}
 
 	public void next() {
@@ -132,6 +134,8 @@ public class WaveController extends Entity {
 				drop();	
 			}
 		}
+		id++;
+
 		timeLimit = Constants.waveTimeLimit;
 		transitionTime = Constants.waveTransition;
 		SpawnPoint w = null;
@@ -147,7 +151,7 @@ public class WaveController extends Entity {
 		int  area = 0;
 
 		for (Rectangle a : areas) {
-			g = genc.getWave(computeBudget()/areas.size);
+			g = genc.getWave(computeBudget()/areas.size,getWaveId());
 			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
 			Vector2 p = new Vector2(0,0);
 			p.x = Constants.worldw/2;
@@ -166,7 +170,6 @@ public class WaveController extends Entity {
 			addWave(w);
 		}
 		addScore(137);
-		id++;
 	}
 
 
@@ -203,11 +206,13 @@ public class WaveController extends Entity {
 	}
 
 	private float getWaveSpeed() {
-		return 6;//(6+id/cycle);
+		return Constants.mobSpeed;//(6+id/cycle);
 	}
 
 	public void drop()  {
 		switch (getWaveId()){
+		case 0:
+			return;
 		case 1:		
 			drop(Drop.Conso);
 			return;
@@ -236,8 +241,8 @@ public class WaveController extends Entity {
 
 
 	public void drop(Drop d) {
-		int x = MathUtils.random.nextInt((int) Constants.worldw);
-		int y = (int) (MathUtils.random(Constants.worldh-10)+5);
+		int x = MathUtils.random.nextInt((int) Constants.worldw/2)+Constants.worldw/4;
+		int y = (int) (MathUtils.random(Constants.worldh/2)+Constants.worldh/4);
 
 		switch (d) {
 		case Ammo:
@@ -311,7 +316,7 @@ public class WaveController extends Entity {
 	}
 
 	public int getWaveId(){
-		return id-1;
+		return id;
 	}
 
 	public int getCycle() {
@@ -319,7 +324,7 @@ public class WaveController extends Entity {
 	}
 
 	public boolean isBoss() {
-		return id%cycle == 0;
+		return getWaveId()%cycle == 0;
 	}
 
 	public int getTimeUntilNextWave(){

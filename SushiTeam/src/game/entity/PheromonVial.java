@@ -1,5 +1,7 @@
 package game.entity;
 
+import java.awt.Menu;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
@@ -29,7 +31,7 @@ public class PheromonVial extends Entity{
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.pheromon);
 		createBehavior(new PheromonBeacon());
-		DropOnCollide d = (DropOnCollide) createBehavior(new DropOnCollide());
+		DropOnCollide d = (DropOnCollide) createBehavior(new DropOnCollide(this));
 		d.addDrop(new PheromonPuddle());
 	}
 

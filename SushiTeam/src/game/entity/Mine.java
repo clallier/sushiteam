@@ -13,6 +13,11 @@ import game.behavior.collision.Explode;
 
 public class Mine extends Entity{
 	
+	Entity src;
+	
+	public Mine(Entity src){
+		this.src =src;
+	}
 
 	@Override
 	protected void initFixture() {
@@ -34,7 +39,7 @@ public class Mine extends Entity{
 		super.initActions();
 		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOrientedTexture(Models.mine);
-		createBehavior(new Explode());
+		createBehavior(new Explode(src));
 	}
 
 }

@@ -17,6 +17,11 @@ public class Explode extends Collision{
 	protected int nbBullet = 30;
 	protected Array<Projectile> bullets;
 	protected float power = 25;
+	private Entity src;
+	
+	public Explode(Entity src){
+		this.src = src;
+	}
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
@@ -33,7 +38,7 @@ public class Explode extends Collision{
 	protected void createBullets() {
 		float a = MathUtils.PI*2/(nbBullet);
 		for(int i = 0;i < nbBullet;i++){
-			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1), new Vector2());
+			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1,src), new Vector2());
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();

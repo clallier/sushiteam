@@ -10,7 +10,7 @@ public class SensorRocket extends EnergyBullet{
 	private int nbWave;
 	
 	public SensorRocket(float ttl, int nbWave, Entity src,int scale) {
-		super(ttl);
+		super(ttl,src);
 		setmScale(new Vector2(scale,scale));
 		this.src = src;
 		this.nbWave = nbWave;

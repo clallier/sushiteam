@@ -63,10 +63,10 @@ public class Shotgun extends Weapon{
 			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x+ (d)*cos;
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y+ (d)*sin;
 			if(special){
-				Particle e = (Projectile) createProjectile(p, new Beam(-1,4), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 				e.getBody().setTransform(e.getBody().getPosition(), mEntity.getAngle()+a);
 			}else{
-				createProjectile(p, new ShellBullet(-1), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+				createProjectile(p, new ShellBullet(-1,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 			}
 		}
 		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));

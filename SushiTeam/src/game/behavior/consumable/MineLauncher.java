@@ -17,7 +17,7 @@ public class MineLauncher extends Consumable{
 	protected boolean use() {
 		Vector2 pos = new Vector2(mEntity.getBody().getPosition());
 		float a = mEntity.getAngle();
-		Mine m = (Mine) mSimController.createEntity(new Mine(),0, 0);
+		Mine m = (Mine) mSimController.createEntity(new Mine(mEntity),0, 0);
 		float cos = MathUtils.cos(a);
 		float sin = MathUtils.sin(a);
 		pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
