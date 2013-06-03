@@ -32,7 +32,6 @@ public class GeneticController {
 	public Comparator<WaveGenome> compar;
 	int popSize = 250;
 	public int max = 1000;
-	private float randomProp = 0.5f;
 	float pressure = 0.2f;
 	float mutation = 0.1f;
 	public static final String GenomeLibrary = "genomes.txt";
@@ -92,11 +91,11 @@ public class GeneticController {
 		WaveGenome g = new WaveGenome();
 		g.init(budget);
 		
-		if(id%7 == 0){
+		if(id%Constants.bomberWave == 0){
 			createSpecialWave(g,waveType.bombers,budget,id);
 			return g;
 		}
-		if(id%9 == 0){
+		if(id%Constants.hordeWave == 0){
 			createSpecialWave(g,waveType.horde,budget,id);
 			return g;
 		}
@@ -107,7 +106,7 @@ public class GeneticController {
 	private void createSpecialWave(WaveGenome g,waveType t,float budget,int id) {
 		switch (t) {
 		case bombers:
-			int size = (int) (budget/10f);
+			int size = (int) (budget/Constants.bomberBudget);
 			for(int i = 0;i < size;i++){
 				SkillSet s = new SkillSet();
 				s.init(this, new MoveGene(new Charge(null),0), null, new BehaviorGene(new MobSuicide(),0));
@@ -115,7 +114,7 @@ public class GeneticController {
 			}
 			g.repartition.add(size);
 		case horde:
-			size = (int) (budget/2f);
+			size = (int) (budget/Constants.hordeBudget);
 			for(int i = 0;i < size;i++){
 				SkillSet s = new SkillSet();
 				s.init(this, new MoveGene(new Follow(null),0), null,null);
@@ -140,13 +139,13 @@ public class GeneticController {
 
 
 	public void createLeaderWave(WaveGenome g, float budget,int wave){
-		int nbLeader = (int) ( budget/100f+1);
+		int nbLeader = (int) ( budget/Constants.leaderBudget+1);
 		int size = 0;
 		for(int i = 0;i < nbLeader;i++){
 			SkillSet s = new SkillSet();
 			s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
 			g.popSkills.add(s);
-			size += (budget/(10f*nbLeader)+1);
+			size += (budget/(Constants.mobBudget*nbLeader)+1);
 
 			for(int j = 0; j < size;j++){
 				s = new SkillSet();
@@ -177,21 +176,21 @@ public class GeneticController {
 		g.repartition.add(size);
 	}
 
-
-	private WaveGenome debugRandGenome(float budget,int nbSpot) {
-		if(currentPop.size != 0)
-			return new WaveGenome();
-
-		WaveGenome g = new WaveGenome();
-		g.init(budget);
-
-		g.createRandomSkillSet(this, g);
-		g.createRandomSkillSet(this, g);
-
-		g.randRepartition(nbSpot);
-		currentPop.add(g);
-		return g;
-	}
+//
+//	private WaveGenome debugRandGenome(float budget,int nbSpot) {
+//		if(currentPop.size != 0)
+//			return new WaveGenome();
+//
+//		WaveGenome g = new WaveGenome();
+//		g.init(budget);
+//
+//		g.createRandomSkillSet(this, g);
+//		g.createRandomSkillSet(this, g);
+//
+//		g.randRepartition(nbSpot);
+//		currentPop.add(g);
+//		return g;
+//	}
 
 
 	private WaveGenome randGenome(float budget,int nbSpot) {

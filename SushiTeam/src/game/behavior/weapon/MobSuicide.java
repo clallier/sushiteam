@@ -39,8 +39,8 @@ public class MobSuicide extends Collision{
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i);
 			float sin = MathUtils.sin(a*i);
-			pos.x += (1)*cos;
-			pos.y += (1)*sin;
+			pos.x += (2)*cos;
+			pos.y += (2)*sin;
 			Vector2 vel = new Vector2((float)(power *cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
 			b.setTransform(pos, a);
@@ -65,8 +65,8 @@ public class MobSuicide extends Collision{
 
 	@Override
 	public void dispose() {
-		super.dispose();
 		explode();
+		super.dispose();
 	}
 
 	private void explode() {
@@ -74,13 +74,14 @@ public class MobSuicide extends Collision{
 			exploded = true;
 			mEntity.getBody().setActive(false);
 			for (Particle bullet : bullets) {
-				bullet.getBody().setActive(true);
 				Body b = bullet.getBody();
 				Body src = mEntity.getBody();
 				Vector2 pos = b.getPosition();
 				pos.add(src.getPosition());
 				b.setTransform(pos, mEntity.getAngle());
 				bullet.setTTL(400);
+				bullet.getBody().setActive(true);
+
 			}
 			mEntity.destroy();
 		}

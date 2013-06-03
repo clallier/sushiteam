@@ -40,4 +40,13 @@ public class Box extends Entity {
 		return new Vector2(1,1);
 	}
 	
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+	}
+	
+	@Override
+	public void dispose() {
+		super.dispose();
+	}
 }

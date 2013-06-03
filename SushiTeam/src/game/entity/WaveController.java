@@ -4,6 +4,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.sun.corba.se.impl.orbutil.closure.Constant;
+import com.sun.xml.internal.bind.v2.runtime.reflect.opt.Const;
 
 import engine.Entity;
 import engine.SimulationController;
@@ -204,7 +206,7 @@ public class WaveController extends Entity {
 	}
 
 	private float getWaveSpeed() {
-		return 6;//(6+id/cycle);
+		return Constants.mobSpeed;//(6+id/cycle);
 	}
 
 	public void drop()  {
