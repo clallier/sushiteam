@@ -76,7 +76,7 @@ public class FlameThrower extends Weapon{
 		}
 		if(special){
 			if(burstTime <= 0){
-				burstTime = 500;
+				burstTime = 400;
 				for (int i = 0;i < nbFrag*5;i++) {
 					a = MathUtils.random(angle)-angle/2;
 					d = MathUtils.random(maxDist); //Distance from origin
@@ -95,6 +95,8 @@ public class FlameThrower extends Weapon{
 					Temporary t = (Temporary) bullet.createBehavior(new Temporary());
 					t.setTimer(range/power*8);
 				}
+				mSimController.sendMessage(new SoundMessage(Sounds.flameBurst));
+
 			}
 		}
 

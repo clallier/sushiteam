@@ -66,7 +66,10 @@ public class Anims {
 
 	public static Anim bossRStop = null;
 	public static Anim acidePuddle = null;
-	
+	public static Anim turretL;
+	public static Anim turretR;
+	public static Anim turretB;
+	public static Anim turretF;
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
 		
@@ -321,7 +324,12 @@ public class Anims {
 		mushhRAttack = new Anim(a, array, 200);
 		array.clear();
 		
-		
+		//Turret
+		turretL = new Anim(a, Textures.turretL);
+		turretR = new Anim(a, Textures.turretR);
+		turretB = new Anim(a, Textures.turretB);
+		turretF = new Anim(a, Textures.turretF);
+
 		// masher (smoker boy)
 		array.add(Textures.masherL0);
 		array.add(Textures.masherL1);

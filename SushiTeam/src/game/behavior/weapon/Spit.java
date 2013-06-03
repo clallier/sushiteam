@@ -1,7 +1,9 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import engine.message.SoundMessage;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.entity.AcidSpit;
 
@@ -41,6 +43,7 @@ public class Spit extends Weapon{
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		createEntityProj(pos, new AcidSpit(), power, range, 0,mEntity.getAngle()+MathUtils.PI);
+		mSimController.sendMessage(new SoundMessage(Sounds.spit));
 		return true;
 	}
 

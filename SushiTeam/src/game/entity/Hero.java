@@ -212,13 +212,12 @@ public class Hero extends Entity{
 			if(primary == null){
 				useBackup(true);
 			}else{
-				if(primary.getAmmo().isEmpty()){
-
+				if(primary.getAmmo().isEmpty() && primary.usesAmmo()){
 					useBackup(true);	
 				}
 			}
 		}else{
-			if(primary != null && !primary.getAmmo().isEmpty()){
+			if(primary != null && (!primary.getAmmo().isEmpty() || !primary.usesAmmo())){
 				if(n != null)
 					n.destroy();
 				useBackup(false);

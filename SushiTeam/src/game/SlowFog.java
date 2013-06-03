@@ -32,7 +32,7 @@ public class SlowFog extends FOV{
 		for (int  id : ennemies) {
 			mSimController.sendMessage(new SpeedStimMsg(id, Constants.FogSlow));
 		}
-		for(int i = 0;i < nbP;i++){
+		for(int i = 1;i < nbP;i++){
 			float a = MathUtils.random()*MathUtils.PI*2;
 			Vector2 pos = new Vector2(mEntity.getBody().getPosition());
 			float cos = MathUtils.cos(a*i);
@@ -42,7 +42,7 @@ public class SlowFog extends FOV{
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			Flame p = (Flame) mSimController.createParticle(new Flame(500,mEntity), pos);
 			p.d.setDammage(0);
-			p.getBody().setLinearVelocity(vel);
+			p.getBody().setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));
 			p.getBody().setTransform(pos, a);
 		}
 	}

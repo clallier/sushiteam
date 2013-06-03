@@ -60,7 +60,7 @@ public class Textures {
 	public static String dualgunL 		= "weapon/dualgunL";
 	public static String dualgunF 		= "weapon/dualgunF";
 	
-	public static String turret			= "weapon/turret";
+	public static String turretR			= "weapon/turret";
 	public static String turretB 		= "weapon/turretB";
 	public static String turretL 		= "weapon/turretL";
 	public static String turretF 		= "weapon/turretF";
@@ -199,6 +199,7 @@ public class Textures {
 	public static final String JackFisherPortrait = "JackFisherP";
 	public static final String NatachaPowersPortrait = "NatachaPowersP";
 	public static final String NickySutterPortrait = "NickySutterP";
+	
 
 	
 	//NatachaPowers
@@ -380,4 +381,7 @@ public class Textures {
 	public static String pressed = "button";
 	public static String def = "ammo/bullet";
 	public static String knob = "knob";
+	public static final String godjam = def;
+	public static final String Hush = def;
+	public static final String logo = def;
 }

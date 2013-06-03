@@ -3,9 +3,11 @@ package game.behavior.weapon;
 import engine.Entity;
 import engine.Entity.Orientation;
 import engine.HotPoint;
+import engine.message.SoundMessage;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Models;
+import game.Sounds;
 import game.Textures;
 import game.behavior.Oscilate;
 import game.entity.EnergyBullet;
@@ -57,12 +59,16 @@ public class TheLaser extends Weapon{
 		float init = 3;
 		float amp = 100;
 		float dec = 0.5f;
-	
+		if(special){
+			mSimController.sendMessage(new SoundMessage(Sounds.laserFireS));
+		}else{
+			mSimController.sendMessage(new SoundMessage(Sounds.laserFireN));
+			
+		}
 		Body src = mEntity.getBody();
 		Vector2 pos = new Vector2(src.getPosition());
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
-		
 		Entity e = createProjectile(pos, new EnergyBullet(-1,mEntity), power, range,0);
 		if(special){
 			amp = 100;

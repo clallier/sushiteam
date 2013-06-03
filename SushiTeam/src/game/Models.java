@@ -44,6 +44,7 @@ public class Models {
 	public static OrientedAnim SplatcherStop;
 	public static OrientedAnim SplatcherBash;
 	public static OrientedAnim acidPuddle;
+	public static OrientedAnim turret;
 
 	public static void load(Assets a) {
 		Vector2 E, W, N, S;
@@ -84,7 +85,7 @@ public class Models {
 		mobStop = new OrientedAnim(Anims.mobRStop, Anims.mobLStop,
 				Anims.mobRStop, Anims.mobLStop);
 
-		mush = new OrientedAnim(Anims.mushhL, Anims.mushhL, Anims.mushhR,
+		mush = new OrientedAnim(Anims.mushhR, Anims.mushhL, Anims.mushhR,
 				Anims.mushhL);
 		mushStop = new OrientedAnim(Anims.mushhStopL, Anims.mushhStopR,
 				Anims.mushhStopR, Anims.mushhStopL);
@@ -98,7 +99,7 @@ public class Models {
 		masherBash = new OrientedAnim(Anims.masherLAttack, Anims.masherLAttack,
 				Anims.masherRAttack, Anims.masherLAttack);
 
-		Splatcher = new OrientedAnim(Anims.splattcherL, Anims.splattcherL,
+		Splatcher = new OrientedAnim(Anims.splattcherR, Anims.splattcherL,
 				Anims.splattcherR, Anims.splattcherL);
 		SplatcherStop = new OrientedAnim(Anims.splattcherStopL,
 				Anims.splattcherStopR, Anims.splattcherStopR,
@@ -106,6 +107,8 @@ public class Models {
 		SplatcherBash = new OrientedAnim(Anims.splattcherLAttack,
 				Anims.splattcherLAttack, Anims.splattcherRAttack,
 				Anims.splattcherLAttack);
+		
+		turret = new OrientedAnim(Anims.turretB,Anims.turretF,Anims.turretR,Anims.turretL);
 
 		E = S = N = W = new Vector2(0, 0);
 		boss.addMod("shadow", new HotPoint(N, S, E, W, Layer.ActorBG));

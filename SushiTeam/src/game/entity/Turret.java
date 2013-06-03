@@ -6,10 +6,10 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
-import game.Textures;
+import game.Models;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
@@ -56,8 +56,8 @@ public class Turret extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer render = (TextureRenderer) setRenderer(new TextureRenderer());
-		render.setTexture(Textures.turret);
+		OrientedTextureRenderer render = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		render.setOrientedTexture(Models.turret);
 		
 		createBehavior(new AllyTag());
 		Dammageable d = (Dammageable) createBehavior(new Dammageable());
