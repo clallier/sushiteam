@@ -19,7 +19,6 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.behavior.Temporary;
-import game.entity.AcidSpit;
 import game.entity.Particle;
 import game.gui.Notification;
 import game.message.LockRotMessage;

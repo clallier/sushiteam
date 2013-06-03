@@ -19,7 +19,9 @@ import game.SlowFog;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
+import game.behavior.HasteAura;
 import game.behavior.MoveController;
+import game.behavior.SayanAura;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
@@ -55,6 +57,7 @@ public class Mob extends Entity {
 	private MobCollider collider;
 	private WaypointListener listener;
 	private PolygonShape box;
+	AnimSwapper swapper;
 
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -168,9 +171,24 @@ public class Mob extends Entity {
 			}
 		}
 		
-		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.addState("shadow", Models.shadow);
 		swapper.setMod("shadow", Models.shadow);
+		setKarma();
+	}
+
+	private void setKarma() {
+		// haste 
+		if(hasBehaviour(HasteAura.class)) {
+			swapper.addState("karma", Models.karmaBlue);
+			swapper.setMod("karma", Models.karmaBlue);
+		} 
+		
+		// Sayan !
+		else if(hasBehaviour(SayanAura.class)) {
+			swapper.addState("karma", Models.karmaRed);
+			swapper.setMod("karma", Models.karmaRed);
+		}
 	}
 
 	public MoveState getMs() {

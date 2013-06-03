@@ -60,7 +60,7 @@ public class Anims {
 	public static Anim NatachaPowersBStop;
 	
 	
-	public static Anim mine = null, shadow = null;
+	public static Anim mine = null, shadow = null, karmaRed = null, karmaBlue = null;
 	public static Anim bossR = null, bossL = null;
 	public static Anim bossLStop;
 
@@ -432,5 +432,7 @@ public class Anims {
 		array.clear();
 		
 		shadow = new Anim(a, Textures.shadow);
+		karmaRed = new Anim(a, Textures.karmaRed);
+		karmaBlue = new Anim(a, Textures.karmaBlue);
 	}
 }

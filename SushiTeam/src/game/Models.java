@@ -28,6 +28,8 @@ public class Models {
 
 	public static OrientedAnim mine;
 	public static OrientedAnim shadow;
+	public static OrientedAnim karmaBlue;
+	public static OrientedAnim karmaRed;
 	
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
@@ -50,6 +52,8 @@ public class Models {
 		
 		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
 		shadow = new OrientedAnim( Anims.shadow, Anims.shadow, Anims.shadow, Anims.shadow);
+		karmaBlue = new OrientedAnim( Anims.karmaBlue, Anims.karmaBlue, Anims.karmaBlue, Anims.karmaBlue);
+		karmaRed = new OrientedAnim( Anims.karmaRed, Anims.karmaRed, Anims.karmaRed, Anims.karmaRed);
 
 		DragonNinja = new OrientedAnim( 		Anims.NickySutterB,  		Anims.NickySutterF, 		Anims.NickySutterR,  		Anims.NickySutterL);
 		DragonNinjaStop = new OrientedAnim( 	Anims.NickySutterBStop,  	Anims.NickySutterFStop, 	Anims.NickySutterRStop,  	Anims.NickySutterLStop);
@@ -95,6 +99,16 @@ public class Models {
 		Splatcher.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		SplatcherBash.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		SplatcherStop.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
+		// aura
+		E = new Vector2(-55,-60);
+		W = new Vector2(-55,-60);
+		N = new Vector2(-55,-60);
+		S = new Vector2(-55,-60);
+		mob.addMod(				"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mobBash.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mobStop.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
 		
 		// Weapons 
 		E = new Vector2(-1,0);
