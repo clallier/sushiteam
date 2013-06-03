@@ -60,7 +60,7 @@ public class Anims {
 	public static Anim NatachaPowersBStop;
 	
 	
-	public static Anim mine = null;
+	public static Anim mine = null, shadow = null;
 	public static Anim bossR = null, bossL = null;
 	public static Anim bossLStop;
 
@@ -424,12 +424,13 @@ public class Anims {
 		NatachaPowersLStop = new Anim(a,Textures.NatachaPowersL3);  
 		NatachaPowersFStop = new Anim(a,Textures.NatachaPowersF3);  
 		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);
-		
 		array.clear();
+		
 		array.add(Textures.mine0);
 		array.add(Textures.mine1);
-		
 		mine = new Anim(a, array, 1000);
+		array.clear();
 		
+		shadow = new Anim(a, Textures.shadow);
 	}
 }

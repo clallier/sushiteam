@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import engine.Assets;
 import engine.HotPoint;
 import engine.OrientedAnim;
+import engine.SimulationRenderer.Layer;
 
 public class Models {
 
@@ -26,6 +27,8 @@ public class Models {
 	public static OrientedAnim mobBash;
 
 	public static OrientedAnim mine;
+	public static OrientedAnim shadow;
+	
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
 	
@@ -41,9 +44,12 @@ public class Models {
 	public static OrientedAnim SplatcherStop;
 	public static OrientedAnim SplatcherBash;
 	public static OrientedAnim acidPuddle;
-	
+
 	public static void load(Assets a){
+		Vector2 E, W, N, S;
+		
 		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
+		shadow = new OrientedAnim( Anims.shadow, Anims.shadow, Anims.shadow, Anims.shadow);
 
 		DragonNinja = new OrientedAnim( 		Anims.NickySutterB,  		Anims.NickySutterF, 		Anims.NickySutterR,  		Anims.NickySutterL);
 		DragonNinjaStop = new OrientedAnim( 	Anims.NickySutterBStop,  	Anims.NickySutterFStop, 	Anims.NickySutterRStop,  	Anims.NickySutterLStop);
@@ -73,10 +79,28 @@ public class Models {
 		Splatcher = new OrientedAnim(Anims.splattcherL,Anims.splattcherL,Anims.splattcherR,Anims.splattcherL);
 		SplatcherStop = new OrientedAnim(Anims.splattcherStopL,Anims.splattcherStopR,Anims.splattcherStopR,Anims.splattcherStopL);
 		SplatcherBash = new OrientedAnim(Anims.splattcherLAttack,Anims.splattcherLAttack,Anims.splattcherRAttack,Anims.splattcherLAttack);
-		Vector2 E = new Vector2(-1,0);
-		Vector2 W = new Vector2(-1,0);
-		Vector2 N = new Vector2(-1,0);
-		Vector2 S = new Vector2(8,10);
+		
+		E = S = N = W = new Vector2(0,0);
+		boss.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		bossStop.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mob.addMod(				"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mobBash.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mobStop.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mush.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mushBash.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		mushStop.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		masher.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		masherBash.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		masherStop.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		Splatcher.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		SplatcherBash.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		SplatcherStop.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
+		// Weapons 
+		E = new Vector2(-1,0);
+		W = new Vector2(-1,0);
+		N = new Vector2(-1,0);
+		S = new Vector2(8,10);
 		gun = new OrientedAnim(a,Textures.none,Textures.gunF,Textures.gun,Textures.gunL,new HotPoint(N,S,E,W));
 
 		E = new Vector2(-3,2);
@@ -136,6 +160,16 @@ public class Models {
 		BlackRoninStop.addMod("weapon", new HotPoint(N,S,E,W));
 		TheFurry.addMod("weapon", new HotPoint(N,S,E,W));
 		TheFurryStop.addMod("weapon", new HotPoint(N,S,E,W));
+		
+		E = S = N = W = new Vector2(0,0);
+		DragonNinja.addMod("shadow", new HotPoint(N,S,E,W));
+		DragonNinjaStop.addMod("shadow", new HotPoint(N,S,E,W));
+		WinterShield.addMod("shadow", new HotPoint(N,S,E,W));
+		WinterShieldStop.addMod("shadow", new HotPoint(N,S,E,W));
+		BlackRonin.addMod("shadow", new HotPoint(N,S,E,W));
+		BlackRoninStop.addMod("shadow", new HotPoint(N,S,E,W));
+		TheFurry.addMod("shadow", new HotPoint(N,S,E,W));
+		TheFurryStop.addMod("shadow", new HotPoint(N,S,E,W));
 	}
 
 }

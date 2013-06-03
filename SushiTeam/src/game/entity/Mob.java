@@ -167,9 +167,10 @@ public class Mob extends Entity {
 				}
 			}
 		}
-		createBehavior(new AnimSwapper(anims));
-
-
+		
+		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.addState("shadow", Models.shadow);
+		swapper.setMod("shadow", Models.shadow);
 	}
 
 	public MoveState getMs() {

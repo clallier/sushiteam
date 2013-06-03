@@ -364,6 +364,10 @@ public class Textures {
 	public static String acidPuddle2 	= "acid_puddle2";
 	public static String acidPuddle3 	= "acid_puddle3";
 	public static String acidPuddle4 	= "acid_puddle4";
+
+	public static String karmaBlue		= "karma_blue";
+	public static String karmaRed 		= "karma_red";
+
 	
 	public static String moblife  	= "moblife";
 	

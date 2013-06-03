@@ -111,6 +111,7 @@ public class Hero extends Entity{
 		heroId = Constants.HeroIdentity.values()[r];
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
+		swapper.setMod("shadow", Models.shadow);
 
 	}
 
