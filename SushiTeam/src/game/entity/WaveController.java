@@ -132,8 +132,6 @@ public class WaveController extends Entity {
 				drop();	
 			}
 		}
-		id++;
-
 		timeLimit = Constants.waveTimeLimit;
 		transitionTime = Constants.waveTransition;
 		SpawnPoint w = null;
@@ -143,26 +141,11 @@ public class WaveController extends Entity {
 			timer = 0;
 
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			g = genc.getBoss();
-			float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
-			float y = 0;
-			if(MathUtils.randomBoolean()){
-				y = (Constants.worldh-Constants.buildinSize.y*2);
-			}
-			Rectangle r = new Rectangle(x,y,3*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
-			areas.add(r);
-			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
-			Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
-			p.x -= r.x;
-			p.y -= r.y;
-			Array<dropType> drops = new Array<dropType>();
-			drops.add(dropType.life);
-			w.init(this, g,r, MobType.Boss,1,p,getWaveSpeed(),drops);
-			addWave(w);
-			mSimController.sendMessage(new DestroyWall(r));
+			SpawnBoss(timer);
+			SpawnBoss(timer);
 		}
 		int  area = 0;
-		
+
 		for (Rectangle a : areas) {
 			g = genc.getWave(computeBudget()/areas.size);
 			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
@@ -171,23 +154,41 @@ public class WaveController extends Entity {
 			p.y = Constants.worldh/2;
 			p.x -= a.x+a.width/2;
 			p.y -= a.y+a.height/2;
-			
 			Array<dropType> drops = new Array<dropType>();
-			drops.add(dropType.life);
-			drops.add(dropType.ammo);
 			if(area == 0){
+				drops.add(dropType.life);
+				drops.add(dropType.ammo);
 				drops.add(dropType.stim);
-				if((getWaveId()-2)%5 == 0){//
-					drops.add(dropType.overdrive);
-				}
 			}
 			area ++;
+
 			w.init(this, g,a, MobType.Mob,g.getRepartition(0)/10f,p,getWaveSpeed(),drops);
 			addWave(w);
 		}
 		addScore(137);
+		id++;
 	}
 
+
+	private void SpawnBoss(int timer) {
+		g = genc.getBoss();
+		float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
+		float y = 0;
+		if(MathUtils.randomBoolean()){
+			y = (Constants.worldh-Constants.buildinSize.y*2);
+		}
+		Rectangle r = new Rectangle(x,y,3*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
+		areas.add(r);
+		SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
+		Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
+		p.x -= r.x;
+		p.y -= r.y;
+		Array<dropType> drops = new Array<dropType>();
+		drops.add(dropType.overdrive);
+		w.init(this, g,r, MobType.Boss,2,p,getWaveSpeed(),drops);
+		addWave(w);
+		mSimController.sendMessage(new DestroyWall(r));
+	}
 
 	public void addWave(SpawnPoint w){
 		waves.add(w);
@@ -310,7 +311,7 @@ public class WaveController extends Entity {
 	}
 
 	public int getWaveId(){
-		return id;
+		return id-1;
 	}
 
 	public int getCycle() {

@@ -16,6 +16,8 @@ public class Constants {
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.3f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
+	public static final Vector2 masherSize = new Vector2(1.1f,2.3f);
+
 	public static final Vector2 mushSize = new Vector2(1.1f,1.5f);
 	public static final Vector2 splatcherSize = new Vector2(2f,2f);
 	public static final Vector2 masherrSize = new Vector2(1.1f,2.3f);
@@ -41,8 +43,8 @@ public class Constants {
 	public static final int chainReleaseTime = 2000; //in ms 
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
-	public static final int IncBudget = 100;
-	public static final int BaseBudget = 200;
+	public static final int IncBudget = 50;
+	public static final int BaseBudget =  ;
 	public static final int BossIncBudget = 50;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -102,6 +104,7 @@ public class Constants {
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 1f;
 	public static final float leaderHP = 4;
+	public static final float FogSlow = 0.5f;
 	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();

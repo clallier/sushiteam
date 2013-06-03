@@ -1,5 +1,6 @@
 package game.genetics;
 
+import game.SlowFog;
 import game.behavior.HasteAura;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Rally;
@@ -42,10 +43,11 @@ public class GeneticController {
 
 		skills.add(new SkillGene(new Rally(),10));
 		skills.add(new SkillGene(new FireWeapon(new Spit()),10));
+		
 		behaviors.add(new BehaviorGene(new MobSuicide(),4));
-
 		behaviors.add(new BehaviorGene(new HasteAura(),4));
 		behaviors.add(new BehaviorGene(new Leader(),4));
+		behaviors.add(new BehaviorGene(new SlowFog(),4));
 
 		compar = new Comparator<WaveGenome>() {
 			@Override
@@ -150,6 +152,7 @@ public class GeneticController {
 		SkillSet s = new SkillSet();
 		s.init(this, 0,-1,-1);
 		g.popSkills.add(s);
+
 		g.repartition.add(1);
 		return g;
 	}
@@ -162,7 +165,7 @@ public class GeneticController {
 			s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
 			g.popSkills.add(s);
 			size += MathUtils.random.nextInt((int) (budget/(10f*nbLeader))+1)+1;
-			
+
 			for(int j = 0; j < size;j++){
 				s = new SkillSet();
 				SkillGene sk = null;
@@ -172,14 +175,19 @@ public class GeneticController {
 					int id = MathUtils.random(skills.size-1);
 					sk = skills.get(id);
 				}else{
-					if(MathUtils.random() < 0.3f){
+					float r = MathUtils.random();
+					if(r < 0.3f){
 						b = new BehaviorGene(new HasteAura(),0);
 					}else{
-						if(MathUtils.random() < 0.2f){
+						if(r < 0.6f){
 							b = new BehaviorGene(new MobSuicide(),0);
+						}else{
+							if(r < 0.9f){
+								b = new BehaviorGene(new SlowFog(),0);
+							}
 						}
 					}
-					
+
 				}
 				s.init(this, new MoveGene(new Follow(null),0), sk,b);//Group
 				g.popSkills.add(s);

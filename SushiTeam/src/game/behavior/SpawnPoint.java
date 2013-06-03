@@ -48,11 +48,12 @@ public class SpawnPoint extends Trigger{
 		this.direction = dir.cpy();
 		this.speed = speed;
 		this.init =  true;
-
 		/*Initialize drop*/
+		int i = 1;
 		for (dropType d : drop) {
-			int id = MathUtils.random(nbMob-1);
+			int id = nbMob-i; 
 			drops.put(id, d);
+			i++;
 		}
 	}
 

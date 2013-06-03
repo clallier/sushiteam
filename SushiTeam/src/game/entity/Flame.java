@@ -17,7 +17,7 @@ public class Flame extends Bullet{
 	protected void initActions() {
 		super.initActions();
 		d.setSound(null);
-		d.setDammage(0.1f);
+		d.setDammage(0.2f);
 		createBehavior(new Burn());
 		Acceleration a = (Acceleration) createBehavior(new Acceleration());
 		a.setAcc(-1.5f);
