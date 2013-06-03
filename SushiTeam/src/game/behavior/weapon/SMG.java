@@ -40,7 +40,7 @@ public class SMG extends BaseGun {
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				float r = MathUtils.random()*0.5f+0.5f;
-				createProjectile(p, new SensorRocket((range/power)*r,new Vector2(0,0),1,mEntity,2), power, range,d);
+				createProjectile(p, new SensorRocket((range/power)*r,1,mEntity,2), power, range,d);
 				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 			}
 			incrementDev();

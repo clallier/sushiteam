@@ -3,22 +3,19 @@ package game.entity;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
-
-import game.behavior.collision.SensorWave;
+import game.behavior.DropOnDeath;
 
 public class SensorRocket extends EnergyBullet{
-
-	private Vector2 pos;
+	private Entity src;
 	private int nbWave;
-	public SensorRocket(float ttl,Vector2 pos, int nbWave, Entity src,int scale) {
+	
+	public SensorRocket(float ttl, int nbWave, Entity src,int scale) {
 		super(ttl);
 		setmScale(new Vector2(scale,scale));
-		this.pos = pos;
 		this.src = src;
 		this.nbWave = nbWave;
 	}
 
-	private Entity src;
 
 	@Override
 	protected float getDammage() {
@@ -28,7 +25,9 @@ public class SensorRocket extends EnergyBullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new SensorWave(ttl,nbWave,pos, src));
+		DropOnDeath d = new DropOnDeath();
+		createBehavior(d);
+		d.addDrop(new SensorWaveEntity(src,nbWave));
 	}
 
 }

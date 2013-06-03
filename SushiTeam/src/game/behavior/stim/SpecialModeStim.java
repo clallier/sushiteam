@@ -10,7 +10,7 @@ public class SpecialModeStim extends Stim{
 		if(h.getPrimary() != null){
 			h.getPrimary().setUseAmmo(false);
 			h.getPrimary().specialOn();
-		}
+		} 	
 	}
 
 	@Override

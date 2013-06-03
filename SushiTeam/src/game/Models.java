@@ -58,7 +58,7 @@ public class Models {
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossL, Anims.bossR,  Anims.bossL); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossLStop, Anims.bossRStop,  Anims.bossLStop); 
 
-		mob = new OrientedAnim( Anims.bossR,  Anims.bossL, Anims.mobR,  Anims.mobL);
+		mob = new OrientedAnim( Anims.mobR,  Anims.mobL, Anims.mobR,  Anims.mobL);
 		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);
 		mobStop = new OrientedAnim(Anims.mobRStop, Anims.mobLStop, Anims.mobRStop, Anims.mobLStop);
 		

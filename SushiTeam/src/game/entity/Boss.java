@@ -56,7 +56,7 @@ public class Boss extends Mob{
 		super.initActions();
 		removeBehavior(Bash.class);
 		score = 5009;
-		getDammage().setValues(40+40*bossId, 0);
+		getDammage().setValues((float) (32+10*Math.pow(2, bossId)), 0);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",Models.bossStop);
 		anims.put("running",Models.boss);
@@ -78,7 +78,7 @@ public class Boss extends Mob{
 		
 		//Fire boss scanner on cooldown
 		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
-		fire.setCooldown(5000);
+		fire.setCooldown(5000/bossId);
 		fire.setExecTime(1000);
 		fire.setweapon(l);
 		State skill = fsm.createState(new ExecSkill(this,fire));
@@ -109,8 +109,8 @@ public class Boss extends Mob{
 		});
 		
 		BossLaser las = (BossLaser) createBehavior(new BossLaser());
-		fireLaser.setCooldown(4000);
-		fireLaser.setExecTime(2500);
+		fireLaser.setCooldown(5000/bossId);
+		fireLaser.setExecTime(1000*bossId);
 		fireLaser.setweapon(las);
 		
 		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));

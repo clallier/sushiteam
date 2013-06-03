@@ -26,6 +26,7 @@ public class BossLaser extends TheLaser{
 	
 	@Override
 	public HotPoint initFirePoint() {
+		weaponH = 4;
 		return super.initFirePoint();
 	}
 	

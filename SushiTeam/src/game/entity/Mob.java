@@ -3,7 +3,6 @@ package game.entity;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
-import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -16,6 +15,7 @@ import engine.fsm.Transition;
 import game.Constants;
 import game.Models;
 import game.OrientController;
+import game.SlowFog;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
@@ -106,14 +106,14 @@ public class Mob extends Entity {
 	}
 
 	public void initFsm(MoveGene mv, Skill s, int waveId) {
-		
+
 		// seeking
 		mv.behaviour.setEntity(this);
 		MoveState move = (MoveState) fsm.createState(mv.behaviour);
 		ms = move;
 		ms.setFov(fov);
 		ms.setColliders(listener, collider);
-		
+
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
 		StickTarget f = (StickTarget) fsm.createState(new StickTarget(this,-1,fov));
@@ -151,19 +151,25 @@ public class Mob extends Entity {
 				anims.put("running", Models.Splatcher);
 				box.setAsBox(Constants.splatcherSize.x, Constants.splatcherSize.y);
 				setSize(Constants.splatcherSize.x, Constants.splatcherSize.y);
-
 			}else{
-				anims.put("default", Models.mobStop);
-				anims.put("running", Models.mob);
-				anims.put("bash", Models.mobBash);
-				box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
-				setSize(Constants.mobSize.x, Constants.mobSize.y);
-
+				if(hasBehaviour(SlowFog.class)){
+					anims.put("default", Models.masherStop);
+					anims.put("running", Models.masher);
+					anims.put("bash", Models.masherBash);
+					box.setAsBox(Constants.masherSize.x, Constants.masherSize.y);
+					setSize(Constants.masherSize.x, Constants.masherSize.y);
+				}else{
+					anims.put("default", Models.mobStop);
+					anims.put("running", Models.mob);
+					anims.put("bash", Models.mobBash);
+					box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+					setSize(Constants.mobSize.x, Constants.mobSize.y);
+				}
 			}
 		}
 		createBehavior(new AnimSwapper(anims));
 
-		
+
 	}
 
 	public MoveState getMs() {
@@ -207,7 +213,7 @@ public class Mob extends Entity {
 			}
 		}
 	}
-	
+
 	public void setValues(float radius) {
 		CircleShape circle = new CircleShape();
 		circle.setRadius(radius);
