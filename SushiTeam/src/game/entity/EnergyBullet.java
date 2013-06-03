@@ -1,12 +1,13 @@
 package game.entity;
 
+import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 
 public class EnergyBullet extends Bullet{
 
-	public EnergyBullet(float ttl) {
-		super(ttl);
+	public EnergyBullet(float ttl,Entity src) {
+		super(ttl,src);
 	}
 
 	private float dec=0.4f;

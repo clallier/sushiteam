@@ -56,7 +56,7 @@ public class Boss extends Mob{
 		super.initActions();
 		removeBehavior(Bash.class);
 		score = 5009;
-		getDammage().setValues((float) (32+10*Math.pow(2, bossId)), 0);
+		getDammage().setValues((float) (16+16*Math.pow(2, bossId)), 0);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",Models.bossStop);
 		anims.put("running",Models.boss);
@@ -68,7 +68,7 @@ public class Boss extends Mob{
 	public void initFsm(MoveGene mv, Skill s,int waveId){
 		bossId = waveId/Constants.waveCycle;
 		Vector2 p = getBody().getPosition();
-		Vector2 c = new Vector2(p.x,Constants.worldw/2);
+		Vector2 c = new Vector2(p.x,(Constants.worldw/2-p.y)/2+Constants.worldh/2);
 		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId, bossId));
 		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
 

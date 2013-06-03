@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
+import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.TextureRenderer;
 import game.Textures;
@@ -14,8 +15,8 @@ public class Beam extends Projectile{
 
 	private int w;
 
-	public Beam(float ttl,int w) {
-		super(ttl);
+	public Beam(float ttl,int w,Entity src) {
+		super(ttl,src);
 		this.w = w;
 		setmScale(new Vector2(w,0.5f));
 	}

@@ -1,12 +1,13 @@
 package game.entity;
 
+import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 
 public class ShellBullet extends Bullet {
 
-	public ShellBullet(float ttl) {
-		super(ttl);
+	public ShellBullet(float ttl,Entity src) {
+		super(ttl,src);
 	}
 
 	@Override

@@ -14,7 +14,11 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 public class Rocket extends Entity{
 	protected Acceleration acc;
 	public Dammage d;
-
+	public Entity src;
+	
+	public Rocket(Entity src){
+		this.src = src;
+	}
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
@@ -32,7 +36,7 @@ public class Rocket extends Entity{
 		super.initActions();
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.rocket);
-		createBehavior(new Explode());
+		createBehavior(new Explode(src));
 		acc = (Acceleration)createBehavior(new Acceleration());
 		d = (Dammage) createBehavior(new Dammage());
 		d.setDammage(getDammage());

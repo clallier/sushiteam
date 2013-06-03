@@ -64,7 +64,7 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public Entity createEntityProj(Vector2 pos,Entity type,float power,float range,float deviation) {
-		return createEntityProj(pos, type, power, range, deviation,0);
+		return createEntityProj(pos, type, power, range, deviation,mEntity.getAngle());
 	}
 	
 

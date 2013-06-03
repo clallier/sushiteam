@@ -6,6 +6,12 @@ import game.behavior.Temporary;
 
 public class LaserMine extends Entity{
 
+	private Entity src;
+
+	public LaserMine(Entity src) {
+		this.src = src;
+	}
+
 	@Override
 	protected void initFixture() {
 		
@@ -13,7 +19,7 @@ public class LaserMine extends Entity{
 	
 	@Override
 	protected void initActions() {
-		createBehavior(new LaserSource());
+		createBehavior(new LaserSource(src));
 		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(200);
 	}

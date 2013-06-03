@@ -1,5 +1,6 @@
 package game.genetics;
 
+import game.Constants;
 import game.SlowFog;
 import game.behavior.HasteAura;
 import game.behavior.skill.FireWeapon;
@@ -7,6 +8,7 @@ import game.behavior.skill.Rally;
 import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
+import game.state.Charge;
 import game.state.Follow;
 
 import java.util.Comparator;
@@ -43,7 +45,7 @@ public class GeneticController {
 
 		skills.add(new SkillGene(new Rally(),10));
 		skills.add(new SkillGene(new FireWeapon(new Spit()),10));
-		
+
 		behaviors.add(new BehaviorGene(new MobSuicide(),4));
 		behaviors.add(new BehaviorGene(new HasteAura(),4));
 		behaviors.add(new BehaviorGene(new Leader(),4));
@@ -84,68 +86,47 @@ public class GeneticController {
 		return b;
 	}
 
-	private void nextGen() {
-		System.out.println("===== NEXT GENERATION ====");
-		if(genomes.size() == 0){
-			for(int i = 0; i < popSize;i++){
-				int lvl = MathUtils.random(9)+1;
-				int spot = MathUtils.random(9)+1;
-				currentPop.add(randGenome(lvl*budgetSlice,spot));		
-			}
-		}else{
-			int i = 0;
-			for(i = 0;i < popSize*randomProp ;i++){
-				int lvl = MathUtils.random(9)+1;
-				int spot = MathUtils.random(9)+1;
-				currentPop.add(randGenome(lvl*budgetSlice,spot));
-			}
-			for(;i < popSize;i++){
-				int lvl = MathUtils.random(9)+1;
-				int spot = MathUtils.random(9)+1;
-				if(genomes.containsKey(lvl) && genomes.get(lvl).size > 10){
-					Array<WaveGenome> gens = genomes.get(lvl);
-					int g1 = MathUtils.random.nextInt((int) (gens.size*pressure));
-					int g2 = MathUtils.random.nextInt((int) (gens.size*pressure));
-					WaveGenome g = gens.get(g1);
-					WaveGenome c = gens.get(g2);
-					WaveGenome n = g.cross(c, this);
-					n = n.mutate(mutation,this);
-					currentPop.add(n);
-				}else{
-					currentPop.add(randGenome(lvl,spot));
-				}
-			}
-		}
-	}
-	/*
-	public WaveGenome getWave(float budget,int nbSpot) {
-		if(Constants.simulation){
-			if(currentPop.size == 0){
-				nextGen();
-			}
-			WaveGenome g = currentPop.removeIndex(0);
-			g.fill(nbSpot);
-			return g;
-		}
-		int idx = (int) (budget/10);
-		if(genomes.containsKey(idx) && !(genomes.get(idx).size > 0)){
-			Array<WaveGenome> gens = genomes.get(idx);
-			int randG = MathUtils.random.nextInt((int) (0.1*gens.size+1)); //Chose one genome from the top 10%
-			WaveGenome g = gens.get(randG);
-			WaveGenome m = new WaveGenome();
-			m.fill(nbSpot);
-			return g;
-		}else{
-			return randGenome(budget,nbSpot);
-		}
-	}
-	 */
-	public WaveGenome getWave(float budget) {	
+	public enum waveType {bombers,horde}
+	
+	public WaveGenome getWave(float budget,int id) {	
 		WaveGenome g = new WaveGenome();
 		g.init(budget);
-		createLeaderWave(g, budget);
+		
+		if(id%7 == 0){
+			createSpecialWave(g,waveType.bombers,budget,id);
+			return g;
+		}
+		if(id%9 == 0){
+			createSpecialWave(g,waveType.horde,budget,id);
+			return g;
+		}
+		createLeaderWave(g, budget,id);
 		return g;
 	}
+
+	private void createSpecialWave(WaveGenome g,waveType t,float budget,int id) {
+		switch (t) {
+		case bombers:
+			int size = (int) (budget/10f);
+			for(int i = 0;i < size;i++){
+				SkillSet s = new SkillSet();
+				s.init(this, new MoveGene(new Charge(null),0), null, new BehaviorGene(new MobSuicide(),0));
+				g.popSkills.add(s);
+			}
+			g.repartition.add(size);
+		case horde:
+			size = (int) (budget/2f);
+			for(int i = 0;i < size;i++){
+				SkillSet s = new SkillSet();
+				s.init(this, new MoveGene(new Follow(null),0), null,null);
+				g.popSkills.add(s);
+			}
+			break;
+		default:
+			break;
+		}
+	}
+
 
 	public WaveGenome getBoss(){
 		WaveGenome g = new WaveGenome();
@@ -157,38 +138,38 @@ public class GeneticController {
 		return g;
 	}
 
-	public void createLeaderWave(WaveGenome g, float budget){
-		int nbLeader = (int) (MathUtils.random(budget/100f+1)+1);
+
+	public void createLeaderWave(WaveGenome g, float budget,int wave){
+		int nbLeader = (int) ( budget/100f+1);
 		int size = 0;
 		for(int i = 0;i < nbLeader;i++){
 			SkillSet s = new SkillSet();
 			s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
 			g.popSkills.add(s);
-			size += MathUtils.random.nextInt((int) (budget/(10f*nbLeader))+1)+1;
+			size += (budget/(10f*nbLeader)+1);
 
 			for(int j = 0; j < size;j++){
 				s = new SkillSet();
 				SkillGene sk = null;
 				BehaviorGene b = null;
+				float r = MathUtils.random();
 
-				if(MathUtils.random() < 0.3f){
-					int id = MathUtils.random(skills.size-1);
-					sk = skills.get(id);
-				}else{
-					float r = MathUtils.random();
-					if(r < 0.3f){
-						b = new BehaviorGene(new HasteAura(),0);
-					}else{
-						if(r < 0.6f){
-							b = new BehaviorGene(new MobSuicide(),0);
-						}else{
-							if(r < 0.9f){
-								b = new BehaviorGene(new SlowFog(),0);
-							}
-						}
-					}
+				if(r < 0.15f  && Constants.SpitterWave <=wave){
+					sk = new SkillGene(new FireWeapon(new Spit()), 1);
+				}else
+					if(r < 0.3f && Constants.SplatcherWave <= wave){
+						b = new BehaviorGene(new MobSuicide(),1);
+					}else
+						if(r < 0.45f && Constants.HasteWave <= wave){
+							b = new BehaviorGene(new HasteAura(),1);
+						}else
+							if(r < 0.60f && Constants.MasherWave <= wave){
+								b = new BehaviorGene(new SlowFog(),1);
+							}else
+								if(r < 0.75f && Constants.RallyWave <= wave){
+									sk = new SkillGene(new Rally(), 1);
+								}
 
-				}
 				s.init(this, new MoveGene(new Follow(null),0), sk,b);//Group
 				g.popSkills.add(s);
 			}

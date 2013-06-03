@@ -24,7 +24,7 @@ public class SensorWave extends Explode{
 	private float ttl; 
 	
 	public SensorWave(float ttl, int nbWave, Vector2 loc,Entity src) {
-		super();
+		super(src);
 		this.loc = loc;
 		this.ttl = ttl;
 		this.src = src;

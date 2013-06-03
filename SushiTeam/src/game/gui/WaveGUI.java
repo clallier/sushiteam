@@ -61,7 +61,7 @@ public class WaveGUI extends LayoutBehavior{
 		timer.setText((int)(w.getTimeUntilNextWave()/1000)+"s ");
 		score.setText((int)(w.gameScore) + "pts");
 		updateChainScore();
-		id.setText("wave " + (w.getWaveId()-1)+" ");
+		id.setText("wave " + (w.getWaveId())+" ");
 		remaining.setText(" mobs remaining : "+ w.getRemaining());
 	}
 

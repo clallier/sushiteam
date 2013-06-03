@@ -42,7 +42,7 @@ public abstract class BaseGun extends Weapon {
 	protected boolean fire() {
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
-				createProjectile(p, new Bullet(-1), power, range,d);
+				createProjectile(p, new Bullet(-1,mEntity), power, range,d);
 				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
 			}
 			incrementDev();

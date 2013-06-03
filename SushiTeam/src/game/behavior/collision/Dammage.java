@@ -4,6 +4,7 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import game.behavior.Dammageable;
+import game.behavior.tags.AllyTag;
 import game.message.DammageMessage;
 
 public class Dammage extends Collision{
@@ -11,7 +12,8 @@ public class Dammage extends Collision{
 	public String sound = "";
 	boolean hasSound = false;
 	boolean destroyedOnCollision = false;
-	
+	public boolean ennemy = false;
+	public boolean friendlyFire = false;
 	public void setDestroyedOnCollision(boolean destroyedOnCollision) {
 		this.destroyedOnCollision = destroyedOnCollision;
 	}
@@ -25,11 +27,13 @@ public class Dammage extends Collision{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(hasSound)
-			mSimController.sendMessage( new SoundMessage(sound));
-		e.sendMessage(new DammageMessage(e.getId(),dammage));
-		if(destroyedOnCollision && e.hasBehaviour(Dammageable.class))
-			mEntity.destroy();
+		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e.hasBehaviour(AllyTag.class)) || (!ennemy && e.hasBehaviour(EnnemyTAG.class)))){
+			if(hasSound)
+				mSimController.sendMessage( new SoundMessage(sound));
+			e.sendMessage(new DammageMessage(e.getId(),dammage));
+			if(destroyedOnCollision)
+				mEntity.destroy();
+		}
 	}
 
 	@Override

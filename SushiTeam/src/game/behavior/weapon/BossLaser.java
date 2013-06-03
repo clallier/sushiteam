@@ -41,7 +41,7 @@ public class BossLaser extends TheLaser{
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		
-		Entity e = createProjectile(pos, new EnergyBullet(-1), power, range,0);
+		Entity e = createProjectile(pos, new EnergyBullet(-1,mEntity), power, range,0);
 		Acceleration a = (Acceleration) e.createBehavior(new Acceleration());
 		a.setAngle(mEntity.getAngle());
 		a.setAcc(acc);
@@ -58,7 +58,7 @@ public class BossLaser extends TheLaser{
 			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter());
 		}
 
-		e = createProjectile(pos, new EnergyBullet(-1), power, range,0);
+		e = createProjectile(pos, new EnergyBullet(-1,mEntity), power, range,0);
 		a = (Acceleration) e.createBehavior(new Acceleration());
 		a.setAngle(mEntity.getAngle());
 		a.setAcc(acc);
