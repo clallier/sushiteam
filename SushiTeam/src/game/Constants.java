@@ -44,7 +44,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
-	public static final int BaseBudget =  ;
+	public static final int BaseBudget = 200;
 	public static final int BossIncBudget = 50;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -56,12 +56,13 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static final boolean box2DDebug = false;
+	public static final boolean box2DDebug = true;
 	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
+	public static final boolean fullScreenDebug = true;
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
