@@ -24,7 +24,7 @@ public class TurretKit extends Consumable{
 		double sin = MathUtils.sin(mEntity.getAngle());
 		pos.x += (mEntity.getSize().x+1)*cos;
 		pos.y += (mEntity.getSize().x+1)*sin;
-		b.setTransform(pos, src.getAngle());
+		b.setTransform(pos, mEntity.getAngle());
 		return true;
 	}
 

@@ -6,14 +6,16 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
 import engine.SimulationRenderer.Layer;
-import engine.behavior.TextureRenderer;
+import engine.behavior.OrientedTextureRenderer;
 import game.Constants;
+import game.behavior.AnimSwapper;
 import game.behavior.Temporary;
 import game.behavior.tags.CollectableTag;
 
 public class Box extends Entity {
-	
-	protected TextureRenderer r;
+
+	protected OrientedTextureRenderer r;
+	protected AnimSwapper swapper = null;
 
 	@Override
 	protected void initFixture() {
@@ -31,7 +33,7 @@ public class Box extends Entity {
 		Temporary t = (Temporary) createBehavior(new Temporary());
 		t.setTimer(40000);
 		createBehavior(new CollectableTag());
-		r = (TextureRenderer) setRenderer(new TextureRenderer());
+		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setLayer(Layer.ActorBG);
 	}
 

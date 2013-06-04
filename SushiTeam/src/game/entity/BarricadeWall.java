@@ -34,14 +34,14 @@ public class BarricadeWall extends Entity {
 		s.setAsBox(1, 1);
 		getBody().setLinearDamping(5f);
 		getBody().setAngularDamping(2000f);
-		getBody().setType(BodyType.DynamicBody);
+		getBody().setType(BodyType.KinematicBody);
 		wall = (PolygonShape) getBody().createFixture(s ,1000).getShape();
 	}
 
 	@Override
 	protected void initActions() {
 		Dammageable b = (Dammageable) createBehavior(new Dammageable());
-		b.setValues(15, 0); //rock solid .... a bit too solid!
+		b.setValues(15, 0); //rock solid .... a bit too solid!sd
 		createBehavior(new WallTAG());
 		createBehavior(new AllyTag());
 		createBehavior(new EnnemyTAG());

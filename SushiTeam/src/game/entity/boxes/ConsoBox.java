@@ -1,6 +1,10 @@
 package game.entity.boxes;
 
-import game.Textures;
+import com.badlogic.gdx.utils.ObjectMap;
+
+import engine.OrientedAnim;
+import game.Models;
+import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
@@ -31,32 +35,36 @@ public class ConsoBox extends Box{
 	}
 
 	protected void createTexture(Weapon w){
-		String textureName = Textures.gunCrate;
+		OrientedAnim animName = Models.gunCrate;
 
 		if(w instanceof FlameThrower)
-			textureName = Textures.flameThrowerCrate;
+			animName = Models.flameThrowerCrate;
 		else if(w instanceof TheLaser)
-			textureName = Textures.laserCrate;
+			animName = Models.laserCrate;
 		else if(w instanceof MiniGun)
-			textureName = Textures.minigunCrate;
+			animName = Models.minigunCrate;
 		else if(w instanceof RocketLauncher)
-			textureName = Textures.launcherCrate;
+			animName = Models.launcherCrate;
 		else if(w instanceof Shotgun)
-			textureName = Textures.shotgunCrate;
+			animName = Models.shotgunCrate;
 		else if(w instanceof SMG)
-			textureName = Textures.smgCrate;
+			animName = Models.smgCrate;
 		else if(w instanceof Barricade)
-			textureName = Textures.barricadeCrate;
+			animName = Models.barricadeCrate;
 		else if(w instanceof MineLauncher)
-			textureName = Textures.mineCrate;
+			animName = Models.mineCrate;
 		else if(w instanceof Pheromon)
-			textureName = Textures.pheromonCrate;
+			animName = Models.pheromonCrate;
 		else if(w instanceof Revive)
-			textureName = Textures.defibCrate;
+			animName = Models.defibCrate;
 		else if(w instanceof TurretKit)
-			textureName = Textures.turretkitCrate;
+			animName = Models.turretkitCrate;
 
-		r.setTexture(textureName);
+		r.setOrientedTexture(animName);
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		anims.put("default",animName);
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.setMod("shadow", Models.shadow);
 	}
 	
 	public void setWeapon(Weapon w){

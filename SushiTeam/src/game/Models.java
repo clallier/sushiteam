@@ -26,10 +26,19 @@ public class Models {
 	public static OrientedAnim mobStop;
 	public static OrientedAnim mobBash;
 
+	public static OrientedAnim leader;
+	public static OrientedAnim leaderStop;
+	public static OrientedAnim leaderBash;
+	
 	public static OrientedAnim mine;
 	public static OrientedAnim shadow;
+	public static OrientedAnim shadowbig;
 	public static OrientedAnim karmaBlue;
 	public static OrientedAnim karmaRed;
+	public static OrientedAnim bulletCrate, laserCrate, oilCrate, rocketCrate, shellCrate;
+	public static OrientedAnim gunCrate, flameThrowerCrate, instagibCrate, 
+	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
+	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
@@ -46,14 +55,37 @@ public class Models {
 	public static OrientedAnim SplatcherStop;
 	public static OrientedAnim SplatcherBash;
 	public static OrientedAnim acidPuddle;
+	
+	public static OrientedAnim turret;
 
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
 		
-		mine = new OrientedAnim( Anims.mine, Anims.mine, Anims.mine, Anims.mine);
-		shadow = new OrientedAnim( Anims.shadow, Anims.shadow, Anims.shadow, Anims.shadow);
-		karmaBlue = new OrientedAnim( Anims.karmaBlue, Anims.karmaBlue, Anims.karmaBlue, Anims.karmaBlue);
-		karmaRed = new OrientedAnim( Anims.karmaRed, Anims.karmaRed, Anims.karmaRed, Anims.karmaRed);
+		mine = new OrientedAnim( Anims.mine );
+		shadow = new OrientedAnim( Anims.shadow );
+		shadowbig = new OrientedAnim( Anims.shadowbig );
+		karmaBlue = new OrientedAnim( Anims.karmaBlue );
+		karmaRed = new OrientedAnim( Anims.karmaRed );
+		bulletCrate = new OrientedAnim(Anims.bulletCrate); 
+		laserCrate = new OrientedAnim(Anims.laserCrate);
+		oilCrate = new OrientedAnim(Anims.oilCrate);
+		rocketCrate = new OrientedAnim(Anims.rocketCrate);
+		shellCrate = new OrientedAnim(Anims.shellCrate);
+		gunCrate = new OrientedAnim(Anims.gunCrate);
+		flameThrowerCrate = new OrientedAnim(Anims.flameThrowerCrate);
+		instagibCrate = new OrientedAnim(Anims.instagibCrate);
+		minigunCrate = new OrientedAnim(Anims.minigunCrate);
+		launcherCrate = new OrientedAnim(Anims.launcherCrate);
+		shotgunCrate = new OrientedAnim(Anims.shotgunCrate);
+		smgCrate = new OrientedAnim(Anims.smgCrate);
+		barricadeCrate = new OrientedAnim(Anims.barricadeCrate);
+		mineCrate = new OrientedAnim(Anims.mineCrate);
+		pheromonCrate = new OrientedAnim(Anims.pheromonCrate);
+		defibCrate = new OrientedAnim(Anims.defibCrate);
+		turretkitCrate = new OrientedAnim(Anims.turretkitCrate);
+		lifeCrate = new OrientedAnim(Anims.lifeCrate);
+		quadCrate = new OrientedAnim(Anims.quadCrate); 
+		speedCrate  = new OrientedAnim(Anims.speedCrate);
 
 		DragonNinja = new OrientedAnim( 		Anims.NickySutterB,  		Anims.NickySutterF, 		Anims.NickySutterR,  		Anims.NickySutterL);
 		DragonNinjaStop = new OrientedAnim( 	Anims.NickySutterBStop,  	Anims.NickySutterFStop, 	Anims.NickySutterRStop,  	Anims.NickySutterLStop);
@@ -71,6 +103,10 @@ public class Models {
 		mob = new OrientedAnim( Anims.mobR,  Anims.mobL, Anims.mobR,  Anims.mobL);
 		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);
 		mobStop = new OrientedAnim(Anims.mobRStop, Anims.mobLStop, Anims.mobRStop, Anims.mobLStop);
+		
+		leader = new OrientedAnim( Anims.leaderR,  Anims.leaderL, Anims.leaderR,  Anims.leaderL);
+		leaderBash = new OrientedAnim(Anims.leaderRAttack,Anims.leaderLAttack,Anims.leaderRAttack,Anims.leaderLAttack);
+		leaderStop = new OrientedAnim(Anims.leaderRStop, Anims.leaderLStop, Anims.leaderRStop, Anims.leaderLStop);
 		
 		mush = new OrientedAnim(Anims.mushhL,Anims.mushhL,Anims.mushhR,Anims.mushhL);
 		mushStop = new OrientedAnim(Anims.mushhStopL,Anims.mushhStopR,Anims.mushhStopR,Anims.mushhStopL);
@@ -90,6 +126,9 @@ public class Models {
 		mob.addMod(				"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobBash.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobStop.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		leader.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		leaderBash.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		leaderStop.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mush.addMod(			"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mushBash.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mushStop.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
@@ -100,6 +139,28 @@ public class Models {
 		SplatcherBash.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		SplatcherStop.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		
+		E = S = N = W = new Vector2(-4,-3);
+		bulletCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //bulletCrate); 
+		laserCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //laserCrate);
+		oilCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //oilCrate);
+		rocketCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //rocketCrate);
+		shellCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //shellCrate);
+		gunCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //gunCrate);
+		flameThrowerCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //flameThrowerCrate);
+		instagibCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //instagibCrate);
+		minigunCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //minigunCrate);
+		launcherCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //launcherCrate);
+		shotgunCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //shotgunCrate);
+		smgCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //smgCrate);
+		barricadeCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //barricadeCrate);
+		mineCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //mineCrate);
+		pheromonCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //pheromonCrate);
+		defibCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //defibCrate);
+		turretkitCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //turretkitCrate);
+		lifeCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //lifeCrate);
+		quadCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //quadCrate); 
+		speedCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //speedCrate);
+		
 		// aura
 		E = new Vector2(-55,-60);
 		W = new Vector2(-55,-60);
@@ -108,7 +169,6 @@ public class Models {
 		mob.addMod(				"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobBash.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobStop.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
-		
 		
 		// Weapons 
 		E = new Vector2(-1,0);
@@ -176,14 +236,18 @@ public class Models {
 		TheFurryStop.addMod("weapon", new HotPoint(N,S,E,W));
 		
 		E = S = N = W = new Vector2(0,0);
-		DragonNinja.addMod("shadow", new HotPoint(N,S,E,W));
-		DragonNinjaStop.addMod("shadow", new HotPoint(N,S,E,W));
-		WinterShield.addMod("shadow", new HotPoint(N,S,E,W));
-		WinterShieldStop.addMod("shadow", new HotPoint(N,S,E,W));
-		BlackRonin.addMod("shadow", new HotPoint(N,S,E,W));
-		BlackRoninStop.addMod("shadow", new HotPoint(N,S,E,W));
-		TheFurry.addMod("shadow", new HotPoint(N,S,E,W));
-		TheFurryStop.addMod("shadow", new HotPoint(N,S,E,W));
+		DragonNinja.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		DragonNinjaStop.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		WinterShield.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		WinterShieldStop.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		BlackRonin.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		BlackRoninStop.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		TheFurry.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		TheFurryStop.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
+		//turret
+		turret = new OrientedAnim(Anims.turretB, Anims.turretF, Anims.turretR, Anims.turretL);
+		turret.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 	}
 
 }

@@ -1,6 +1,7 @@
 package game.behavior.stim;
 
-import game.Textures;
+import engine.OrientedAnim;
+import game.Models;
 import game.message.SpeedStimMsg;
 
 public class SpeedStim extends Stim{
@@ -27,7 +28,7 @@ public class SpeedStim extends Stim{
 	}
 
 	@Override
-	public String getTextureName() {
-		return Textures.speedCrate;
+	public OrientedAnim getTextureName() {
+		return Models.speedCrate;
 	}
 }

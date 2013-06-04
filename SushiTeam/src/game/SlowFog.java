@@ -4,7 +4,6 @@ import engine.Entity;
 import engine.SimulationController;
 import game.behavior.collision.FOV;
 import game.entity.Flame;
-import game.entity.Particle;
 import game.message.SpeedStimMsg;
 
 import com.badlogic.gdx.math.MathUtils;

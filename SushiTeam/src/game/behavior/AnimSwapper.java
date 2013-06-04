@@ -2,7 +2,9 @@ package game.behavior;
 
 import com.badlogic.gdx.utils.ObjectMap;
 
+import engine.Entity;
 import engine.OrientedAnim;
+import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.message.BaseMessage;
@@ -19,6 +21,18 @@ public class AnimSwapper extends Behavior{
 	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
 		this.animations.putAll(anims);
+	}
+
+	
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		switchToDefault();
+	}
+
+
+	protected void switchToDefault() {
+		switchAnim("default",1);
 	}
 
 	public void addState(String state,OrientedAnim anim){
@@ -55,6 +69,7 @@ public class AnimSwapper extends Behavior{
 		mods.put(m, a);
 		if(current != null)
 		animations.get(current).setTextureMod(m, a);
+		switchToDefault();
 	}
 	
 	private void switchMods(OrientedAnim to) {

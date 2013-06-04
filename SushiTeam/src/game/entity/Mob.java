@@ -29,6 +29,7 @@ import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
 import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
+import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
 import game.genetics.MoveGene;
@@ -162,17 +163,24 @@ public class Mob extends Entity {
 					box.setAsBox(Constants.masherSize.x, Constants.masherSize.y);
 					setSize(Constants.masherSize.x, Constants.masherSize.y);
 				}else{
-					anims.put("default", Models.mobStop);
-					anims.put("running", Models.mob);
-					anims.put("bash", Models.mobBash);
-					box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
-					setSize(Constants.mobSize.x, Constants.mobSize.y);
+					if(hasBehaviour(Leader.class)){
+						anims.put("default", Models.leaderStop);
+						anims.put("running", Models.leader);
+						anims.put("bash", Models.leaderBash);
+						box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+						setSize(Constants.mobSize.x, Constants.mobSize.y);
+					}else{
+						anims.put("default", Models.mobStop);
+						anims.put("running", Models.mob);
+						anims.put("bash", Models.mobBash);
+						box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+						setSize(Constants.mobSize.x, Constants.mobSize.y);
+					}
 				}
 			}
 		}
 		
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-		swapper.addState("shadow", Models.shadow);
 		swapper.setMod("shadow", Models.shadow);
 		setKarma();
 	}
@@ -180,13 +188,11 @@ public class Mob extends Entity {
 	private void setKarma() {
 		// haste 
 		if(hasBehaviour(HasteAura.class)) {
-			swapper.addState("karma", Models.karmaBlue);
 			swapper.setMod("karma", Models.karmaBlue);
 		} 
 		
 		// Sayan !
 		else if(hasBehaviour(SayanAura.class)) {
-			swapper.addState("karma", Models.karmaRed);
 			swapper.setMod("karma", Models.karmaRed);
 		}
 	}

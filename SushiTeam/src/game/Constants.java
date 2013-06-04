@@ -22,7 +22,7 @@ public class Constants {
 	public static final Vector2 splatcherSize = new Vector2(2f,2f);
 	public static final Vector2 masherrSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 boxSize = new Vector2(0.8f,0.8f);
-	public static final Vector2 buildinSize = new Vector2(1.15f,1.15f);
+	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
@@ -44,7 +44,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
-	public static final int BaseBudget =  100;
+	public static final int BaseBudget =  40;
 	public static final int BossIncBudget = 50;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -61,7 +61,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
@@ -69,8 +69,8 @@ public class Constants {
 	public static final boolean fullScreenDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -110,7 +110,6 @@ public class Constants {
 	public static final float acidDammage = 1f;
 	public static final float leaderHP = 4;
 	public static final float FogSlow = 0.5f;
-	public static final boolean fullScreenDebug = false;
 	public static final float mobSpeed = 8;
 	
 	//Waves ,

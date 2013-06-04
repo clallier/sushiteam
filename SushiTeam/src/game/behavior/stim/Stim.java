@@ -1,6 +1,7 @@
 package game.behavior.stim;
 
 import engine.Entity;
+import engine.OrientedAnim;
 import engine.SimulationController;
 import game.Constants;
 import game.behavior.Temporary;
@@ -45,5 +46,5 @@ public abstract class Stim extends Temporary{
 		return "Stim";
 	}
 
-	public abstract String getTextureName();
+	public abstract OrientedAnim getTextureName();
 }

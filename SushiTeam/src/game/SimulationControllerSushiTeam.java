@@ -12,12 +12,10 @@ import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
-import game.behavior.HasteAura;
 import game.behavior.TouchpadGUI;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
 import game.behavior.weapon.MobSuicide;
-import game.behavior.weapon.Spit;
 import game.behavior.weapon.Weapon;
 import game.entity.Boss;
 import game.entity.ControlConfigurator;
@@ -27,6 +25,8 @@ import game.entity.Mob;
 import game.entity.ScoreScreen;
 import game.entity.SimulationMap;
 import game.entity.WaveController;
+import game.entity.boxes.ConsoBox;
+import game.factory.WeaponFactory;
 import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.PlayerControlInfo;
@@ -215,6 +215,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
 			m.setValues(5);
+			
+			ConsoBox b = (ConsoBox) createEntity(new ConsoBox(), 5, 5);
+			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 		}
 		if(Constants.bossDebug){
 			Boss b = (Boss) createEntity(new Boss(20), 10, 10);

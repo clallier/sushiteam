@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.OrderedMap;
 
 
+@SuppressWarnings("unused")
 public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable */ {
 	//public Array<SkillSetInfo> popInfos;
 	public Array<SkillSet> popSkills;

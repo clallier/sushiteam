@@ -6,10 +6,14 @@ import engine.Assets;
 import engine.behavior.Anim;
 
 public class Anims {
+	public static Anim turretL, turretR, turretF, turretB;
+	
 	public static Anim mobL, mobR, mobLAttack, mobRAttack;
 	public static Anim mobLStop,mobRStop;
 
-	
+	public static Anim leaderL, leaderR, leaderLAttack, leaderRAttack;
+	public static Anim leaderLStop,leaderRStop;
+
 	public static Anim mushhL, mushhR, mushhLAttack, mushhRAttack;
 	public static Anim mushhStopL, mushhStopR;
 
@@ -60,12 +64,17 @@ public class Anims {
 	public static Anim NatachaPowersBStop;
 	
 	
-	public static Anim mine = null, shadow = null, karmaRed = null, karmaBlue = null;
+	public static Anim mine = null, shadow = null, shadowbig = null, karmaRed = null, karmaBlue = null;
 	public static Anim bossR = null, bossL = null;
 	public static Anim bossLStop;
 
 	public static Anim bossRStop = null;
 	public static Anim acidePuddle = null;
+	
+	public static Anim bulletCrate, laserCrate, oilCrate, rocketCrate, shellCrate;
+	public static Anim gunCrate, flameThrowerCrate, instagibCrate, 
+	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
+	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
@@ -287,6 +296,42 @@ public class Anims {
 		mobLStop = new Anim(a,Textures.mobL0);
 		array.clear();
 		
+		// leader
+		array.add(Textures.leaderL0);
+		array.add(Textures.leaderL1);
+		array.add(Textures.leaderL2);
+		array.add(Textures.leaderL3);
+		leaderL = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.leaderR0);
+		array.add(Textures.leaderR1);
+		array.add(Textures.leaderR2);
+		array.add(Textures.leaderR3);
+		leaderR = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.leaderLAttack0);
+		array.add(Textures.leaderLAttack1);
+		array.add(Textures.leaderLAttack2);
+		array.add(Textures.leaderLAttack3);
+		array.add(Textures.leaderLAttack4);
+		leaderLAttack = new Anim(a, array, 200);
+		array.clear();
+
+		array.add(Textures.leaderRAttack0);
+		array.add(Textures.leaderRAttack1);
+		array.add(Textures.leaderRAttack2);
+		array.add(Textures.leaderRAttack3);
+		array.add(Textures.leaderRAttack4);
+		leaderRAttack = new Anim(a, array, 200);
+		array.clear();
+
+		leaderRStop = new Anim(a,Textures.leaderR0);
+		leaderLStop = new Anim(a,Textures.leaderL0);
+		array.clear();
+
+		
 		// mushh (acid thrower)
 		array.add(Textures.mushhL0);
 		array.add(Textures.mushhL1);
@@ -432,7 +477,35 @@ public class Anims {
 		array.clear();
 		
 		shadow = new Anim(a, Textures.shadow);
+		shadowbig = new Anim(a, Textures.shadowbig);
 		karmaRed = new Anim(a, Textures.karmaRed);
 		karmaBlue = new Anim(a, Textures.karmaBlue);
+		bulletCrate = new Anim(a, Textures.bulletCrate);
+		laserCrate = new Anim(a, Textures.laserCrate); 
+		oilCrate = new Anim(a, Textures.oilCrate); 
+		rocketCrate = new Anim(a, Textures.rocketCrate); 
+		shellCrate = new Anim(a, Textures.shellCrate);
+		lifeCrate = new Anim(a, Textures.lifeCrate);
+		quadCrate = new Anim(a, Textures.quadCrate); 
+		speedCrate  = new Anim(a, Textures.speedCrate);
+
+		gunCrate = new Anim(a, Textures.gunCrate); 
+		flameThrowerCrate = new Anim(a, Textures.flameThrowerCrate); 
+		instagibCrate = new Anim(a, Textures.laserRifleCrate); 
+		minigunCrate = new Anim(a, Textures.minigunCrate); 
+		launcherCrate = new Anim(a, Textures.launcherCrate); 
+		shotgunCrate = new Anim(a, Textures.shotgunCrate); 
+		smgCrate = new Anim(a, Textures.smgCrate); 
+		barricadeCrate = new Anim(a, Textures.barricadeCrate); 
+		mineCrate = new Anim(a, Textures.mineCrate); 
+		pheromonCrate = new Anim(a, Textures.pheromonCrate); 
+		defibCrate = new Anim(a, Textures.defibCrate); 
+		turretkitCrate = new Anim(a, Textures.turretkitCrate);
+		
+		//turret
+		turretL = new Anim(a, Textures.turretL);
+		turretR = new Anim(a, Textures.turret);
+		turretF = new Anim(a, Textures.turretF);
+		turretB = new Anim(a, Textures.turretB);;
 	}
 }

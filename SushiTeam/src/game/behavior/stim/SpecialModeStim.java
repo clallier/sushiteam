@@ -1,6 +1,7 @@
 package game.behavior.stim;
 
-import game.Textures;
+import engine.OrientedAnim;
+import game.Models;
 import game.entity.Hero;
 public class SpecialModeStim extends Stim{
 
@@ -33,8 +34,8 @@ public class SpecialModeStim extends Stim{
 	}
 
 	@Override
-	public String getTextureName() {
-		return Textures.quadCrate;
+	public OrientedAnim getTextureName() {
+		return Models.quadCrate;
 	}
 	
 }

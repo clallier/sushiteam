@@ -5,9 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
 import engine.message.BaseMessage;
-import game.Constants;
 import game.behavior.tags.WallTAG;
-import game.entity.Waypoint;
 import game.message.MobCollideMessage;
 import game.message.SushiMessageType;
 

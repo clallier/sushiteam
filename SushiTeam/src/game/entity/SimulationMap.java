@@ -28,8 +28,8 @@ public class SimulationMap extends Entity {
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
 		setmScale(new Vector2(Constants.worldw/40f,Constants.worldh/40f));
-		generateLimits(w, h);
 		generateBuildings(s, w, h);
+		generateLimits(w, h);
 		generateWaypoints();
 	}
 
@@ -68,13 +68,16 @@ public class SimulationMap extends Entity {
 	}
 
 	protected void generateLimits(float w, float h) {
+		
 		ExtWall wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
 		wall.setSize(w/2, 2);
+		wall.setVisible(false);
 
 		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.setSize(w/2, 2);
 		wall.getBody().setTransform(new Vector2(w/2,h+2),wall.getBody().getAngle());
+		wall.setVisible(false);
 
 		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.setSize(2, h/2);

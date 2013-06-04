@@ -4,12 +4,15 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.OrientedAnim;
+import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.State;
-import game.Textures;
+import game.Models;
+import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
@@ -56,8 +59,6 @@ public class Turret extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer render = (TextureRenderer) setRenderer(new TextureRenderer());
-		render.setTexture(Textures.turret);
 		
 		createBehavior(new AllyTag());
 		Dammageable d = (Dammageable) createBehavior(new Dammageable());
@@ -78,6 +79,13 @@ public class Turret extends Entity{
 		
 		fsm.createTransition(new TargetFound(fov), s.getId(), s2.getId());
 		fsm.createTransition(new TargetLost(fov), s2.getId(), s.getId());
+		
+		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
+		r.setOrientedTexture(Models.turret);
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		anims.put("default", Models.turret);
+		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.setMod("shadow", Models.shadow);
 	}
 
 	

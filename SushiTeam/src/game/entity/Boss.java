@@ -62,7 +62,7 @@ public class Boss extends Mob{
 		anims.put("running",Models.boss);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("weapon", Models.gun);
-		swapper.setMod("shadow", Models.shadow);
+		swapper.setMod("shadow", Models.shadowbig);
 	}
 	
 	@Override

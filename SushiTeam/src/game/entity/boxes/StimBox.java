@@ -1,5 +1,10 @@
 package game.entity.boxes;
 
+import com.badlogic.gdx.utils.ObjectMap;
+
+import engine.OrientedAnim;
+import game.Models;
+import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.StimContainer;
 import game.behavior.stim.Stim;
 
@@ -13,7 +18,11 @@ public class StimBox extends Box{
 		super.initActions();
 		cont = (StimContainer) createBehavior(new StimContainer());
 		setStim(s);
-		r.setTexture(s.getTextureName());
+		r.setOrientedTexture(s.getTextureName());
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		anims.put("default",s.getTextureName());
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.setMod("shadow", Models.shadow);
 	}
 	
 	

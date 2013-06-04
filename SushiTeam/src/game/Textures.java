@@ -304,6 +304,27 @@ public class Textures {
 	public static String mobRAttack2	= "mob_right_attack2";
 	public static String mobRAttack3	= "mob_right_attack3";
 	public static String mobRAttack4	= "mob_right_attack4";
+
+	// leader
+	public static String leaderL0 		= "leader_left0";
+	public static String leaderL1		= "leader_left1";
+	public static String leaderL2 		= "leader_left2";
+	public static String leaderL3 		= "leader_left3";
+	public static String leaderLAttack0 = "leader_left_attack0";
+	public static String leaderLAttack1	= "leader_left_attack1";
+	public static String leaderLAttack2	= "leader_left_attack2";
+	public static String leaderLAttack3	= "leader_left_attack3";
+	public static String leaderLAttack4	= "leader_left_attack4";
+
+	public static String leaderR0 		= "leader_right0";
+	public static String leaderR1		= "leader_right1";
+	public static String leaderR2 		= "leader_right2";
+	public static String leaderR3 		= "leader_right3";
+	public static String leaderRAttack0 = "leader_right_attack0";
+	public static String leaderRAttack1	= "leader_right_attack1";
+	public static String leaderRAttack2	= "leader_right_attack2";
+	public static String leaderRAttack3	= "leader_right_attack3";
+	public static String leaderRAttack4	= "leader_right_attack4";
 	
 	// mushh (acid thrower)
 	public static String mushhL0 		= "mushh_left0";
@@ -371,9 +392,11 @@ public class Textures {
 	
 	public static String moblife  	= "moblife";
 	
+	public static String extwall 	= "building";
 	public static String building 	= "building2";
 	public static String ground 	= "ground";
 	public static String shadow		= "shadow";
+	public static String shadowbig	= "shadow_big";
 	
 	//UI
 	public static String valid = "valid";
