@@ -20,9 +20,7 @@ import game.Textures;
 
 public class IntroLayout extends LayoutBehavior {
 
-	Image left;
-	Image right;
-	Image logo;
+	Image qilin, logo;
 	TextButton start;
 
 	@Override
@@ -34,15 +32,13 @@ public class IntroLayout extends LayoutBehavior {
 		TextButtonStyle check = new TextButtonStyle(up,down,down);
 		check.font = fnt;
 		try {
-			//left = new Image(a.getTexture(Textures.Hush));
-			//right = new Image(a.getTexture(Textures.godjam));
-			right = new Image(a.getTexture(Textures.team));
+			qilin = new Image(a.getTexture(Textures.team));
 			logo = new Image(a.getTexture(Textures.intro));
 			start = new TextButton("Start", check);
 
 			layout.add(logo).width(512).height(260).pad(32);
 			layout.row();
-			layout.add(right).width(296).height(72);
+			layout.add(qilin).width(296).height(72);
 			layout.row();
 			layout.add(start);
 			start.addListener(new ChangeListener() {

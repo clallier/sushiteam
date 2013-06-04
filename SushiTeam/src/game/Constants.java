@@ -62,11 +62,11 @@ public class Constants {
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
-	public static final boolean fullScreenDebug = true;
+	public static final boolean fullScreenDebug = false;
 	public static final boolean texturePackingDebug = true;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean wavesActive = true;
 
 	
