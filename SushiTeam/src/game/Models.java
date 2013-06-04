@@ -257,6 +257,7 @@ public class Models {
 		TheFurryStop.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		
 		//turret
+		E = S = N = W = new Vector2(-5,-4);
 		turret = new OrientedAnim(Anims.turretB, Anims.turretF, Anims.turretR, Anims.turretL);
 		turret.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 	}

@@ -401,10 +401,13 @@ public class Textures {
 	
 	//UI
 	public static String valid = "valid";
+	
 	public static String pressed = "button";
 	public static String def = "ammo/bullet";
 	public static String knob = "knob";
-	public static final String godjam = def;
-	public static final String Hush = def;
-	public static final String logo = def;
+	public static final String godjam = "godjam";
+	public static final String Hush = "hush";
+	public static final String logo = "qilin";
+	public static final String intro = "intro";
+	public static final String team = "qilinteam";
 }

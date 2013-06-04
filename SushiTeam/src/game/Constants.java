@@ -57,12 +57,13 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
 	public static final boolean fullScreenDebug = false;
+	public static final boolean texturePackingDebug = true;
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
@@ -116,24 +117,25 @@ public class Constants {
 	public static final float hordeBudget = 5;
 	public static final float leaderBudget = 100;
 	public static final float mobBudget = 10;
-	
-//	public static int SpitterWave = 4;
-//	public static int SplatcherWave = 9;
-//	public static int HasteWave = 12;
-//	public static int MasherWave = 14;
-//	public static int RallyWave = 17;
-	
+	//*
+	public static int SpitterWave = 4;
+	public static int SplatcherWave = 9;
+	public static int HasteWave = 12;
+	public static int MasherWave = 14;
+	public static int RallyWave = 17;
+	/*/
 	public static int SpitterWave = 0;
 	public static int SplatcherWave = 0;
 	public static int HasteWave = 0;
 	public static int MasherWave = 0;
 	public static int RallyWave = 0;
-	
+	//*/
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
 	public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
+
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
