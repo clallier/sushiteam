@@ -53,6 +53,7 @@ public class Constants {
 	public static final float consoPerCycle = 2;
 	public static final float heroHp = 10;
 
+	public static final String texturesPath = "texture";	
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	

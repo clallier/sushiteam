@@ -23,18 +23,18 @@ public class Main {
 			cfg.width = Constants.screenw;    
 			cfg.height = Constants.screenh;
 		}
-		//TODO only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
-		//TODO take a list of images and give "game.atlas" texture atlas 
-		//TODO https://code.google.com/p/libgdx-texturepacker-gui/
-		//*
+		
+		// only in debug mode, in release use TexturePacker alone in order to generate the real texture pack
+		// take a list of images and give "game.atlas" texture atlas 
+		// https://code.google.com/p/libgdx-texturepacker-gui/
 		if(Constants.texturePackingDebug) {
-		String pathToTextures = "bin/data/texture";
-		String pathToAtlasDesktop = "bin/data/Atlas";
-		String pathToAtlasAndroid = "../SushiTeam-android/assets/data/atlas/";
-		TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
-		TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
+			String pathToTextures = "../"+Constants.texturesPath;
+			String pathToAtlasDesktop = "bin/data/Atlas";
+			String pathToAtlasAndroid = "../SushiTeam-android/assets/data/atlas/";
+			TexturePacker2.process(pathToTextures, pathToAtlasDesktop, Assets.atlasName);
+			TexturePacker2.process(pathToTextures, pathToAtlasAndroid, Assets.atlasName);
 		}
-		//*/
+
 		new LwjglApplication(new SushiGame(new DesktopLeaderboard()), cfg);
 	}
 }
