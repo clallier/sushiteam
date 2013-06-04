@@ -220,7 +220,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
-			m.setValues(5);
+			m.setFovRadius(5);
 			
 			ConsoBox b = (ConsoBox) createEntity(new ConsoBox(), 5, 5);
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));

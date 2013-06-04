@@ -173,14 +173,18 @@ public class Models {
 		speedCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //speedCrate);
 		
 		// aura
-		E = new Vector2(-55,-60);
-		W = new Vector2(-55,-60);
-		N = new Vector2(-55,-60);
-		S = new Vector2(-55,-60);
+		E = new Vector2(-55,-37.5f);
+		W = new Vector2(-55,-37.5f);
+		N = new Vector2(-55,-37.5f);
+		S = new Vector2(-55,-37.5f);
 		mob.addMod(				"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobBash.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
 		mobStop.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
 		
+		masher.addMod(				"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+		masher.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+		masher.addMod(			"karma", new HotPoint(N,S,E,W, Layer.ActorBG));
+
 		// Weapons 
 		E = new Vector2(-1,0);
 		W = new Vector2(-1,0);

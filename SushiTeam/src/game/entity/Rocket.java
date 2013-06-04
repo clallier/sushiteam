@@ -1,5 +1,8 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
+
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Sounds;
@@ -7,9 +10,6 @@ import game.Textures;
 import game.behavior.Acceleration;
 import game.behavior.collision.Dammage;
 import game.behavior.collision.Explode;
-
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 public class Rocket extends Entity{
 	protected Acceleration acc;

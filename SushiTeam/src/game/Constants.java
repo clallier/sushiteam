@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
-	public enum Drop {Ammo,Conso,Turret,Weapon};
+	public enum Drop {Ammo,Conso,Turret,Weapon, revive};
 	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
@@ -62,11 +62,11 @@ public class Constants {
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug = false;
 	public static final boolean mobDebug = false;
-	public static final boolean fullScreenDebug = false;
+	public static final boolean fullScreenDebug = true;
 	public static final boolean texturePackingDebug = true;
 
 	//Should be true
-	public static final boolean showGUIScreen = true;
+	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = true;
 
 	

@@ -1,13 +1,13 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.OrientedAnim;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.AmmoContainer;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class AmmoBox extends Box{
 	private AmmoContainer container;

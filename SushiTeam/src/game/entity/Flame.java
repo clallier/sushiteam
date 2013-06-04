@@ -1,12 +1,12 @@
 package game.entity;
 
+import com.badlogic.gdx.graphics.Color;
+
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
 import game.behavior.Acceleration;
 import game.behavior.collision.Burn;
-
-import com.badlogic.gdx.graphics.Color;
 
 public class Flame extends Bullet{
 

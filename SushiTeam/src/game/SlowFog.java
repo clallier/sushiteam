@@ -16,7 +16,7 @@ public class SlowFog extends FOV{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		ennemy = true;
-		askSensor = false;
+		askSensor = true;
 	}
 
 	@Override

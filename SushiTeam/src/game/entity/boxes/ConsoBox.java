@@ -1,7 +1,5 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.OrientedAnim;
 import game.Models;
 import game.behavior.AnimSwapper;
@@ -18,6 +16,8 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class ConsoBox extends Box{
 

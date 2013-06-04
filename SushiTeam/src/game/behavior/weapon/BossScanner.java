@@ -8,8 +8,8 @@ import engine.HotPoint;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import game.Ammo;
-import game.Sounds;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.entity.SensorRocket;
 
 public class BossScanner extends Weapon{
