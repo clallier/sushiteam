@@ -21,7 +21,7 @@ public class MobGUI extends LayoutBehavior{
 	
 	private Image lifebar;
 	private Label ms;
-
+	private Label lifedebug;
 	private Mob m;
 	
 	@Override
@@ -41,7 +41,10 @@ public class MobGUI extends LayoutBehavior{
 		}
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
+		lifedebug = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
 		ms = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
+		lifedebug.setFontScale(0.4f);
+		layout.add(lifedebug);
 		layout.add(lifebar).height(2);
 		
 	}
@@ -51,11 +54,11 @@ public class MobGUI extends LayoutBehavior{
 		float size = m.getSize().y;
 		float scale = m.getScaleFactor();
 		float w = size*scale*m.getDammage().getRatio();
+		lifedebug.setText(""+(int)m.getDammage().getPV());
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
 		Vector2 v = m.getBody().getPosition();
 		layout.setPosition(v.x*scale,(v.y+size/2+1f)*scale);
-		if(m.ms != null)
-		ms.setText(mEntity.getId() + " " +m.ms.toString());
+
 	}
 }

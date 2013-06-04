@@ -58,6 +58,7 @@ public class SensorWave extends Explode{
 	
 	@Override
 	protected void createBullets() {
+		
 		for(int i = 0;i < nbWave;i++){
 			createProj();
 			waves.add(bullets);

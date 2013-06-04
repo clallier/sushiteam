@@ -226,8 +226,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 		}
 		if(Constants.bossDebug){
-			Boss b = (Boss) createEntity(new Boss(10), 10, 10);
-			b.initFsm(new MoveGene(new RandomMotion(b),0), null,2);
+			Boss b = (Boss) createEntity(new Boss(1), 10, 10);
+			b.initFsm(new MoveGene(new RandomMotion(b),0), null,15);
 			b.setValues(waves, 5, 70, 70);
 		}
 		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
