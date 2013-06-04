@@ -10,7 +10,7 @@ public class Main {
 		cfg.useGL20 = false;
 		DisplayMode[] modeList = LwjglApplicationConfiguration.getDisplayModes();
 		int l = modeList.length ; 
-		if(l > 1 && Constants.fullScreenDebug) {
+		if(l > 1 && !Constants.fullScreenDebug) {
 			DisplayMode mode = modeList[l-1];
 			cfg.width = mode.width;
 			cfg.height = mode.height;

@@ -87,7 +87,26 @@ public class Models {
 		quadCrate = new OrientedAnim(Anims.quadCrate); 
 		speedCrate  = new OrientedAnim(Anims.speedCrate);
 
-
+		DragonNinja = new OrientedAnim(Anims.NickySutterB, Anims.NickySutterF,
+				Anims.NickySutterR, Anims.NickySutterL);
+		DragonNinjaStop = new OrientedAnim(Anims.NickySutterBStop,
+				Anims.NickySutterFStop, Anims.NickySutterRStop,
+				Anims.NickySutterLStop);
+		WinterShield = new OrientedAnim(Anims.NatachaPowersB,
+				Anims.NatachaPowersF, Anims.NatachaPowersR,
+				Anims.NatachaPowersL);
+		WinterShieldStop = new OrientedAnim(Anims.NatachaPowersBStop,
+				Anims.NatachaPowersFStop, Anims.NatachaPowersRStop,
+				Anims.NatachaPowersLStop);
+		BlackRonin = new OrientedAnim(Anims.JackFisherB, Anims.JackFisherF,
+				Anims.JackFisherR, Anims.JackFisherL);
+		BlackRoninStop = new OrientedAnim(Anims.JackFisherBStop,
+				Anims.JackFisherFStop, Anims.JackFisherRStop,
+				Anims.JackFisherLStop);
+		TheFurry = new OrientedAnim(Anims.SamFurryB, Anims.SamFurryF,
+				Anims.SamFurryR, Anims.SamFurryL);
+		TheFurryStop = new OrientedAnim(Anims.SamFurryBStop,
+				Anims.SamFurryFStop, Anims.SamFurryRStop, Anims.SamFurryLStop);
 
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossL, Anims.bossR,  Anims.bossL); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossLStop, Anims.bossRStop,  Anims.bossLStop); 

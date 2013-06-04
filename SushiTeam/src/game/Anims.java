@@ -502,7 +502,7 @@ public class Anims {
 		
 		//turret
 		turretL = new Anim(a, Textures.turretL);
-		turretR = new Anim(a, Textures.turret);
+		turretR = new Anim(a, Textures.turretR);
 		turretF = new Anim(a, Textures.turretF);
 		turretB = new Anim(a, Textures.turretB);;
 	}
