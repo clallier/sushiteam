@@ -67,10 +67,11 @@ public class Boss extends Mob{
 	@Override
 	public void initFsm(MoveGene mv, Skill s,int waveId){
 		bossId = waveId/Constants.waveCycle;
-		getDammage().setValues((float) (16+16*bossId*2), 0);
-
 		if(bossId == 0)
 			bossId = 1;
+		getDammage().setValues((float) (16*(1+bossId*Math.sqrt(bossId))), 0);
+
+
 		Vector2 p = getBody().getPosition();
 		Vector2 c = new Vector2(p.x,(Constants.worldw/2-p.y)/2+Constants.worldh/2);
 		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId, bossId));

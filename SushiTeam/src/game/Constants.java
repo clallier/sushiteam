@@ -57,17 +57,17 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
-	public static final boolean bossDebug = false;
+	public static final boolean bossDebug = true;
 	public static final boolean mobDebug = false;
 	public static final boolean fullScreenDebug = true;
 	public static final boolean texturePackingDebug = true;
 
 	//Should be true
 	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = true;
+	public static final boolean wavesActive = false;
 
 	
 	public static final float mobDrop = 1/8f;
