@@ -14,6 +14,7 @@ public class Dammage extends Collision{
 	boolean destroyedOnCollision = false;
 	public boolean ennemy = false;
 	public boolean friendlyFire = false;
+	
 	public void setDestroyedOnCollision(boolean destroyedOnCollision) {
 		this.destroyedOnCollision = destroyedOnCollision;
 	}

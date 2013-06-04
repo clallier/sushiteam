@@ -77,7 +77,7 @@ public class SensorWave extends Explode{
 			b.setTransform(pos, mEntity.getAngle());
 			bullet.setTTL(400);
 		}
-		mSimController.sendMessage(new SoundMessage(Sounds.rocketBlast));
+		mSimController.sendMessage(new SoundMessage(Sounds.bossSensor));
 
 	}
 	

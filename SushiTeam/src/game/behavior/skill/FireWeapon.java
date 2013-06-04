@@ -4,7 +4,6 @@ import engine.Entity;
 import engine.SimulationController;
 import game.behavior.weapon.Weapon;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -30,7 +29,6 @@ public class FireWeapon extends Skill{
 		super.init(entity, simController);
 		if(weapon != null)
 			entity.createBehavior(weapon);
-		entity.getRenderer().setColor(Color.GREEN);
 	}
 	
 	@Override

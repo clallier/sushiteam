@@ -11,7 +11,6 @@ public class DropOnDeath extends Behavior{
 	Array<Entity> entitiesToDrop = new Array<Entity>();
 	Vector2 pos = new Vector2();
 	public boolean dropped; 
-
 	protected void drop() {		
 		dropped = true;
 		for (Entity s : entitiesToDrop) {

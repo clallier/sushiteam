@@ -5,6 +5,7 @@ import game.SlowFog;
 import game.behavior.HasteAura;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Rally;
+import game.behavior.skill.Skill;
 import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
@@ -120,6 +121,8 @@ public class GeneticController {
 				s.init(this, new MoveGene(new Follow(null),0), null,null);
 				g.popSkills.add(s);
 			}
+			g.repartition.add(size);
+
 			break;
 		default:
 			break;
@@ -154,7 +157,11 @@ public class GeneticController {
 				float r = MathUtils.random();
 
 				if(r < 0.15f  && Constants.SpitterWave <=wave){
-					sk = new SkillGene(new FireWeapon(new Spit()), 1);
+					Skill skill = new FireWeapon(new Spit());
+					skill.setCooldown(3000);
+					skill.setExecTime(100);
+					sk = new SkillGene(skill, 1);
+					
 				}else
 					if(r < 0.3f && Constants.SplatcherWave <= wave){
 						b = new BehaviorGene(new MobSuicide(),1);
@@ -166,7 +173,10 @@ public class GeneticController {
 								b = new BehaviorGene(new SlowFog(),1);
 							}else
 								if(r < 0.75f && Constants.RallyWave <= wave){
-									sk = new SkillGene(new Rally(), 1);
+									Skill skill = new Rally();
+									skill.setCooldown(7000);
+									skill.setExecTime(100);
+									sk = new SkillGene(skill,1);
 								}
 
 				s.init(this, new MoveGene(new Follow(null),0), sk,b);//Group

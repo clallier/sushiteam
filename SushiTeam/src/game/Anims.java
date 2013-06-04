@@ -70,7 +70,6 @@ public class Anims {
 
 	public static Anim bossRStop = null;
 	public static Anim acidePuddle = null;
-	
 	public static Anim bulletCrate, laserCrate, oilCrate, rocketCrate, shellCrate;
 	public static Anim gunCrate, flameThrowerCrate, instagibCrate, 
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
@@ -365,7 +364,6 @@ public class Anims {
 		array.add(Textures.mushhRAttack4);
 		mushhRAttack = new Anim(a, array, 200);
 		array.clear();
-		
 		
 		// masher (smoker boy)
 		array.add(Textures.masherL0);

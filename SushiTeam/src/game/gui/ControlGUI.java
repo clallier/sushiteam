@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -20,8 +19,10 @@ import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
+import engine.message.SoundMessage;
 import game.Constants;
 import game.SimulationControllerSushiTeam;
+import game.Sounds;
 
 
 public class ControlGUI extends LayoutBehavior{
@@ -121,14 +122,7 @@ public class ControlGUI extends LayoutBehavior{
 		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
-		try {
-			TextureRegionDrawable up = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("valid"));
-			TextureRegionDrawable down = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture("button"));
-			TextButtonStyle check = new TextButtonStyle(up,down,down);
-			check.font = fnt;
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+
 		layout.add(version);
 		layout.row();
 
@@ -200,6 +194,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	private void newPlayer(InputType t) {
 		if(nbPlayer < slots.length){
+			mSimController.sendMessage(new SoundMessage(Sounds.newPlayer));
 			currentSlot = getCurrentSlot();
 			System.out.println("new player at slot " + currentSlot + " using " + t);
 			taken[t.ordinal()] = true;

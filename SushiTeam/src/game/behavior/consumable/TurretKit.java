@@ -11,7 +11,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 public class TurretKit extends Consumable{
 	
 	public TurretKit() {
-		weaponTexture = Textures.turret;
+		weaponTexture = Textures.turretR;
 	}
 
 	@Override
@@ -25,6 +25,7 @@ public class TurretKit extends Consumable{
 		pos.x += (mEntity.getSize().x+1)*cos;
 		pos.y += (mEntity.getSize().x+1)*sin;
 		b.setTransform(pos, mEntity.getAngle());
+		e.updateOrient(mEntity.getAngle());
 		return true;
 	}
 

@@ -2,6 +2,8 @@ package game.behavior.weapon;
 
 import engine.Entity;
 import engine.SimulationController;
+import engine.message.SoundMessage;
+import game.Sounds;
 import game.behavior.collision.Collision;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
@@ -71,6 +73,7 @@ public class MobSuicide extends Collision{
 
 	private void explode() {
 		if(!exploded){
+			mSimController.sendMessage(new SoundMessage(Sounds.splatch));
 			exploded = true;
 			mEntity.getBody().setActive(false);
 			for (Particle bullet : bullets) {

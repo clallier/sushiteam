@@ -3,6 +3,7 @@ package game;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
@@ -29,6 +30,7 @@ import game.entity.boxes.ConsoBox;
 import game.factory.WeaponFactory;
 import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
+import game.gui.IntroScreen;
 import game.gui.PlayerControlInfo;
 import game.state.RandomMotion;
 
@@ -119,13 +121,17 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			buildScoreScreen(0,0,0,0);
 		}else{
 			if(Constants.showGUIScreen){
-				createControlScreen();
+				showIntro();
 			}else{
 				createGameScreen(null);
 			}
 		}
 		mSimulationRenderer.setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
 
+	}
+
+	private void showIntro() {
+		Entity e = createEntity(new IntroScreen(), new Vector2());
 	}
 
 	private boolean score = false;
@@ -169,7 +175,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void createControlScreen() {
-		// affichage infos
+		clearGameScreen();
 		createEntity(new ControlConfigurator(), 0, 0);
 	}
 
@@ -220,8 +226,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 		}
 		if(Constants.bossDebug){
-			Boss b = (Boss) createEntity(new Boss(20), 10, 10);
-			b.initFsm(new MoveGene(new RandomMotion(b),0), null,20);
+			Boss b = (Boss) createEntity(new Boss(10), 10, 10);
+			b.initFsm(new MoveGene(new RandomMotion(b),0), null,2);
 			b.setValues(waves, 5, 70, 70);
 		}
 		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));

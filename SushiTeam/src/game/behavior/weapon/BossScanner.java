@@ -6,7 +6,9 @@ import com.badlogic.gdx.math.Vector2;
 import engine.Entity;
 import engine.HotPoint;
 import engine.SimulationController;
+import engine.message.SoundMessage;
 import game.Ammo;
+import game.Sounds;
 import game.Ammo.AmmoType;
 import game.entity.SensorRocket;
 
@@ -57,11 +59,12 @@ public class BossScanner extends Weapon{
 			Vector2 pos = new Vector2(mEntity.getBody().getPosition());
 			pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 			pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
-
 			Vector2 tar = mEntity.getBody().getPosition().cpy().add((d+mEntity.getSize().y)*MathUtils.cos(aa),(d+mEntity.getSize().y)*MathUtils.sin(aa));
 			SensorRocket r = (SensorRocket) mSimController.createParticle(new SensorRocket(d*1000/10,nbWave, mEntity,2), new Vector2());
 			r.getBody().setTransform(pos, 0);
-			r.getBody().applyLinearImpulse(new Vector2((tar.x-pos.x)/10,(tar.y-pos.y)/10), r.getBody().getLocalCenter());		
+			r.getBody().applyLinearImpulse(new Vector2((tar.x-pos.x)/10,(tar.y-pos.y)/10), r.getBody().getLocalCenter());
+			mSimController.sendMessage(new SoundMessage(Sounds.sensorRocket));
+
 		}
 		return true;
 	}

@@ -5,7 +5,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.Entity;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
+import engine.message.SoundMessage;
 import game.Models;
+import game.Sounds;
 import game.behavior.AcidDammage;
 import game.behavior.Temporary;
 import game.behavior.collision.FOV;
@@ -24,6 +26,7 @@ public class AcidPuddle extends Entity{
 	
 	@Override
 	protected void initActions() {
+		mSimController.sendMessage(new SoundMessage(Sounds.spitExplode));
 		OrientedTextureRenderer r = new OrientedTextureRenderer();
 		setRenderer(r);
 		r.setOrientedTexture(Models.acidPuddle);

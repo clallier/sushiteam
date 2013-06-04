@@ -63,7 +63,7 @@ public class DualGun extends BaseGun{
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				createProjectile(p, new Beam(-1,4,mEntity), power, range,d);
-				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+				mSimController.sendMessage(new SoundMessage(Sounds.shortLaser));
 			}
 			incrementDev();
 			return true;
@@ -95,12 +95,14 @@ public class DualGun extends BaseGun{
 		super.specialOn();
 		range = baseRange*4;
 		power = basePower*2;
-		//setShotPerSec(getShotPerSec()*2);
+		setShotPerSec(getShotPerSec()*2);
+		doubleShotRate = 0.5f;
 	}
 
 	@Override
 	public void specialOff() {
 		super.specialOff();
+		doubleShotRate = 0.2f;
 		range=baseRange;
 		power = basePower;
 		setShotPerSec(getShotPerSec());

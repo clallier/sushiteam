@@ -15,6 +15,8 @@ public class AcidSpit extends Entity{
 		super.initActions();
 		DropOnDeath c = (DropOnDeath) createBehavior(new DropOnDeath());
 		Dammage d = (Dammage) createBehavior(new Dammage());
+		d.ennemy = true;
+		d.friendlyFire = true;
 		d.setDammage(1f);
 		d.setDestroyedOnCollision(true);
 		c.addDrop(new AcidPuddle());
