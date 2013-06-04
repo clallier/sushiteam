@@ -1,5 +1,7 @@
 package game.entity;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -17,7 +19,9 @@ import game.Constants.WeaponDrop;
 import game.Sounds;
 import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.SpawnPoint;
+import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
+import game.behavior.tags.KO;
 import game.behavior.weapon.Weapon;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
@@ -85,9 +89,18 @@ public class WaveController extends Entity {
 		return super.sendMessage(msg);
 	}
 
+	boolean n = false;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		if(Gdx.input.isKeyPressed(Keys.N) && Constants.cheatEnabled ){
+			if(!n){
+				n = true;
+				next();
+			}
+		}else
+			n = false;
+
 		time += dTime;
 		if(chainModifier == 50)
 			timeAtMax += dTime;
@@ -130,6 +143,8 @@ public class WaveController extends Entity {
 		}else{
 			for (Entity p  : mSimController.getPlayers()) {
 				drop();	
+				if(p.hasBehaviour(KO.class))	
+					drop(Drop.revive);
 			}
 		}
 		id++;
@@ -144,7 +159,8 @@ public class WaveController extends Entity {
 
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
 			SpawnBoss(timer);
-			SpawnBoss(timer);
+			if(getWaveId() >6)
+				SpawnBoss(timer);
 		}
 		int  area = 0;
 
@@ -159,6 +175,7 @@ public class WaveController extends Entity {
 			Array<dropType> drops = new Array<dropType>();
 			if(area == 0){
 				drops.add(dropType.life);
+				drops.add(dropType.ammo);
 				drops.add(dropType.ammo);
 				drops.add(dropType.stim);
 			}
@@ -208,6 +225,9 @@ public class WaveController extends Entity {
 	}
 
 	public void drop()  {
+	
+		
+		
 		switch (getWaveId()){
 		case 0:
 			return;
@@ -221,6 +241,7 @@ public class WaveController extends Entity {
 
 		double r = MathUtils.random.nextDouble();
 		if(isBoss()){
+			drop(Drop.revive);
 			drop(Drop.Weapon);
 		}else{
 			float drop = 1-Constants.weaponDrop;
@@ -268,6 +289,11 @@ public class WaveController extends Entity {
 			ConsoBox t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
 			t.setWeapon((Weapon) t.createBehavior(new TurretKit()));
 			break;
+		case revive:
+			t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			t.setWeapon((Weapon) t.createBehavior(new Revive()));
+			break;
+
 		default:
 			break;
 		}

@@ -4,7 +4,6 @@ import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import game.Sounds;
-import game.entity.Bullet;
 import game.entity.Projectile;
 import game.entity.SensorBullet;
 
@@ -42,8 +41,7 @@ public class SensorWave extends Explode{
 		float a = MathUtils.PI*2/(nbBullet);
 		float angle = mEntity.getBody().getAngle();
 		for(int i = 0;i < nbBullet;i++){
-			Bullet bullet = (Bullet) mSimController.createParticle(new SensorBullet(src,-1), new Vector2());
-			bullet.getBody().setActive(false);
+			SensorBullet bullet = (SensorBullet) mSimController.createParticle(new SensorBullet(src,-1), new Vector2());
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i+angle);
@@ -54,6 +52,7 @@ public class SensorWave extends Explode{
 			b.setLinearVelocity(vel);
 			b.setTransform(pos, a+angle);
 			bullets.add(bullet);
+			
 		} 
 	}
 	

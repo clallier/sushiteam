@@ -1,10 +1,10 @@
 package game.state;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.Entity;
 import game.Constants;
 import game.behavior.collision.FOV;
+
+import com.badlogic.gdx.math.Vector2;
 
 public class ChargeToTarget extends ChargeTo {
 

@@ -4,8 +4,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.Entity;
-import engine.HotPoint;
 import engine.Entity.Orientation;
+import engine.HotPoint;
 import engine.SimulationController;
 import game.behavior.Acceleration;
 import game.behavior.Oscilate;
@@ -29,6 +29,12 @@ public class BossLaser extends TheLaser{
 		weaponH = 4;
 		return super.initFirePoint();
 	}
+	
+	@Override
+	public float getShotPerSec() {
+		return 6;
+	}
+
 	
 	@Override
 	protected boolean fire() {

@@ -1,10 +1,10 @@
 package game.entity;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.Entity;
 import game.behavior.collision.Dammage;
 import game.behavior.tags.AllyTag;
-
-import com.badlogic.gdx.math.Vector2;
 
 public abstract class Projectile extends Particle{
 

@@ -94,7 +94,7 @@ public class SpawnPoint extends Trigger{
 		int id = mobs - nbMob;
 		Mob mob = (MobFactory.create(spawns.get(e)));
 		mSimController.createEntity(mob, x, y);
-		mob.setValues(6f);
+		mob.setFovRadius(9f);
 		if(drops.containsKey(id)){
 			mob.createBehavior(new MobDropOnDeath(drops.get(id)));
 		}

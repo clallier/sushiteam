@@ -1,10 +1,10 @@
 package game.genetics;
 
-import com.badlogic.gdx.math.MathUtils;
-
 import engine.behavior.Behavior;
 import game.behavior.skill.Skill;
 import game.entity.Mob;
+
+import com.badlogic.gdx.math.MathUtils;
 
 public class SkillSet {
 	public MoveGene mv;

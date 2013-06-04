@@ -3,6 +3,7 @@ package game.entity;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -21,7 +22,6 @@ import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.HasteAura;
 import game.behavior.MoveController;
-import game.behavior.SayanAura;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
@@ -59,6 +59,7 @@ public class Mob extends Entity {
 	private WaypointListener listener;
 	private PolygonShape box;
 	AnimSwapper swapper;
+	private Fixture circle;
 
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -189,11 +190,15 @@ public class Mob extends Entity {
 		// haste 
 		if(hasBehaviour(HasteAura.class)) {
 			swapper.setMod("karma", Models.karmaBlue);
+			setFovRadius(6f);
+
 		} 
 		
 		// Sayan !
-		else if(hasBehaviour(SayanAura.class)) {
+		else if(hasBehaviour(SlowFog.class)) {
 			swapper.setMod("karma", Models.karmaRed);
+			setFovRadius(6f);
+
 		}
 	}
 
@@ -239,11 +244,12 @@ public class Mob extends Entity {
 		}
 	}
 
-	public void setValues(float radius) {
-		CircleShape circle = new CircleShape();
-		circle.setRadius(radius);
-		if(Constants.hard)
-			circle.setRadius(radius*1.5f);
-		getBody().createFixture(circle, 0).setSensor(true);
+	public void setFovRadius(float radius) {
+		if(circle == null){
+			CircleShape circles = new CircleShape();
+			circle = getBody().createFixture(circles, 0);	
+			circle.setSensor(true);
+		}
+		circle.getShape().setRadius(radius);
 	}
 }

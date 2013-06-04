@@ -3,8 +3,8 @@ package game.behavior.weapon;
 import engine.HotPoint;
 import engine.message.SoundMessage;
 import game.Ammo;
-import game.Sounds;
 import game.Ammo.AmmoType;
+import game.Sounds;
 import game.entity.AcidSpit;
 
 import com.badlogic.gdx.math.MathUtils;

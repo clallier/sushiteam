@@ -1,8 +1,6 @@
 package game.genetics;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.Json;
-import com.badlogic.gdx.utils.OrderedMap;
 
 
 @SuppressWarnings("unused")

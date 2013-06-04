@@ -67,7 +67,7 @@ public class Boss extends Mob{
 	@Override
 	public void initFsm(MoveGene mv, Skill s,int waveId){
 		bossId = waveId/Constants.waveCycle;
-		getDammage().setValues((float) (16+16*Math.pow(2, bossId)), 0);
+		getDammage().setValues((float) (16+16*bossId*2), 0);
 
 		if(bossId == 0)
 			bossId = 1;
@@ -82,8 +82,9 @@ public class Boss extends Mob{
 		
 		//Fire boss scanner on cooldown
 		FireWeapon fire = (FireWeapon) createBehavior(new FireWeapon());
-		fire.setCooldown(5000/bossId);
-		fire.setExecTime(1000);
+		fire.setCooldown(5000-250
+				*bossId);
+		fire.setExecTime(400);
 		fire.setweapon(l);
 		State skill = fsm.createState(new ExecSkill(this,fire));
 		fsm.createTransition(new CooldownReady(fire), charge.getId(), skill.getId());
@@ -113,8 +114,8 @@ public class Boss extends Mob{
 		});
 		
 		BossLaser las = (BossLaser) createBehavior(new BossLaser());
-		fireLaser.setCooldown(5000/bossId);
-		fireLaser.setExecTime(1000*bossId);
+		fireLaser.setCooldown(5000-250*bossId);
+		fireLaser.setExecTime(500+250*bossId);
 		fireLaser.setweapon(las);
 		
 		ExecSkill sk = (ExecSkill) fsm.createState(new ExecSkill(this, fireLaser));
@@ -134,7 +135,7 @@ public class Boss extends Mob{
 	}
 	
 	@Override
-	public void setValues(float radius) {
+	public void setFovRadius(float radius) {
 	}
 
 	@Override

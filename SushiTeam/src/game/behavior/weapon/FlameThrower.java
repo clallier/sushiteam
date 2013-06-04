@@ -140,7 +140,7 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Oil,150,2);
+		Ammo a = new Ammo(AmmoType.Oil,80,2);
 		return a;
 	}
 

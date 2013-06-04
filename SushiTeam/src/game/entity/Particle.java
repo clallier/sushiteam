@@ -11,7 +11,6 @@ public class Particle extends Entity{
 
 	protected float ttl;
 	private Temporary tmp;
-
 	public Particle(float s, float ttl) {
 		setmScale(new Vector2(s,s));
 		this.ttl = ttl;
