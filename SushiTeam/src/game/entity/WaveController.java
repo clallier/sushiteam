@@ -175,7 +175,7 @@ public class WaveController extends Entity {
 			y = (Constants.worldh-Constants.buildinSize.y*2);
 				
 			SpawnBoss(timer,new Vector2(x,y));
-			y = 0;
+			y = Constants.buildinSize.y*2;
 			if(getWaveId() >6)
 				SpawnBoss(timer,new Vector2(x,y));
 		}

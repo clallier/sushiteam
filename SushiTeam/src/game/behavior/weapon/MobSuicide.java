@@ -75,7 +75,6 @@ public class MobSuicide extends Collision{
 				b.setTransform(pos, mEntity.getAngle());
 				bullet.setTTL(400);
 				bullet.getBody().setActive(true);
-
 			}
 			mEntity.destroy();
 		}

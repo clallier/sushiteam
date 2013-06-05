@@ -60,7 +60,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
@@ -122,7 +122,7 @@ public class Constants {
 	public static final float mobBudget = 10;
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
-	public static final String leaderBoardName = "prod";
+	public static final String leaderBoardName = "lonestars-prod";
 	//*
 	public static int SpitterWave = 4;
 	public static int SplatcherWave = 9;
