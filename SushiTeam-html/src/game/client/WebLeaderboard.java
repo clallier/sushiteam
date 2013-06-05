@@ -16,7 +16,7 @@ public class WebLeaderboard extends Leaderboard {
 	
 	@Override
 	public void submitScore(String leaderboard, PlayerScore p) {
-		String r = url+"?game=lonestars-"+leaderboard+"&type=post&name="+p.name+"&score="+p.score+"&comboTime"+p.maxComboTime+"&time"+p.time+"level"+p.lvl;
+		String r = url+"?game="+leaderboard+"&type=post&name="+p.name+"&score="+p.score+"&comboTime="+p.maxComboTime+"&time="+p.time+"&level="+p.lvl;
 		r = encode(r, "utf-8");
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
 		builder.requestString(r, new AsyncCallback<String>() {
@@ -31,7 +31,7 @@ public class WebLeaderboard extends Leaderboard {
 	
 	@Override
 	public void getLeaderboard(String leaderboard) {
-		String r = url+"?game=lonestars-"+leaderboard;
+		String r = url+"?game="+leaderboard;
 		r = encode(r, "utf-8");
 		
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();

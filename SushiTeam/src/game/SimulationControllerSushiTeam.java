@@ -45,6 +45,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		this.board = l;
 	}
 	
+	
+	
 	/**
 	 * Keep here, used to generate correspondance between keys and string
 	 */

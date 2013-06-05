@@ -273,7 +273,7 @@ public class ScoreGUI extends LayoutBehavior{
 
 		if(restart.isPressed() && cnt >= 3 ){
 			if(!submited)
-				s.getBoard().submitScore("test", player);	
+				s.getBoard().submitScore(Constants.leaderBoardName, player);	
 			
 			submited = true;
 			mEntity.destroy();

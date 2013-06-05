@@ -42,7 +42,6 @@ public class BarricadeWall extends Entity {
 	protected void initActions() {
 		Dammageable b = (Dammageable) createBehavior(new Dammageable());
 		b.setValues(15, 0); //rock solid .... a bit too solid!sd
-		createBehavior(new WallTAG());
 		createBehavior(new AllyTag());
 		createBehavior(new EnnemyTAG());
 

@@ -55,7 +55,7 @@ public abstract class Leaderboard implements ILeaderboard{
 		if(!Constants.hard)
 			return;
 		HashMap<String,String> parameters = new HashMap<String, String>();
-		parameters.put("game", "lonestars-"+leaderboard);
+		parameters.put("game", leaderboard);
 		parameters.put("name", player.name);
 		parameters.put("score", ""+ player.score);
 		parameters.put("comboTime", ""+ player.maxComboTime);
@@ -94,7 +94,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	@Override
 	public void getLeaderboard(String leaderboard) {
 		HashMap<String,String> parameters = new HashMap<String, String>();
-		parameters.put("game", "lonestars-"+leaderboard);
+		parameters.put("game", leaderboard);
 		HttpRequest r = new HttpRequest(HttpMethods.GET);
 		r.setUrl(url);
 		r.setContent(convertHttpParameters(parameters));

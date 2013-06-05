@@ -30,7 +30,8 @@ public class OrientController extends Behavior{
 		}
 		if(msg.messageType == SushiMessageType.LockRotation){
 			LockRotMessage m = (LockRotMessage) msg;
-			lockRotation(m.lock);
+			if(def)
+				lockRotation(m.lock);
 			return true;
 		}
 		return false;
