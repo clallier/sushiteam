@@ -71,7 +71,7 @@ public class Anims {
 	public static Anim bossRStop = null;
 	public static Anim acidePuddle = null;
 	public static Anim bulletCrate, laserCrate, oilCrate, rocketCrate, shellCrate;
-	public static Anim gunCrate, flameThrowerCrate, instagibCrate, 
+	public static Anim gunCrate, flameThrowerCrate, rifleCrate, 
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
@@ -489,7 +489,7 @@ public class Anims {
 
 		gunCrate = new Anim(a, Textures.gunCrate); 
 		flameThrowerCrate = new Anim(a, Textures.flameThrowerCrate); 
-		instagibCrate = new Anim(a, Textures.laserRifleCrate); 
+		rifleCrate = new Anim(a, Textures.laserRifleCrate); 
 		minigunCrate = new Anim(a, Textures.minigunCrate); 
 		launcherCrate = new Anim(a, Textures.launcherCrate); 
 		shotgunCrate = new Anim(a, Textures.shotgunCrate); 

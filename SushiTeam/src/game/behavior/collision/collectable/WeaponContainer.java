@@ -20,7 +20,7 @@ public class WeaponContainer extends Collectable{
 	boolean primary = true;
 	Notification pressNotif;
 	@Override
-	public void interact(Entity from) {
+	public boolean interact(Entity from) {
 		Hero h = (Hero) from; 
 		Weapon w = (Weapon) h.createBehavior(weapon);
 		if(primary){
@@ -29,7 +29,7 @@ public class WeaponContainer extends Collectable{
 				mEntity.destroy();
 				removePressNotif();
 				heroes.clear();
-				return;
+				return true;
 			}
 			h.setPrimaryWeapon(w);
 		}
@@ -39,6 +39,7 @@ public class WeaponContainer extends Collectable{
 		mEntity.destroy();
 		removePressNotif();
 		heroes.clear();
+		return true;
 		
 	}
 

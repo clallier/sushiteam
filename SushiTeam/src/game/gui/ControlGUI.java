@@ -18,6 +18,7 @@ import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.SoundMessage;
 import game.Constants;
+import game.Constants.lang;
 import game.SimulationControllerSushiTeam;
 import game.Sounds;
 
@@ -233,23 +234,29 @@ public class ControlGUI extends LayoutBehavior{
 			case J3:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-
 				break;
 			case J4:
 				binds.put(Action.Fire,0);
 				binds.put(Action.Fire2,1);
-
 				break;
 			case Keyboard:
 				binds.put(Action.rotUp,Keys.I);
 				binds.put(Action.rotDown,Keys.K);
 				binds.put(Action.rotLeft,Keys.J);
 				binds.put(Action.rotRight,Keys.L);
+				if(Constants.language == lang.fr){
+					binds.put(Action.Up,Keys.Z);
+					binds.put(Action.Down,Keys.S);
+					binds.put(Action.Left,Keys.Q);
+					binds.put(Action.Right,Keys.D);
+				}else{
+					binds.put(Action.Up,Keys.W);
+					binds.put(Action.Down,Keys.S);
+					binds.put(Action.Left,Keys.A);
+					binds.put(Action.Right,Keys.D);
+				}
 				
-				binds.put(Action.Up,Keys.Z);
-				binds.put(Action.Down,Keys.S);
-				binds.put(Action.Left,Keys.Q);
-				binds.put(Action.Right,Keys.D);
+				
 				binds.put(Action.Fire,Keys.SPACE);
 				binds.put(Action.Fire2,Keys.E);
 

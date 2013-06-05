@@ -20,7 +20,7 @@ import engine.SimulationController;
 public abstract class Leaderboard implements ILeaderboard{
 	//protected static final String url = "http://localhost:8888/scoreboard";
 
-	protected static final String url = "http://qilin-scoreboard.appspot.com/scoreboard";
+	protected static final String url = Constants.leaderBoardServer;
 	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
 
 	Array<PlayerScore> scores;

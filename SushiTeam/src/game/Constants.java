@@ -10,7 +10,9 @@ public class Constants {
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
-
+	public enum lang{en,fr};
+	public static lang language = lang.en;
+	
 	public static final float bodyScale = 10;
 	public static final float GUIIconSize = 32;
 
@@ -26,7 +28,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "0.4";
+	public static final String version = "1.0";
 	/*Graphics*/
 	public static int screenw = 800;
 	public static int screenh = 800;
@@ -43,8 +45,8 @@ public class Constants {
 	public static final int chainReleaseTime = 2000; //in ms 
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
-	public static final int IncBudget = 30;
-	public static final int BaseBudget =  40;
+	public static final int IncBudget = 50;
+	public static final int BaseBudget =  100;
 	public static final int BossIncBudget = 25;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -61,10 +63,10 @@ public class Constants {
 	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
-	public static final boolean bossDebug = true;
+	public static final boolean bossDebug =  false;
 	public static final boolean mobDebug = false;
-	public static final boolean fullScreenDebug = false;
-	public static final boolean texturePackingDebug = true;
+	public static final boolean fullScreenDebug = true;
+	public static final boolean texturePackingDebug = false;
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
@@ -105,7 +107,7 @@ public class Constants {
 	
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
-	public static final float acidDammage = 1f;
+	public static final float acidDammage = 0.5f;
 	public static final float leaderHP = 4;
 	public static final float FogSlow = 0.5f;
 	public static final float mobSpeed = 6;
@@ -114,10 +116,13 @@ public class Constants {
 	public static final int bomberWave = 9;
 	public static final int hordeWave = 11;
 	
-	public static final float bomberBudget = 10;
+	public static final float bomberBudget = 8;
 	public static final float hordeBudget = 5;
 	public static final float leaderBudget = 100;
 	public static final float mobBudget = 10;
+	
+	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
+	public static final String leaderBoardName = "prod";
 	//*
 	public static int SpitterWave = 4;
 	public static int SplatcherWave = 9;

@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import engine.Entity;
 import engine.behavior.TextureRenderer;
 import game.Textures;
+import game.behavior.DropOnDeath;
 import game.behavior.collision.Dammage;
 import game.behavior.collision.DropOnCollide;
 
@@ -14,12 +15,15 @@ public class AcidSpit extends Entity{
 	protected void initActions() {
 		super.initActions();
 		DropOnCollide c = (DropOnCollide) createBehavior(new DropOnCollide(this));
+		DropOnDeath dr = (DropOnDeath) createBehavior(new DropOnDeath());
+		
 		Dammage d = (Dammage) createBehavior(new Dammage());
 		d.ennemy = true;
 		d.friendlyFire = true;
 		d.setDammage(1f);
 		d.setDestroyedOnCollision(true);
 		c.addDrop(new AcidPuddle());
+		dr.addDrop(new AcidPuddle());
 		TextureRenderer r = (TextureRenderer) setRenderer( new TextureRenderer());
 		r.setTexture(Textures.acidThrow);
 	}

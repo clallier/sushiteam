@@ -1,7 +1,5 @@
 package game.behavior.tags;
 
-import com.badlogic.gdx.graphics.Color;
-
 import engine.Entity;
 import engine.SimulationController;
 import game.Constants;
@@ -14,7 +12,6 @@ public class Leader extends Tag{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		Mob m = (Mob) entity;
-		m.getRenderer().setColor(Color.RED);
 		m.getDammage().setValues(Constants.leaderHP, 0);
 	}
 

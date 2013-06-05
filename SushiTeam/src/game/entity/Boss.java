@@ -124,7 +124,7 @@ public class Boss extends Mob{
 		fsm.createTransition(new CooldownReady(fire), totarget.getId(), skill.getId());
 
 		fsm.createTransition(new OnCooldown(fireLaser), sk.getId(), totarget.getId());
-		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(10000+bossId*5000), totarget.getId(), totarget.getId());
+		TimeTransition timer = (TimeTransition) fsm.createTransition(new TimeTransition(5000+bossId*5000), totarget.getId(), totarget.getId());
 		timer.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {

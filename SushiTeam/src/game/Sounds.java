@@ -18,6 +18,7 @@ public class Sounds {
 	public static final String spit = "splatch.wav";
 	public static final String spitExplode = "splatch_exp.wav";
 	public static final String splatch = "expl.wav";
+	public static final String acid = "acidDammage.wav";
 
 	public static final String button = "button.wav";
 	public static final String newPlayer = "newPlayer.wav";
@@ -33,7 +34,7 @@ public class Sounds {
 	public static final String musicDir = "data/music/";
 	
 	public static String[] sounds = {bullet,laser,rocketBlast,rocketHit,bulletHit,bashHit,drop,take,flameThrower,scan,targetLost,shotgun,bossSensor,shortLaser,spit,button,newPlayer,laserFireN
-		,laserFireS,sensorRocket,spitExplode,splatch,flameBurst};
+		,laserFireS,sensorRocket,spitExplode,splatch,flameBurst,acid};
 	public static String[] musics = {theme};
 
 }

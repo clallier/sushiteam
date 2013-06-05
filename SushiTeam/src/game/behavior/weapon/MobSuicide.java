@@ -9,7 +9,6 @@ import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
 import game.entity.Particle;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -19,7 +18,6 @@ public class MobSuicide extends Collision{
 	private float nbBullet = 10;
 	private float power = 15;
 	private Array<Particle> bullets = new Array<Particle>();
-	private int blinkTime;
 	private boolean triggered;
 	private boolean exploded;
 
@@ -56,13 +54,6 @@ public class MobSuicide extends Collision{
 			explode();
 			triggered = false;
 		}
-		blinkTime -= dTime;
-		if(blinkTime <= 250)
-			mEntity.getRenderer().setColor(Color.RED);
-		else
-			mEntity.getRenderer().setColor(Color.WHITE);
-		if(blinkTime < 0)
-			blinkTime = 500;
 	}
 
 	@Override

@@ -20,7 +20,8 @@ public class SensorWave extends Explode{
 	float time = 0;
 	Array<Array<Projectile>> waves = new Array<Array<Projectile>>();
 	private Entity src;
-	private float ttl; 
+	private float ttl;
+	private float angle; 
 	
 	public SensorWave(float ttl, int nbWave, Vector2 loc,Entity src) {
 		super(src);
@@ -34,15 +35,16 @@ public class SensorWave extends Explode{
 	public void init(Entity entity, SimulationController simController) {
 		nbBullet = 5;
 		super.init(entity, simController);
-		mEntity.getBody().setAngularVelocity(5);
 	}
 	
 	protected void createProj() {
 		float a = MathUtils.PI*2/(nbBullet);
-		float angle = mEntity.getBody().getAngle();
+		 angle += MathUtils.PI/8;
+		
 		for(int i = 0;i < nbBullet;i++){
 			SensorBullet bullet = (SensorBullet) mSimController.createParticle(new SensorBullet(src,-1), new Vector2());
 			Body b = bullet.getBody();
+			b.setActive(false);
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i+angle);
 			float sin = MathUtils.sin(a*i+angle);
@@ -75,7 +77,7 @@ public class SensorWave extends Explode{
 			Vector2 pos = src.getPosition();
 			pos.add(b.getPosition());
 			b.setTransform(pos, mEntity.getAngle());
-			bullet.setTTL(400);
+			bullet.setTTL(600);
 		}
 		mSimController.sendMessage(new SoundMessage(Sounds.bossSensor));
 
@@ -93,7 +95,7 @@ public class SensorWave extends Explode{
 		}
 		
 		if(nbWave <= 0){
-			mSimController.removeParticle(mEntity.getId());
+			mEntity.destroy();
 		}
 	}
 	

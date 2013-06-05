@@ -101,6 +101,14 @@ public class WaveController extends Entity {
 		}else
 			n = false;
 
+		if(Gdx.input.isKeyPressed(Keys.V) && Constants.cheatEnabled ){
+			if(!n){
+				n = true;
+				drop(Drop.Weapon);
+			}
+		}else
+			n = false;
+		
 		time += dTime;
 		if(chainModifier == 50)
 			timeAtMax += dTime;
@@ -150,17 +158,26 @@ public class WaveController extends Entity {
 		id++;
 
 		timeLimit = Constants.waveTimeLimit;
+		if(isBoss())
+			timeLimit+=20;
 		transitionTime = Constants.waveTransition;
 		SpawnPoint w = null;
 		clearWaves();
 		int timer = 1;
 		if(Constants.simulation)
 			timer = 0;
-
+		float x = 0;
+		float y = 0;
+		
+		
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			SpawnBoss(timer);
+			x = (Constants.worldw-Constants.worldw/2);
+			y = (Constants.worldh-Constants.buildinSize.y*2);
+				
+			SpawnBoss(timer,new Vector2(x,y));
+			y = 0;
 			if(getWaveId() >6)
-				SpawnBoss(timer);
+				SpawnBoss(timer,new Vector2(x,y));
 		}
 		int  area = 0;
 
@@ -188,13 +205,11 @@ public class WaveController extends Entity {
 	}
 
 
-	private void SpawnBoss(int timer) {
+	private void SpawnBoss(int timer,Vector2 pos) {
 		g = genc.getBoss();
-		float x = MathUtils.random(Constants.worldw/2) + Constants.worldw/4;
-		float y = 0;
-		if(MathUtils.randomBoolean()){
-			y = (Constants.worldh-Constants.buildinSize.y*2);
-		}
+		float x = pos.x;
+		float y = pos.y;
+		
 		Rectangle r = new Rectangle(x,y,3*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
 		areas.add(r);
 		SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);

@@ -24,7 +24,7 @@ public class AmmoContainer extends Collectable{
 	}
 
 	@Override
-	public void interact(Entity from) {
+	public boolean interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.getPrimary() != null){
@@ -35,14 +35,18 @@ public class AmmoContainer extends Collectable{
 						mEntity.destroy();
 						mSimController.sendMessage(new SoundMessage(Sounds.take));
 						mSimController.createEntity(new Notification("+1 Loader",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+						return true;
 					}else{
 						mSimController.createEntity(new BouncingNotification("Full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+						return false;
 					}
 				}else{
 					mSimController.createEntity(new BouncingNotification("Wrong ammo",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+					return false;
 				}
 			}
 		}
+		return false;
 	}
 
 	@Override

@@ -261,7 +261,7 @@ public class ScoreGUI extends LayoutBehavior{
 		}else{
 			if(valid.isPressed() && cnt >= 3){
 				submited = true;
-				s.getBoard().submitScore("test",player);	
+				s.getBoard().submitScore(Constants.leaderBoardName,player);	
 			}
 			if(reset.isPressed()){
 				cnt = 0;

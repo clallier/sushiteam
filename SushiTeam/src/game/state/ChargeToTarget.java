@@ -29,6 +29,16 @@ public class ChargeToTarget extends ChargeTo {
 	@Override
 	public void onExit() {
 	}
+	
+	@Override
+	public void onUpdate(float dTime) {
+		super.onUpdate(dTime);
+		Entity e =  getSimulation().getEntity(fov.getFirstTarget());
+		if(e != null){
+			pos.x = e.getBody().getPosition().x;
+			pos.y = Constants.worldw/2;
+		}
+	}
 
 
 }

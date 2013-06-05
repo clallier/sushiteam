@@ -44,7 +44,6 @@ public class MobGUI extends LayoutBehavior{
 		lifedebug = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
 		ms = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
 		lifedebug.setFontScale(0.4f);
-		layout.add(lifedebug);
 		layout.add(lifebar).height(2);
 		
 	}

@@ -16,13 +16,12 @@ public abstract class Collectable extends Collision{
 		if(msg.messageType == SushiMessageType.Interact){
 			InteractionMessage i = (InteractionMessage) msg;
 			Entity from = mSimController.getEntity(i.from);
-			interact(from);
-			b = true;
+			b = interact(from);
 		}
 		return b;
 	}
 	
-	public abstract void interact(Entity from);
+	public abstract boolean interact(Entity from);
 
 
 

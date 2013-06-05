@@ -36,12 +36,12 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Bullet, 90, 2);
+		return new Ammo(AmmoType.Bullet, 60, 2);
 	}
 
 	@Override
 	public float getShotPerSec() {
-		return 10;
+		return 15;
 	}
 
 	@Override

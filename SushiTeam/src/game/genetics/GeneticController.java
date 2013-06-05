@@ -9,7 +9,6 @@ import game.behavior.skill.Skill;
 import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
-import game.state.Charge;
 import game.state.Follow;
 
 import java.util.Comparator;
@@ -110,7 +109,7 @@ public class GeneticController {
 			int size = (int) (budget/Constants.bomberBudget);
 			for(int i = 0;i < size;i++){
 				SkillSet s = new SkillSet();
-				s.init(this, new MoveGene(new Charge(null),0), null, new BehaviorGene(new MobSuicide(),0));
+				s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new MobSuicide(),0));
 				g.popSkills.add(s);
 			}
 			g.repartition.add(size);
@@ -201,19 +200,6 @@ public class GeneticController {
 //		currentPop.add(g);
 //		return g;
 //	}
-
-
-	private WaveGenome randGenome(float budget,int nbSpot) {
-		WaveGenome g = new WaveGenome();
-		g.init(budget);
-
-		while (budget >= 0){
-			budget -= g.createRandomSkillSet(this, g);
-		}
-
-		g.randRepartition(nbSpot);
-		return g;
-	}
 
 	public Array<Integer> randRepartition(int nbSpot, int size) {
 		Array<Integer> pop = new Array<Integer>();

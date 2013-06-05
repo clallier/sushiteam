@@ -12,18 +12,24 @@ public class LifeContainer extends Collectable{
 	int heal = Constants.healbox;
 	private boolean interact;
 	private int id = -1;
+	private Entity fullnotif;
 	@Override
-	public void interact(Entity from) {
+	public boolean interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mEntity.destroy();
 				mSimController.sendMessage(new DammageMessage(h.getId(),-heal));
 				mSimController.createEntity(new Notification("+1 HP",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+				return true;
 			}else{
-				mSimController.createEntity(new BouncingNotification("HP full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+				if(fullnotif == null || fullnotif.isDead())
+					fullnotif = mSimController.createEntity(new BouncingNotification("HP full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+				return false;
 			}
 		}
+		return false;
+
 	}
 
 	@Override

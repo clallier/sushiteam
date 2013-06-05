@@ -12,13 +12,15 @@ public class StimContainer extends Collectable{
 	private boolean interact;
 	int id = -1;
 	@Override
-	public void interact(Entity from) {
+	public boolean interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			from.createBehavior(stim);
 			mEntity.destroy();
 			mSimController.sendMessage(new SoundMessage(Sounds.take));
 			mSimController.createEntity(new Notification(stim.getText(),2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+			return true;
 		}
+		return false;
 	}
 
 	@Override

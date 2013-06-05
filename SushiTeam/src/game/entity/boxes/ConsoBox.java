@@ -40,7 +40,7 @@ public class ConsoBox extends Box{
 		if(w instanceof FlameThrower)
 			animName = Models.flameThrowerCrate;
 		else if(w instanceof TheLaser)
-			animName = Models.laserCrate;
+			animName = Models.rifleCrate;
 		else if(w instanceof MiniGun)
 			animName = Models.minigunCrate;
 		else if(w instanceof RocketLauncher)

@@ -32,6 +32,7 @@ import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.IntroScreen;
 import game.gui.PlayerControlInfo;
+import game.gui.VolumeGui;
 import game.state.RandomMotion;
 
 
@@ -45,7 +46,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 	
 	/**
-	 * Keep here, used to generate correpondance between keys and string
+	 * Keep here, used to generate correspondance between keys and string
 	 */
 //	int max = 0;
 //	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
@@ -131,7 +132,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void showIntro() {
-		Entity e = createEntity(new IntroScreen(), new Vector2());
+		clearGameScreen();
+		createEntity(new VolumeGui(), 0,0);
+		createEntity(new IntroScreen(), new Vector2());
 	}
 
 	private boolean score = false;
@@ -161,14 +164,17 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
-		board.getLeaderboard("test");
+		board.getLeaderboard(Constants.leaderBoardName);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
 	}
 
 	private void clearGameScreen() {
 		getPlayers().clear();
 		for (Entity e : mEntities.values()) {
-			removeEntity(e.getId());
+			e.destroy();
+		}
+		for (Entity e : mParticules.values()) {
+			e.destroy();
 		}
 		if(waves != null)
 			waves.dispose();
@@ -176,17 +182,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public void createControlScreen() {
 		clearGameScreen();
+		createEntity(new VolumeGui(), 0,0);
 		createEntity(new ControlConfigurator(), 0, 0);
 	}
 
 	public void createGameScreen(Array<PlayerControlInfo> infos){
 		clearGameScreen();
-
+		
 		launched = true;
 		this.infos = infos;
 		// mapfe
 		createEntity(new SimulationMap(), 0, 0);
-
+		createEntity(new VolumeGui(), 0,0);
 		if(infos == null){
 			createPlayer(new Hero(true,false), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));

@@ -36,7 +36,7 @@ public class Models {
 	public static OrientedAnim karmaBlue;
 	public static OrientedAnim karmaRed;
 	public static OrientedAnim bulletCrate, laserCrate, oilCrate, rocketCrate, shellCrate;
-	public static OrientedAnim gunCrate, flameThrowerCrate, instagibCrate, 
+	public static OrientedAnim gunCrate, flameThrowerCrate, rifleCrate, 
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
@@ -73,7 +73,7 @@ public class Models {
 		shellCrate = new OrientedAnim(Anims.shellCrate);
 		gunCrate = new OrientedAnim(Anims.gunCrate);
 		flameThrowerCrate = new OrientedAnim(Anims.flameThrowerCrate);
-		instagibCrate = new OrientedAnim(Anims.instagibCrate);
+		rifleCrate = new OrientedAnim(Anims.rifleCrate);
 		minigunCrate = new OrientedAnim(Anims.minigunCrate);
 		launcherCrate = new OrientedAnim(Anims.launcherCrate);
 		shotgunCrate = new OrientedAnim(Anims.shotgunCrate);
@@ -158,7 +158,7 @@ public class Models {
 		shellCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //shellCrate);
 		gunCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //gunCrate);
 		flameThrowerCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //flameThrowerCrate);
-		instagibCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //instagibCrate);
+		rifleCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //instagibCrate);
 		minigunCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //minigunCrate);
 		launcherCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //launcherCrate);
 		shotgunCrate.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //shotgunCrate);

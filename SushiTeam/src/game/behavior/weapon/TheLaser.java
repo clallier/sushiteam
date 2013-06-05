@@ -45,7 +45,7 @@ public class TheLaser extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Energy,150,2);
+		return new Ammo(AmmoType.Energy,80,2);
 	}
 
 	@Override
