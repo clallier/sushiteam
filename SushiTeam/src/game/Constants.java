@@ -60,7 +60,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;

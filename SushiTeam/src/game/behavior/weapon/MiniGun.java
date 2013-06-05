@@ -49,7 +49,7 @@ public class MiniGun extends BaseGun{
 		super.specialOn();
 		range = baseRange*4;
 		power = basePower*2;
-		setShotPerSec(getShotPerSec()*1000);
+		setShotPerSec(getShotPerSec()*10);
 	}
 
 	@Override

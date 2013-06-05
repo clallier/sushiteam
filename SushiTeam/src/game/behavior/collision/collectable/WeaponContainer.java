@@ -22,7 +22,6 @@ public class WeaponContainer extends Collectable{
 	@Override
 	public boolean interact(Entity from) {
 		Hero h = (Hero) from; 
-		Weapon w = (Weapon) h.createBehavior(weapon);
 		if(primary){
 			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
 				h.getPrimary().getAmmo().addCharger();
@@ -31,10 +30,10 @@ public class WeaponContainer extends Collectable{
 				heroes.clear();
 				return true;
 			}
-			h.setPrimaryWeapon(w);
+			h.setPrimaryWeapon(weapon);
 		}
 		else
-			h.setSecondaryWeapon(w);
+			h.setSecondaryWeapon(weapon);
 		mSimController.sendMessage(new SoundMessage(Sounds.take));
 		mEntity.destroy();
 		removePressNotif();

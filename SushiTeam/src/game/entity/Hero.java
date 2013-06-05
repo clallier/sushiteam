@@ -115,15 +115,6 @@ public class Hero extends Entity{
 
 	}
 
-	@Override
-	public void removeBehavior(Class<? extends Behavior> c) {
-		super.removeBehavior(c);
-		if(secondary != null && secondary.getClass() == c){
-			secondary = null;
-		}
-		if(primary != null && primary.getClass() == c)
-			primary = null;
-	}
 
 	public void setPrimaryWeapon(Weapon w){
 		if(primary != null){
@@ -131,6 +122,7 @@ public class Hero extends Entity{
 			primary.dispose();
 		}
 		primary = w;
+		createBehavior(primary);
 		primary.setPrimary(true);
 		swapper.setMod("weapon", primary.getOrientedTexture());
 	}
@@ -145,7 +137,6 @@ public class Hero extends Entity{
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
-
 		if(primary != null && primary.usesAmmo() && primary.getAmmo().getAmmo() == 0 && primary.getAmmo().getLoaders() > 0){
 			if(n == null || n.isDead()){
 				InputType bind = mSimController.getInputs().getInputType(getId());
@@ -154,7 +145,7 @@ public class Hero extends Entity{
 					binds = mSimController.getInputs().joysticks.get(bind).getBind();
 				int key = binds.get(Action.Fire);
 				String s = KeyNames.getName(bind,key);
-				if(bind == InputType.NumpadMouse)
+				if(mouse)
 					s = "Left mouse";
 				n = new BouncingNotification(s + ": Reload");
 				mSimController.createEntity(n, getBody().getPosition());
@@ -172,7 +163,7 @@ public class Hero extends Entity{
 				cwp = true;
 				if(cw >= Constants.weapons.size)
 					cw = 0;
-				setPrimaryWeapon((Weapon) createBehavior(WeaponFactory.createWeapon(Constants.weapons.get(cw))));
+				setPrimaryWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
 			}
 		}else{
 			cwp = false;
@@ -235,9 +226,12 @@ public class Hero extends Entity{
 	}
 
 	public void setSecondaryWeapon(Weapon w){
-		if(secondary != null)
+		if(secondary != null){
 			removeBehavior(secondary);
-		secondary = w;
+			secondary.dispose();  
+		}
+		secondary = w; 
+		createBehavior(secondary);
 		secondary.setPrimary(false);
 	}
 

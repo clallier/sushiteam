@@ -11,7 +11,7 @@ public class Burning extends Burn{
 	public void update(float dTime) {
 		time -= dTime;
 		if(time <= 0){
-			mEntity.removeBehavior(getClass());
+			mEntity.removeBehavior(this);
 		}
 		else{
 			float d = stack/10000f; 
