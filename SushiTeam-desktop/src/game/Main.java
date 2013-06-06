@@ -7,6 +7,7 @@ import com.badlogic.gdx.tools.imagepacker.TexturePacker2;
 import engine.Assets;
 
 public class Main {
+	@SuppressWarnings("unused")
 	public static void main(String[] args) {
 		LwjglApplicationConfiguration cfg = new LwjglApplicationConfiguration();
 		cfg.title = "SushiTeam";

@@ -90,6 +90,7 @@ public class WaveController extends Entity {
 	}
 
 	boolean n = false;
+	@SuppressWarnings("unused")
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);

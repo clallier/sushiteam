@@ -9,7 +9,6 @@ import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
-import game.behavior.tags.WallTAG;
 
 public class BarricadeWall extends Entity {
 

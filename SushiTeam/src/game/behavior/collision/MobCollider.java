@@ -1,6 +1,5 @@
 package game.behavior.collision;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
@@ -34,12 +33,6 @@ public class MobCollider extends Collision {
 		} else if (other.hasBehaviour(WallTAG.class)) {
 			isWallColliding = true;
 		}
-	}
-
-	private Vector2 changeDir() {
-		mDir = new Vector2(MathUtils.random(-1f,1f), MathUtils.random(-1f,1f));
-		mDir.nor();
-		return mDir;
 	}
 
 	@Override
