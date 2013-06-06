@@ -15,7 +15,6 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.KeyNames;
-import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.input.KeyInputProcessor.Action;
@@ -134,6 +133,7 @@ public class Hero extends Entity{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
@@ -151,6 +151,8 @@ public class Hero extends Entity{
 				mSimController.createEntity(n, getBody().getPosition());
 			}
 		}
+		if(secondary != null && secondary.isDestroyed())
+			secondary = null;
 	}
 
 	private void checkCheat() {

@@ -78,7 +78,7 @@ public class Mob extends Entity {
 	protected void initActions() {
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setOrientedTexture(Models.mob);
+		r.setOrientedTexture(new OrientedAnim(Models.mob));
 		// TAG
 		createBehavior(new EnnemyTAG());
 		// CollisionListener

@@ -20,16 +20,16 @@ public class AnimSwapper extends Behavior{
 	public int count;
 	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
-		this.animations.putAll(anims);
+		for (String k : anims.keys()) {
+			animations.put(k, new OrientedAnim(anims.get(k)));
+		}
 	}
-
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		switchToDefault();
 	}
-
 
 	protected void switchToDefault() {
 		switchAnim("default",1);
