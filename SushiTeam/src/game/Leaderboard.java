@@ -15,6 +15,7 @@ import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.OrderedMap;
 
 import engine.Entity;
+import engine.ILeaderboard;
 import engine.SimulationController;
 
 public abstract class Leaderboard implements ILeaderboard{

@@ -14,9 +14,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
+import engine.ILeaderboard;
 import engine.behavior.LayoutBehavior;
 import game.Constants;
-import game.ILeaderboard;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
 import game.Textures;

@@ -1,8 +1,10 @@
 package game.gui;
 
 import engine.Entity;
+import engine.VolumeBehavior;
 
-public class VolumeGui extends Entity{
+
+public class VolumeWidget extends Entity{
 
 	@Override
 	protected void initFixture() {
@@ -12,6 +14,6 @@ public class VolumeGui extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new VolumeButtons());
+		createBehavior(new VolumeBehavior());
 	}
 }

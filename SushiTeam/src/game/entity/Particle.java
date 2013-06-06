@@ -3,21 +3,24 @@ package game.entity;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Entity;
+import engine.Temporary;
 import engine.behavior.TextureRenderer;
 import game.Textures;
-import game.behavior.Temporary;
 
 public class Particle extends Entity{
 
 	protected float ttl;
-	private Temporary tmp;
+	protected Temporary tmp;
+	protected float scale = 1;
+	protected TextureRenderer renderer;
+	
 	public Particle(float s, float ttl) {
-		setmScale(new Vector2(s,s));
+		this.scale = s;
 		this.ttl = ttl;
 	}
 	
 	public Particle(float ttl) {
-		setmScale(new Vector2(1,1));
+		scale = 1;
 		this.ttl = ttl;
 	}
 
@@ -42,8 +45,9 @@ public class Particle extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer t = (TextureRenderer) setRenderer(new TextureRenderer());
-		t.setTexture(Textures.particle);
+		renderer = (TextureRenderer) setRenderer(new TextureRenderer());
+		renderer.setmScale(new Vector2(scale,scale));
+		renderer.setTexture(Textures.particle);
 		if(ttl > 0)
 			tmp = (Temporary)createBehavior(new Temporary(ttl));
 	}

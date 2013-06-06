@@ -81,7 +81,7 @@ public class Turret extends Entity{
 		fsm.createTransition(new TargetLost(fov), s2.getId(), s.getId());
 		
 		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setOrientedTexture(Models.turret);
+		r.setTexture(Models.turret);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default", Models.turret);
 		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));

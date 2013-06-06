@@ -5,9 +5,9 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.Entity;
 import engine.Entity.Orientation;
+import engine.Acceleration;
 import engine.HotPoint;
 import engine.SimulationController;
-import game.behavior.Acceleration;
 import game.behavior.Oscilate;
 import game.entity.EnergyBullet;
 

@@ -1,6 +1,8 @@
 package game.behavior.collision.collectable;
 
+import engine.BouncingNotification;
 import engine.Entity;
+import engine.Notification;
 import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.input.KeyInputProcessor.Action;
@@ -9,8 +11,6 @@ import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;

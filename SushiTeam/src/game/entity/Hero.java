@@ -12,6 +12,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.ObjectMap;
 
+import engine.BouncingNotification;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.KeyNames;
@@ -35,7 +36,6 @@ import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
-import game.gui.BouncingNotification;
 import game.state.Charge;
 
 public class Hero extends Entity{

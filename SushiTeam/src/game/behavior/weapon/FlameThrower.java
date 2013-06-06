@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import engine.HotPoint;
+import engine.Temporary;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
 import game.Ammo;
@@ -9,7 +10,6 @@ import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
-import game.behavior.Temporary;
 import game.entity.Flame;
 import game.entity.Particle;
 

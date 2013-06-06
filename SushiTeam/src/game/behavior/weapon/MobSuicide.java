@@ -1,10 +1,10 @@
 package game.behavior.weapon;
 
+import engine.Collision;
 import engine.Entity;
 import engine.SimulationController;
 import engine.message.SoundMessage;
 import game.Sounds;
-import game.behavior.collision.Collision;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
 import game.entity.Particle;
@@ -33,7 +33,7 @@ public class MobSuicide extends Collision{
 		float a = MathUtils.PI*2/(nbBullet );
 		for(int i = 0;i < nbBullet;i++){
 			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1,mEntity), new Vector2());
-			bullet.d.friendlyFire=true;
+			bullet.dammage.friendlyFire=true;
 			bullet.getBody().setActive(false);
 			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();

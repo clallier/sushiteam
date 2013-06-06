@@ -9,10 +9,13 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Entity;
+import engine.Notification;
 import engine.OrientedAnim;
 import engine.behavior.OrientedTextureRenderer;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
+import engine.fsm.transition.AlwaysTrue;
+import engine.fsm.transition.ComposedTransition;
 import game.Constants;
 import game.Models;
 import game.OrientController;
@@ -34,13 +37,10 @@ import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
-import game.gui.Notification;
 import game.message.GameScoreMsg;
 import game.state.ExecSkill;
 import game.state.MoveState;
 import game.state.StickTarget;
-import game.transition.AlwaysTrue;
-import game.transition.ComposedTransition;
 import game.transition.CooldownReady;
 import game.transition.HeroTargeted;
 import game.transition.TargetFound;
@@ -78,7 +78,7 @@ public class Mob extends Entity {
 	protected void initActions() {
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setOrientedTexture(new OrientedAnim(Models.mob));
+		r.setTexture(new OrientedAnim(Models.mob));
 		// TAG
 		createBehavior(new EnnemyTAG());
 		// CollisionListener

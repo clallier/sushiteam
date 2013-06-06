@@ -8,8 +8,8 @@ import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.message.BaseMessage;
+import engine.message.SwitchAnim;
 import game.message.SushiMessageType;
-import game.message.SwitchAnim;
 
 public class AnimSwapper extends Behavior{
 
@@ -58,7 +58,7 @@ public class AnimSwapper extends Behavior{
 			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
 			switchMods(animations.get(state));
 			if(animations.containsKey(state)){
-				b.setOrientedTexture(animations.get(state));
+				b.setTexture(animations.get(state));
 			}else{
 				throw new IllegalArgumentException("state " +state + " does not exist");
 			}

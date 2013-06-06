@@ -5,11 +5,11 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.Entity;
+import engine.Temporary;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
 import game.Constants;
 import game.behavior.AnimSwapper;
-import game.behavior.Temporary;
 import game.behavior.tags.CollectableTag;
 
 public class Box extends Entity {

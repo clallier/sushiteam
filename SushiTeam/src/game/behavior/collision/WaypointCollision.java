@@ -2,6 +2,7 @@ package game.behavior.collision;
 
 import com.badlogic.gdx.math.Vector2;
 
+import engine.Collision;
 import engine.Entity;
 
 public class WaypointCollision extends Collision{

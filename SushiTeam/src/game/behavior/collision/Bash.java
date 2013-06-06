@@ -1,12 +1,13 @@
 package game.behavior.collision;
 
+import engine.Collision;
 import engine.Entity;
 import engine.message.SoundMessage;
+import engine.message.SwitchAnim;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
-import game.message.SwitchAnim;
 
 public class Bash extends Collision {
 	float cd = 3000;

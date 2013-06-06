@@ -1,13 +1,13 @@
 package game.behavior.collision.collectable;
 
+import engine.BouncingNotification;
 import engine.Entity;
+import engine.Notification;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 
 public class AmmoContainer extends Collectable{
 

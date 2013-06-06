@@ -27,7 +27,7 @@ public class AmmoBox extends Box{
 			animName = Models.rocketCrate;
 		else if(container.getAmmoType() == Ammo.AmmoType.Shell)
 			animName = Models.shellCrate;
-		r.setOrientedTexture(animName);
+		r.setTexture(animName);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",animName);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));

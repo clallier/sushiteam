@@ -1,8 +1,10 @@
 package game.entity;
 
+import engine.Notification;
 import engine.OrientedAnim;
 import engine.fsm.State;
 import engine.fsm.test.EntityAction;
+import engine.fsm.transition.TimeTransition;
 import game.Constants;
 import game.Models;
 import game.Strings;
@@ -14,7 +16,6 @@ import game.behavior.weapon.BossLaser;
 import game.behavior.weapon.BossScanner;
 import game.behavior.weapon.Weapon;
 import game.genetics.MoveGene;
-import game.gui.Notification;
 import game.state.ChargeTo;
 import game.state.ChargeToTarget;
 import game.state.ChargeTowardCenter;
@@ -23,7 +24,6 @@ import game.transition.CooldownReady;
 import game.transition.OnCooldown;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
-import game.transition.TimeTransition;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;

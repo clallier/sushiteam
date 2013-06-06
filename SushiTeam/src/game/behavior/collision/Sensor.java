@@ -1,5 +1,6 @@
 package game.behavior.collision;
 
+import engine.Collision;
 import engine.Entity;
 import engine.message.CollisionMessage;
 import engine.message.MessageType;

@@ -14,7 +14,7 @@ public class LifeBox extends Box{
 		super.initActions();
 		OrientedAnim animName = Models.lifeCrate; 
 		createBehavior(new LifeContainer());
-		r.setOrientedTexture(animName);
+		r.setTexture(animName);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",animName);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));

@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
 import engine.Entity;
+import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
@@ -32,7 +33,7 @@ import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.IntroScreen;
 import game.gui.PlayerControlInfo;
-import game.gui.VolumeGui;
+import game.gui.VolumeWidget;
 import game.state.RandomMotion;
 
 
@@ -135,7 +136,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	private void showIntro() {
 		clearGameScreen();
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new IntroScreen(), new Vector2());
 	}
 
@@ -184,7 +185,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public void createControlScreen() {
 		clearGameScreen();
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new ControlConfigurator(), 0, 0);
 	}
 
@@ -195,7 +196,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		this.infos = infos;
 		// mapfe
 		createEntity(new SimulationMap(), 0, 0);
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		if(infos == null){
 			createPlayer(new Hero(true,false), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));

@@ -1,11 +1,11 @@
 package game.behavior.collision.collectable;
 
 import engine.Entity;
+import engine.Notification;
 import engine.message.SoundMessage;
 import game.Sounds;
 import game.behavior.stim.Stim;
 import game.behavior.tags.HeroTAG;
-import game.gui.Notification;
 
 public class StimContainer extends Collectable{
 	Stim stim;

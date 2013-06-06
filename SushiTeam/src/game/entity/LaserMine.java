@@ -1,8 +1,8 @@
 package game.entity;
 
 import engine.Entity;
+import engine.Temporary;
 import game.behavior.LaserSource;
-import game.behavior.Temporary;
 
 public class LaserMine extends Entity{
 

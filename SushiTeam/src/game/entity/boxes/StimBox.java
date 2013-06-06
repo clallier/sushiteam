@@ -18,7 +18,7 @@ public class StimBox extends Box{
 		super.initActions();
 		cont = (StimContainer) createBehavior(new StimContainer());
 		setStim(s);
-		r.setOrientedTexture(s.getTextureName());
+		r.setTexture(s.getTextureName());
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",s.getTextureName());
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));

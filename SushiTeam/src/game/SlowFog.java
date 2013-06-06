@@ -40,7 +40,7 @@ public class SlowFog extends FOV{
 			pos.y += (mEntity.getSize().y+1)*sin;
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			Flame p = (Flame) mSimController.createParticle(new Flame(500,mEntity), pos);
-			p.d.setDammage(0);
+			p.dammage.setDammage(0);
 			p.getBody().setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));
 			p.getBody().setTransform(pos, a);
 		}

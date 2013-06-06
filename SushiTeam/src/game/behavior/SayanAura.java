@@ -3,6 +3,7 @@ package game.behavior;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
+import engine.Acceleration;
 import engine.behavior.Behavior;
 import game.entity.Particle;
 

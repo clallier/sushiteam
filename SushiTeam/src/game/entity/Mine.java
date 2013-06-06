@@ -38,7 +38,7 @@ public class Mine extends Entity{
 	protected void initActions(){
 		super.initActions();
 		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setOrientedTexture(Models.mine);
+		r.setTexture(Models.mine);
 		createBehavior(new Explode(src));
 	}
 
