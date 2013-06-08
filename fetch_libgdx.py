@@ -29,7 +29,7 @@ project_name = "SushiTeam"
 loc_dir = tempfile.mkdtemp()
 
 print ("\r\n downloading");
-#urllib.urlretrieve(rem_file, loc_file, dlProgress)
+urllib.urlretrieve(rem_file, loc_file, dlProgress);
 print ("\r\n downloading done");
 
 print ("\r\n decompressing")
