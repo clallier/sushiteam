@@ -1,7 +1,7 @@
 package game.entity;
 
-import engine.Entity;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Sounds;
 import game.Textures;
 import game.behavior.DropOnDeath;

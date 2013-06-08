@@ -2,9 +2,9 @@ package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Constants;
 
 public class SimulationMap extends Entity {
@@ -27,7 +27,7 @@ public class SimulationMap extends Entity {
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture("ground");	
-		setmScale(new Vector2(Constants.worldw/40f,Constants.worldh/40f));
+		r.setmScale(new Vector2(Constants.worldw/40f,Constants.worldh/40f));
 		generateBuildings(s, w, h);
 		generateLimits(w, h);
 		generateWaypoints();

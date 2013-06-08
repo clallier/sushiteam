@@ -6,9 +6,9 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
+import engine.message.SwitchAnim;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
-import game.message.SwitchAnim;
 
 public class MoveController extends Behavior{
 

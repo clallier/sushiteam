@@ -1,6 +1,6 @@
 package game.state;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.behavior.skill.Skill;
 
 public class ExecSkill extends EntityState{

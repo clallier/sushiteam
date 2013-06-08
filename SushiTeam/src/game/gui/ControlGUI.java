@@ -10,10 +10,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
+import engine.entity.Entity;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.SoundMessage;
@@ -117,7 +117,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	public void initGUI() {
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
 

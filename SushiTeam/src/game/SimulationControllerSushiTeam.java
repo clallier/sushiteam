@@ -8,8 +8,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
-import engine.Entity;
+import engine.ILeaderboard;
 import engine.InputController.InputType;
+import engine.entity.Entity;
 import engine.SimulationController;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
@@ -32,7 +33,7 @@ import game.genetics.MoveGene;
 import game.gui.ControlGUI.InputData;
 import game.gui.IntroScreen;
 import game.gui.PlayerControlInfo;
-import game.gui.VolumeGui;
+import game.gui.VolumeWidget;
 import game.state.RandomMotion;
 
 
@@ -46,63 +47,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 	
 	
-	
-	/**
-	 * Keep here, used to generate correspondance between keys and string
-	 */
-//	int max = 0;
-//	public void printKeysToFile(String file) throws IOException{ //To be used only on desktop and debug mode to generate a new key correspondance file
-//		HashMap<Integer, String> keyNames = new HashMap<Integer, String>();
-//		for (Field f : Keys.class.getFields()) {
-//			String st =f.getName();
-//			try {
-//				if(!st.contains("META")){
-//					int value = (Integer) f.getInt(null);
-//					if(value > max)
-//						max = value;
-//					keyNames.put(value, st);
-//				}
-//			} catch (IllegalArgumentException e) {
-//				e.printStackTrace();
-//			} catch (IllegalAccessException e) {
-//				e.printStackTrace();
-//			} catch (SecurityException e) {
-//				e.printStackTrace();
-//			}
-//		}
-//		FileWriter w = new FileWriter(file);
-//		w.write("import java.util.HashMap;\n");
-//		w.write("public class KeyNames {\n");
-//		w.write("private static HashMap<Integer,String>keyNames = new HashMap<Integer,String>();\n");
-//		for (int i = 0 ;i < max; i++) {
-//			if(keyNames.containsKey(i)){
-//				if(i == -1){
-//					w.write("public static final String AnyKey"+" = \"" +keyNames.get(i)+"\";\n");
-//				}else{
-//					w.write("public static final String Key"+i+" = \"" +keyNames.get(i)+"\";\n");
-//				}
-//			}
-//		}
-//		w.write("public void init(){\n");
-//		for (Integer i : keyNames.keySet()) {
-//			if(i == -1){
-//				w.write("keyNames.put("+i+",AnyKey);\n");
-//			}
-//			else{
-//				w.write("keyNames.put("+i+",Key"+i+");\n");
-//			}
-//		}
-//		w.write("}\n");
-//
-//		w.write("public static String getName(int key){return keyNames.get(key);};\n");
-//
-//		w.write("}\n");
-//		w.close();
-//	}
+
 
 	@Override
 	public void init(String file) {
-		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
+		getSimulationRenderer().setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
 
 //		try {
 //			printKeysToFile("KeyNames.java");
@@ -129,13 +78,13 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				createGameScreen(null);
 			}
 		}
-		mSimulationRenderer.setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
+		getSimulationRenderer().setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
 
 	}
 
 	private void showIntro() {
 		clearGameScreen();
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new IntroScreen(), new Vector2());
 	}
 
@@ -184,7 +133,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	public void createControlScreen() {
 		clearGameScreen();
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new ControlConfigurator(), 0, 0);
 	}
 
@@ -195,7 +144,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		this.infos = infos;
 		// mapfe
 		createEntity(new SimulationMap(), 0, 0);
-		createEntity(new VolumeGui(), 0,0);
+		createEntity(new VolumeWidget(), 0,0);
 		if(infos == null){
 			createPlayer(new Hero(true,false), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));

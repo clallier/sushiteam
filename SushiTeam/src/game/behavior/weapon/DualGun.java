@@ -1,7 +1,7 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
 import engine.message.SoundMessage;
+import engine.render.HotPoint;
 import game.Constants;
 import game.Models;
 import game.Sounds;

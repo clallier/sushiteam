@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 import engine.Assets;
 import engine.GameScreen;
+import engine.ILeaderboard;
 import engine.SimulationRenderer;
 
 public class SushiGame extends Game {

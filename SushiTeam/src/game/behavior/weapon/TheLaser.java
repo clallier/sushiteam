@@ -1,9 +1,9 @@
 package game.behavior.weapon;
 
-import engine.Entity;
-import engine.Entity.Orientation;
-import engine.HotPoint;
+import engine.entity.Entity;
+import engine.entity.Entity.Orientation;
 import engine.message.SoundMessage;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Models;

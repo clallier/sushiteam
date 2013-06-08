@@ -1,15 +1,15 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
+import engine.behavior.tools.Temporary;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
-import game.behavior.Temporary;
 import game.entity.Flame;
 import game.entity.Particle;
 

@@ -20,8 +20,8 @@ public class ButtonsGUI extends LayoutBehavior{
 
 	@Override
 	protected void initGUI() {
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
 		layout.setPosition(Constants.viewportw-Constants.viewporth/5, Constants.viewporth/10);
 		Bb = new Button(new Button.ButtonStyle(up,down,up));
 		Ab = new Button(new Button.ButtonStyle(up,down,up));

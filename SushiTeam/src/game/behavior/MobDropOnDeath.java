@@ -1,23 +1,32 @@
 package game.behavior;
 
-import engine.Entity;
+import engine.entity.Entity;
+import game.Constants;
+import game.Constants.WeaponDrop;
 import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
+import game.behavior.weapon.Weapon;
 import game.entity.Hero;
+import game.entity.WaveController;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.LifeBox;
 import game.entity.boxes.StimBox;
+import game.entity.boxes.WeaponBox;
+import game.factory.WeaponFactory;
 
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.utils.Array;
 
 
 public class MobDropOnDeath extends DropOnDeath {
 
-	public enum dropType{ammo,life,stim,overdrive};
-	dropType type;
+	public enum dropType{ammo,life,stim,overdrive, weapon};
+	public dropType type;
+	public WaveController w;
 
-	public MobDropOnDeath(dropType d){
+	public MobDropOnDeath(WaveController wave, dropType d){
 		this.type = d;
+		this.w = wave;
 	}
 
 	@Override
@@ -38,6 +47,14 @@ public class MobDropOnDeath extends DropOnDeath {
 				StimBox s = new StimBox();
 				s.setStim(new SpeedStim());
 			}
+			break;
+		case weapon:
+			int wid = w.getWaveId()/Constants.waveCycle;
+			wid = Math.min(wid, Constants.weaponsTiers.size-1);
+			WeaponBox c = new WeaponBox();
+			Array<WeaponDrop> we = Constants.weaponsTiers.get(wid);
+			WeaponDrop drop = we.get(MathUtils.random.nextInt(we.size));
+			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
 			break;
 		case life:
 			LifeBox l = new LifeBox();

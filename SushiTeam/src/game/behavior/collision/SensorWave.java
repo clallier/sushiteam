@@ -1,7 +1,7 @@
 package game.behavior.collision;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 import engine.message.SoundMessage;
 import game.Sounds;
 import game.entity.Projectile;

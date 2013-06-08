@@ -2,10 +2,9 @@ package game.entity;
 
 import com.badlogic.gdx.graphics.Color;
 
-import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.behavior.tools.Acceleration;
+import engine.entity.Entity;
 import game.Textures;
-import game.behavior.Acceleration;
 import game.behavior.collision.Burn;
 
 public class Flame extends Bullet{
@@ -17,13 +16,11 @@ public class Flame extends Bullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		d.setSound(null);
-		d.setDammage(0.2f);
+		dammage.setSound(null);
+		dammage.setDammage(0.2f);
 		createBehavior(new Burn());
 		Acceleration a = (Acceleration) createBehavior(new Acceleration());
 		a.setAcc(-1.5f);
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.oil);
-		r.setColor(new Color(1,1,1,0.2f));
+		renderer.setTexture(Textures.oil);
 	}
 }

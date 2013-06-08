@@ -14,9 +14,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
+import engine.ILeaderboard;
 import engine.behavior.LayoutBehavior;
 import game.Constants;
-import game.ILeaderboard;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
 import game.Textures;
@@ -92,7 +92,7 @@ public class ScoreGUI extends LayoutBehavior{
 //		ILeaderboard le = ss.getBoard();
 //		le.submitScore("test", "t e s", (int) score);
 
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		
 		if(!Constants.hard)
@@ -108,8 +108,8 @@ public class ScoreGUI extends LayoutBehavior{
 		end2.setAlignment(Align.center);
 		layout.add(version);
 		layout.row();
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
 		layout.setPosition(0,0);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		st.font = fnt;

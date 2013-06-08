@@ -1,6 +1,6 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
+import engine.render.HotPoint;
 import game.Constants;
 
 public class Gun extends BaseGun {

@@ -1,11 +1,11 @@
 package game.behavior.collision.collectable;
 
-import engine.Entity;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import game.Constants;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 import game.message.DammageMessage;
 
 public class LifeContainer extends Collectable{

@@ -3,10 +3,10 @@ package game.behavior.weapon;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
-import engine.HotPoint;
 import engine.SimulationController;
+import engine.entity.Entity;
 import engine.message.SoundMessage;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Sounds;

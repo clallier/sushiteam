@@ -2,7 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
+import engine.entity.Entity;
 
 public class Container extends Entity {
 

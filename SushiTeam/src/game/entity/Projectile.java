@@ -2,7 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.behavior.collision.Dammage;
 import game.behavior.tags.AllyTag;
 
@@ -22,15 +22,15 @@ public abstract class Projectile extends Particle{
 		}
 	}
 
-	public Dammage d;
+	public Dammage dammage;
 
 	@Override
 	protected void initActions() {
 		super.initActions();
-		d = (Dammage) createBehavior(new Dammage());
-		d.ennemy = ennemy;
-		d.friendlyFire = friendlyFire;
-		d.setDammage(getDammage());
+		dammage = (Dammage) createBehavior(new Dammage());
+		dammage.ennemy = ennemy;
+		dammage.friendlyFire = friendlyFire;
+		dammage.setDammage(getDammage());
 	}
 	
 	@Override

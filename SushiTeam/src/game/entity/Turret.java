@@ -6,11 +6,11 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
-import engine.OrientedAnim;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.Entity;
 import engine.fsm.FSM;
 import engine.fsm.State;
+import engine.render.OrientedAnim;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
@@ -81,7 +81,7 @@ public class Turret extends Entity{
 		fsm.createTransition(new TargetLost(fov), s2.getId(), s.getId());
 		
 		OrientedTextureRenderer r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setOrientedTexture(Models.turret);
+		r.setTexture(Models.turret);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default", Models.turret);
 		AnimSwapper swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));

@@ -3,11 +3,11 @@ package game.behavior.weapon;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
-import engine.Entity;
-import engine.Entity.Orientation;
-import engine.HotPoint;
+import engine.behavior.tools.Acceleration;
+import engine.entity.Entity;
+import engine.entity.Entity.Orientation;
+import engine.render.HotPoint;
 import engine.SimulationController;
-import game.behavior.Acceleration;
 import game.behavior.Oscilate;
 import game.entity.EnergyBullet;
 

@@ -3,7 +3,8 @@ package game.behavior.collision;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.behavior.tags.WallTAG;
 import game.message.MobCollideMessage;
