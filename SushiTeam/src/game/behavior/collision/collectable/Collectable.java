@@ -1,7 +1,7 @@
 package game.behavior.collision.collectable;
 
-import engine.Collision;
-import engine.Entity;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.message.InteractionMessage;
 import game.message.SushiMessageType;

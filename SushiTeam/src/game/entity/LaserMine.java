@@ -1,7 +1,7 @@
 package game.entity;
 
-import engine.Entity;
-import engine.Temporary;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
 import game.behavior.LaserSource;
 
 public class LaserMine extends Entity{

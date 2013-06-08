@@ -1,8 +1,8 @@
 package game.behavior.collision.collectable;
 
-import engine.BouncingNotification;
-import engine.Entity;
-import engine.Notification;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.message.SoundMessage;
 import game.Ammo;
 import game.Sounds;

@@ -1,7 +1,7 @@
 package game.gui;
 
-import engine.Entity;
-import engine.VolumeBehavior;
+import engine.behavior.tools.VolumeBehavior;
+import engine.entity.Entity;
 
 
 public class VolumeWidget extends Entity{

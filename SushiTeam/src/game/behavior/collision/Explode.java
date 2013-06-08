@@ -1,8 +1,8 @@
 package game.behavior.collision;
 
-import engine.Collision;
-import engine.Entity;
 import engine.SimulationController;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
 import engine.message.SoundMessage;
 import game.Sounds;
 import game.entity.Bullet;

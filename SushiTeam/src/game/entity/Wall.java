@@ -6,8 +6,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.Constants;
 import game.behavior.tags.WallTAG;

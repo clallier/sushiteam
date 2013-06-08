@@ -1,7 +1,7 @@
 package game.behavior.collision;
 
-import engine.Collision;
-import engine.Entity;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
 import engine.message.SoundMessage;
 import engine.message.SwitchAnim;
 import game.Sounds;

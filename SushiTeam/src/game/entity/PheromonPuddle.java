@@ -3,10 +3,10 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
-import engine.Entity;
-import engine.Temporary;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
 import game.Textures;
 import game.behavior.PheromonBeacon;
 

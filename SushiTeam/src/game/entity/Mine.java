@@ -5,8 +5,8 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.Entity;
 import game.Models;
 import game.behavior.collision.Explode;
 

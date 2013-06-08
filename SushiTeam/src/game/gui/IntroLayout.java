@@ -25,10 +25,10 @@ public class IntroLayout extends LayoutBehavior {
 
 	@Override
 	protected void initGUI() {
-		Assets a = mSimController.mSimulationRenderer.mAssets;
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		Assets a = mSimController.getSimulationRenderer().mAssets;
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		TextButtonStyle check = new TextButtonStyle(up,down,down);
 		check.font = fnt;
 		try {

@@ -2,10 +2,10 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
-import engine.Temporary;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
 import engine.message.SoundMessage;
 import game.Models;
 import game.Sounds;

@@ -1,6 +1,6 @@
 package game.entity.boxes;
 
-import engine.OrientedAnim;
+import engine.render.OrientedAnim;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Models;

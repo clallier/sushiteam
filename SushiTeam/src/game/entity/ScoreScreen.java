@@ -1,6 +1,6 @@
 package game.entity;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.behavior.ScoreGUI;
 
 public class ScoreScreen extends Entity{

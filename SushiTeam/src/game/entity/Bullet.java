@@ -2,7 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.Sounds;
 import game.Textures;
 

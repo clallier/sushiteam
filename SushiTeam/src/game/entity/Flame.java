@@ -2,8 +2,8 @@ package game.entity;
 
 import com.badlogic.gdx.graphics.Color;
 
-import engine.Acceleration;
-import engine.Entity;
+import engine.behavior.tools.Acceleration;
+import engine.entity.Entity;
 import game.Textures;
 import game.behavior.collision.Burn;
 

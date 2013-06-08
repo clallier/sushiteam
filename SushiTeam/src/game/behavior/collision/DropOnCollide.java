@@ -2,8 +2,8 @@ package game.behavior.collision;
 
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 
 public class DropOnCollide extends Explode{
 

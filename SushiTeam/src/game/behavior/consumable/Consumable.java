@@ -1,8 +1,8 @@
 package game.behavior.consumable;
 
-import engine.Entity;
-import engine.HotPoint;
 import engine.SimulationController;
+import engine.entity.Entity;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.behavior.weapon.Weapon;
 

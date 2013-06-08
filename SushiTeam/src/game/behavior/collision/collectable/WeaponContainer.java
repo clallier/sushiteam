@@ -1,10 +1,10 @@
 package game.behavior.collision.collectable;
 
-import engine.BouncingNotification;
-import engine.Entity;
-import engine.Notification;
 import engine.InputController.InputType;
 import engine.KeyNames;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.SoundMessage;
 import game.Sounds;

@@ -21,7 +21,7 @@ public class WaveGUI extends LayoutBehavior{
 	@Override
 	protected void initGUI() {
 		w = (WaveController) mEntity;
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 

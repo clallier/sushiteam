@@ -14,9 +14,9 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.OrderedMap;
 
-import engine.Entity;
 import engine.ILeaderboard;
 import engine.SimulationController;
+import engine.entity.Entity;
 
 public abstract class Leaderboard implements ILeaderboard{
 	//protected static final String url = "http://localhost:8888/scoreboard";

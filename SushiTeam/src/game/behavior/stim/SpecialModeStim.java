@@ -1,6 +1,6 @@
 package game.behavior.stim;
 
-import engine.OrientedAnim;
+import engine.render.OrientedAnim;
 import game.Models;
 import game.entity.Hero;
 public class SpecialModeStim extends Stim{

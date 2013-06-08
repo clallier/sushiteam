@@ -12,11 +12,11 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.BouncingNotification;
-import engine.Entity;
 import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
 import engine.fsm.FSM;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.InputMessage;
@@ -284,7 +284,7 @@ public class Hero extends Entity{
 
 	public Drawable getPortrait() {
 		try {
-			return mSimController.mSimulationRenderer.mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
+			return mSimController.getSimulationRenderer().mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}

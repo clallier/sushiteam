@@ -1,9 +1,9 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
-import engine.Temporary;
+import engine.behavior.tools.Temporary;
 import engine.message.SoundMessage;
 import engine.message.SoundMessage.Order;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Constants;

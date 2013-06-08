@@ -3,8 +3,8 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.collision.EnnemyTAG;

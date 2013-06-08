@@ -7,8 +7,8 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.SoundMessage;
 import game.Ammo.AmmoType;

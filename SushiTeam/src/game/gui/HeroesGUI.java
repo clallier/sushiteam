@@ -5,8 +5,8 @@ import java.io.FileNotFoundException;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
 import engine.behavior.LayoutBehavior;
+import engine.entity.Entity;
 import game.Constants;
 import game.Textures;
 import game.entity.Hero;
@@ -33,7 +33,7 @@ public class HeroesGUI extends LayoutBehavior {
 		layout.add().width(Constants.screenw/2.5f);
 		layout.add(table2).width(Constants.screenw/4).right();
 		try {
-			layout.setBackground(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
+			layout.setBackground(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.valid));
 		} catch (FileNotFoundException e1) {
 			e1.printStackTrace();
 		}

@@ -107,7 +107,7 @@ public class PlayerControlInfo extends Table{
 	public void setData(InputData d){
 		this.data = d;
 		if(data == null){
-			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 			binds.setVisible(false);
 			options.setVisible(false);
 			buttons.setVisible(false);
@@ -188,16 +188,16 @@ public class PlayerControlInfo extends Table{
 
 	public void createPlayerGUI(){
 		NinePatchDrawable up = null,down = null;
-		up = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		down = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
-		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		up = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		down = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
+		BitmapFont fnt = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
 		labelstyle = new LabelStyle(fnt,Color.WHITE);
 		hint = new Label("",labelstyle);
 		hint.setFontScale(0.5f);
 		check = new TextButtonStyle(up,down,down);
 		check.over = down;
 		style = new TextButtonStyle(up,down,up);
-		style.font = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		style.font = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
 		check.font = style.font;
 		typeLabel = new Label("",labelstyle);
 		typeLabel.setFontScale(0.5f);
@@ -212,7 +212,7 @@ public class PlayerControlInfo extends Table{
 		add(body);
 		try {
 			add(createButtons());
-			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -287,7 +287,7 @@ public class PlayerControlInfo extends Table{
 	
 	private Actor createBindView() {
 		binds = new Table();
-		binds.setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+		binds.setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 		return binds;
 	}
 

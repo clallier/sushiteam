@@ -2,9 +2,9 @@ package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Constants;
 
 public class SimulationMap extends Entity {

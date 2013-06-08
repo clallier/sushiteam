@@ -8,14 +8,14 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
-import engine.Notification;
-import engine.OrientedAnim;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.fsm.FSM;
 import engine.fsm.Transition;
 import engine.fsm.transition.AlwaysTrue;
 import engine.fsm.transition.ComposedTransition;
+import engine.render.OrientedAnim;
 import game.Constants;
 import game.Models;
 import game.OrientController;

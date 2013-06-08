@@ -3,7 +3,7 @@ package game.factory;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.OrientedAnim;
+import engine.render.OrientedAnim;
 import game.Constants;
 import game.Constants.HeroIdentity;
 import game.Models;

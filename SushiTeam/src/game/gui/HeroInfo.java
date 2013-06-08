@@ -44,7 +44,7 @@ public class HeroInfo extends Table{
 		this.h = h;
 		portrait = new Image(h.getPortrait());
 		skin = new Skin();
-		skin.add("default", sim.mSimulationRenderer.mAssets.getFont(Constants.font));
+		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
 		s.font = skin.getFont("default");
 		skin.add("default", s);
@@ -77,7 +77,7 @@ public class HeroInfo extends Table{
 			texture = Textures.GUILife5;
 
 		try {
-			return new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(texture));
+			return new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(texture));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -88,7 +88,7 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.setTransform(true);
 		try {
-			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			secWeapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			secLabel = new Label("secondary",new LabelStyle(skin.getFont("default"), Color.WHITE));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
@@ -102,11 +102,11 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.align(Align.left);
 		try {
-			weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			weapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			ammoImg = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
+			loader = new Image(sim.getSimulationRenderer().mAssets.getTexture("default"));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -129,9 +129,9 @@ public class HeroInfo extends Table{
 
 	private void  refreshPrimary(){
 		try {
-			weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
-			ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
-			loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
+			weapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getWeaponTexture())));
+			ammoImg.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getAmmoTexture())));
+			loader.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getLoaderTexture())));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -139,7 +139,7 @@ public class HeroInfo extends Table{
 
 	private void  refreshSecondary(){
 		try {
-			secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+			secWeapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.secondary.getWeaponTexture())));
 			secLabel.setText(h.getSecondary().getName());
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();

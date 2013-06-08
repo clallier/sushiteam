@@ -1,10 +1,10 @@
 package game.entity;
 
-import engine.Notification;
-import engine.OrientedAnim;
+import engine.entity.Notification;
 import engine.fsm.State;
 import engine.fsm.test.EntityAction;
 import engine.fsm.transition.TimeTransition;
+import engine.render.OrientedAnim;
 import game.Constants;
 import game.Models;
 import game.Strings;

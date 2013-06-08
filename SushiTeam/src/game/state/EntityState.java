@@ -2,7 +2,7 @@ package game.state;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
+import engine.entity.Entity;
 import engine.fsm.State;
 import engine.message.InputMessage;
 

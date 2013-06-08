@@ -1,6 +1,6 @@
 package game.behavior;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
 import game.entity.Hero;

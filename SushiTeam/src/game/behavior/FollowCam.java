@@ -37,7 +37,7 @@ public class FollowCam extends Behavior{
 			pos.y = h/2;
 		}
 		
-		mSimController.mSimulationRenderer.setCamPos(pos.x, pos.y);
+		mSimController.getSimulationRenderer().setCamPos(pos.x, pos.y);
 	}
 }
 

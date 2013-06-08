@@ -3,7 +3,7 @@ package game;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Assets;
-import engine.behavior.Anim;
+import engine.render.Anim;
 
 public class Anims {
 	public static Anim turretL, turretR, turretF, turretB;

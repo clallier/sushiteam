@@ -8,8 +8,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
 import engine.Trigger;
+import engine.entity.Entity;
 import game.Constants;
 import game.Constants.MobType;
 import game.behavior.MobDropOnDeath.dropType;

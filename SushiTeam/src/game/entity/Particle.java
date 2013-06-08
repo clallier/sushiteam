@@ -2,9 +2,9 @@ package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
-import engine.Temporary;
 import engine.behavior.TextureRenderer;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
 import game.Textures;
 
 public class Particle extends Entity{
