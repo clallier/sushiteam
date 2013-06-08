@@ -2,7 +2,7 @@ package game.behavior.weapon;
 
 import engine.entity.Entity;
 import engine.entity.Entity.Orientation;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -60,9 +60,9 @@ public class TheLaser extends Weapon{
 		float amp = 100;
 		float dec = 0.5f;
 		if(special){
-			mSimController.sendMessage(new SoundMessage(Sounds.laserFireS));
+			mSimController.sendMessage(new PlaySound(Sounds.laserFireS));
 		}else{
-			mSimController.sendMessage(new SoundMessage(Sounds.laserFireN));
+			mSimController.sendMessage(new PlaySound(Sounds.laserFireN));
 			
 		}
 		Body src = mEntity.getBody();

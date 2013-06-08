@@ -16,7 +16,7 @@ import engine.behavior.LayoutBehavior;
 import engine.entity.Entity;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.Constants.lang;
 import game.SimulationControllerSushiTeam;
@@ -192,7 +192,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	private void newPlayer(InputType t) {
 		if(nbPlayer < slots.length){
-			mSimController.sendMessage(new SoundMessage(Sounds.newPlayer));
+			mSimController.sendMessage(new PlaySound(Sounds.newPlayer));
 			currentSlot = getCurrentSlot();
 			System.out.println("new player at slot " + currentSlot + " using " + t);
 			taken[t.ordinal()] = true;

@@ -48,8 +48,6 @@ public class WeaponFactory {
 			return new MineLauncher();
 		else if(c == ConsoDrop.Pheromon)
 			return new Pheromon();
-		else if(c == ConsoDrop.Revive)
-			return new Revive();
 		else return new TurretKit();
 	}
 	

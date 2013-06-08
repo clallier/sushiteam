@@ -3,7 +3,7 @@ package game.behavior.weapon;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -60,7 +60,7 @@ public class RocketLauncher extends Weapon{
 			createEntityProj(pos, new SpecialRocket(mEntity), power, range, 0);
 		else
 			createEntityProj(pos, new Rocket(mEntity), power, range, 0);
-		mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+		mSimController.sendMessage(new PlaySound(Sounds.bullet));
 		return true;
 	}
 

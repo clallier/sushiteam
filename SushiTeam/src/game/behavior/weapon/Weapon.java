@@ -12,7 +12,7 @@ import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import engine.render.OrientedAnim;
 import game.Ammo;
@@ -36,7 +36,7 @@ public abstract class Weapon extends Behavior{
 	private boolean toggled;
 	private Ammo ammo;
 	public boolean disabled = false;
-	private boolean useAmmo = false;
+	private final boolean useAmmo = false;
 	private boolean primary = true;
 	public boolean special = false;
 	private boolean continuousFire = true;
@@ -196,7 +196,7 @@ public abstract class Weapon extends Behavior{
 	protected void reload() {
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
-		mSimController.sendMessage(new SoundMessage(reloadSound)); 
+		mSimController.sendMessage(new PlaySound(reloadSound)); 
 		mSimController.createEntity(new Notification("Second! I reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 	}
 
@@ -255,7 +255,7 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public void setUseAmmo(boolean useAmmo) {
-		this.useAmmo = useAmmo;
+		//this.useAmmo = useAmmo;
 	}
 
 	public String getTexture(){

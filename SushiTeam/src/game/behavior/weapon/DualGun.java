@@ -1,6 +1,6 @@
 package game.behavior.weapon;
 
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Constants;
 import game.Models;
@@ -63,7 +63,7 @@ public class DualGun extends BaseGun{
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				createProjectile(p, new Beam(-1,4,mEntity), power, range,d);
-				mSimController.sendMessage(new SoundMessage(Sounds.shortLaser));
+				mSimController.sendMessage(new PlaySound(Sounds.shortLaser));
 			}
 			incrementDev();
 			return true;

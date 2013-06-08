@@ -1,6 +1,6 @@
 package game.behavior.weapon;
 
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Sounds;
@@ -43,7 +43,7 @@ public abstract class BaseGun extends Weapon {
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				createProjectile(p, new Bullet(-1,mEntity), power, range,d);
-				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+				mSimController.sendMessage(new PlaySound(Sounds.bullet));
 			}
 			incrementDev();
 		return true;

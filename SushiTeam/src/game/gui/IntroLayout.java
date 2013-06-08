@@ -12,7 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.Assets;
 import engine.behavior.LayoutBehavior;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.SimulationControllerSushiTeam;
 import game.Sounds;
@@ -45,7 +45,7 @@ public class IntroLayout extends LayoutBehavior {
 				@Override
 				public void changed(ChangeEvent event, Actor actor) {
 					start();
-					mSimController.sendMessage(new SoundMessage(Sounds.button));
+					mSimController.sendMessage(new PlaySound(Sounds.button));
 				}
 			});
 		} catch (FileNotFoundException e) {

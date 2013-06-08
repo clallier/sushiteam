@@ -1,6 +1,6 @@
 package game.behavior.weapon;
 
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -69,7 +69,7 @@ public class Shotgun extends Weapon{
 				createProjectile(p, new ShellBullet(-1,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 			}
 		}
-		mSimController.sendMessage( new SoundMessage(Sounds.shotgun));
+		mSimController.sendMessage( new PlaySound(Sounds.shotgun));
 		return bullets;
 	}
 

@@ -4,7 +4,7 @@ import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.Sounds;
 import game.Textures;
@@ -246,7 +246,7 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void toggleReady(){
-		sim.sendMessage(new SoundMessage(Sounds.button));
+		sim.sendMessage(new PlaySound(Sounds.button));
 		ready = !ready;
 	}
 
@@ -307,7 +307,7 @@ public class PlayerControlInfo extends Table{
 			data.clearBinds();
 			readyButton.setChecked(false);
 			focus = data.actions.get(0);
-			sim.sendMessage(new SoundMessage(Sounds.button));
+			sim.sendMessage(new PlaySound(Sounds.button));
 		}
 		if(rebind){
 			readyButton.setVisible(false);

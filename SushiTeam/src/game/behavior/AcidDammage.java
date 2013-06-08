@@ -1,7 +1,7 @@
 package game.behavior;
 
 import engine.behavior.Behavior;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.Sounds;
 import game.behavior.collision.FOV;
@@ -21,7 +21,7 @@ public class AcidDammage extends Behavior{
   			mSimController.sendMessage(new DammageMessage(i,d));
   			time -= dTime;
   			if(time < 0){
-  				mSimController.sendMessage(new SoundMessage(Sounds.acid));
+  				mSimController.sendMessage(new PlaySound(Sounds.acid));
   				time = 750;
   			}
 		}

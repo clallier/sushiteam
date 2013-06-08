@@ -2,7 +2,7 @@ package game.behavior.collision;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Sounds;
 import game.entity.Projectile;
 import game.entity.SensorBullet;
@@ -79,7 +79,7 @@ public class SensorWave extends Explode{
 			b.setTransform(pos, mEntity.getAngle());
 			bullet.setTTL(600);
 		}
-		mSimController.sendMessage(new SoundMessage(Sounds.bossSensor));
+		mSimController.sendMessage(new PlaySound(Sounds.bossSensor));
 
 	}
 	

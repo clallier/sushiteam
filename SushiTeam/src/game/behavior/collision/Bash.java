@@ -2,8 +2,8 @@ package game.behavior.collision;
 
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
-import engine.message.SoundMessage;
-import engine.message.SwitchAnim;
+import engine.message.PlaySound;
+import engine.message.ShowAnimation;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
 import game.message.DammageMessage;
@@ -44,7 +44,7 @@ public class Bash extends Collision {
 	protected void sendDamages(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
 		if(other.hasBehaviour(AllyTag.class)) {
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "bash", 1));
+			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "bash", 1));
 			mTarget = other;
 			sendDamages();
 		}
@@ -56,7 +56,7 @@ public class Bash extends Collision {
 		
 		mSimController.sendMessage(new ScoreMessage(1));
 		mTarget.sendMessage(new DammageMessage(mTarget.getId(), 1));
-		mSimController.sendMessage(new SoundMessage(Sounds.bashHit));
+		mSimController.sendMessage(new PlaySound(Sounds.bashHit));
 		wait = cd;
 	}
 }

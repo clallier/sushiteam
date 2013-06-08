@@ -1,8 +1,8 @@
 package game.behavior.weapon;
 
 import engine.behavior.tools.Temporary;
-import engine.message.SoundMessage;
-import engine.message.SoundMessage.Order;
+import engine.message.PlaySound;
+import engine.message.PlaySound.Order;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -94,7 +94,7 @@ public class FlameThrower extends Weapon{
 					Temporary t = (Temporary) bullet.createBehavior(new Temporary());
 					t.setTimer(range/power*8);
 				}
-				mSimController.sendMessage(new SoundMessage(Sounds.flameBurst));
+				mSimController.sendMessage(new PlaySound(Sounds.flameBurst));
 
 			}
 		}
@@ -112,14 +112,14 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected void onToggledOn() {
 		if(isUp() && canFire())
-			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), true));
+			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), true));
 		super.onToggledOn();
 	}
 
 	@Override
 	protected void onToggledOff() {
 		super.onToggledOff();
-		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 
 	@Override
@@ -134,7 +134,7 @@ public class FlameThrower extends Weapon{
 			consumeAmmo(getAmmoConsumed(dt));
 		}
 		if(getAmmo().isEmpty())
-			mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
+			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 
 	@Override
@@ -151,7 +151,7 @@ public class FlameThrower extends Weapon{
 	@Override
 	public void dispose() {
 		super.dispose();
-		mSimController.sendMessage(new SoundMessage(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 
 }

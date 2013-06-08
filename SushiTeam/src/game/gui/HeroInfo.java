@@ -118,11 +118,11 @@ public class HeroInfo extends Table{
 		t.add(secondary).width(Constants.GUIIconSize).height(Constants.GUIIconSize);	
 		t.row();
 
-		t.add(ammo);
-		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.row();
-		t.add(loaders);
-		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+//		t.add(ammo);
+//		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+//		t.row();
+//		t.add(loaders);
+//		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		return t;
 	}

@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 import engine.SimulationController;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Ammo.AmmoType;
 import game.Constants;
 import game.Constants.Drop;
@@ -243,8 +243,6 @@ public class WaveController extends Entity {
 
 	public void drop()  {
 	
-		
-		
 		switch (getWaveId()){
 		case 0:
 			return;
@@ -314,7 +312,7 @@ public class WaveController extends Entity {
 		default:
 			break;
 		}
-		mSimController.sendMessage(new SoundMessage(Sounds.drop));
+		mSimController.sendMessage(new PlaySound(Sounds.drop));
 	}
 
 	void submitScore(){

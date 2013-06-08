@@ -6,7 +6,7 @@ import engine.entity.BouncingNotification;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
@@ -34,7 +34,7 @@ public class WeaponContainer extends Collectable{
 		}
 		else
 			h.setSecondaryWeapon(weapon);
-		mSimController.sendMessage(new SoundMessage(Sounds.take));
+		mSimController.sendMessage(new PlaySound(Sounds.take));
 		mEntity.destroy();
 		removePressNotif();
 		heroes.clear();

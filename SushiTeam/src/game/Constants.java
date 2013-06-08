@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 public class Constants {
 
 	public enum Drop {Ammo,Conso,Turret,Weapon, revive};
-	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
+	public enum ConsoDrop{TurretKit, Pheromon, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
@@ -52,7 +52,7 @@ public class Constants {
 	public static final int waveTransition = 5000;
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
-	public static final float consoPerCycle = 2;
+	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
 
 	public static final String texturesPath = "texture";	

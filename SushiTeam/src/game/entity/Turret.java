@@ -9,7 +9,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.fsm.FSM;
-import engine.fsm.State;
+import engine.fsm.state.State;
 import engine.render.OrientedAnim;
 import game.Models;
 import game.behavior.AnimSwapper;

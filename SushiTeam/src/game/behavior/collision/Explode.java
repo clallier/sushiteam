@@ -3,7 +3,7 @@ package game.behavior.collision;
 import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Sounds;
 import game.entity.Bullet;
 import game.entity.Projectile;
@@ -78,7 +78,7 @@ public class Explode extends Collision{
 			b.setTransform(pos, mEntity.getAngle());
 			bullet.setTTL(400);
 		}
-		mSimController.sendMessage(new SoundMessage(Sounds.rocketBlast));
+		mSimController.sendMessage(new PlaySound(Sounds.rocketBlast));
 
 	}
 

@@ -1,7 +1,7 @@
 package game.transition;
 
-import engine.fsm.State;
-import engine.fsm.Transition;
+import engine.fsm.state.State;
+import engine.fsm.transition.Transition;
 import game.behavior.skill.Skill;
 
 public class OnCooldown extends Transition{
