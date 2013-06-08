@@ -191,9 +191,11 @@ public class WaveController extends Entity {
 			p.y -= a.y+a.height/2;
 			Array<dropType> drops = new Array<dropType>();
 			if(area == 0){
-				drops.add(dropType.life);
-				drops.add(dropType.ammo);
-				drops.add(dropType.ammo);
+				if(getWaveId()%2 == 0){
+					drops.add(dropType.life);
+					drops.add(dropType.weapon);
+				}
+
 				drops.add(dropType.stim);
 			}
 			area ++;

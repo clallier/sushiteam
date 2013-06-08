@@ -96,7 +96,7 @@ public class SpawnPoint extends Trigger{
 		mSimController.createEntity(mob, x, y);
 		mob.setFovRadius(9f);
 		if(drops.containsKey(id)){
-			mob.createBehavior(new MobDropOnDeath(drops.get(id)));
+			mob.createBehavior(new MobDropOnDeath(waveController,drops.get(id)));
 		}
 		spawned.add(mob);	
 		SkillSet genes = genome.getPopSkills(id);

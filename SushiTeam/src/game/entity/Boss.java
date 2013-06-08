@@ -69,7 +69,7 @@ public class Boss extends Mob{
 		bossId = waveId/Constants.waveCycle;
 		if(bossId == 0)
 			bossId = 1;
-		getDammage().setValues((float) (16*(1+bossId*Math.sqrt(bossId))), 0);
+		getDammage().setValues((float) (20*(bossId)), 0);
 
 
 		Vector2 p = getBody().getPosition();

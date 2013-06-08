@@ -23,6 +23,11 @@ public class ConsoBox extends Box{
 
 	WeaponContainer container;
 	
+	public ConsoBox(){
+		super();
+		container = new WeaponContainer();
+	}
+	
 	@Override
 	protected void initFixture() {
 		super.initFixture();
@@ -31,7 +36,10 @@ public class ConsoBox extends Box{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		container = (WeaponContainer) createBehavior(new WeaponContainer());
+		container = (WeaponContainer) createBehavior(container);
+		if(container.getWeapon() != null)
+			createTexture(container.getWeapon());
+
 	}
 
 	protected void createTexture(Weapon w){
@@ -71,6 +79,7 @@ public class ConsoBox extends Box{
 		//System.out.println("create conso " + w.getClass());
 		container.setWeapon(w);
 		container.setPrimary(false);
-		createTexture(w);
+		if(r != null)
+			createTexture(w);
 	}
 }

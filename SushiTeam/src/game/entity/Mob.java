@@ -86,7 +86,7 @@ public class Mob extends Entity {
 		collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
-		dammage.setValues(2f, 0f);
+		dammage.setValues(1f, 0f);
 		//Move random
 		move = (MoveController) createBehavior(new MoveController());
 		//Bash

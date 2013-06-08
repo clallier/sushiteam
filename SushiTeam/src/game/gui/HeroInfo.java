@@ -168,7 +168,7 @@ public class HeroInfo extends Table{
 			if(h.getPrimary().usesAmmo()){
 				ammo.setText(""+h.primary.getAmmo().getAmmo());
 			}else{
-				ammo.setText("9999");
+				ammo.setText("--");
 			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
 

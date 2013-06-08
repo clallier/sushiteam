@@ -11,14 +11,12 @@ public class Burn extends Collision {
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		askSensor = false;
-		
 	}
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
 		if(!other.hasBehaviour(Burning.class)&& other.hasBehaviour(Dammageable.class)){
-			other.createBehavior(new Burning());
 			other.createBehavior(new Burning());
 		}
 	}

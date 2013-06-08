@@ -75,7 +75,7 @@ public class Anims {
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
-	public static int speed = 150;
+	public static int speed = 125;
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
 		

@@ -60,7 +60,7 @@ public class Constants {
 	
 	//Should be false	
 	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
@@ -108,7 +108,7 @@ public class Constants {
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 4;
+	public static final float leaderHP = 3;
 	public static final float FogSlow = 0.5f;
 	public static final float mobSpeed = 6;
 	

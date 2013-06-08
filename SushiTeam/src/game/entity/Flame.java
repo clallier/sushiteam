@@ -22,6 +22,5 @@ public class Flame extends Bullet{
 		Acceleration a = (Acceleration) createBehavior(new Acceleration());
 		a.setAcc(-1.5f);
 		renderer.setTexture(Textures.oil);
-		renderer.setColor(new Color(1,1,1,0.2f));
 	}
 }
