@@ -3,7 +3,6 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
-@SuppressWarnings("unused")
 public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable */ {
 	//public Array<SkillSetInfo> popInfos;
 	public Array<SkillSet> popSkills;
