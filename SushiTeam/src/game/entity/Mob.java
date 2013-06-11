@@ -60,7 +60,7 @@ public class Mob extends Entity {
 	private PolygonShape box;
 	AnimSwapper swapper;
 	private Fixture circle;
-
+	private Fixture body;
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
 		if(dirX < -1) dirX = -1;
@@ -215,7 +215,8 @@ public class Mob extends Entity {
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.mushSize.x,Constants.mushSize.y);
-		box = (PolygonShape) getBody().createFixture(p,1f).getShape();
+		body = getBody().createFixture(p,1f);
+		box = (PolygonShape) body.getShape();
 		getBody().setFixedRotation(true);
 	}
 

@@ -13,6 +13,7 @@ public class Leader extends Tag{
 		super.init(entity, simController);
 		Mob m = (Mob) entity;
 		m.getDammage().setValues(Constants.leaderHP, 0);
+		
 	}
 
 }

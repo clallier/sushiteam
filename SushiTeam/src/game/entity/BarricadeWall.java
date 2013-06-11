@@ -18,6 +18,7 @@ public class BarricadeWall extends Entity {
 	private float speed;
 	private float w = 0.5f;
 	private float h = 0.5f;
+	public  Dammageable dammage;
 	public void setSize(float w,float h){
 		super.setSize(w, h);
 		width = w;
@@ -38,8 +39,8 @@ public class BarricadeWall extends Entity {
 
 	@Override
 	protected void initActions() {
-		Dammageable b = (Dammageable) createBehavior(new Dammageable());
-		b.setValues(15, 0);
+		dammage = (Dammageable) createBehavior(new Dammageable());
+		dammage.setValues(15, 0);
 		createBehavior(new AllyTag());
 		createBehavior(new EnnemyTAG());
 		

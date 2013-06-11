@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
@@ -52,13 +53,16 @@ public class HeroInfo extends Table{
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
 		lifeT.add(portrait).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		lifeT.row();
 		lifeT.add(lifeCnt);
-		lifeT.row();
-		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		
+		
 		add(lifeT);
+		row();
 		primary = createPrimary(); 
 		add(primary).colspan(1);
+		setBackground(new NinePatchDrawable(sim.getAssets().getNinePatch(Textures.heroBg)));
 
 
 	}
@@ -116,10 +120,12 @@ public class HeroInfo extends Table{
 		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize).pad(5);
 		secondary =  createSecondary();
 		t.add(secondary).width(Constants.GUIIconSize).height(Constants.GUIIconSize);	
+
 		t.row();
 
-//		t.add(ammo);
-//		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		t.add(ammo);
+		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+
 //		t.row();
 //		t.add(loaders);
 //		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
@@ -196,15 +202,15 @@ public class HeroInfo extends Table{
 	}
 
 	private void blink(float dt) {
-		if(newSec){
-			if(time < 250){
-				secWeapon.setColor(Color.RED);
-			}else{
-				secWeapon.setColor(Color.WHITE);
-			}
-		}else{
-			secWeapon.setColor(Color.WHITE);
-		}
+//		if(newSec){
+//			if(time < 250){
+//				secWeapon.setColor(Color.CYAN);
+//			}else{
+//				secWeapon.setColor(Color.WHITE);
+//			}
+//		}else{
+//			secWeapon.setColor(Color.WHITE);
+//		}
 		if(newPrim){
 			if(time < 250){
 				weapon.setColor(Color.RED);

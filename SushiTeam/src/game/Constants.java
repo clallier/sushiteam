@@ -28,18 +28,18 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.0";
+	public static final String version = "1.1f";
 	/*Graphics*/
-	public static int screenw = 800;
-	public static int screenh = 800;
+	public static int screenw = 700;
+	public static int screenh = 600;
 	public static int menuH = 50;
-	public static int viewportw = 400;
+	public static int viewportw = 467;
 	public static int viewporth = 400;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
-	public static int worldw = 40;
-	public static int worldh = 35;
+	public static float worldh = 40;
+	public static float worldw = 46.7f;
 	
 	public static final int waveCycle = 5; 
 	public static final int chainReleaseTime = 2000; //in ms 
@@ -66,7 +66,7 @@ public class Constants {
 	public static final boolean bossDebug =  false;
 	public static final boolean mobDebug = false;
 	public static final boolean fullScreenDebug = true;
-	public static final boolean texturePackingDebug = false;
+	public static final boolean texturePackingDebug = true;
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
@@ -102,14 +102,18 @@ public class Constants {
 	public static final float HMinigunRange = 10000;
 	public static final float HMinigunPower = 20;
 	public static final float FireSlowFactor = 0.8f;
-	public static final float rangeScale = 1.5f;
-	public static final float powerScale = 1.5f;
+	public static final float rangeScale = 1.4f;
+	public static final float powerScale = 1.3f;
 	
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 3;
-	public static final float FogSlow = 0.5f;
+	public static final float leaderHP = 5;
+	public static final float mobHP = 1;
+	public static final float spitter = 2;
+	public static final float bombers = 4;
+	public static final float masher = 2;
+	public static final float FogSlow = 0.65f;
 	public static final float mobSpeed = 6;
 	
 	//Waves ,
@@ -125,9 +129,9 @@ public class Constants {
 	public static final String leaderBoardName = "lonestars-prod";
 	//*
 	public static int SpitterWave = 4;
-	public static int SplatcherWave = 9;
+	public static int SplatcherWave = 0;
 	public static int HasteWave = 12;
-	public static int MasherWave = 14;
+	public static int MasherWave = 0;
 	public static int RallyWave = 17;
 	/*/
 	public static int SpitterWave = 0;

@@ -162,7 +162,6 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(end2);
 		layout.row().pad(5);
 		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/10);
-		//layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
 	private boolean inserted = false;

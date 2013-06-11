@@ -48,7 +48,7 @@ public class WaveGUI extends LayoutBehavior{
 		layout.add(combo).colspan(2);
 		
 		layout.setSize(Constants.screenw/2 , Constants.screenh/10);
-		layout.setPosition(-Constants.screenw/4, Constants.screenh/2-Constants.screenh/10);
+		layout.setPosition(-Constants.screenw/2, Constants.screenh/2-90);
 		layout.center();
 	}
 	

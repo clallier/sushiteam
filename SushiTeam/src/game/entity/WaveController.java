@@ -275,8 +275,8 @@ public class WaveController extends Entity {
 
 
 	public void drop(Drop d) {
-		int x = MathUtils.random.nextInt((int) Constants.worldw/2)+Constants.worldw/4;
-		int y = (int) (MathUtils.random(Constants.worldh/2)+Constants.worldh/4);
+		float x = MathUtils.random.nextInt((int) Constants.worldw/2)+Constants.worldw/4;
+		float y = (int) (MathUtils.random(Constants.worldh/2)+Constants.worldh/4);
 
 		switch (d) {
 		case Ammo:

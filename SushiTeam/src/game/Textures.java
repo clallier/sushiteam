@@ -408,4 +408,5 @@ public class Textures {
 
 	public static final String intro = "intro";
 	public static final String team = "qilinteam";
+	public static final String heroBg = "heroBG";
 }

@@ -1663,7 +1663,7 @@ button
   orig: 14, 14
   offset: 0, 0
   index: -1
-valid
+heroBG
   rotate: false
   xy: 701, 532
   size: 14, 14
@@ -1678,16 +1678,24 @@ shadow
   orig: 26, 7
   offset: 0, 0
   index: -1
+valid
+  rotate: false
+  xy: 180, 242
+  size: 14, 14
+  split: 4, 9, 4, 9
+  orig: 14, 14
+  offset: 0, 0
+  index: -1
 acid_throw
   rotate: false
-  xy: 180, 248
+  xy: 887, 948
   size: 12, 8
   orig: 12, 8
   offset: 0, 0
   index: -1
 puddle
   rotate: false
-  xy: 887, 948
+  xy: 1002, 1007
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
