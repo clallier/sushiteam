@@ -2,7 +2,6 @@ package game;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import engine.defines.EngineValues;
 
 public class Constants {
 
@@ -11,8 +10,13 @@ public class Constants {
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
+	public enum lang{en,fr};
+	public static lang language = lang.en;
+	
+	public static final float bodyScale = 10;
+	public static final float GUIIconSize = 32;
 
-	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/scalefactor to match texture
+	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 masherSize = new Vector2(1.1f,2.3f);
 
@@ -26,9 +30,13 @@ public class Constants {
 	// version
 	public static final String version = "1.2";
 	/*Graphics*/
-	public static int menuH = 40;
-	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
-	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
+	public static int screenw = 700;
+	public static int screenh = 600;
+	public static int menuH = 80;
+	public static float viewportw = 400;
+	public static float viewporth = 400;
+	public static int w = (int) (screenw/bodyScale);
+	public static int h = (int) (screenh/bodyScale);
 
 	public static float worldh = 40;
 	public static float worldw = 50f;
@@ -46,17 +54,23 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
+
+	public static final String texturesPath = "texture";	
+	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static final boolean cheatEnabled = true;
+	public static boolean box2DDebug = false;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
 	public static final boolean mobDebug = false;
+	public static final boolean fullScreenDebug = true;
+	public static final boolean texturePackingDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -102,7 +116,7 @@ public class Constants {
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 5;
+	public static final float leaderHP = 4;
 	public static final float mobHP = 1;
 	public static final float spitterHP = 2;
 	public static final float bombersHP = 3f;
@@ -121,7 +135,6 @@ public class Constants {
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
 	public static final String leaderBoardName = "lonestars-kong";
-	
 	//*
 	public static int SpitterWave = 4;
 	public static int SplatcherWave = 8;
@@ -139,7 +152,7 @@ public class Constants {
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
-	//public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
+	public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
 
 
 	public static void load() {

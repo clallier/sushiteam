@@ -12,7 +12,7 @@ public class MouseOrientController extends OrientController{
 	}
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mDirXY.x;

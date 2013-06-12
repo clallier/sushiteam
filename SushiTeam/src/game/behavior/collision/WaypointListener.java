@@ -29,7 +29,7 @@ public class WaypointListener extends Behavior {
 	}
 	
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		
 		if(msg.messageType == SushiMessageType.Waypoint) {
 			WaypointMessage m = (WaypointMessage)msg;
@@ -38,7 +38,7 @@ public class WaypointListener extends Behavior {
 			return true;
 		}
 		
-		return super.sendMessage(msg);
+		return super.handleMessage(msg);
 	}
 
 }

@@ -49,7 +49,7 @@ public class MobCollider extends Collision {
 	}
 	
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.MobCollide && 
 				msg.destEntityID == mEntity.getId()) {
 			MobCollideMessage m = (MobCollideMessage)msg; 
@@ -57,7 +57,7 @@ public class MobCollider extends Collision {
 			mDir = m.mDir;
 			return true;
 		}
-		return super.sendMessage(msg);
+		return super.handleMessage(msg);
 	}
 	
 	public boolean isColliding() {

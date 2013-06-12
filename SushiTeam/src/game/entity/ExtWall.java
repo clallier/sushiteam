@@ -31,7 +31,6 @@ public class ExtWall extends Entity{
 	protected void initActions() {
 		createBehavior(new WallTAG());
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.laser);
 	}
 
 

@@ -9,7 +9,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
-import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
@@ -108,13 +107,7 @@ public class WaveController extends Entity {
 		}else
 			n = false;
 
-		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
-			if(!p){
-				p = true;
-				EngineValues.box2DDebug = !EngineValues.box2DDebug;
-			}
-		}else
-			p = false;
+
 		
 		time += dTime;
 		if(chainModifier == 50)
@@ -178,7 +171,7 @@ public class WaveController extends Entity {
 
 
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			x = (Constants.worldw/8 + MathUtils.random(Constants.worldw/2));
+			x = (Constants.worldw/6 + MathUtils.random(Constants.worldw/2));
 			y = (Constants.worldh-Constants.buildinSize.y*2);
 
 			SpawnBoss(timer,new Vector2(x,y));
@@ -200,9 +193,7 @@ public class WaveController extends Entity {
 			Array<dropType> drops = new Array<dropType>();
 			if(area == 0){
 				drops.add(dropType.life);
-				if(getWaveId()%3 == 0){
-					drops.add(dropType.weapon);
-				}
+
 				drops.add(dropType.stim);
 			}
 			area ++;
@@ -251,7 +242,7 @@ public class WaveController extends Entity {
 	}
 
 	public void upgradeBackup(){
-		if(getWaveId() == 10){
+		if(getWaveId() == 5){
 			for (Entity e : mSimController.getPlayers()) {
 				Hero h = (Hero) e;
 				h.setBackup(new DualGun());
@@ -259,7 +250,7 @@ public class WaveController extends Entity {
 			}
 		}
 
-		if(getWaveId() == 20){
+		if(getWaveId() == 15){
 			for (Entity e : mSimController.getPlayers()) {
 				Hero h = (Hero) e;
 				h.setBackup(new SMG());
@@ -275,7 +266,7 @@ public class WaveController extends Entity {
 			}
 		}
 
-		if(getWaveId() == 40){
+		if(getWaveId() == 50){
 			for (Entity e : mSimController.getPlayers()) {
 				Hero h = (Hero) e;
 				h.setBackup(new FlameThrower());
@@ -285,6 +276,10 @@ public class WaveController extends Entity {
 	}
 	
 	public void drop()  {
+		if((getWaveId()+1)%3 == 0){
+			drop(Drop.Weapon);
+		}
+		
 		if(getWaveId()%10 == 0){
 			drop(Drop.revive);
 			return;
@@ -321,12 +316,11 @@ public class WaveController extends Entity {
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 			break;
 		case Weapon:
-			int wid = id/cycle;
-			wid = Math.min(wid, Constants.weaponsTiers.size-1);
-			WeaponBox c = (WeaponBox) mSimController.createEntity(new WeaponBox(), x, y);
-			Array<WeaponDrop> we = Constants.weaponsTiers.get(wid);
-			WeaponDrop drop = we.get(MathUtils.random.nextInt(we.size));
+			WeaponBox c = new WeaponBox();
+			int i = MathUtils.random.nextInt(Constants.weapons.size);
+			WeaponDrop drop = Constants.weapons.get(i);
 			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
+			mSimController.createEntity(c,x,y);	
 			break;
 		case Turret:
 			ConsoBox t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);

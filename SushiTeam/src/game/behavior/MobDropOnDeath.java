@@ -47,8 +47,6 @@ public class MobDropOnDeath extends DropOnDeath {
 			}
 			break;
 		case weapon:
-			int wid = w.getWaveId()/Constants.waveCycle;
-			wid = Math.min(wid, Constants.weaponsTiers.size-1);
 			WeaponBox c = new WeaponBox();
 			int i = MathUtils.random.nextInt(Constants.weapons.size);
 			WeaponDrop drop = Constants.weapons.get(i);

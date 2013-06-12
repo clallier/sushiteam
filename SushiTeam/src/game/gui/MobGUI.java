@@ -12,15 +12,15 @@ import com.badlogic.gdx.utils.Scaling;
 
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
-import engine.defines.EngineValues;
 import engine.entity.Entity;
+import game.Constants;
 import game.Textures;
 import game.entity.Mob;
 
 public class MobGUI extends LayoutBehavior{
 	
 	private Image lifebar;
-	protected Label ms;
+	private Label ms;
 	private Label lifedebug;
 	private Mob m;
 	
@@ -41,8 +41,8 @@ public class MobGUI extends LayoutBehavior{
 		}
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
-		lifedebug = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font),Color.WHITE));
-		ms = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font),Color.WHITE));
+		lifedebug = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(Constants.font),Color.WHITE));
+		ms = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(Constants.font),Color.WHITE));
 		lifedebug.setFontScale(0.4f);
 		layout.add(lifebar).height(2);
 		

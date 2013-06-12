@@ -1,6 +1,7 @@
 package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -91,10 +92,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	private boolean score = false;
 	private boolean launched = false;
+	public boolean p = false;
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-
+		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
+			if(!p){
+				p = true;
+				Constants.box2DDebug = !Constants.box2DDebug;
+			}
+		}else
+			p = false;
 		if(!launched)
 			return;
 		for (Entity e : getPlayers()) {

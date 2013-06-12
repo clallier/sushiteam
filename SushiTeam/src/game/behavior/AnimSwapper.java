@@ -40,7 +40,7 @@ public class AnimSwapper extends Behavior{
 	}
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.switchAnim){
 			ShowAnimation s = (ShowAnimation) msg;
 			switchAnim(s.state,s.count);

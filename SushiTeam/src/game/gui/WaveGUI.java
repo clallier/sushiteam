@@ -27,8 +27,6 @@ public class WaveGUI extends LayoutBehavior{
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
-		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
-		layout.setColor(Color.BLACK);
 		timer = new Label(" " ,s);
 		fps = new Label(" " ,s);
 		id = new Label(" ", s);

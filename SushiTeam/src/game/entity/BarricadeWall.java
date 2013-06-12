@@ -52,17 +52,17 @@ public class BarricadeWall extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(h <= height){
+		if(h < height){
 			h+=speed*dTime/1000;
-			if(h> height)
+			if(h > height)
 				h = height;
 			wall.setAsBox(w, h);
 			getRenderer().setmScale(w/width,h/height);
 		}else{
-			if(w <= width){
-				if(w> width)
-					w = width;
+			if(w < width){
 				w +=speed*dTime/1000;
+				if(w > width)
+					w = width;
 				wall.setAsBox(w, h);
 				getRenderer().setmScale(w/width,h/height);
 			}

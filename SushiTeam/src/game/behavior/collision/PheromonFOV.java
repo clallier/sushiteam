@@ -8,8 +8,8 @@ import game.message.SushiMessageType;
 public class PheromonFOV extends FOV {
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		boolean b = super.sendMessage(msg);
+	public boolean handleMessage(BaseMessage msg) {
+		boolean b = super.handleMessage(msg);
 		if(msg.messageType == SushiMessageType.Pheromone){
 			PheromoneMessage p = (PheromoneMessage) msg;
 			if(!ennemies.contains(p.pheroId, false));

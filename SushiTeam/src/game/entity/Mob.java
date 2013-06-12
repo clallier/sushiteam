@@ -95,7 +95,7 @@ public class Mob extends Entity {
 		fov = (FOV) createBehavior(new PheromonFOV());
 		fov.setEnnemy(true);
 		// FSMBehvior
-		createBehavior(new OrientController(false));
+		createBehavior(new OrientController(true));
 		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
 		createBehavior(new MobGUI());
