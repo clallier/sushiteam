@@ -1,7 +1,7 @@
 package game.behavior.tags;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 import game.Constants;
 import game.entity.Mob;
 
@@ -13,6 +13,7 @@ public class Leader extends Tag{
 		super.init(entity, simController);
 		Mob m = (Mob) entity;
 		m.getDammage().setValues(Constants.leaderHP, 0);
+		
 	}
 
 }

@@ -9,35 +9,37 @@ public class FollowCam extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-		int w = Constants.viewportw;
-		int h = Constants.viewporth;
+		/*
+		float w = EngineValues.viewportW;
+		float h = EngineValues.viewportH;
 		int ww = (int) (Constants.worldw*mEntity.getScaleFactor());
 		int wh = (int) (Constants.worldh*mEntity.getScaleFactor());
+		*/
 		Vector2 pos = mEntity.getBody().getPosition().cpy();
 		pos.mul(mEntity.getScaleFactor());
+//		
+//		if(ww > w){
+//			if(pos.x+w/2 > ww){
+//				pos.x = ww-w/2;
+//			}
+//			if(pos.x-w/2 < 0){
+//				pos.x = w/2;
+//			}
+//		}else{
+//			pos.x = ww/2;
+//		}
+//		if(wh > h){
+//			if(pos.y+h/2 > wh){
+//				pos.y = wh-h/2;
+//			}
+//			if(pos.y-h/2 < 0){
+//				pos.y = h/2;	
+//			}
+//		}else{
+//			pos.y = h/2;
+//		}
 		
-		if(ww > w){
-			if(pos.x+w/2 > ww){
-				pos.x = ww-w/2;
-			}
-			if(pos.x-w/2 < 0){
-				pos.x = w/2;
-			}
-		}else{
-			pos.x = ww/2;
-		}
-		if(wh > h){
-			if(pos.y+h/2 > wh){
-				pos.y = wh-h/2;
-			}
-			if(pos.y-h/2 < 0){
-				pos.y = h/2;	
-			}
-		}else{
-			pos.y = h/2;
-		}
-		
-		mSimController.mSimulationRenderer.setCamPos(pos.x, pos.y);
+		mSimController.getSimulationRenderer().setCamPos(pos.x-Constants.menuH/2, pos.y);
 	}
 }
 

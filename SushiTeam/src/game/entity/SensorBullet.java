@@ -1,6 +1,6 @@
 package game.entity;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.behavior.collision.Sensor;
 
 public class SensorBullet extends EnergyBullet{

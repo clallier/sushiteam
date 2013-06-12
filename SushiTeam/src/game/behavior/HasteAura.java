@@ -1,7 +1,7 @@
 package game.behavior;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 import game.Constants;
 import game.behavior.collision.FOV;
 import game.message.SpeedStimMsg;

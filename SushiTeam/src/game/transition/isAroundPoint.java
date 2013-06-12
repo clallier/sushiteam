@@ -2,8 +2,8 @@ package game.transition;
 
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
-import engine.fsm.Transition;
+import engine.entity.Entity;
+import engine.fsm.transition.Transition;
 
 public class isAroundPoint extends Transition {
 

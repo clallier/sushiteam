@@ -1,8 +1,8 @@
 package game.behavior;
 
-import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.Behavior;
+import engine.entity.Entity;
 import engine.fsm.FSM;
 
 public class FSMBehaviour extends Behavior {

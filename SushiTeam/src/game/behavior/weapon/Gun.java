@@ -1,14 +1,21 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
+import engine.render.HotPoint;
+import game.Ammo;
 import game.Constants;
+import game.Ammo.AmmoType;
 
 public class Gun extends BaseGun {
+
+	private float basepower;
+	private float baserange;
 
 	public Gun(){
 		if(Constants.hard){
 			range = Constants.HGunRange*Constants.rangeScale;
 			power = Constants.HGunPower*Constants.powerScale;
+			baserange = range;
+			basepower = power;
 		}
 	}
 	
@@ -23,5 +30,26 @@ public class Gun extends BaseGun {
 	public float getShotPerSec() {
 		return 2;
 	}
+	
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Bullet,Constants.dualgunAmmo, 3);
+		setUseAmmo(false);
+		return a;
+	}
 
+	@Override
+	public void specialOn() {
+		super.specialOn();
+		range = baserange*2;
+		setShotPerSec(getShotPerSec()*4);
+	}
+	
+	@Override
+	public void specialOff() {
+		super.specialOff();
+		range = baserange;
+		setShotPerSec(getShotPerSec());
+	}
+	
 }

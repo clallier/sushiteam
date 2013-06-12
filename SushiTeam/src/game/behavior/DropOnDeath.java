@@ -3,8 +3,8 @@ package game.behavior;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
 import engine.behavior.Behavior;
+import engine.entity.Entity;
 
 public class DropOnDeath extends Behavior{
 

@@ -1,6 +1,6 @@
 package game.state;
 
-import engine.fsm.State;
+import engine.fsm.state.State;
 
 public class Wait extends State{
 

@@ -1,16 +1,16 @@
 package game.behavior.collision.collectable;
 
-import engine.Entity;
 import engine.InputController.InputType;
 import engine.KeyNames;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -22,20 +22,12 @@ public class WeaponContainer extends Collectable{
 	@Override
 	public boolean interact(Entity from) {
 		Hero h = (Hero) from; 
-		Weapon w = (Weapon) h.createBehavior(weapon);
 		if(primary){
-			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
-				h.getPrimary().getAmmo().addCharger();
-				mEntity.destroy();
-				removePressNotif();
-				heroes.clear();
-				return true;
-			}
-			h.setPrimaryWeapon(w);
+			h.setPrimaryWeapon(weapon);
 		}
 		else
-			h.setSecondaryWeapon(w);
-		mSimController.sendMessage(new SoundMessage(Sounds.take));
+			h.setSecondaryWeapon(weapon);
+		mSimController.sendMessage(new PlaySound(Sounds.take));
 		mEntity.destroy();
 		removePressNotif();
 		heroes.clear();

@@ -1,6 +1,6 @@
 package game.state;
 
-import engine.Entity;
+import engine.entity.Entity;
 
 public class Rotate extends EntityState{
 	

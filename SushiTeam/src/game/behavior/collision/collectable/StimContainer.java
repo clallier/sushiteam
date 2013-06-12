@@ -1,11 +1,11 @@
 package game.behavior.collision.collectable;
 
-import engine.Entity;
-import engine.message.SoundMessage;
+import engine.entity.Entity;
+import engine.entity.Notification;
+import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.stim.Stim;
 import game.behavior.tags.HeroTAG;
-import game.gui.Notification;
 
 public class StimContainer extends Collectable{
 	Stim stim;
@@ -16,7 +16,7 @@ public class StimContainer extends Collectable{
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			from.createBehavior(stim);
 			mEntity.destroy();
-			mSimController.sendMessage(new SoundMessage(Sounds.take));
+			mSimController.sendMessage(new PlaySound(Sounds.take));
 			mSimController.createEntity(new Notification(stim.getText(),2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 			return true;
 		}

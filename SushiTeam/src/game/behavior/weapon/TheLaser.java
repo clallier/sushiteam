@@ -1,11 +1,12 @@
 package game.behavior.weapon;
 
-import engine.Entity;
-import engine.Entity.Orientation;
-import engine.HotPoint;
-import engine.message.SoundMessage;
+import engine.entity.Entity;
+import engine.entity.Entity.Orientation;
+import engine.message.PlaySound;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -45,12 +46,12 @@ public class TheLaser extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Energy,80,2);
+		return new Ammo(AmmoType.Energy,Constants.laserAmmo,2);
 	}
 
 	@Override
 	protected int getAmmoConsumed(float dt) {
-		return 1;
+		return 3;
 	}
 
 	
@@ -60,9 +61,9 @@ public class TheLaser extends Weapon{
 		float amp = 100;
 		float dec = 0.5f;
 		if(special){
-			mSimController.sendMessage(new SoundMessage(Sounds.laserFireS));
+			mSimController.sendMessage(new PlaySound(Sounds.laserFireS));
 		}else{
-			mSimController.sendMessage(new SoundMessage(Sounds.laserFireN));
+			mSimController.sendMessage(new PlaySound(Sounds.laserFireN));
 			
 		}
 		Body src = mEntity.getBody();

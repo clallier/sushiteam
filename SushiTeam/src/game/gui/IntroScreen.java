@@ -1,6 +1,6 @@
 package game.gui;
 
-import engine.Entity;
+import engine.entity.Entity;
 
 public class IntroScreen extends Entity{
 

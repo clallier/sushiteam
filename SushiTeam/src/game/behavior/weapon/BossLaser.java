@@ -3,11 +3,11 @@ package game.behavior.weapon;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
-import engine.Entity;
-import engine.Entity.Orientation;
-import engine.HotPoint;
+import engine.behavior.tools.Acceleration;
+import engine.entity.Entity;
+import engine.entity.Entity.Orientation;
+import engine.render.HotPoint;
 import engine.SimulationController;
-import game.behavior.Acceleration;
 import game.behavior.Oscilate;
 import game.entity.EnergyBullet;
 
@@ -32,14 +32,14 @@ public class BossLaser extends TheLaser{
 	
 	@Override
 	public float getShotPerSec() {
-		return 6;
+		return 8;
 	}
 
 	
 	@Override
 	protected boolean fire() {
 		float init = 3;
-		float amp = 100;
+		float amp = 200;
 		float dec = 0.1f;
 	
 		Body src = mEntity.getBody();

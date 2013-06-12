@@ -3,7 +3,7 @@ package game.factory;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.OrientedAnim;
+import engine.render.OrientedAnim;
 import game.Constants;
 import game.Constants.HeroIdentity;
 import game.Models;
@@ -14,16 +14,16 @@ public class HeroAnimFactory {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		
 		if(hero == HeroIdentity.NatachaPowers) {
-			anims.put("default",Models.WinterShieldStop);
-			anims.put("running",Models.WinterShield);
+			anims.put("default",new OrientedAnim(Models.WinterShieldStop));
+			anims.put("running",new OrientedAnim(Models.WinterShield));
 		}
 		else if(hero == HeroIdentity.NickySutter) {
-			anims.put("default",Models.DragonNinjaStop);
-			anims.put("running",Models.DragonNinja);
+			anims.put("default",new OrientedAnim(Models.DragonNinjaStop));
+			anims.put("running",new OrientedAnim(Models.DragonNinja));
 		}
 		else if(hero == HeroIdentity.JackFisher) {
-			anims.put("default",Models.BlackRoninStop);
-			anims.put("running",Models.BlackRonin);
+			anims.put("default",new OrientedAnim(Models.BlackRoninStop));
+			anims.put("running",new OrientedAnim(Models.BlackRonin));
 		}
 		else if(hero == HeroIdentity.SamFurry) {
 			anims.put("default",Models.TheFurryStop);

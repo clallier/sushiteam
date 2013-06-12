@@ -3,7 +3,7 @@ package game;
 import com.badlogic.gdx.utils.Array;
 
 import engine.Assets;
-import engine.behavior.Anim;
+import engine.render.Anim;
 
 public class Anims {
 	public static Anim turretL, turretR, turretF, turretB;
@@ -75,6 +75,7 @@ public class Anims {
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
+	public static int speed = 125;
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
 		
@@ -87,7 +88,7 @@ public class Anims {
 		array.add(Textures.NickySutterR5);
 		array.add(Textures.NickySutterR6);
 		array.add(Textures.NickySutterR7);
-		NickySutterR = new Anim(a, array, 200);
+		NickySutterR = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.NickySutterL0);
@@ -98,7 +99,7 @@ public class Anims {
 		array.add(Textures.NickySutterL5);
 		array.add(Textures.NickySutterL6);
 		array.add(Textures.NickySutterL7);
-		NickySutterL = new Anim(a, array, 200);
+		NickySutterL = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.NickySutterF0);
@@ -109,7 +110,7 @@ public class Anims {
 		array.add(Textures.NickySutterF5);
 		array.add(Textures.NickySutterF6);
 		array.add(Textures.NickySutterF7);
-		NickySutterF = new Anim(a, array, 200);
+		NickySutterF = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.NickySutterB0);
@@ -120,7 +121,7 @@ public class Anims {
 		array.add(Textures.NickySutterB5);
 		array.add(Textures.NickySutterB6);
 		array.add(Textures.NickySutterB7);
-		NickySutterB = new Anim(a, array, 200);
+		NickySutterB = new Anim(a, array, speed);
 		array.clear();
 		
 		//JackFisher
@@ -132,7 +133,7 @@ public class Anims {
 		array.add(Textures.JackFisherR5);
 		array.add(Textures.JackFisherR6);
 		array.add(Textures.JackFisherR7);
-		JackFisherR = new Anim(a, array, 200);
+		JackFisherR = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.JackFisherL0);
@@ -143,7 +144,7 @@ public class Anims {
 		array.add(Textures.JackFisherL5);
 		array.add(Textures.JackFisherL6);
 		array.add(Textures.JackFisherL7);
-		JackFisherL = new Anim(a, array, 200);
+		JackFisherL = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.JackFisherF0);
@@ -154,7 +155,7 @@ public class Anims {
 		array.add(Textures.JackFisherF5);
 		array.add(Textures.JackFisherF6);
 		array.add(Textures.JackFisherF7);
-		JackFisherF = new Anim(a, array, 200);
+		JackFisherF = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.JackFisherB0);
@@ -165,7 +166,7 @@ public class Anims {
 		array.add(Textures.JackFisherB5);
 		array.add(Textures.JackFisherB6);
 		array.add(Textures.JackFisherB7);
-		JackFisherB = new Anim(a, array, 200);
+		JackFisherB = new Anim(a, array, speed);
 		array.clear();
 		
 		//SamFurry
@@ -177,7 +178,7 @@ public class Anims {
 		array.add(Textures.SamFurryR5);
 		array.add(Textures.SamFurryR6);
 		array.add(Textures.SamFurryR7);
-		SamFurryR = new Anim(a, array, 200);
+		SamFurryR = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.SamFurryL0);
@@ -188,7 +189,7 @@ public class Anims {
 		array.add(Textures.SamFurryL5);
 		array.add(Textures.SamFurryL6);
 		array.add(Textures.SamFurryL7);
-		SamFurryL = new Anim(a, array, 200);
+		SamFurryL = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.SamFurryF0);
@@ -199,7 +200,7 @@ public class Anims {
 		array.add(Textures.SamFurryF5);
 		array.add(Textures.SamFurryF6);
 		array.add(Textures.SamFurryF7);
-		SamFurryF = new Anim(a, array, 200);
+		SamFurryF = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.SamFurryB0);
@@ -210,7 +211,7 @@ public class Anims {
 		array.add(Textures.SamFurryB5);
 		array.add(Textures.SamFurryB6);
 		array.add(Textures.SamFurryB7);
-		SamFurryB = new Anim(a, array, 200);
+		SamFurryB = new Anim(a, array, speed);
 		array.clear();
 
 
@@ -223,7 +224,7 @@ public class Anims {
 		array.add(Textures.NatachaPowersR5);
 		array.add(Textures.NatachaPowersR6);
 		array.add(Textures.NatachaPowersR7);
-		NatachaPowersR = new Anim(a, array, 200);
+		NatachaPowersR = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.NatachaPowersL0);
@@ -234,7 +235,7 @@ public class Anims {
 		array.add(Textures.NatachaPowersL5);
 		array.add(Textures.NatachaPowersL6);
 		array.add(Textures.NatachaPowersL7);
-		NatachaPowersL = new Anim(a, array, 200);
+		NatachaPowersL = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.NatachaPowersF0);
@@ -245,7 +246,7 @@ public class Anims {
 		array.add(Textures.NatachaPowersF5);
 		array.add(Textures.NatachaPowersF6);
 		array.add(Textures.NatachaPowersF7);
-		NatachaPowersF = new Anim(a, array, 200);
+		NatachaPowersF = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.NatachaPowersB0);
@@ -256,7 +257,7 @@ public class Anims {
 		array.add(Textures.NatachaPowersB5);
 		array.add(Textures.NatachaPowersB6);
 		array.add(Textures.NatachaPowersB7);
-		NatachaPowersB = new Anim(a, array, 200);
+		NatachaPowersB = new Anim(a, array, speed);
 		array.clear();
 
 		
@@ -265,14 +266,14 @@ public class Anims {
 		array.add(Textures.mobL1);
 		array.add(Textures.mobL2);
 		array.add(Textures.mobL3);
-		mobL = new Anim(a, array, 200);
+		mobL = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.mobR0);
 		array.add(Textures.mobR1);
 		array.add(Textures.mobR2);
 		array.add(Textures.mobR3);
-		mobR = new Anim(a, array, 200);
+		mobR = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.mobLAttack0);
@@ -280,7 +281,7 @@ public class Anims {
 		array.add(Textures.mobLAttack2);
 		array.add(Textures.mobLAttack3);
 		array.add(Textures.mobLAttack4);
-		mobLAttack = new Anim(a, array, 200);
+		mobLAttack = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.mobRAttack0);
@@ -288,7 +289,7 @@ public class Anims {
 		array.add(Textures.mobRAttack2);
 		array.add(Textures.mobRAttack3);
 		array.add(Textures.mobRAttack4);
-		mobRAttack = new Anim(a, array, 200);
+		mobRAttack = new Anim(a, array, speed);
 		array.clear();
 		
 		mobRStop = new Anim(a,Textures.mobR0);
@@ -300,14 +301,14 @@ public class Anims {
 		array.add(Textures.leaderL1);
 		array.add(Textures.leaderL2);
 		array.add(Textures.leaderL3);
-		leaderL = new Anim(a, array, 200);
+		leaderL = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.leaderR0);
 		array.add(Textures.leaderR1);
 		array.add(Textures.leaderR2);
 		array.add(Textures.leaderR3);
-		leaderR = new Anim(a, array, 200);
+		leaderR = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.leaderLAttack0);
@@ -315,7 +316,7 @@ public class Anims {
 		array.add(Textures.leaderLAttack2);
 		array.add(Textures.leaderLAttack3);
 		array.add(Textures.leaderLAttack4);
-		leaderLAttack = new Anim(a, array, 200);
+		leaderLAttack = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.leaderRAttack0);
@@ -323,7 +324,7 @@ public class Anims {
 		array.add(Textures.leaderRAttack2);
 		array.add(Textures.leaderRAttack3);
 		array.add(Textures.leaderRAttack4);
-		leaderRAttack = new Anim(a, array, 200);
+		leaderRAttack = new Anim(a, array, speed);
 		array.clear();
 
 		leaderRStop = new Anim(a,Textures.leaderR0);
@@ -336,14 +337,14 @@ public class Anims {
 		array.add(Textures.mushhL1);
 		array.add(Textures.mushhL2);
 		array.add(Textures.mushhL3);
-		mushhL = new Anim(a, array, 200);
+		mushhL = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.mushhR0);
 		array.add(Textures.mushhR1);
 		array.add(Textures.mushhR2);
 		array.add(Textures.mushhR3);
-		mushhR = new Anim(a, array, 200);
+		mushhR = new Anim(a, array, speed);
 		array.clear();
 		
 		mushhStopL = new Anim(a,Textures.mushhL0);
@@ -354,7 +355,7 @@ public class Anims {
 		array.add(Textures.mushhLAttack2);
 		array.add(Textures.mushhLAttack3);
 		array.add(Textures.mushhLAttack4);
-		mushhLAttack = new Anim(a, array, 200);
+		mushhLAttack = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.mushhRAttack0);
@@ -362,7 +363,7 @@ public class Anims {
 		array.add(Textures.mushhRAttack2);
 		array.add(Textures.mushhRAttack3);
 		array.add(Textures.mushhRAttack4);
-		mushhRAttack = new Anim(a, array, 200);
+		mushhRAttack = new Anim(a, array, speed);
 		array.clear();
 		
 		// masher (smoker boy)
@@ -370,14 +371,14 @@ public class Anims {
 		array.add(Textures.masherL1);
 		array.add(Textures.masherL2);
 		array.add(Textures.masherL3);
-		masherL = new Anim(a, array, 200);
+		masherL = new Anim(a, array, speed);
 		array.clear();
 		
 		array.add(Textures.masherR0);
 		array.add(Textures.masherR1);
 		array.add(Textures.masherR2);
 		array.add(Textures.masherR3);
-		masherR = new Anim(a, array, 200);
+		masherR = new Anim(a, array, speed);
 		array.clear();
 		
 		masherStopL = new Anim(a,Textures.masherL0);
@@ -388,7 +389,7 @@ public class Anims {
 		array.add(Textures.masherLAttack2);
 		array.add(Textures.masherLAttack3);
 		array.add(Textures.masherLAttack4);
-		masherLAttack = new Anim(a, array, 200);
+		masherLAttack = new Anim(a, array, speed);
 		array.clear();
 
 		array.add(Textures.masherRAttack0);
@@ -396,7 +397,7 @@ public class Anims {
 		array.add(Textures.masherRAttack2);
 		array.add(Textures.masherRAttack3);
 		array.add(Textures.masherRAttack4);
-		masherRAttack = new Anim(a, array, 200);
+		masherRAttack = new Anim(a, array, speed);
 		array.clear();
 		
 		// splattcher (exploder)
@@ -404,7 +405,7 @@ public class Anims {
 		array.add(Textures.splattcherL1);
 		array.add(Textures.splattcherL2);
 		array.add(Textures.splattcherL3);
-		splattcherL = new Anim(a, array, 200);
+		splattcherL = new Anim(a, array, speed);
 		array.clear();
 		
 		splattcherStopL = new Anim(a,Textures.splattcherL0);
@@ -415,7 +416,7 @@ public class Anims {
 		array.add(Textures.splattcherR1);
 		array.add(Textures.splattcherR2);
 		array.add(Textures.splattcherR3);
-		splattcherR = new Anim(a, array, 200);
+		splattcherR = new Anim(a, array, speed);
 		array.clear();		
 		
 		

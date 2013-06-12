@@ -4,23 +4,23 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
-import engine.Entity;
-import engine.HotPoint;
-import engine.OrientedAnim;
 import engine.SimulationController;
 import engine.behavior.Behavior;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
+import engine.render.HotPoint;
+import engine.render.OrientedAnim;
 import game.Ammo;
 import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
-import game.behavior.Temporary;
 import game.entity.Particle;
-import game.gui.Notification;
 import game.message.LockRotMessage;
 import game.message.SpecialModeMsg;
 import game.message.SpeedStimMsg;
@@ -196,7 +196,7 @@ public abstract class Weapon extends Behavior{
 	protected void reload() {
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
-		mSimController.sendMessage(new SoundMessage(reloadSound)); 
+		mSimController.sendMessage(new PlaySound(reloadSound)); 
 		mSimController.createEntity(new Notification("Second! I reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 	}
 

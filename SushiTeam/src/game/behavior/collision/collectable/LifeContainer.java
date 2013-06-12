@@ -1,11 +1,11 @@
 package game.behavior.collision.collectable;
 
-import engine.Entity;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
 import game.Constants;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 import game.message.DammageMessage;
 
 public class LifeContainer extends Collectable{
@@ -13,14 +13,24 @@ public class LifeContainer extends Collectable{
 	private boolean interact;
 	private int id = -1;
 	private Entity fullnotif;
+	
+	public LifeContainer(){
+		super();
+	}
+	
+	public LifeContainer(int l){
+		super();
+		heal = l;
+	}
+	
 	@Override
 	public boolean interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
 			Hero h = (Hero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mEntity.destroy();
-				mSimController.sendMessage(new DammageMessage(h.getId(),-heal));
-				mSimController.createEntity(new Notification("+1 HP",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+				mSimController.sendMessage(new DammageMessage(h.getId(),-heal,-1));
+				mSimController.createEntity(new Notification("+" + heal+"HP",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 				return true;
 			}else{
 				if(fullnotif == null || fullnotif.isDead())

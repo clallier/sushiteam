@@ -1,7 +1,6 @@
 package game.entity;
 
-import engine.Entity;
-import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Textures;
 
 public class ShellBullet extends Bullet {
@@ -13,13 +12,12 @@ public class ShellBullet extends Bullet {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.shell);
-		d.setDestroyedOnCollision(false);
+		renderer.setTexture(Textures.shell);
+		dammage.setDestroyedOnCollision(false);
 	}
 	
 	@Override
 	protected float getDammage() {
-		return 0.5f;
+		return 0.8f;
 	}
 }

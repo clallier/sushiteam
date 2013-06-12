@@ -1,6 +1,6 @@
 package game.behavior.consumable;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.Textures;
 import game.entity.Turret;
 

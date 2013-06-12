@@ -1,6 +1,6 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
+import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.Constants;
@@ -36,7 +36,7 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Bullet, 60, 2);
+		return new Ammo(AmmoType.Bullet, Constants.minigunAmmo, 2);
 	}
 
 	@Override
@@ -49,7 +49,7 @@ public class MiniGun extends BaseGun{
 		super.specialOn();
 		range = baseRange*4;
 		power = basePower*2;
-		setShotPerSec(getShotPerSec()*1000);
+		setShotPerSec(getShotPerSec()*10);
 	}
 
 	@Override
