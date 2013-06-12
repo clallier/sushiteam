@@ -36,7 +36,5 @@ public class ExtWall extends Entity{
 		if(b == false)
 			r.setTexture(Textures.none);
 	}
-
-	
 	
 }

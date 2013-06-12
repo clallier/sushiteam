@@ -71,7 +71,7 @@ public class SimulationMap extends Entity {
 		
 		ExtWall wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
 		wall.getBody().setTransform(new Vector2(w/2,-2),wall.getBody().getAngle());
-		wall.setSize(w/2, 2);
+		wall.setSize(10, 4);
 		wall.setVisible(false);
 
 		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
@@ -92,13 +92,13 @@ public class SimulationMap extends Entity {
 		int nbW = (int) (w/s);
 		for(int i = 0 ; i <nbW+1; ++i ){
 
-			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-			wall.getBody().setTransform(new Vector2(i*s,s/2),0);
-			wall.getR().setLayer(Layer.ActorFG);
-			
-			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),0);
-			wall.getR().setLayer(Layer.ActorBG);
+//			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
+//			wall.getBody().setTransform(new Vector2(i*s,s/2),0);
+//			wall.getR().setLayer(Layer.ActorFG);
+//			
+//			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
+//			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),0);
+//			wall.getR().setLayer(Layer.ActorBG);
 		}
 	}
 

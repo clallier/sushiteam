@@ -25,7 +25,7 @@ public class FOV extends Collision{
 	};
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.RallyPoint){
 			RallyingMessage m = (RallyingMessage) msg;
 			if(ennemy)
@@ -45,7 +45,7 @@ public class FOV extends Collision{
 				leaders.removeValue(id, false);
 			}
 		}
-		return super.sendMessage(msg);
+		return super.handleMessage(msg);
 	}
 	
 	public void setEnnemy(boolean ennemy) {

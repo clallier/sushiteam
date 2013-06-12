@@ -25,7 +25,7 @@ public class MoveController extends Behavior{
 	}
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mXY.x;

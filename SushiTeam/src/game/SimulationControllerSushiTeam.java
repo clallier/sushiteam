@@ -2,6 +2,7 @@ package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -11,6 +12,8 @@ import engine.ContactListenerImpl;
 import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.input.InputManager;
+import engine.input.InputTestEntity;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
@@ -103,7 +106,15 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void init(String file) {
 		mSimulationRenderer.setCamViewport(Constants.viewportw, Constants.viewporth); //TODO temporary for gui scaling, need to find how not to scale gui! 
-
+		
+		InputManager t = getTest();
+		t.bindActionToButton("b1", Keys.A);
+		t.bindActionToButton("b2", Keys.A);
+		t.bindActionToButton("b3", Keys.Z);
+		t.bindActionToMouse("m1", 0);
+		
+		createEntity(new InputTestEntity(t), 0,0);
+		
 //		try {
 //			printKeysToFile("KeyNames.java");
 //		} catch (IOException e) {

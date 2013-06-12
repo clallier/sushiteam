@@ -9,7 +9,7 @@ public abstract class Collision extends Behavior{
 	protected boolean askSensor = true;
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == MessageType.BeginCollision){
 			CollisionMessage c = (CollisionMessage) msg;
 			if(!c.isSensor() || askSensor){
