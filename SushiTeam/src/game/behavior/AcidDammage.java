@@ -18,7 +18,7 @@ public class AcidDammage extends Behavior{
 	public void update(float dTime) {
 		for(int i : fov.ennemies){
 			float d = Constants.acidDammage*(dTime/1000f);
-  			mSimController.sendMessage(new DammageMessage(i,d));
+  			mSimController.sendMessage(new DammageMessage(i,d,-1));
   			time -= dTime;
   			if(time < 0){
   				mSimController.sendMessage(new PlaySound(Sounds.acid));

@@ -1,5 +1,6 @@
 package game.entity.boxes;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -16,6 +17,7 @@ public class Box extends Entity {
 
 	protected OrientedTextureRenderer r;
 	protected AnimSwapper swapper = null;
+	protected Temporary timer;
 
 	@Override
 	protected void initFixture() {
@@ -30,8 +32,8 @@ public class Box extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		Temporary t = (Temporary) createBehavior(new Temporary());
-		t.setTimer(40000);
+		 timer = (Temporary) createBehavior(new Temporary());
+		timer.setTimer(40000);
 		createBehavior(new CollectableTag());
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setLayer(Layer.ActorBG);
@@ -45,8 +47,23 @@ public class Box extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		if(timer.getTimer() < 5000){
+			blink(dTime);
+		}
+		
 	}
-	
+	float time = 500;
+	private void blink(float dTime) {
+		time -=dTime;
+		if(time < 250)
+			r.setColor(Color.RED);
+		else
+			r.setColor(Color.WHITE);
+		
+		if(time < 0)
+			time = 500;
+	}
+
 	@Override
 	public void dispose() {
 		super.dispose();

@@ -18,6 +18,6 @@ public class ShellBullet extends Bullet {
 	
 	@Override
 	protected float getDammage() {
-		return 0.5f;
+		return 0.8f;
 	}
 }

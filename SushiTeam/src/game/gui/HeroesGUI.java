@@ -25,7 +25,7 @@ public class HeroesGUI extends LayoutBehavior {
 			Table t = table1;
 			if(i%2 == 1)
 				t = table2;
-			t.add(info).width(Constants.screenw/8).pad(20);
+			t.add(info).width(Constants.screenw/10).pad(20);
 			t.row();
 			infos.add(info);
 			i++;

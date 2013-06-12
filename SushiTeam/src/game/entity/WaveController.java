@@ -1,3 +1,4 @@
+
 package game.entity;
 
 import com.badlogic.gdx.Gdx;
@@ -6,6 +7,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.sun.corba.se.impl.orbutil.closure.Constant;
 
 import engine.SimulationController;
 import engine.entity.Entity;
@@ -21,10 +23,14 @@ import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.SpawnPoint;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
-import game.behavior.tags.KO;
+import game.behavior.weapon.DualGun;
+import game.behavior.weapon.FlameThrower;
+import game.behavior.weapon.SMG;
+import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
+import game.entity.boxes.LifeBox;
 import game.entity.boxes.WeaponBox;
 import game.factory.WeaponFactory;
 import game.genetics.GeneticController;
@@ -90,6 +96,7 @@ public class WaveController extends Entity {
 	}
 
 	boolean n = false;
+	boolean p;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -101,13 +108,13 @@ public class WaveController extends Entity {
 		}else
 			n = false;
 
-		if(Gdx.input.isKeyPressed(Keys.V) && Constants.cheatEnabled ){
-			if(!n){
-				n = true;
-				drop(Drop.Weapon);
+		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
+			if(!p){
+				p = true;
+				Constants.box2DDebug = !Constants.box2DDebug;
 			}
 		}else
-			n = false;
+			p = false;
 		
 		time += dTime;
 		if(chainModifier == 50)
@@ -149,32 +156,33 @@ public class WaveController extends Entity {
 			if(getWaveId() >= maxLvl)
 				id = 0;
 		}else{
-			for (Entity p  : mSimController.getPlayers()) {
-				drop();	
-				if(p.hasBehaviour(KO.class))	
-					drop(Drop.revive);
-			}
+			upgradeBackup();
+			drop();	
 		}
 		id++;
-
+		
 		timeLimit = Constants.waveTimeLimit;
 		if(isBoss())
-			timeLimit+=20;
+			timeLimit+=20000;
 		transitionTime = Constants.waveTransition;
+		
 		SpawnPoint w = null;
 		clearWaves();
+		
 		int timer = 1;
 		if(Constants.simulation)
 			timer = 0;
+		
 		float x = 0;
 		float y = 0;
-		
-		
+
+
 		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			x = (Constants.worldw-Constants.worldw/2);
+			x = (Constants.worldw/8 + MathUtils.random(Constants.worldw/2));
 			y = (Constants.worldh-Constants.buildinSize.y*2);
-				
+
 			SpawnBoss(timer,new Vector2(x,y));
+			x = (Constants.worldw/8 + MathUtils.random(Constants.worldw/2));
 			y = Constants.buildinSize.y*2;
 			if(getWaveId() >6)
 				SpawnBoss(timer,new Vector2(x,y));
@@ -191,11 +199,10 @@ public class WaveController extends Entity {
 			p.y -= a.y+a.height/2;
 			Array<dropType> drops = new Array<dropType>();
 			if(area == 0){
-				if(getWaveId()%2 == 0){
-					drops.add(dropType.life);
+				drops.add(dropType.life);
+				if(getWaveId()%3 == 0){
 					drops.add(dropType.weapon);
 				}
-
 				drops.add(dropType.stim);
 			}
 			area ++;
@@ -211,17 +218,19 @@ public class WaveController extends Entity {
 		g = genc.getBoss();
 		float x = pos.x;
 		float y = pos.y;
-		
-		Rectangle r = new Rectangle(x,y,3*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
-		areas.add(r);
+		int size = 2;
+		Rectangle area = new Rectangle(x-Constants.buildinSize.x*2*size/2,y,size*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
+		areas.add(area);
 		SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
 		Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
-		p.x -= r.x;
-		p.y -= r.y;
+		p.x -= area.x;
+		p.y -= area.y;
 		Array<dropType> drops = new Array<dropType>();
 		drops.add(dropType.overdrive);
-		w.init(this, g,r, MobType.Boss,2,p,getWaveSpeed(),drops);
+		w.init(this, g,area, MobType.Boss,2,p,getWaveSpeed(),drops);
 		addWave(w);
+		size = 4;
+		Rectangle r = new Rectangle(x-Constants.buildinSize.x*2*size/2,y-2*Constants.buildinSize.y,size*Constants.buildinSize.x*2,Constants.buildinSize.y*8);
 		mSimController.sendMessage(new DestroyWall(r));
 	}
 
@@ -241,41 +250,60 @@ public class WaveController extends Entity {
 		return Constants.mobSpeed;//(6+id/cycle);
 	}
 
-	public void drop()  {
+	public void upgradeBackup(){
+		if(getWaveId() == 10){
+			for (Entity e : mSimController.getPlayers()) {
+				Hero h = (Hero) e;
+				h.setBackup(new DualGun());
+				Constants.weapons.removeValue(WeaponDrop.DualGun, false);
+			}
+		}
+
+		if(getWaveId() == 20){
+			for (Entity e : mSimController.getPlayers()) {
+				Hero h = (Hero) e;
+				h.setBackup(new SMG());
+				Constants.weapons.removeValue(WeaponDrop.SMG, false);
+			}
+		}
+
+		if(getWaveId() == 30){
+			for (Entity e : mSimController.getPlayers()) {
+				Hero h = (Hero) e;
+				h.setBackup(new Shotgun());
+				Constants.weapons.removeValue(WeaponDrop.Shotgun, false);
+			}
+		}
+
+		if(getWaveId() == 40){
+			for (Entity e : mSimController.getPlayers()) {
+				Hero h = (Hero) e;
+				h.setBackup(new FlameThrower());
+				Constants.weapons.removeValue(WeaponDrop.FlameThrower, false);
+			}
+		}
+	}
 	
-		switch (getWaveId()){
-		case 0:
-			return;
-		case 1:		
-			drop(Drop.Conso);
-			return;
-		case 2:
-			drop(Drop.Weapon);
+	public void drop()  {
+		if(getWaveId()%10 == 0){
+			drop(Drop.revive);
 			return;
 		}
 
-		double r = MathUtils.random.nextDouble();
 		if(isBoss()){
-			drop(Drop.revive);
-			drop(Drop.Weapon);
-		}else{
-			float drop = 1-Constants.weaponDrop;
-			if(r >= drop){
-				drop(Drop.Weapon);
-				return;
-			}
-			drop -= consoDrop;
-			if(r >=(drop)){
-				drop(Drop.Conso);
-				return;
-			}
+			drop(Drop.life);
+		}
+		
+		if(getWaveId()%3 == 1){
+			drop(Drop.Conso);
 			return;
 		}
+		
 	}
 
 
 	public void drop(Drop d) {
-		float x = MathUtils.random.nextInt((int) Constants.worldw/2)+Constants.worldw/4;
+		float x = MathUtils.random.nextInt((int) Constants.worldw/4)+5;
 		float y = (int) (MathUtils.random(Constants.worldh/2)+Constants.worldh/4);
 
 		switch (d) {
@@ -308,7 +336,9 @@ public class WaveController extends Entity {
 			t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
 			t.setWeapon((Weapon) t.createBehavior(new Revive()));
 			break;
-
+		case life:
+			mSimController.createEntity(new LifeBox((int) (Constants.heroHp/2)), x,y);
+			break;
 		default:
 			break;
 		}
@@ -384,11 +414,17 @@ public class WaveController extends Entity {
 		//genc.saveGenomes();
 	}
 
+	int decRate = 1;
 	public float updateChainModifier(float modifier) {
 		float v = 1f + chainModifier * Constants.chainBonus;
 		if((modifier <0 &&chainModifier > 0) || (modifier >0 && chainModifier < Constants.maxChain))
 			chainModifier += modifier;
-		chainModifierTime = Constants.chainReleaseTime;
+		if(modifier < 0){
+			decRate += 1;
+		}else{
+			decRate = 1;
+		}
+		chainModifierTime = Constants.chainReleaseTime/decRate;
 		return v;
 	}
 

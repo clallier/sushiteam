@@ -11,12 +11,14 @@ public abstract class Projectile extends Particle{
 
 	private boolean ennemy;
 	private boolean friendlyFire;
+	int srcId = -1;
 
 	public Projectile(float ttl,Entity src) {
 		super(ttl);
 		friendlyFire = false;
 		if(src.hasBehaviour(AllyTag.class)){
 			ennemy = false;
+			srcId = src.getId();
 		}else{
 			ennemy = true;
 		}
@@ -29,6 +31,7 @@ public abstract class Projectile extends Particle{
 		super.initActions();
 		dammage = (Dammage) createBehavior(new Dammage());
 		dammage.ennemy = ennemy;
+		dammage.src = srcId;
 		dammage.friendlyFire = friendlyFire;
 		dammage.setDammage(getDammage());
 	}

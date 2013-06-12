@@ -39,6 +39,7 @@ public class HeroInfo extends Table{
 	private Image secWeapon;
 	private Skin skin;
 	private Label secLabel;
+	private Label killCount;
 
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
@@ -47,22 +48,27 @@ public class HeroInfo extends Table{
 		skin = new Skin();
 		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
+		
 		s.font = skin.getFont("default");
 		skin.add("default", s);
 		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
+		lifeCnt.setFontScale(0.5f);
+		killCount = new Label("",skin);
+		killCount.setFontScale(0.5f);
 		lifeT.add(portrait).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		lifeT.row();
-		lifeT.add(lifeCnt);
-		
+		lifeT.add(lifeCnt).left();
+		lifeT.add(killCount).left();
 		
 		add(lifeT);
 		row();
 		primary = createPrimary(); 
 		add(primary).colspan(1);
 		setBackground(new NinePatchDrawable(sim.getAssets().getNinePatch(Textures.heroBg)));
+		setColor(Color.BLACK);
 
 
 	}
@@ -161,13 +167,13 @@ public class HeroInfo extends Table{
 	int blinkt = 500;
 	int time = blinkt;
 	private boolean newPrim;
-	private boolean newSec = true;
 	private boolean lowLife;
 	private boolean reload;
 	private boolean overload;
 	public void update(float dt){
 		time -= dt;
 		life.setDrawable(getLifeIcon());
+		killCount.setText(h.nbKill + "KS ");
 		lifeCnt.setText(""+(int)(h.dammageable.getPV())+"hp");
 		refreshWeapons();
 		if(h.primary != null){

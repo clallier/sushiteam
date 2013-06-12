@@ -23,13 +23,6 @@ public class WeaponContainer extends Collectable{
 	public boolean interact(Entity from) {
 		Hero h = (Hero) from; 
 		if(primary){
-			if(h.getPrimary() != null && weapon.getClass() == h.getPrimary().getClass() ){ //Add a charger if the hero already has this weapon
-				h.getPrimary().getAmmo().addCharger();
-				mEntity.destroy();
-				removePressNotif();
-				heroes.clear();
-				return true;
-			}
 			h.setPrimaryWeapon(weapon);
 		}
 		else

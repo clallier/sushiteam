@@ -5,9 +5,11 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.behavior.LayoutBehavior;
 import game.Constants;
+import game.Textures;
 import game.entity.WaveController;
 
 public class WaveGUI extends LayoutBehavior{
@@ -25,31 +27,30 @@ public class WaveGUI extends LayoutBehavior{
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
-//		try {
-//			layout.setBackground(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.valid));
-//		} catch (FileNotFoundException e1) {
-//			e1.printStackTrace();
-//		}
+		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
+		layout.setColor(Color.BLACK);
 		timer = new Label(" " ,s);
 		fps = new Label(" " ,s);
 		id = new Label(" ", s);
 		remaining = new Label(" ", s);
 		score = new Label(" " ,s);
-		chainText = new Label ("chain power : x",s);
+		chainText = new Label ("c : x",s);
 		chainScore = new Label(" ", s);
-		layout.add(id).pad(5);
-		layout.add(remaining).pad(5);
-		layout.add(timer).pad(5);
-		layout.row();
-		layout.add(score);
-		Table combo = new Table();
-		combo.add(chainText);
-		combo.add(chainScore).left();
-		layout.add(combo).colspan(2);
 		
-		layout.setSize(Constants.screenw/2 , Constants.screenh/10);
-		layout.setPosition(-Constants.screenw/2, Constants.screenh/2-90);
-		layout.center();
+		layout.add(id).left();
+		layout.row();
+		layout.add(timer).left();
+		layout.row();
+		layout.add(score).left();
+		layout.row();
+		Table combo = new Table();
+		combo.add(chainText).left();
+		combo.add(chainScore).left();
+		layout.add(combo).left();
+		
+		layout.setSize(Constants.screenh/7 , Constants.screenh/7);
+		layout.setPosition(-Constants.screenw/2, Constants.screenh/2-Constants.screenh/4 );
+		layout.left();
 	}
 	
 	@Override
@@ -58,10 +59,10 @@ public class WaveGUI extends LayoutBehavior{
 		int f = (int) (1000/dt);
 		String s =  t + "ms | " + f + "fps";
 		fps.setText(s);
-		timer.setText((int)(w.getTimeUntilNextWave()/1000)+"s ");
-		score.setText((int)(w.gameScore) + "pts");
+		timer.setText("t : " +(int)(w.getTimeUntilNextWave()/1000)+"s ");
+		score.setText("p : "+(int)(w.gameScore) );
 		updateChainScore();
-		id.setText("wave " + (w.getWaveId())+" ");
+		id.setText("w : " + (w.getWaveId())+" ");
 		remaining.setText(" mobs remaining : "+ w.getRemaining());
 	}
 

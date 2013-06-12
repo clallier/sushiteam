@@ -93,7 +93,7 @@ public class ControlGUI extends LayoutBehavior{
 		if(Gdx.app.getType() == ApplicationType.WebGL){
 			max = 2;
 		}else{
-			max = 4;
+			max = 2;
 		}
 		taken = new boolean[InputType.values().length];
 
@@ -120,16 +120,17 @@ public class ControlGUI extends LayoutBehavior{
 		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
-
-		layout.add(version);
+		Label title = new Label("Control selection",s);
+		//layout.add(version);
+		layout.add(title).pad(20);
 		layout.row();
 
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
 
-			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4.2f);
-			layout.row();
+			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4f);
+			layout.row().pad(40);
 		}
 		layout.setPosition(0,0);
 	}

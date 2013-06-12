@@ -139,19 +139,13 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Oil,120,2);
+		Ammo a = new Ammo(AmmoType.Oil,Constants.oilAmmo,2);
 		return a;
 	}
 
 	@Override
 	protected int getAmmoConsumed(float dt) {
 		return 1;
-	}
-
-	@Override
-	public void dispose() {
-		super.dispose();
-		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 	}
 
 }

@@ -32,14 +32,14 @@ public class BossLaser extends TheLaser{
 	
 	@Override
 	public float getShotPerSec() {
-		return 6;
+		return 8;
 	}
 
 	
 	@Override
 	protected boolean fire() {
 		float init = 3;
-		float amp = 100;
+		float amp = 200;
 		float dec = 0.1f;
 	
 		Body src = mEntity.getBody();

@@ -54,10 +54,14 @@ public class BarricadeWall extends Entity {
 		super.update(dTime);
 		if(h <= height){
 			h+=speed*dTime/1000;
+			if(h> height)
+				h = height;
 			wall.setAsBox(w, h);
 			getRenderer().setmScale(w/width,h/height);
 		}else{
 			if(w <= width){
+				if(w> width)
+					w = width;
 				w +=speed*dTime/1000;
 				wall.setAsBox(w, h);
 				getRenderer().setmScale(w/width,h/height);

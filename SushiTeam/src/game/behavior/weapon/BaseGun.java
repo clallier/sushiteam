@@ -60,11 +60,7 @@ public abstract class BaseGun extends Weapon {
 		deviation = 0;
 	}
 
-	@Override
-	protected Ammo initAmmo() {
-		Ammo a = new Ammo(AmmoType.Bullet,20, 3);
-		return a;
-	}
+	
 
 	@Override
 	protected int getAmmoConsumed(float dt) {

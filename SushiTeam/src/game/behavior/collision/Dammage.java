@@ -15,6 +15,7 @@ public class Dammage extends Collision{
 	boolean destroyedOnCollision = false;
 	public boolean ennemy = false;
 	public boolean friendlyFire = false;
+	public int src = -1;
 	
 	public void setDestroyedOnCollision(boolean destroyedOnCollision) {
 		this.destroyedOnCollision = destroyedOnCollision;
@@ -32,7 +33,7 @@ public class Dammage extends Collision{
 		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e.hasBehaviour(AllyTag.class)) || (!ennemy && e.hasBehaviour(EnnemyTAG.class)))){
 			if(hasSound)
 				mSimController.sendMessage( new PlaySound(sound));
-			e.sendMessage(new DammageMessage(e.getId(),dammage));
+			e.sendMessage(new DammageMessage(e.getId(),dammage,src));
 			if(destroyedOnCollision)
 				mEntity.destroy();
 		}

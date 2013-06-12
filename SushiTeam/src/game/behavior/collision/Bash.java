@@ -55,7 +55,7 @@ public class Bash extends Collision {
 			return;
 		
 		mSimController.sendMessage(new ScoreMessage(1));
-		mTarget.sendMessage(new DammageMessage(mTarget.getId(), 1));
+		mTarget.sendMessage(new DammageMessage(mTarget.getId(), 1,-1));
 		mSimController.sendMessage(new PlaySound(Sounds.bashHit));
 		wait = cd;
 	}

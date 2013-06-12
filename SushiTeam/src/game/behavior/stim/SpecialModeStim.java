@@ -12,6 +12,8 @@ public class SpecialModeStim extends Stim{
 			h.getPrimary().setUseAmmo(false);
 			h.getPrimary().specialOn();
 		} 	
+		h.backup.specialOn();
+
 	}
 
 	@Override
@@ -21,6 +23,8 @@ public class SpecialModeStim extends Stim{
 			h.getPrimary().setUseAmmo(true);
 			h.getPrimary().specialOff();
 		}
+		h.backup.specialOff();
+
 	}
 
 	@Override

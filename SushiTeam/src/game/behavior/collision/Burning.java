@@ -15,7 +15,7 @@ public class Burning extends Burn{
 		}
 		else{
 			float d = stack/10000f; 
-			mEntity.sendMessage(new DammageMessage(mEntity.getId(),d*dTime));
+			mEntity.sendMessage(new DammageMessage(mEntity.getId(),d*dTime,-1));
 		}
 		
 	}

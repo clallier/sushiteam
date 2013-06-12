@@ -144,6 +144,7 @@ public class Mob extends Entity {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 
 		if(hasBehaviour(Spit.class)){
+			dammage.setValues(Constants.spitterHP,	0);
 			box.setAsBox(Constants.mushSize.x, Constants.mushSize.y);
 			setSize(Constants.mushSize.x, Constants.mushSize.y);
 			anims.put("default", Models.mushStop);
@@ -154,10 +155,12 @@ public class Mob extends Entity {
 				removeBehavior(Bash.class);
 				anims.put("default", Models.SplatcherStop);
 				anims.put("running", Models.Splatcher);
+				dammage.setValues(Constants.bombersHP,	0);
 				box.setAsBox(Constants.splatcherSize.x, Constants.splatcherSize.y);
 				setSize(Constants.splatcherSize.x, Constants.splatcherSize.y);
 			}else{
 				if(hasBehaviour(SlowFog.class)){
+					dammage.setValues(Constants.masherHP,	0);
 					anims.put("default", Models.masherStop);
 					anims.put("running", Models.masher);
 					anims.put("bash", Models.masherBash);
@@ -165,6 +168,7 @@ public class Mob extends Entity {
 					setSize(Constants.masherSize.x, Constants.masherSize.y);
 				}else{
 					if(hasBehaviour(Leader.class)){
+						dammage.setValues(Constants.leaderHP,	0);
 						anims.put("default", Models.leaderStop);
 						anims.put("running", Models.leader);
 						anims.put("bash", Models.leaderBash);

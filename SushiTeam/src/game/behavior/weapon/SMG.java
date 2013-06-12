@@ -2,10 +2,12 @@ package game.behavior.weapon;
 
 import engine.message.PlaySound;
 import engine.render.HotPoint;
+import game.Ammo;
 import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
+import game.Ammo.AmmoType;
 import game.entity.SensorRocket;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -30,6 +32,12 @@ public class SMG extends BaseGun {
 		}
 		baseRange = range;
 		baseP = power;
+	}
+	
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Bullet,Constants.smgAmmo, 3);
+		return a;
 	}
 	
 	@Override
@@ -71,7 +79,7 @@ public class SMG extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 5;
+		return 6.5f;
 	}	
 	
 	@Override

@@ -6,6 +6,7 @@ import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
+import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
@@ -45,12 +46,12 @@ public class TheLaser extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		return new Ammo(AmmoType.Energy,80,2);
+		return new Ammo(AmmoType.Energy,Constants.laserAmmo,2);
 	}
 
 	@Override
 	protected int getAmmoConsumed(float dt) {
-		return 1;
+		return 3;
 	}
 
 	

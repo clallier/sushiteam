@@ -1,6 +1,5 @@
 package game.behavior;
 
-import engine.entity.Entity;
 import game.Constants;
 import game.Constants.WeaponDrop;
 import game.behavior.stim.SpecialModeStim;
@@ -15,7 +14,6 @@ import game.entity.boxes.WeaponBox;
 import game.factory.WeaponFactory;
 
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
 
 
 public class MobDropOnDeath extends DropOnDeath {
@@ -52,24 +50,19 @@ public class MobDropOnDeath extends DropOnDeath {
 			int wid = w.getWaveId()/Constants.waveCycle;
 			wid = Math.min(wid, Constants.weaponsTiers.size-1);
 			WeaponBox c = new WeaponBox();
-			Array<WeaponDrop> we = Constants.weaponsTiers.get(wid);
-			WeaponDrop drop = we.get(MathUtils.random.nextInt(we.size));
+			int i = MathUtils.random.nextInt(Constants.weapons.size);
+			WeaponDrop drop = Constants.weapons.get(i);
 			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
+			addDrop(c);
 			break;
 		case life:
-			LifeBox l = new LifeBox();
+			LifeBox l = new LifeBox(Constants.healbox);
 			addDrop(l);
 			break;
 		case overdrive:
 			StimBox s = new StimBox();
-			for (Entity e : mSimController.getPlayers()) {
-				Hero hero = (Hero) e;
-				if(hero.getPrimary()!= null){
-					s.setStim(new SpecialModeStim());
-					addDrop(s);
-					break;
-				}
-			}
+			s.setStim(new SpecialModeStim());
+			addDrop(s);
 			break;
 		case stim:
 			s = new StimBox();

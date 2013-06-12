@@ -36,7 +36,7 @@ public abstract class Weapon extends Behavior{
 	private boolean toggled;
 	private Ammo ammo;
 	public boolean disabled = false;
-	private final boolean useAmmo = false;
+	private boolean useAmmo = true;
 	private boolean primary = true;
 	public boolean special = false;
 	private boolean continuousFire = true;
@@ -255,7 +255,7 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public void setUseAmmo(boolean useAmmo) {
-		//this.useAmmo = useAmmo;
+		this.useAmmo = useAmmo;
 	}
 
 	public String getTexture(){

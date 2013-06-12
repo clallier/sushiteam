@@ -54,6 +54,8 @@ public class PlayerControlInfo extends Table{
 
 	private LabelStyle labelstyle;
 
+	private Label rotate;
+
 
 	public void bind(int key){
 		if(key < 0)
@@ -121,6 +123,8 @@ public class PlayerControlInfo extends Table{
 			if(data.type != InputType.Keyboard){
 				def.remove();
 				dual.remove();
+				mouse.remove();
+				rotate.remove();
 				mouse.setChecked(true);
 			}
 			if(data.type == InputType.NumpadMouse){
@@ -163,7 +167,7 @@ public class PlayerControlInfo extends Table{
 		case Down:
 			return "Down";
 		case Fire:
-			return "Primary Fire";
+			return "Fire";
 		case Fire2:
 			return "Secondary fire";
 		case Left:
@@ -233,12 +237,12 @@ public class PlayerControlInfo extends Table{
 		dual.getLabel().setFontScale(0.6f);
 		def = new TextButton("Lock \non fire", check);
 		def.getLabel().setFontScale(0.6f);
-		Label l = new Label("Rotate charater \nusing :",labelstyle);
-		l.setFontScale(0.5f);
+		 rotate = new Label("Rotate charater \nusing :",labelstyle);
+		rotate.setFontScale(0.5f);
 		g.add(def);
 		g.add(dual);
 		g.add(mouse);
-		options.add(l);
+		options.add(rotate);
 		options.add(def).width(90);
 		options.add(dual).width(90);
 		options.add(mouse).width(90);
@@ -254,6 +258,7 @@ public class PlayerControlInfo extends Table{
 		buttons = new Table();
 
 		readyButton = new TextButton("ready",check);
+		readyButton.getLabel().setFontScale(0.5f);
 		readyButton.addListener(new ChangeListener(){
 			@Override
 			public void changed(ChangeEvent event, Actor actor) {
@@ -265,7 +270,7 @@ public class PlayerControlInfo extends Table{
 		buttons.add(readyButton).width(Constants.screenw/8);
 		buttons.row();
 		reset = new TextButton("rebind",style);
-
+		reset.getLabel().setFontScale(0.5f);
 		buttons.add(reset).width(Constants.screenw/8);
 		return buttons;
 	}
@@ -273,12 +278,15 @@ public class PlayerControlInfo extends Table{
 	public void setBinds(){
 		int i = 0;
 		for(Action a : data.actions){
-			if(i%2 == 0)
-				binds.row();
+			
 			Label l = new Label(""+i, labelstyle);
 			bindsText.put(a,l);
 			l.setVisible(false);
-			binds.add(l).width(Constants.screenw/5);
+			if(i%2 == 0){
+				binds.row();
+				binds.add(l).width(Constants.screenw/5).left();
+			}else
+				binds.add(l).width(Constants.screenw/5).right();
 			i++;
 		}
 		binds.row();

@@ -11,7 +11,7 @@ public class EnergyBullet extends Bullet{
 
 	private float dec=0.4f;
 	private float frac = 1;
-	float dam = 0.5f;
+	float dam = 0.7f;
 	@Override
 	protected void initActions() {
 		super.initActions();
