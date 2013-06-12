@@ -14,17 +14,17 @@ public class ExtWall extends Entity{
 	private TextureRenderer r;
 
 	public void setSize(float w,float h){
-		super.setSize(w, h);
+		super.setSize(w,h);
 		wall.setAsBox(w,h);
+		getBody().createFixture(wall , 10);
 		r.setmScale(new Vector2(w/0.1f,h/0.1f));
 	}
 
 	@Override
 	protected void initFixture() {
-		PolygonShape s = new PolygonShape();
-		s.setAsBox(1, 1);
-		getBody().setType(BodyType.KinematicBody);
-		wall = (PolygonShape) getBody().createFixture(s , 10).getShape();
+		wall = new PolygonShape();
+		wall.setAsBox(1, 1);
+		getBody().setType(BodyType.StaticBody);
 	}
 
 	@Override
