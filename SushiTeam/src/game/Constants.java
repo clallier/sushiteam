@@ -32,9 +32,9 @@ public class Constants {
 	/*Graphics*/
 	public static int screenw = 700;
 	public static int screenh = 600;
-	public static int menuH = 40;
-	public static float viewportw = 1000f;
-	public static float viewporth = 1000;
+	public static int menuH = 80;
+	public static float viewportw = 400;
+	public static float viewporth = 400;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
@@ -59,8 +59,8 @@ public class Constants {
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static boolean box2DDebug = true;
-	public static final boolean cheatEnabled = true;
+	public static boolean box2DDebug = false;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
@@ -69,8 +69,8 @@ public class Constants {
 	public static final boolean texturePackingDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -116,7 +116,7 @@ public class Constants {
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 5;
+	public static final float leaderHP = 4;
 	public static final float mobHP = 1;
 	public static final float spitterHP = 2;
 	public static final float bombersHP = 3f;

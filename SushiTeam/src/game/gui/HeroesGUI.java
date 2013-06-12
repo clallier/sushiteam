@@ -2,7 +2,9 @@ package game.gui;
 
 import java.io.FileNotFoundException;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
 import engine.behavior.LayoutBehavior;
@@ -38,7 +40,10 @@ public class HeroesGUI extends LayoutBehavior {
 		} catch (FileNotFoundException e1) {
 			e1.printStackTrace();
 		}
-		layout.setPosition(-(Constants.screenw/2-40), 0);
+		layout.setSize(Constants.menuH, Constants.screenh);
+		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
+		layout.setColor(Color.BLACK);
+		layout.setPosition(-(Constants.screenw/2), -Constants.screenh/2);
 	}
 
 	@Override
