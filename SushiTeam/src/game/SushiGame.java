@@ -1,19 +1,15 @@
 package game;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 import engine.Assets;
 import engine.GameScreen;
 import engine.ILeaderboard;
 import engine.SimulationRenderer;
+import engine.defines.EngineValues;
+
 
 public class SushiGame extends Game {
 	Assets mAssets;
@@ -28,24 +24,14 @@ public class SushiGame extends Game {
 	@Override
 	public void create() {
 		mAssets = new Assets();
+		mAssets.loadSounds(Sounds.sounds);
+		mAssets.loadMusics(Sounds.musics);
 		
 		if(Gdx.app.getType() == ApplicationType.Android){
 			//Full screen
-			Constants.screenh = Gdx.graphics.getHeight();
-			Constants.screenw = Gdx.graphics.getWidth();
+			EngineValues.screenh = Gdx.graphics.getHeight();
+			EngineValues.screenw = Gdx.graphics.getWidth();
 		}
-		
-		Map<String, Class<?>> toLoad = new HashMap<String, Class<?>>();
-		for (String s : Sounds.sounds) {
-			toLoad.put(Sounds.soundDir+s, Sound.class);
-		}
-		for (String s : Sounds.musics) {
-			toLoad.put(Sounds.musicDir+s, Music.class);
-		}
-		toLoad.put("data/font/default.fnt", 	BitmapFont.class);
-		mAssets.loadAll(toLoad, true);
-		
-
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(

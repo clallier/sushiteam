@@ -7,9 +7,9 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import com.sun.corba.se.impl.orbutil.closure.Constant;
 
 import engine.SimulationController;
+import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
@@ -111,7 +111,7 @@ public class WaveController extends Entity {
 		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
 			if(!p){
 				p = true;
-				Constants.box2DDebug = !Constants.box2DDebug;
+				EngineValues.box2DDebug = !EngineValues.box2DDebug;
 			}
 		}else
 			p = false;

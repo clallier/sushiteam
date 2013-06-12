@@ -8,7 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.behavior.LayoutBehavior;
-import game.Constants;
+import engine.defines.EngineValues;
 import game.Textures;
 import game.entity.WaveController;
 
@@ -23,7 +23,7 @@ public class WaveGUI extends LayoutBehavior{
 	@Override
 	protected void initGUI() {
 		w = (WaveController) mEntity;
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
@@ -48,8 +48,8 @@ public class WaveGUI extends LayoutBehavior{
 		combo.add(chainScore).left();
 		layout.add(combo).left();
 		
-		layout.setSize(Constants.screenh/7 , Constants.screenh/7);
-		layout.setPosition(-Constants.screenw/2, Constants.screenh/2-Constants.screenh/4 );
+		layout.setSize(EngineValues.screenh/7 , EngineValues.screenh/7);
+		layout.setPosition(-EngineValues.screenw/2, EngineValues.screenh/2-EngineValues.screenh/4 );
 		layout.left();
 	}
 	

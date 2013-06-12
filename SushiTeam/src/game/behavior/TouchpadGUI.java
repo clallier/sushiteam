@@ -8,7 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Touchpad.TouchpadStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 import engine.behavior.LayoutBehavior;
-import game.Constants;
+import engine.defines.EngineTextures;
+import engine.defines.EngineValues;
 import game.Textures;
 import game.entity.Hero;
 
@@ -24,11 +25,12 @@ public class TouchpadGUI extends LayoutBehavior{
 	protected void initGUI() {
 		TextureRegionDrawable d;
 		try {
-			d = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.pressed));
+			float w = EngineValues.viewportW, h = EngineValues.viewportH;
+			d = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(EngineTextures.defaultBtnDown));
 			TextureRegionDrawable k = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.knob));
 			pad = new Touchpad(0.5f, new TouchpadStyle(d,k));
-			layout.add(pad).width(Constants.viewporth/5).height(Constants.viewporth/5);
-			layout.setPosition(Constants.viewportw/8, Constants.viewporth/5);
+			layout.add(pad).width(w/5).height(h/5);
+			layout.setPosition(w/8, h/5);
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}

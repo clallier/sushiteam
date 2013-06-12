@@ -1,7 +1,5 @@
 package game.behavior;
 
-import java.awt.Font;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
@@ -18,10 +16,11 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.ILeaderboard;
 import engine.behavior.LayoutBehavior;
+import engine.defines.EngineTextures;
+import engine.defines.EngineValues;
 import game.Constants;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
-import game.Textures;
 
 public class ScoreGUI extends LayoutBehavior{
 	int nbline = 10;
@@ -98,7 +97,7 @@ public class ScoreGUI extends LayoutBehavior{
 //		ILeaderboard le = ss.getBoard();
 //		le.submitScore("test", "t e s", (int) score);
 
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		
 		if(!Constants.hard)
@@ -111,8 +110,8 @@ public class ScoreGUI extends LayoutBehavior{
 		end2.setFontScale(0.5f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
 		layout.setPosition(0,0);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
 		fnt.setScale(0.5f);
@@ -165,7 +164,7 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.row();
 		layout.add(end2);
 		layout.row().pad(5);
-		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/10);
+		layout.add(restart).width(EngineValues.screenw/7).height(EngineValues.screenh/10);
 
 	}
 	private boolean inserted = false;

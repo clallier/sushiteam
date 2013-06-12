@@ -30,9 +30,6 @@ public class Sounds {
 
 	public static final String theme = "mainTheme.mp3";
 	
-	public static final String soundDir = "data/snd/";
-	public static final String musicDir = "data/music/";
-	
 	public static String[] sounds = {bullet,laser,rocketBlast,rocketHit,bulletHit,bashHit,drop,take,flameThrower,scan,targetLost,shotgun,bossSensor,shortLaser,spit,button,newPlayer,laserFireN
 		,laserFireS,sensorRocket,spitExplode,splatch,flameBurst,acid};
 	public static String[] musics = {theme};

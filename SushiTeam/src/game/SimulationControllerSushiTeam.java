@@ -10,8 +10,9 @@ import com.badlogic.gdx.utils.Array;
 import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.InputController.InputType;
-import engine.entity.Entity;
 import engine.SimulationController;
+import engine.defines.EngineValues;
+import engine.entity.Entity;
 import game.behavior.ButtonsGUI;
 import game.behavior.FollowCam;
 import game.behavior.TouchpadGUI;
@@ -51,7 +52,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	@Override
 	public void init(String file) {
-		getSimulationRenderer().setCamViewport(Constants.viewportw, Constants.viewporth); 
+		getSimulationRenderer().setCamViewport(EngineValues.viewportW, EngineValues.viewportH); 
 
 //		try {
 //			printKeysToFile("KeyNames.java");

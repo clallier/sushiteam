@@ -13,12 +13,13 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
+import engine.defines.EngineValues;
+import engine.defines.EngineValues.lang;
 import engine.entity.Entity;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
 import game.Constants;
-import game.Constants.lang;
 import game.SimulationControllerSushiTeam;
 import game.Sounds;
 
@@ -117,7 +118,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	public void initGUI() {
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
 		Label title = new Label("Control selection",s);
@@ -129,7 +130,7 @@ public class ControlGUI extends LayoutBehavior{
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
 
-			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4f);
+			layout.add(info).width(EngineValues.screenw/2).height(EngineValues.screenh/4f);
 			layout.row().pad(40);
 		}
 		layout.setPosition(0,0);
@@ -245,7 +246,7 @@ public class ControlGUI extends LayoutBehavior{
 				binds.put(Action.rotDown,Keys.K);
 				binds.put(Action.rotLeft,Keys.J);
 				binds.put(Action.rotRight,Keys.L);
-				if(Constants.language == lang.fr){
+				if(EngineValues.language == lang.fr){
 					binds.put(Action.Up,Keys.Z);
 					binds.put(Action.Down,Keys.S);
 					binds.put(Action.Left,Keys.Q);

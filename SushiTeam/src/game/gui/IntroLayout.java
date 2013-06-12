@@ -12,10 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.Assets;
 import engine.behavior.LayoutBehavior;
+import engine.defines.EngineValues;
 import engine.message.PlaySound;
-import game.Constants;
 import game.SimulationControllerSushiTeam;
-import game.Sounds;
+import engine.defines.EngineSounds;
+import engine.defines.EngineTextures;
 import game.Textures;
 
 public class IntroLayout extends LayoutBehavior {
@@ -26,9 +27,9 @@ public class IntroLayout extends LayoutBehavior {
 	@Override
 	protected void initGUI() {
 		Assets a = mSimController.getSimulationRenderer().mAssets;
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		TextButtonStyle check = new TextButtonStyle(up,down,down);
 		check.font = fnt;
 		try {
@@ -45,7 +46,7 @@ public class IntroLayout extends LayoutBehavior {
 				@Override
 				public void changed(ChangeEvent event, Actor actor) {
 					start();
-					mSimController.sendMessage(new PlaySound(Sounds.button));
+					mSimController.sendMessage(new PlaySound(EngineSounds.button));
 				}
 			});
 		} catch (FileNotFoundException e) {

@@ -3,11 +3,11 @@ package game.gui;
 import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.SimulationController;
+import engine.defines.EngineValues;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
-import game.Constants;
-import game.Sounds;
-import game.Textures;
+import engine.defines.EngineSounds;
+import engine.defines.EngineTextures;
 import game.gui.ControlGUI.InputData;
 
 import java.io.FileNotFoundException;
@@ -109,7 +109,7 @@ public class PlayerControlInfo extends Table{
 	public void setData(InputData d){
 		this.data = d;
 		if(data == null){
-			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp)));
 			binds.setVisible(false);
 			options.setVisible(false);
 			buttons.setVisible(false);
@@ -192,16 +192,16 @@ public class PlayerControlInfo extends Table{
 
 	public void createPlayerGUI(){
 		NinePatchDrawable up = null,down = null;
-		up = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
-		down = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
-		BitmapFont fnt = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
+		up = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
+		down = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
+		BitmapFont fnt = sim.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		labelstyle = new LabelStyle(fnt,Color.WHITE);
 		hint = new Label("",labelstyle);
 		hint.setFontScale(0.5f);
 		check = new TextButtonStyle(up,down,down);
 		check.over = down;
 		style = new TextButtonStyle(up,down,up);
-		style.font = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
+		style.font = sim.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		check.font = style.font;
 		typeLabel = new Label("",labelstyle);
 		typeLabel.setFontScale(0.5f);
@@ -209,14 +209,14 @@ public class PlayerControlInfo extends Table{
 		body = new Table();
 		body.add(typeLabel);
 		body.row();
-		body.add(createBindView()).width(Constants.screenw/2);
+		body.add(createBindView()).width(EngineValues.screenw/2);
 		body.row();
 	
-		body.add(createOptions()).width(Constants.screenw/2);
+		body.add(createOptions()).width(EngineValues.screenw/2);
 		add(body);
 		try {
 			add(createButtons());
-			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -250,7 +250,7 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void toggleReady(){
-		sim.sendMessage(new PlaySound(Sounds.button));
+		sim.sendMessage(new PlaySound(EngineSounds.button));
 		ready = !ready;
 	}
 
@@ -267,11 +267,11 @@ public class PlayerControlInfo extends Table{
 		});
 		readyButton.setChecked(ready);
 
-		buttons.add(readyButton).width(Constants.screenw/8);
+		buttons.add(readyButton).width(EngineValues.screenw/8);
 		buttons.row();
 		reset = new TextButton("rebind",style);
 		reset.getLabel().setFontScale(0.5f);
-		buttons.add(reset).width(Constants.screenw/8);
+		buttons.add(reset).width(EngineValues.screenw/8);
 		return buttons;
 	}
 	
@@ -284,9 +284,9 @@ public class PlayerControlInfo extends Table{
 			l.setVisible(false);
 			if(i%2 == 0){
 				binds.row();
-				binds.add(l).width(Constants.screenw/5).left();
+				binds.add(l).width(EngineValues.screenw/5).left();
 			}else
-				binds.add(l).width(Constants.screenw/5).right();
+				binds.add(l).width(EngineValues.screenw/5).right();
 			i++;
 		}
 		binds.row();
@@ -295,7 +295,7 @@ public class PlayerControlInfo extends Table{
 	
 	private Actor createBindView() {
 		binds = new Table();
-		binds.setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
+		binds.setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp)));
 		return binds;
 	}
 
@@ -315,7 +315,7 @@ public class PlayerControlInfo extends Table{
 			data.clearBinds();
 			readyButton.setChecked(false);
 			focus = data.actions.get(0);
-			sim.sendMessage(new PlaySound(Sounds.button));
+			sim.sendMessage(new PlaySound(EngineSounds.button));
 		}
 		if(rebind){
 			readyButton.setVisible(false);
@@ -328,7 +328,7 @@ public class PlayerControlInfo extends Table{
 		if(data != null)
 			updateInputs();
 		else{
-			typeLabel.setText(Constants.anyKeyText);
+			typeLabel.setText(EngineValues.anyKeyText);
 		}
 	}
 

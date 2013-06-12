@@ -400,9 +400,6 @@ public class Textures {
 	public static String shadowbig	= "shadow_big";
 	
 	//UI
-	public static String valid = "valid";
-	
-	public static String pressed = "button";
 	public static String def = "ammo/bullet";
 	public static String knob = "knob";
 

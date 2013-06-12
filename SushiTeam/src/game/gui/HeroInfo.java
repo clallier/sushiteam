@@ -1,7 +1,7 @@
 package game.gui;
 
 import engine.SimulationController;
-import game.Constants;
+import engine.defines.EngineValues;
 import game.Textures;
 import game.behavior.weapon.Weapon;
 import game.entity.Hero;
@@ -46,7 +46,7 @@ public class HeroInfo extends Table{
 		this.h = h;
 		portrait = new Image(h.getPortrait());
 		skin = new Skin();
-		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(Constants.font));
+		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(EngineValues.font));
 		LabelStyle s = new LabelStyle();
 		
 		s.font = skin.getFont("default");
@@ -57,8 +57,8 @@ public class HeroInfo extends Table{
 		lifeCnt.setFontScale(0.5f);
 		killCount = new Label("",skin);
 		killCount.setFontScale(0.5f);
-		lifeT.add(portrait).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.add(portrait).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
+		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		lifeT.row();
 		lifeT.add(lifeCnt).left();
 		lifeT.add(killCount).left();
@@ -103,7 +103,7 @@ public class HeroInfo extends Table{
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
-		t.add(secWeapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		t.add(secWeapon).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		//t.add(secLabel);
 		return t;
 	}
@@ -123,18 +123,18 @@ public class HeroInfo extends Table{
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize).pad(5);
+		t.add(weapon).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).pad(5);
 		secondary =  createSecondary();
-		t.add(secondary).width(Constants.GUIIconSize).height(Constants.GUIIconSize);	
+		t.add(secondary).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);	
 
 		t.row();
 
 		t.add(ammo);
-		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		t.add(ammoImg).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 
 //		t.row();
 //		t.add(loaders);
-//		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+//		t.add(loader).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		t.row();
 		return t;
 	}
