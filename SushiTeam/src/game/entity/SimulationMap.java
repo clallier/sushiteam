@@ -3,9 +3,11 @@ package game.entity;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import game.Constants;
+import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
 
 public class SimulationMap extends Entity {
@@ -91,9 +93,11 @@ public class SimulationMap extends Entity {
 		for(int i = 0;i < n;i++){
 			BarricadeWall b = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 0,0);
 			b.removeBehavior(AllyTag.class);
+			b.removeBehavior(EnnemyTAG.class);
 			b.dammage.setValues(1000000, 1000);
 			b.getBody().setTransform(new Vector2(-1.1f,(i)*2*bh+2.1f),MathUtils.PI/2);
 			b.setSize(2.6f, 1);
+			
 			Entity e = mSimController.createEntity(new Mine(this),-3,(i)*2*bh+0.5f+6);
 			e.getBody().setActive(false);
 			e = mSimController.createEntity(new Mine(this),-3,(i)*2*bh-0.5f+5);
@@ -107,13 +111,13 @@ public class SimulationMap extends Entity {
 		int nbW = (int) (w/s);
 		for(int i = 0 ; i <nbW+1; ++i ){
 
-//			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-//			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),0);
-//			wall.getR().setLayer(Layer.ActorFG);
-//			
-//			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-//			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),0);
-//			wall.getR().setLayer(Layer.ActorBG);
+			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),0);
+			wall.getR().setLayer(Layer.ActorFG);
+			
+			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
+			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),0);
+			wall.getR().setLayer(Layer.ActorBG);
 		}
 	}
 

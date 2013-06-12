@@ -9,7 +9,6 @@ import com.badlogic.gdx.math.Vector2;
 public class Attacking extends EntityState {
 
 	FOV fov;
-	private Entity target;
 	float PI2 = MathUtils.PI * 2;
 
 
@@ -20,7 +19,6 @@ public class Attacking extends EntityState {
 
 	@Override
 	public void onEnter() {
-		target = getSimulation().getEntity(fov.getFirstTarget());
 		sendMessage(new Vector2(), true, false); 
 	}
 

@@ -2,6 +2,7 @@ package game;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+
 import engine.defines.EngineValues;
 
 public class Constants {
@@ -11,8 +12,11 @@ public class Constants {
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
+	public enum lang{en,fr};
+	public static lang language = lang.en;
 
-	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/scalefactor to match texture
+
+	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 masherSize = new Vector2(1.1f,2.3f);
 
@@ -47,8 +51,9 @@ public class Constants {
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
 	
+	
 	//Should be false	
-	public static final boolean cheatEnabled = true;
+	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
@@ -102,7 +107,7 @@ public class Constants {
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 5;
+	public static final float leaderHP = 4;
 	public static final float mobHP = 1;
 	public static final float spitterHP = 2;
 	public static final float bombersHP = 3f;
@@ -121,7 +126,6 @@ public class Constants {
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
 	public static final String leaderBoardName = "lonestars-kong";
-	
 	//*
 	public static int SpitterWave = 4;
 	public static int SplatcherWave = 8;
@@ -139,8 +143,6 @@ public class Constants {
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
-	//public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
-
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();

@@ -46,7 +46,7 @@ public class Dammageable extends Behavior {
 		}
 	}
 
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == SushiMessageType.Damage) {
 			DammageMessage m = (DammageMessage)msg;
 			if(m.mDamage > 0 && mPV > 0){

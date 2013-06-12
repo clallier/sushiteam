@@ -1,5 +1,10 @@
 package game.behavior.weapon;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Array;
+
 import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
@@ -8,11 +13,6 @@ import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
-
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-import com.badlogic.gdx.utils.Array;
 
 public class MobSuicide extends Collision{
 	private float nbBullet = 10;

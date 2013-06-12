@@ -114,7 +114,7 @@ public abstract class Weapon extends Behavior{
 	}
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(disabled)
 			return false;
 		if(msg.messageType == MessageType.Input){

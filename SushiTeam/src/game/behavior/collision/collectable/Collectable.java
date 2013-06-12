@@ -11,8 +11,8 @@ public abstract class Collectable extends Collision{
 
 	
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		boolean b =  super.sendMessage(msg);
+	public boolean handleMessage(BaseMessage msg) {
+		boolean b =  super.handleMessage(msg);
 		if(msg.messageType == SushiMessageType.Interact){
 			InteractionMessage i = (InteractionMessage) msg;
 			Entity from = mSimController.getEntity(i.from);

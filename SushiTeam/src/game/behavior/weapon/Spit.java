@@ -12,7 +12,7 @@ import com.badlogic.gdx.math.Vector2;
 
 public class Spit extends Weapon{
 
-	float power = 10;
+	float power = 15;
 	float range = 10000;
 	
 	@Override

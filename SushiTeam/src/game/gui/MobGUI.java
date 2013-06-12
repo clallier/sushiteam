@@ -20,7 +20,6 @@ import game.entity.Mob;
 public class MobGUI extends LayoutBehavior{
 	
 	private Image lifebar;
-	protected Label ms;
 	private Label lifedebug;
 	private Mob m;
 	
@@ -42,7 +41,6 @@ public class MobGUI extends LayoutBehavior{
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
 		lifedebug = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font),Color.WHITE));
-		ms = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font),Color.WHITE));
 		lifedebug.setFontScale(0.4f);
 		layout.add(lifebar).height(2);
 		

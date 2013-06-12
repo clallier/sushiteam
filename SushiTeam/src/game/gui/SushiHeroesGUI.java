@@ -1,13 +1,13 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
-import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.gui.HeroesGUI;
+import game.Textures;
 import game.entity.SushiHero;
 
 public class SushiHeroesGUI extends HeroesGUI {
@@ -31,12 +31,11 @@ public class SushiHeroesGUI extends HeroesGUI {
 		layout.add(table1).width(EngineValues.menuH).top();
 		layout.row();
 		layout.add(table2).width(EngineValues.menuH).bottom();
-		try {
-			layout.setBackground(mSimController.getSimulationRenderer().mAssets.getTexture(EngineTextures.defaultBtnUp));
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
+
+		layout.setSize(EngineValues.menuH, EngineValues.screenh);
+		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
+		layout.setColor(Color.BLACK);
+		layout.setPosition(-(EngineValues.screenw/2), -EngineValues.screenh/2);
 		}
-		layout.setPosition(-(EngineValues.screenw/2-40), 0);
-	}
 
 }

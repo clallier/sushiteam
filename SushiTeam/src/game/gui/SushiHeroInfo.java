@@ -18,7 +18,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
@@ -59,7 +58,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		killCount = new Label("",skin);
 		killCount.setFontScale(0.5f);
 		lifeT.add(portrait).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
-		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
+		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).right();
 		lifeT.row();
 		lifeT.add(lifeCnt).left();
 		lifeT.add(killCount).left();
@@ -68,7 +67,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		row();
 		primary = createPrimary(); 
 		add(primary).colspan(1);
-		setBackground(new NinePatchDrawable(sim.getAssets().getNinePatch(Textures.heroBg)));
+		
 		setColor(Color.BLACK);
 
 
@@ -135,7 +134,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 
 //		t.row();
 //		t.add(loaders);
-//		t.add(loader).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
+//		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		return t;
 	}

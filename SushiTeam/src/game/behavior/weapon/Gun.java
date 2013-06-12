@@ -2,12 +2,12 @@ package game.behavior.weapon;
 
 import engine.render.HotPoint;
 import game.Ammo;
-import game.Constants;
 import game.Ammo.AmmoType;
+import game.Constants;
 
 public class Gun extends BaseGun {
 
-	private float basepower;
+	public float basepower;
 	private float baserange;
 
 	public Gun(){

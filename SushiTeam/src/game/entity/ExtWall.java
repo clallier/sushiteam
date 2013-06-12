@@ -6,7 +6,6 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.tags.WallTAG;
 
 public class ExtWall extends Entity{
@@ -31,7 +30,6 @@ public class ExtWall extends Entity{
 	protected void initActions() {
 		createBehavior(new WallTAG());
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.laser);
 	}
 
 

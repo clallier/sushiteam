@@ -1,6 +1,5 @@
 package game.behavior.collision;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.tools.Collision;
@@ -37,12 +36,6 @@ public class MobCollider extends Collision {
 		}
 	}
 
-	private Vector2 changeDir() {
-		mDir = new Vector2(MathUtils.random(-1f,1f), MathUtils.random(-1f,1f));
-		mDir.nor();
-		return mDir;
-	}
-
 	@Override
 	protected void onCollisionEnd(int otherId) {
 		isColliding = false;
@@ -56,7 +49,7 @@ public class MobCollider extends Collision {
 	}
 	
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
+	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.MobCollide && 
 				msg.destEntityID == mEntity.getId()) {
 			MobCollideMessage m = (MobCollideMessage)msg; 
@@ -64,7 +57,7 @@ public class MobCollider extends Collision {
 			mDir = m.mDir;
 			return true;
 		}
-		return super.sendMessage(msg);
+		return super.handleMessage(msg);
 	}
 	
 	public boolean isColliding() {

@@ -4,14 +4,11 @@ import engine.entity.Entity;
 
 public class Rotate extends EntityState{
 	
-	private float alpha;
-	private float a0;
-	private float w = 1;
+
 
 	public Rotate(Entity e,float alpha,float a0){
 		super(e);
-		this.alpha = alpha;
-		this.a0 = a0;
+
 	}
 	
 	@Override

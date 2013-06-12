@@ -1,5 +1,7 @@
 package game;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -7,12 +9,12 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.ContactListenerImpl;
 import engine.ILeaderboard;
-import engine.SimulationController;
 import engine.InputController.InputType;
+import engine.SimulationController;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
-import engine.gui.PlayerControlInfo;
 import engine.gui.ControlGUI.InputData;
+import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
@@ -39,7 +41,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public SimulationControllerSushiTeam(ILeaderboard l){
 		this.board = l;
 	}
-
+	
 
 
 
@@ -47,11 +49,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public void init(String file) {
 		getSimulationRenderer().setCamViewport(EngineValues.viewportW, EngineValues.viewportH); 
 
-		//		try {
-		//			printKeysToFile("KeyNames.java");
-		//		} catch (IOException e) {
-		//			e.printStackTrace();
-		//		}
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -82,10 +79,18 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(new IntroScreen(), new Vector2());
 	}
 
+	public boolean p = false;
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-
+		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
+			if(!p){
+				p = true;
+				EngineValues.box2DDebug = !EngineValues.box2DDebug;
+			}
+		}else
+			p = false;
 		if(!launched)
 			return;
 		for (Entity e : getPlayers()) {

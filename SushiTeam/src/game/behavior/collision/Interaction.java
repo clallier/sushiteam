@@ -16,8 +16,8 @@ public class Interaction extends Collision{
 	protected Array<Integer> contacts = new Array<Integer>();
 
 	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		boolean b =  super.sendMessage(msg);
+	public boolean handleMessage(BaseMessage msg) {
+		boolean b =  super.handleMessage(msg);
 		if(msg.messageType == MessageType.Input){
 			InputMessage m = (InputMessage) msg;
 			if(!m.used && m.mAAction && contacts.size > 0){
