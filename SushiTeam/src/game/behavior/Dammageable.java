@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Color;
 import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import game.behavior.tags.KO;
-import game.entity.Hero;
+import game.entity.SushiHero;
 import game.message.DammageMessage;
 import game.message.KillCount;
 import game.message.SushiMessageType;
@@ -76,7 +76,7 @@ public class Dammageable extends Behavior {
 			if(src > 0){
 				mSimController.sendMessage(new KillCount(src, 1));
 			}
-			if(mEntity instanceof Hero)
+			if(mEntity instanceof SushiHero)
 				mEntity.createBehavior(new KO());
 			else{
 				mEntity.destroy();

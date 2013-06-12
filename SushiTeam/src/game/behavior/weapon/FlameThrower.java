@@ -1,6 +1,7 @@
 package game.behavior.weapon;
 
 import engine.behavior.tools.Temporary;
+import engine.entity.Particle;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
 import engine.render.HotPoint;
@@ -11,7 +12,6 @@ import game.Models;
 import game.Sounds;
 import game.Textures;
 import game.entity.Flame;
-import game.entity.Particle;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;

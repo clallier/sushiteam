@@ -253,7 +253,7 @@ public class WaveController extends Entity {
 	public void upgradeBackup(){
 		if(getWaveId() == 10){
 			for (Entity e : mSimController.getPlayers()) {
-				Hero h = (Hero) e;
+				SushiHero h = (SushiHero) e;
 				h.setBackup(new DualGun());
 				Constants.weapons.removeValue(WeaponDrop.DualGun, false);
 			}
@@ -261,7 +261,7 @@ public class WaveController extends Entity {
 
 		if(getWaveId() == 20){
 			for (Entity e : mSimController.getPlayers()) {
-				Hero h = (Hero) e;
+				SushiHero h = (SushiHero) e;
 				h.setBackup(new SMG());
 				Constants.weapons.removeValue(WeaponDrop.SMG, false);
 			}
@@ -269,7 +269,7 @@ public class WaveController extends Entity {
 
 		if(getWaveId() == 30){
 			for (Entity e : mSimController.getPlayers()) {
-				Hero h = (Hero) e;
+				SushiHero h = (SushiHero) e;
 				h.setBackup(new Shotgun());
 				Constants.weapons.removeValue(WeaponDrop.Shotgun, false);
 			}
@@ -277,7 +277,7 @@ public class WaveController extends Entity {
 
 		if(getWaveId() == 40){
 			for (Entity e : mSimController.getPlayers()) {
-				Hero h = (Hero) e;
+				SushiHero h = (SushiHero) e;
 				h.setBackup(new FlameThrower());
 				Constants.weapons.removeValue(WeaponDrop.FlameThrower, false);
 			}
@@ -310,7 +310,7 @@ public class WaveController extends Entity {
 		case Ammo:
 			AmmoBox a = (AmmoBox) mSimController.createEntity(new AmmoBox(), x, y);
 			Array<Entity> players = mSimController.getPlayers();
-			Hero h = (Hero) players.get(MathUtils.random(players.size-1));
+			SushiHero h = (SushiHero) players.get(MathUtils.random(players.size-1));
 			if(h.getPrimary() != null)
 				a.setAmmo(h.getPrimary().getAmmo().getType());
 			else

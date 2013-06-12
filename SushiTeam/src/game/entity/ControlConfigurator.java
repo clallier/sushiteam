@@ -1,7 +1,8 @@
 package game.entity;
 
 import engine.entity.Entity;
-import game.gui.ControlGUI;
+import engine.gui.ControlGUI;
+import game.Constants;
 
 public class ControlConfigurator extends Entity { 
 	
@@ -11,7 +12,8 @@ public class ControlConfigurator extends Entity {
 	
 	@Override
 	protected void initActions() {
-		createBehavior(new ControlGUI());
+		ControlGUI ctrlGUI = (ControlGUI)createBehavior(new ControlGUI());
+		ctrlGUI.setVersion(Constants.version);
 	}
 
 }

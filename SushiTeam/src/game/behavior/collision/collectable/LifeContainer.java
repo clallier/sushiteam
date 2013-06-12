@@ -5,7 +5,7 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import game.Constants;
 import game.behavior.tags.HeroTAG;
-import game.entity.Hero;
+import game.entity.SushiHero;
 import game.message.DammageMessage;
 
 public class LifeContainer extends Collectable{
@@ -26,7 +26,7 @@ public class LifeContainer extends Collectable{
 	@Override
 	public boolean interact(Entity from) {
 		if(from != null && from.hasBehaviour(HeroTAG.class)){
-			Hero h = (Hero) from;
+			SushiHero h = (SushiHero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mEntity.destroy();
 				mSimController.sendMessage(new DammageMessage(h.getId(),-heal,-1));

@@ -15,6 +15,7 @@ import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.OrderedMap;
 
 import engine.ILeaderboard;
+import engine.IPlayerScore;
 import engine.SimulationController;
 import engine.entity.Entity;
 
@@ -24,7 +25,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	protected static final String url = Constants.leaderBoardServer;
 	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
 
-	Array<PlayerScore> scores;
+	Array<IPlayerScore> scores;
 	public static String nameValueSeparator = "=";
 	public static String parameterSeparator = "&";
 	public static String defaultEncoding = "UTF-8";
@@ -52,16 +53,16 @@ public abstract class Leaderboard implements ILeaderboard{
 	}
 
 	@Override
-	public void submitScore(String leaderboard, PlayerScore player) {
+	public void submitScore(String leaderboard, IPlayerScore player) {
 		if(!Constants.hard)
 			return;
 		HashMap<String,String> parameters = new HashMap<String, String>();
 		parameters.put("game", leaderboard);
-		parameters.put("name", player.name);
-		parameters.put("score", ""+ player.score);
-		parameters.put("comboTime", ""+ player.maxComboTime);
-		parameters.put("time", ""+ player.time);
-		parameters.put("level", ""+ player.lvl);
+		parameters.put("name", player.getName());
+		parameters.put("score", ""+ player.getScore());
+		parameters.put("comboTime", ""+ player.getMaxComboTime());
+		parameters.put("time", ""+ player.getTime());
+		parameters.put("level", ""+ player.getLvl());
 
 		HttpRequest r = new HttpRequest(HttpMethods.POST);
 		r.setUrl(url);
@@ -117,7 +118,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	public void leaderBoardCallback(boolean success, String data) {
 		if(success){
 			//hnewNotif(data,notifpos2);
-			scores = new Array<PlayerScore>();
+			scores = new Array<IPlayerScore>();
 			JsonReader reader = new JsonReader();
 			@SuppressWarnings("unchecked")
 			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(data);
@@ -138,7 +139,7 @@ public abstract class Leaderboard implements ILeaderboard{
 	}
 	
 	@Override
-	public Array<PlayerScore> getScores() {
+	public Array<IPlayerScore> getScores() {
 		return scores;
 	}
 

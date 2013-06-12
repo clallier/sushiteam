@@ -10,8 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
-import game.Textures;
-import game.entity.Hero;
+import engine.entity.Hero;
 
 public class TouchpadGUI extends LayoutBehavior{
 	Hero hero;
@@ -27,7 +26,7 @@ public class TouchpadGUI extends LayoutBehavior{
 		try {
 			float w = EngineValues.viewportW, h = EngineValues.viewportH;
 			d = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(EngineTextures.defaultBtnDown));
-			TextureRegionDrawable k = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.knob));
+			TextureRegionDrawable k = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(EngineTextures.knob));
 			pad = new Touchpad(0.5f, new TouchpadStyle(d,k));
 			layout.add(pad).width(w/5).height(h/5);
 			layout.setPosition(w/8, h/5);

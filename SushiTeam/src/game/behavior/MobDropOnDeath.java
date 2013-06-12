@@ -5,7 +5,7 @@ import game.Constants.WeaponDrop;
 import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
 import game.behavior.weapon.Weapon;
-import game.entity.Hero;
+import game.entity.SushiHero;
 import game.entity.WaveController;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.LifeBox;
@@ -32,7 +32,7 @@ public class MobDropOnDeath extends DropOnDeath {
 		if(mSimController.getPlayers().size == 0)
 			return;
 		int player = MathUtils.random.nextInt(mSimController.getPlayers().size);
-		Hero h = (Hero) mSimController.getPlayers().get(player);
+		SushiHero h = (SushiHero) mSimController.getPlayers().get(player);
 
 		switch (type) {
 		case ammo:

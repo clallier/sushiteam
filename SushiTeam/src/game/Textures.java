@@ -401,7 +401,7 @@ public class Textures {
 	
 	//UI
 	public static String def = "ammo/bullet";
-	public static String knob = "knob";
+	//public static String knob = "knob";
 
 	public static final String intro = "intro";
 	public static final String team = "qilinteam";

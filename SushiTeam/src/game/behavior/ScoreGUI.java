@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
 import engine.ILeaderboard;
+import engine.IPlayerScore;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
@@ -36,7 +37,7 @@ public class ScoreGUI extends LayoutBehavior{
 	char nameArr[] = new char[3];
 	int cnt = 0;
 	int time = 0;
-	private Array<PlayerScore> scores;
+	private Array<IPlayerScore> scores;
 	PlayerScore player;
 	private TextButton reset;
 	
@@ -198,8 +199,8 @@ public class ScoreGUI extends LayoutBehavior{
 			if( scores != null ) {
 				inserted = true;
 				int ind = 0;
-				for (PlayerScore p : scores) {
-					int i = p.score;
+				for (IPlayerScore p : scores) {
+					int i = p.getScore();
 					if(player.score > i)
 						break;
 					ind++;
@@ -211,16 +212,16 @@ public class ScoreGUI extends LayoutBehavior{
 		//Score retrived , show them!
 		if(scores != null){
 			int i = 0;
-			for(PlayerScore p : scores){
+			for(IPlayerScore p : scores){
 				if(i >= nbline)
 					break;
 				scoreRow row = scoreTable.get(i);
 				row.index.setText("#"+(i+1)+":");
-				row.score.setText(""+p.score);
-				row.name.setText(p.name);
-				row.time.setText(getTimeString(p.time));
-				row.wave.setText(p.lvl+"");
-				row.combo.setText(getTimeString(p.maxComboTime));
+				row.score.setText(""+p.getScore());
+				row.name.setText(p.getName());
+				row.time.setText(getTimeString(p.getTime()));
+				row.wave.setText(p.getLvl()+"");
+				row.combo.setText(getTimeString(p.getMaxComboTime()));
 				i++;
 			}
 			if(myRank < nbline)

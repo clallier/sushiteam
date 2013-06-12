@@ -2,12 +2,12 @@ package game.behavior.stim;
 
 import engine.render.OrientedAnim;
 import game.Models;
-import game.entity.Hero;
+import game.entity.SushiHero;
 public class SpecialModeStim extends Stim{
 
 	@Override
 	protected void apply() {
-		Hero h = (Hero) mEntity;
+		SushiHero h = (SushiHero) mEntity;
 		if(h.getPrimary() != null){
 			h.getPrimary().setUseAmmo(false);
 			h.getPrimary().specialOn();
@@ -18,7 +18,7 @@ public class SpecialModeStim extends Stim{
 
 	@Override
 	protected void remove() {
-		Hero h = (Hero) mEntity;
+		SushiHero h = (SushiHero) mEntity;
 		if(h.getPrimary() != null){
 			h.getPrimary().setUseAmmo(true);
 			h.getPrimary().specialOff();

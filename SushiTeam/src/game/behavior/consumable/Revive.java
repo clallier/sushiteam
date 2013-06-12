@@ -4,7 +4,7 @@ import engine.entity.Entity;
 import game.Constants;
 import game.Textures;
 import game.behavior.tags.KO;
-import game.entity.Hero;
+import game.entity.SushiHero;
 import game.message.DammageMessage;
 
 public class Revive extends Consumable{
@@ -22,7 +22,7 @@ public class Revive extends Consumable{
 				return true;
 			}
 		}
-		Hero h = (Hero) mEntity;
+		SushiHero h = (SushiHero) mEntity;
 		if(h.dammageable.getRatio() < 1){
 			h.dammageable.hit(-Constants.heroHp,-1);
 			return true;

@@ -10,7 +10,7 @@ import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
-import game.entity.Hero;
+import game.entity.SushiHero;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -21,7 +21,7 @@ public class WeaponContainer extends Collectable{
 	Notification pressNotif;
 	@Override
 	public boolean interact(Entity from) {
-		Hero h = (Hero) from; 
+		SushiHero h = (SushiHero) from; 
 		if(primary){
 			h.setPrimaryWeapon(weapon);
 		}
@@ -51,14 +51,14 @@ public class WeaponContainer extends Collectable{
 		this.primary = primary;
 	}
 	
-	Array<Hero> heroes = new Array<Hero>();
+	Array<SushiHero> heroes = new Array<SushiHero>();
 	private InputType bind;
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
 		if(e.hasBehaviour(HeroTAG.class)){
-			Hero h = (Hero)e;
+			SushiHero h = (SushiHero)e;
 			heroes.add(h);
 			if(isPrimary() && h.getPrimary() == null){
 				interact(h);
@@ -74,7 +74,7 @@ public class WeaponContainer extends Collectable{
 	protected void onCollisionEnd(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
 		if(e.hasBehaviour(HeroTAG.class)){
-			heroes.removeValue((Hero) e, true);
+			heroes.removeValue((SushiHero) e, true);
 		}
 	}
 
@@ -89,7 +89,7 @@ public class WeaponContainer extends Collectable{
 	}
 	
 	protected void addPressNotif() {
-		Hero h = heroes.get(0);
+		SushiHero h = heroes.get(0);
 		bind = mSimController.getInputs().getInputType(h.getId());
 		if(pressNotif == null){
 			pressNotif = (Notification) mSimController.createEntity(new BouncingNotification("X to switch"),

@@ -26,7 +26,7 @@ public class Constants {
 	// version
 	public static final String version = "1.2";
 	/*Graphics*/
-	public static int menuH = 40;
+	//public static int menuH = 40;
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
 	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
 
@@ -55,8 +55,8 @@ public class Constants {
 	public static final boolean mobDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean showGUIScreen = true;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;

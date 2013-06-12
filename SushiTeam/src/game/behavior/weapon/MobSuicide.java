@@ -3,11 +3,11 @@ package game.behavior.weapon;
 import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
+import engine.entity.Particle;
 import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
-import game.entity.Particle;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
