@@ -10,9 +10,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
-import engine.Entity;
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
+import engine.entity.Entity;
 import game.Constants;
 import game.Textures;
 import game.entity.Mob;
@@ -20,6 +20,7 @@ import game.entity.Mob;
 public class MobGUI extends LayoutBehavior{
 	
 	private Image lifebar;
+	private Label ms;
 	private Label lifedebug;
 	private Mob m;
 	
@@ -34,13 +35,14 @@ public class MobGUI extends LayoutBehavior{
 		relative = false;
 		TextureRegionDrawable life = null;
 		try {
-			life = new TextureRegionDrawable(mSimController.mSimulationRenderer.mAssets.getTexture(Textures.moblife));
+			life = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.moblife));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		lifebar = new Image(life);
 		lifebar.setScaling(Scaling.stretch);
-		lifedebug = new Label("",new LabelStyle(mSimController.mSimulationRenderer.mAssets.getFont(Constants.font),Color.WHITE));
+		lifedebug = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(Constants.font),Color.WHITE));
+		ms = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(Constants.font),Color.WHITE));
 		lifedebug.setFontScale(0.4f);
 		layout.add(lifebar).height(2);
 		

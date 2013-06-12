@@ -1,6 +1,6 @@
 package game.behavior.consumable;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.Constants;
 import game.Textures;
 import game.behavior.tags.KO;
@@ -18,13 +18,13 @@ public class Revive extends Consumable{
 		for (Entity e : mSimController.getPlayers()) {
 			if(e.hasBehaviour(KO.class)){
 				e.removeBehavior(KO.class);
-				mSimController.sendMessage(new DammageMessage(e.getId(), -50));
+				mSimController.sendMessage(new DammageMessage(e.getId(), -50,-1));
 				return true;
 			}
 		}
 		Hero h = (Hero) mEntity;
 		if(h.dammageable.getRatio() < 1){
-			h.dammageable.hit(-Constants.heroHp);
+			h.dammageable.hit(-Constants.heroHp,-1);
 			return true;
 		}
 		return false;

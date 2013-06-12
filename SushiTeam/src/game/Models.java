@@ -3,9 +3,9 @@ package game;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.Assets;
-import engine.HotPoint;
-import engine.OrientedAnim;
 import engine.SimulationRenderer.Layer;
+import engine.render.HotPoint;
+import engine.render.OrientedAnim;
 
 public class Models {
 

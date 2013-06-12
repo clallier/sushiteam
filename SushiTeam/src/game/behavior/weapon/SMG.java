@@ -1,11 +1,13 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
+import engine.render.HotPoint;
+import game.Ammo;
 import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
+import game.Ammo.AmmoType;
 import game.entity.SensorRocket;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -33,6 +35,12 @@ public class SMG extends BaseGun {
 	}
 	
 	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Bullet,Constants.smgAmmo, 3);
+		return a;
+	}
+	
+	@Override
 	protected boolean fire() {
 		if(!special){
 			return super.fire();
@@ -41,7 +49,7 @@ public class SMG extends BaseGun {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				float r = MathUtils.random()*0.5f+0.5f;
 				createProjectile(p, new SensorRocket((range/power)*r,1,mEntity,2), power, range,d);
-				mSimController.sendMessage(new SoundMessage(Sounds.bullet));
+				mSimController.sendMessage(new PlaySound(Sounds.bullet));
 			}
 			incrementDev();
 			return true;
@@ -71,7 +79,7 @@ public class SMG extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 5;
+		return 6.5f;
 	}	
 	
 	@Override

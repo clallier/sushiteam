@@ -10,13 +10,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
+import engine.entity.Entity;
 import engine.input.AllKeyListener;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.Constants.lang;
 import game.SimulationControllerSushiTeam;
@@ -93,7 +93,7 @@ public class ControlGUI extends LayoutBehavior{
 		if(Gdx.app.getType() == ApplicationType.WebGL){
 			max = 2;
 		}else{
-			max = 4;
+			max = 2;
 		}
 		taken = new boolean[InputType.values().length];
 
@@ -117,19 +117,20 @@ public class ControlGUI extends LayoutBehavior{
 
 	@Override
 	public void initGUI() {
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
-
-		layout.add(version);
+		Label title = new Label("Control selection",s);
+		//layout.add(version);
+		layout.add(title).pad(20);
 		layout.row();
 
 		for(int i = 0;i < slots.length;i++){
 			PlayerControlInfo info = new PlayerControlInfo(null,this, mSimController);
 			infos.add(info);
 
-			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4.2f);
-			layout.row();
+			layout.add(info).width(Constants.screenw/2).height(Constants.screenh/4f);
+			layout.row().pad(40);
 		}
 		layout.setPosition(0,0);
 	}
@@ -192,7 +193,7 @@ public class ControlGUI extends LayoutBehavior{
 
 	private void newPlayer(InputType t) {
 		if(nbPlayer < slots.length){
-			mSimController.sendMessage(new SoundMessage(Sounds.newPlayer));
+			mSimController.sendMessage(new PlaySound(Sounds.newPlayer));
 			currentSlot = getCurrentSlot();
 			System.out.println("new player at slot " + currentSlot + " using " + t);
 			taken[t.ordinal()] = true;

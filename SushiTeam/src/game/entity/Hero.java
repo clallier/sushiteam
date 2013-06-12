@@ -10,15 +10,11 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
-import engine.InputController.InputType;
-import engine.KeyNames;
-import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.Entity;
 import engine.fsm.FSM;
-import engine.input.KeyInputProcessor.Action;
+import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import game.Constants;
 import game.Constants.HeroIdentity;
@@ -36,7 +32,7 @@ import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
-import game.gui.BouncingNotification;
+import game.message.KillCount;
 import game.state.Charge;
 
 public class Hero extends Entity{
@@ -44,7 +40,7 @@ public class Hero extends Entity{
 	private boolean A;	
 	private boolean B;
 	private Vector2 dir = new Vector2();
-
+	
 	public Weapon primary;
 	public Weapon secondary;
 	public Weapon backup; 
@@ -54,6 +50,8 @@ public class Hero extends Entity{
 	private boolean mouse = true;
 	private boolean lock;
 
+	public int nbKill = 0;
+	
 	public Hero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
 		this.lock = lockRot;
@@ -100,10 +98,8 @@ public class Hero extends Entity{
 		createBehavior(new AllyTag());
 		createBehavior(new Interaction());
 
-
-		backup = (Weapon) createBehavior(new Gun());
-		backup.setUseAmmo(false);
-		backup.setPrimary(true);
+		setBackup(new Gun());
+		
 
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
@@ -115,15 +111,6 @@ public class Hero extends Entity{
 
 	}
 
-	@Override
-	public void removeBehavior(Class<? extends Behavior> c) {
-		super.removeBehavior(c);
-		if(secondary != null && secondary.getClass() == c){
-			secondary = null;
-		}
-		if(primary != null && primary.getClass() == c)
-			primary = null;
-	}
 
 	public void setPrimaryWeapon(Weapon w){
 		if(primary != null){
@@ -131,6 +118,7 @@ public class Hero extends Entity{
 			primary.dispose();
 		}
 		primary = w;
+		createBehavior(primary);
 		primary.setPrimary(true);
 		swapper.setMod("weapon", primary.getOrientedTexture());
 	}
@@ -142,24 +130,13 @@ public class Hero extends Entity{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
-
-		if(primary != null && primary.usesAmmo() && primary.getAmmo().getAmmo() == 0 && primary.getAmmo().getLoaders() > 0){
-			if(n == null || n.isDead()){
-				InputType bind = mSimController.getInputs().getInputType(getId());
-				ObjectMap<Action, Integer> binds = mSimController.getInputs().inputs.get(bind).getBind();
-				if(binds == null)
-					binds = mSimController.getInputs().joysticks.get(bind).getBind();
-				int key = binds.get(Action.Fire);
-				String s = KeyNames.getName(bind,key);
-				if(bind == InputType.NumpadMouse)
-					s = "Left mouse";
-				n = new BouncingNotification(s + ": Reload");
-				mSimController.createEntity(n, getBody().getPosition());
-			}
-		}
+	
+		if(secondary != null && secondary.isDestroyed())
+			secondary = null;
 	}
 
 	private void checkCheat() {
@@ -172,7 +149,7 @@ public class Hero extends Entity{
 				cwp = true;
 				if(cw >= Constants.weapons.size)
 					cw = 0;
-				setPrimaryWeapon((Weapon) createBehavior(WeaponFactory.createWeapon(Constants.weapons.get(cw))));
+				setPrimaryWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
 			}
 		}else{
 			cwp = false;
@@ -206,20 +183,19 @@ public class Hero extends Entity{
 			ccp = false;
 	}
 
-	BouncingNotification n ;
 	private void checkForBackupWeapon() {
 		if(backup.disabled){
 			if(primary == null){
 				useBackup(true);
 			}else{
 				if(primary.getAmmo().isEmpty() && primary.usesAmmo()){
+					removeBehavior(primary);
+					primary = null;
 					useBackup(true);	
 				}
 			}
 		}else{
 			if(primary != null && (!primary.getAmmo().isEmpty() || !primary.usesAmmo())){
-				if(n != null)
-					n.destroy();
 				useBackup(false);
 			}
 		}
@@ -235,9 +211,12 @@ public class Hero extends Entity{
 	}
 
 	public void setSecondaryWeapon(Weapon w){
-		if(secondary != null)
+		if(secondary != null){
 			removeBehavior(secondary);
-		secondary = w;
+			secondary.dispose();  
+		}
+		secondary = w; 
+		createBehavior(secondary);
 		secondary.setPrimary(false);
 	}
 
@@ -263,6 +242,15 @@ public class Hero extends Entity{
 		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,dir, A, B));
 	}
 
+	@Override
+	public boolean sendMessage(BaseMessage msg) {
+		if(msg instanceof KillCount){
+			nbKill += ((KillCount) msg).count;
+		}
+
+		return super.sendMessage(msg);
+	}
+	
 	public void setDir(Vector2 dir) {
 		if(dir.x != this.dir.x || dir.y != this.dir.y){
 			this.dir = dir.cpy();
@@ -288,11 +276,20 @@ public class Hero extends Entity{
 
 	public Drawable getPortrait() {
 		try {
-			return mSimController.mSimulationRenderer.mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
+			return mSimController.getSimulationRenderer().mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	public void setBackup(Weapon w) {
+		createBehavior(w);
+		if(backup != null)
+			removeBehavior(backup);
+		backup = w;
+		backup.setUseAmmo(false);
+		backup.setPrimary(true);
 	}
 
 }

@@ -2,8 +2,9 @@ package game.behavior.collision;
 
 import com.badlogic.gdx.utils.Array;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;

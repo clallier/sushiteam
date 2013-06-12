@@ -1,7 +1,7 @@
 package game.behavior.tags;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 
 public class KO extends Tag{
 

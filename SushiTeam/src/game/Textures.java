@@ -73,7 +73,7 @@ public class Textures {
 	
 	public static final String particle = "ammo/particle";
 	
-	//Ammo gui
+	//Ammo guid
 	public static String bullet = "ammo/bullet";
 	public static String oil 	= "ammo/oil";
 	public static String rocket = "ammo/rockets";
@@ -408,4 +408,5 @@ public class Textures {
 
 	public static final String intro = "intro";
 	public static final String team = "qilinteam";
+	public static final String heroBg = "heroBG";
 }

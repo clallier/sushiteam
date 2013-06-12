@@ -1,6 +1,6 @@
 package game.entity.boxes;
 
-import engine.OrientedAnim;
+import engine.render.OrientedAnim;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.WeaponContainer;
@@ -23,6 +23,11 @@ public class ConsoBox extends Box{
 
 	WeaponContainer container;
 	
+	public ConsoBox(){
+		super();
+		container = new WeaponContainer();
+	}
+	
 	@Override
 	protected void initFixture() {
 		super.initFixture();
@@ -31,7 +36,10 @@ public class ConsoBox extends Box{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		container = (WeaponContainer) createBehavior(new WeaponContainer());
+		container = (WeaponContainer) createBehavior(container);
+		if(container.getWeapon() != null)
+			createTexture(container.getWeapon());
+
 	}
 
 	protected void createTexture(Weapon w){
@@ -60,7 +68,7 @@ public class ConsoBox extends Box{
 		else if(w instanceof TurretKit)
 			animName = Models.turretkitCrate;
 
-		r.setOrientedTexture(animName);
+		r.setTexture(animName);
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",animName);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
@@ -71,6 +79,7 @@ public class ConsoBox extends Box{
 		//System.out.println("create conso " + w.getClass());
 		container.setWeapon(w);
 		container.setPrimary(false);
-		createTexture(w);
+		if(r != null)
+			createTexture(w);
 	}
 }

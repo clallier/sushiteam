@@ -1,11 +1,13 @@
 package game.behavior.weapon;
 
-import engine.HotPoint;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
+import engine.render.HotPoint;
+import game.Ammo;
 import game.Constants;
 import game.Models;
 import game.Sounds;
 import game.Textures;
+import game.Ammo.AmmoType;
 import game.entity.Beam;
 
 import com.badlogic.gdx.math.MathUtils;
@@ -63,7 +65,7 @@ public class DualGun extends BaseGun{
 			for (Vector2 p : getFirePosition()) {
 				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
 				createProjectile(p, new Beam(-1,4,mEntity), power, range,d);
-				mSimController.sendMessage(new SoundMessage(Sounds.shortLaser));
+				mSimController.sendMessage(new PlaySound(Sounds.shortLaser));
 			}
 			incrementDev();
 			return true;
@@ -83,7 +85,11 @@ public class DualGun extends BaseGun{
 		pos.y += (oscilation+space*gun)*cos;
 		return pos;
 	}
-
+	@Override
+	protected Ammo initAmmo() {
+		Ammo a = new Ammo(AmmoType.Bullet,Constants.dualgunAmmo, 3);
+		return a;
+	}
 
 	@Override
 	public float getShotPerSec() {

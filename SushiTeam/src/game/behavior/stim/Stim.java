@@ -1,10 +1,10 @@
 package game.behavior.stim;
 
-import engine.Entity;
-import engine.OrientedAnim;
 import engine.SimulationController;
+import engine.behavior.tools.Temporary;
+import engine.entity.Entity;
+import engine.render.OrientedAnim;
 import game.Constants;
-import game.behavior.Temporary;
 
 public abstract class Stim extends Temporary{
 	boolean applied;

@@ -3,18 +3,15 @@ package game.behavior.skill;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 
 public class Dodge extends Skill{
-
-	
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		cooldown = 2000;
-		entity.setmScale(0.8f,0.8f);
 	}
 	
 	@Override

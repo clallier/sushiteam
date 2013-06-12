@@ -2,8 +2,8 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
-import engine.Entity;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Textures;
 import game.behavior.DropOnDeath;
 import game.behavior.collision.Dammage;

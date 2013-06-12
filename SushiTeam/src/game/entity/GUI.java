@@ -1,6 +1,6 @@
 package game.entity;
 
-import engine.Entity;
+import engine.entity.Entity;
 import game.gui.HeroesGUI;
 
 public class GUI extends Entity{

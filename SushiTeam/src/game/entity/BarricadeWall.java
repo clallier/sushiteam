@@ -3,8 +3,8 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.Entity;
 import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.collision.EnnemyTAG;
@@ -18,12 +18,12 @@ public class BarricadeWall extends Entity {
 	private float speed;
 	private float w = 0.5f;
 	private float h = 0.5f;
+	public  Dammageable dammage;
 	public void setSize(float w,float h){
 		super.setSize(w, h);
 		width = w;
 		height = h;
 		speed = 10;
-		setmScale(this.w/width,this.h/height);
 		wall.setAsBox(this.w,this.h);
 	}
 
@@ -39,13 +39,14 @@ public class BarricadeWall extends Entity {
 
 	@Override
 	protected void initActions() {
-		Dammageable b = (Dammageable) createBehavior(new Dammageable());
-		b.setValues(15, 0); //rock solid .... a bit too solid!sd
+		dammage = (Dammageable) createBehavior(new Dammageable());
+		dammage.setValues(15, 0);
 		createBehavior(new AllyTag());
 		createBehavior(new EnnemyTAG());
-
+		
 		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
+		getRenderer().setmScale(w/width,h/height);
 	}
 	
 	@Override
@@ -53,13 +54,17 @@ public class BarricadeWall extends Entity {
 		super.update(dTime);
 		if(h <= height){
 			h+=speed*dTime/1000;
+			if(h> height)
+				h = height;
 			wall.setAsBox(w, h);
-			setmScale(w/width,h/height);
+			getRenderer().setmScale(w/width,h/height);
 		}else{
 			if(w <= width){
+				if(w> width)
+					w = width;
 				w +=speed*dTime/1000;
 				wall.setAsBox(w, h);
-				setmScale(w/width,h/height);
+				getRenderer().setmScale(w/width,h/height);
 			}
 		}
 	}

@@ -4,7 +4,7 @@ import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.SimulationController;
 import engine.input.KeyInputProcessor.Action;
-import engine.message.SoundMessage;
+import engine.message.PlaySound;
 import game.Constants;
 import game.Sounds;
 import game.Textures;
@@ -53,6 +53,8 @@ public class PlayerControlInfo extends Table{
 	private TextButtonStyle check;
 
 	private LabelStyle labelstyle;
+
+	private Label rotate;
 
 
 	public void bind(int key){
@@ -107,7 +109,7 @@ public class PlayerControlInfo extends Table{
 	public void setData(InputData d){
 		this.data = d;
 		if(data == null){
-			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 			binds.setVisible(false);
 			options.setVisible(false);
 			buttons.setVisible(false);
@@ -121,6 +123,8 @@ public class PlayerControlInfo extends Table{
 			if(data.type != InputType.Keyboard){
 				def.remove();
 				dual.remove();
+				mouse.remove();
+				rotate.remove();
 				mouse.setChecked(true);
 			}
 			if(data.type == InputType.NumpadMouse){
@@ -163,7 +167,7 @@ public class PlayerControlInfo extends Table{
 		case Down:
 			return "Down";
 		case Fire:
-			return "Primary Fire";
+			return "Fire";
 		case Fire2:
 			return "Secondary fire";
 		case Left:
@@ -188,16 +192,16 @@ public class PlayerControlInfo extends Table{
 
 	public void createPlayerGUI(){
 		NinePatchDrawable up = null,down = null;
-		up = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		down = new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
-		BitmapFont fnt = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		up = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		down = new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
+		BitmapFont fnt = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
 		labelstyle = new LabelStyle(fnt,Color.WHITE);
 		hint = new Label("",labelstyle);
 		hint.setFontScale(0.5f);
 		check = new TextButtonStyle(up,down,down);
 		check.over = down;
 		style = new TextButtonStyle(up,down,up);
-		style.font = sim.mSimulationRenderer.mAssets.getFont(Constants.font);
+		style.font = sim.getSimulationRenderer().mAssets.getFont(Constants.font);
 		check.font = style.font;
 		typeLabel = new Label("",labelstyle);
 		typeLabel.setFontScale(0.5f);
@@ -212,7 +216,7 @@ public class PlayerControlInfo extends Table{
 		add(body);
 		try {
 			add(createButtons());
-			setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+			setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -233,12 +237,12 @@ public class PlayerControlInfo extends Table{
 		dual.getLabel().setFontScale(0.6f);
 		def = new TextButton("Lock \non fire", check);
 		def.getLabel().setFontScale(0.6f);
-		Label l = new Label("Rotate charater \nusing :",labelstyle);
-		l.setFontScale(0.5f);
+		 rotate = new Label("Rotate charater \nusing :",labelstyle);
+		rotate.setFontScale(0.5f);
 		g.add(def);
 		g.add(dual);
 		g.add(mouse);
-		options.add(l);
+		options.add(rotate);
 		options.add(def).width(90);
 		options.add(dual).width(90);
 		options.add(mouse).width(90);
@@ -246,7 +250,7 @@ public class PlayerControlInfo extends Table{
 	}
 
 	public void toggleReady(){
-		sim.sendMessage(new SoundMessage(Sounds.button));
+		sim.sendMessage(new PlaySound(Sounds.button));
 		ready = !ready;
 	}
 
@@ -254,6 +258,7 @@ public class PlayerControlInfo extends Table{
 		buttons = new Table();
 
 		readyButton = new TextButton("ready",check);
+		readyButton.getLabel().setFontScale(0.5f);
 		readyButton.addListener(new ChangeListener(){
 			@Override
 			public void changed(ChangeEvent event, Actor actor) {
@@ -265,7 +270,7 @@ public class PlayerControlInfo extends Table{
 		buttons.add(readyButton).width(Constants.screenw/8);
 		buttons.row();
 		reset = new TextButton("rebind",style);
-
+		reset.getLabel().setFontScale(0.5f);
 		buttons.add(reset).width(Constants.screenw/8);
 		return buttons;
 	}
@@ -273,12 +278,15 @@ public class PlayerControlInfo extends Table{
 	public void setBinds(){
 		int i = 0;
 		for(Action a : data.actions){
-			if(i%2 == 0)
-				binds.row();
+			
 			Label l = new Label(""+i, labelstyle);
 			bindsText.put(a,l);
 			l.setVisible(false);
-			binds.add(l).width(Constants.screenw/5);
+			if(i%2 == 0){
+				binds.row();
+				binds.add(l).width(Constants.screenw/5).left();
+			}else
+				binds.add(l).width(Constants.screenw/5).right();
 			i++;
 		}
 		binds.row();
@@ -287,7 +295,7 @@ public class PlayerControlInfo extends Table{
 	
 	private Actor createBindView() {
 		binds = new Table();
-		binds.setBackground(new NinePatchDrawable(sim.mSimulationRenderer.mAssets.getNinePatch(Textures.valid)));
+		binds.setBackground(new NinePatchDrawable(sim.getSimulationRenderer().mAssets.getNinePatch(Textures.valid)));
 		return binds;
 	}
 
@@ -307,7 +315,7 @@ public class PlayerControlInfo extends Table{
 			data.clearBinds();
 			readyButton.setChecked(false);
 			focus = data.actions.get(0);
-			sim.sendMessage(new SoundMessage(Sounds.button));
+			sim.sendMessage(new PlaySound(Sounds.button));
 		}
 		if(rebind){
 			readyButton.setVisible(false);

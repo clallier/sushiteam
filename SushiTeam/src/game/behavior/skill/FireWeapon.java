@@ -1,7 +1,7 @@
 package game.behavior.skill;
 
-import engine.Entity;
 import engine.SimulationController;
+import engine.entity.Entity;
 import game.behavior.weapon.Weapon;
 
 import com.badlogic.gdx.math.MathUtils;

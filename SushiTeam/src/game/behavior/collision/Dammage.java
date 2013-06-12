@@ -1,8 +1,9 @@
 package game.behavior.collision;
 
-import engine.Entity;
 import engine.SimulationController;
-import engine.message.SoundMessage;
+import engine.behavior.tools.Collision;
+import engine.entity.Entity;
+import engine.message.PlaySound;
 import game.behavior.Dammageable;
 import game.behavior.tags.AllyTag;
 import game.message.DammageMessage;
@@ -14,6 +15,7 @@ public class Dammage extends Collision{
 	boolean destroyedOnCollision = false;
 	public boolean ennemy = false;
 	public boolean friendlyFire = false;
+	public int src = -1;
 	
 	public void setDestroyedOnCollision(boolean destroyedOnCollision) {
 		this.destroyedOnCollision = destroyedOnCollision;
@@ -30,8 +32,8 @@ public class Dammage extends Collision{
 		Entity e = mSimController.getEntity(otherId);
 		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e.hasBehaviour(AllyTag.class)) || (!ennemy && e.hasBehaviour(EnnemyTAG.class)))){
 			if(hasSound)
-				mSimController.sendMessage( new SoundMessage(sound));
-			e.sendMessage(new DammageMessage(e.getId(),dammage));
+				mSimController.sendMessage( new PlaySound(sound));
+			e.sendMessage(new DammageMessage(e.getId(),dammage,src));
 			if(destroyedOnCollision)
 				mEntity.destroy();
 		}

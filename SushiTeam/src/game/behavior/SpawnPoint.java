@@ -8,8 +8,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
 import engine.Trigger;
+import engine.entity.Entity;
 import game.Constants;
 import game.Constants.MobType;
 import game.behavior.MobDropOnDeath.dropType;
@@ -96,7 +96,7 @@ public class SpawnPoint extends Trigger{
 		mSimController.createEntity(mob, x, y);
 		mob.setFovRadius(9f);
 		if(drops.containsKey(id)){
-			mob.createBehavior(new MobDropOnDeath(drops.get(id)));
+			mob.createBehavior(new MobDropOnDeath(waveController,drops.get(id)));
 		}
 		spawned.add(mob);	
 		SkillSet genes = genome.getPopSkills(id);

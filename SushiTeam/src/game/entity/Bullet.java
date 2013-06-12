@@ -2,9 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
-import engine.Entity;
-import engine.behavior.ImageBehavior;
-import engine.behavior.TextureRenderer;
+import engine.entity.Entity;
 import game.Sounds;
 import game.Textures;
 
@@ -23,10 +21,9 @@ public class Bullet extends Projectile{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		d.setDestroyedOnCollision(true);
-		d.setSound(Sounds.bulletHit);
-		ImageBehavior r = getRenderer();
-		((TextureRenderer) r).setTexture(Textures.bullet);
+		dammage.setDestroyedOnCollision(true);
+		dammage.setSound(Sounds.bulletHit);
+		renderer.setTexture(Textures.bullet);
 	}
 
 	@Override

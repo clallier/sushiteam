@@ -168,10 +168,10 @@ public class GeneticController {
 						if(r < 0.45f && Constants.HasteWave <= wave){
 							b = new BehaviorGene(new HasteAura(),1);
 						}else
-							if(r < 0.60f && Constants.MasherWave <= wave){
+							if(r < 0.5f && Constants.MasherWave <= wave){
 								b = new BehaviorGene(new SlowFog(),1);
 							}else
-								if(r < 0.75f && Constants.RallyWave <= wave){
+								if(r < 0.55f && Constants.RallyWave <= wave){
 									Skill skill = new Rally();
 									skill.setCooldown(7000);
 									skill.setExecTime(100);

@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
@@ -38,27 +39,36 @@ public class HeroInfo extends Table{
 	private Image secWeapon;
 	private Skin skin;
 	private Label secLabel;
+	private Label killCount;
 
 	public HeroInfo(Hero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
 		portrait = new Image(h.getPortrait());
 		skin = new Skin();
-		skin.add("default", sim.mSimulationRenderer.mAssets.getFont(Constants.font));
+		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(Constants.font));
 		LabelStyle s = new LabelStyle();
+		
 		s.font = skin.getFont("default");
 		skin.add("default", s);
 		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
 		lifeCnt = new Label("",skin);
+		lifeCnt.setFontScale(0.5f);
+		killCount = new Label("",skin);
+		killCount.setFontScale(0.5f);
 		lifeT.add(portrait).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		lifeT.row();
-		lifeT.add(lifeCnt);
-		lifeT.row();
 		lifeT.add(life).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+		lifeT.row();
+		lifeT.add(lifeCnt).left();
+		lifeT.add(killCount).left();
+		
 		add(lifeT);
+		row();
 		primary = createPrimary(); 
 		add(primary).colspan(1);
+		setBackground(new NinePatchDrawable(sim.getAssets().getNinePatch(Textures.heroBg)));
+		setColor(Color.BLACK);
 
 
 	}
@@ -77,7 +87,7 @@ public class HeroInfo extends Table{
 			texture = Textures.GUILife5;
 
 		try {
-			return new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(texture));
+			return new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(texture));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -88,7 +98,7 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.setTransform(true);
 		try {
-			secWeapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			secWeapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			secLabel = new Label("secondary",new LabelStyle(skin.getFont("default"), Color.WHITE));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
@@ -102,11 +112,11 @@ public class HeroInfo extends Table{
 		Table t = new Table();
 		t.align(Align.left);
 		try {
-			weapon = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			weapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			ammoImg = new Image((sim.mSimulationRenderer.mAssets.getTexture("default")));
+			ammoImg = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
 			loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			loader = new Image(sim.mSimulationRenderer.mAssets.getTexture("default"));
+			loader = new Image(sim.getSimulationRenderer().mAssets.getTexture("default"));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -116,22 +126,24 @@ public class HeroInfo extends Table{
 		t.add(weapon).width(Constants.GUIIconSize).height(Constants.GUIIconSize).pad(5);
 		secondary =  createSecondary();
 		t.add(secondary).width(Constants.GUIIconSize).height(Constants.GUIIconSize);	
+
 		t.row();
 
 		t.add(ammo);
 		t.add(ammoImg).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.row();
-		t.add(loaders);
-		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
+
+//		t.row();
+//		t.add(loaders);
+//		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
 		t.row();
 		return t;
 	}
 
 	private void  refreshPrimary(){
 		try {
-			weapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getWeaponTexture())));
-			ammoImg.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getAmmoTexture())));
-			loader.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.primary.getLoaderTexture())));
+			weapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getWeaponTexture())));
+			ammoImg.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getAmmoTexture())));
+			loader.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getLoaderTexture())));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -139,7 +151,7 @@ public class HeroInfo extends Table{
 
 	private void  refreshSecondary(){
 		try {
-			secWeapon.setDrawable(new TextureRegionDrawable(sim.mSimulationRenderer.mAssets.getTexture(h.secondary.getWeaponTexture())));
+			secWeapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.secondary.getWeaponTexture())));
 			secLabel.setText(h.getSecondary().getName());
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
@@ -155,20 +167,20 @@ public class HeroInfo extends Table{
 	int blinkt = 500;
 	int time = blinkt;
 	private boolean newPrim;
-	private boolean newSec = true;
 	private boolean lowLife;
 	private boolean reload;
 	private boolean overload;
 	public void update(float dt){
 		time -= dt;
 		life.setDrawable(getLifeIcon());
+		killCount.setText(h.nbKill + "KS ");
 		lifeCnt.setText(""+(int)(h.dammageable.getPV())+"hp");
 		refreshWeapons();
 		if(h.primary != null){
 			if(h.getPrimary().usesAmmo()){
 				ammo.setText(""+h.primary.getAmmo().getAmmo());
 			}else{
-				ammo.setText("9999");
+				ammo.setText("--");
 			}
 			loaders.setText(""+h.primary.getAmmo().getLoaders());
 
@@ -196,15 +208,15 @@ public class HeroInfo extends Table{
 	}
 
 	private void blink(float dt) {
-		if(newSec){
-			if(time < 250){
-				secWeapon.setColor(Color.RED);
-			}else{
-				secWeapon.setColor(Color.WHITE);
-			}
-		}else{
-			secWeapon.setColor(Color.WHITE);
-		}
+//		if(newSec){
+//			if(time < 250){
+//				secWeapon.setColor(Color.CYAN);
+//			}else{
+//				secWeapon.setColor(Color.WHITE);
+//			}
+//		}else{
+//			secWeapon.setColor(Color.WHITE);
+//		}
 		if(newPrim){
 			if(time < 250){
 				weapon.setColor(Color.RED);

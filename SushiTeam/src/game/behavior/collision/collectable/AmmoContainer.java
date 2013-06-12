@@ -1,13 +1,13 @@
 package game.behavior.collision.collectable;
 
-import engine.Entity;
-import engine.message.SoundMessage;
+import engine.entity.BouncingNotification;
+import engine.entity.Entity;
+import engine.entity.Notification;
+import engine.message.PlaySound;
 import game.Ammo;
 import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.entity.Hero;
-import game.gui.BouncingNotification;
-import game.gui.Notification;
 
 public class AmmoContainer extends Collectable{
 
@@ -33,7 +33,7 @@ public class AmmoContainer extends Collectable{
 					if(!a.isFull()){
 						a.addCharger();
 						mEntity.destroy();
-						mSimController.sendMessage(new SoundMessage(Sounds.take));
+						mSimController.sendMessage(new PlaySound(Sounds.take));
 						mSimController.createEntity(new Notification("+1 Loader",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
 						return true;
 					}else{

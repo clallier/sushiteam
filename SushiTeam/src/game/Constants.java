@@ -5,8 +5,8 @@ import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
-	public enum Drop {Ammo,Conso,Turret,Weapon, revive};
-	public enum ConsoDrop{TurretKit, Pheromon, Revive, Barricade, MineLauncher};
+	public enum Drop {Ammo,Conso,Turret,Weapon, revive, life};
+	public enum ConsoDrop{TurretKit, Pheromon, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
 	public enum MobType{Mob, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
@@ -28,21 +28,21 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.0";
+	public static final String version = "1.2";
 	/*Graphics*/
-	public static int screenw = 800;
-	public static int screenh = 800;
-	public static int menuH = 50;
-	public static int viewportw = 400;
-	public static int viewporth = 400;
+	public static int screenw = 700;
+	public static int screenh = 600;
+	public static int menuH = 40;
+	public static float viewportw = 1000f;
+	public static float viewporth = 1000;
 	public static int w = (int) (screenw/bodyScale);
 	public static int h = (int) (screenh/bodyScale);
 
-	public static int worldw = 40;
-	public static int worldh = 35;
+	public static float worldh = 40;
+	public static float worldw = 50f;
 	
 	public static final int waveCycle = 5; 
-	public static final int chainReleaseTime = 2000; //in ms 
+	public static final int chainReleaseTime = 3000; //in ms 
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
@@ -52,15 +52,15 @@ public class Constants {
 	public static final int waveTransition = 5000;
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
-	public static final float consoPerCycle = 2;
+	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
 
 	public static final String texturesPath = "texture";	
 	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static final boolean box2DDebug = false;
-	public static final boolean cheatEnabled = false;
+	public static boolean box2DDebug = true;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
@@ -69,8 +69,8 @@ public class Constants {
 	public static final boolean texturePackingDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = true;
-	public static final boolean wavesActive = true;
+	public static final boolean showGUIScreen = false;
+	public static final boolean wavesActive = false;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -82,19 +82,19 @@ public class Constants {
 	//Hard mode game constants
 	public static boolean hard = true;
 
-	public static final float HHp = 10;
+	public static final float HHp = 15;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;
 	//Dual
 	public static final float HDGunRange = 8000;
-	public static final float HDGunPower = 20;
+	public static final float HDGunPower = 40;
 	//Smg
 	public static final float HSMGRange = 10000;
 	public static final float HSMGPower = 40;
 	//shotgun
-	public static final float HShotgRange = 5000;
-	public static final float HShotgPower = 65;
+	public static final float HShotgRange = 6000;
+	public static final float HShotgPower = 60;
 	//FT
 	public static final float HFthrowerRange = 5000;
 	public static final float HFthrowerPower = 15;
@@ -103,14 +103,26 @@ public class Constants {
 	public static final float HMinigunPower = 20;
 	public static final float FireSlowFactor = 0.8f;
 	public static final float rangeScale = 1.5f;
-	public static final float powerScale = 1.5f;
+	public static final float powerScale = 1.4f;
+	
+	public static final int smgAmmo = 90;
+	public static final int minigunAmmo = 160;
+	public static final int dualgunAmmo = 70;
+	public static final int shellAmmo = 40;
+	public static final int oilAmmo = 250;
+	public static final int rocketAmmo = 20;
+	public static final int laserAmmo = 600;
 	
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
-	public static final float leaderHP = 4;
-	public static final float FogSlow = 0.5f;
-	public static final float mobSpeed = 6;
+	public static final float leaderHP = 5;
+	public static final float mobHP = 1;
+	public static final float spitterHP = 2;
+	public static final float bombersHP = 3f;
+	public static final float masherHP = 2;
+	public static final float FogSlow = 0.65f;
+	public static final float mobSpeed = 8;
 	
 	//Waves ,
 	public static final int bomberWave = 9;
@@ -122,12 +134,12 @@ public class Constants {
 	public static final float mobBudget = 10;
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
-	public static final String leaderBoardName = "lonestars-prod";
+	public static final String leaderBoardName = "lonestars-kong";
 	//*
 	public static int SpitterWave = 4;
-	public static int SplatcherWave = 9;
-	public static int HasteWave = 12;
-	public static int MasherWave = 14;
+	public static int SplatcherWave = 8;
+	public static int HasteWave = 16;
+	public static int MasherWave = 13;
 	public static int RallyWave = 17;
 	/*/
 	public static int SpitterWave = 0;
@@ -152,6 +164,7 @@ public class Constants {
 		weaponsTiers.add(t3);
 		t1.add(WeaponDrop.DualGun);
 		t1.add(WeaponDrop.SMG);
+		
 		t2.add(WeaponDrop.FlameThrower);
 		t2.add(WeaponDrop.Shotgun);
 		t3.add(WeaponDrop.MiniGun);

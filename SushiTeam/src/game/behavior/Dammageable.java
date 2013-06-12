@@ -7,6 +7,7 @@ import engine.message.BaseMessage;
 import game.behavior.tags.KO;
 import game.entity.Hero;
 import game.message.DammageMessage;
+import game.message.KillCount;
 import game.message.SushiMessageType;
 
 public class Dammageable extends Behavior {
@@ -49,14 +50,14 @@ public class Dammageable extends Behavior {
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == SushiMessageType.Damage) {
 			DammageMessage m = (DammageMessage)msg;
 			if(m.mDamage > 0 && mPV > 0){
-				hit(m.mDamage);
+				hit(m.mDamage,m.src);
 			}
 			if(m.mDamage < 0){
 				if(mPV <= 0){
 					mSimController.toggleEntity(mEntity.getId(), true);
 					mEntity.removeBehavior(KO.class);
 				}
-				hit(m.mDamage);
+				hit(m.mDamage,m.src);
 			}
 			return true;
 		}
@@ -64,7 +65,7 @@ public class Dammageable extends Behavior {
 		return false;
 	}
 
-	public void hit (float hitPoints) {
+	public void hit (float hitPoints, int src) {
 		mPV -= hitPoints;
 		mEntity.getRenderer().setColor(Color.RED);
 
@@ -72,6 +73,9 @@ public class Dammageable extends Behavior {
 		
 		if(mPV <= 0){
 			mPV = 0;
+			if(src > 0){
+				mSimController.sendMessage(new KillCount(src, 1));
+			}
 			if(mEntity instanceof Hero)
 				mEntity.createBehavior(new KO());
 			else{

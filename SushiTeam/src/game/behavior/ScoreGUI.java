@@ -1,5 +1,7 @@
 package game.behavior;
 
+import java.awt.Font;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
@@ -14,9 +16,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.utils.Array;
 
+import engine.ILeaderboard;
 import engine.behavior.LayoutBehavior;
 import game.Constants;
-import game.ILeaderboard;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
 import game.Textures;
@@ -51,14 +53,18 @@ public class ScoreGUI extends LayoutBehavior{
 			super();
 			setTransform(true);
 			index = new Label(i+"",s);
+			index.setFontScale(0.5f);
 			name = new Label("",s);
+			name.setFontScale(0.5f);
 			score = new Label("",s);
+			score.setFontScale(0.5f);
 			time = new Label("",s);
 			time.setFontScale(0.5f);
 			combo = new Label("",s);
 			combo.setFontScale(0.5f);
 			wave = new Label("",s);
-			add(index).pad(5).width(128);
+			wave.setFontScale(0.5f);
+			add(index).pad(5).width(32);
 			add(name).pad(5).width(128);
 			add(score).pad(5).width(128);
 			add(wave).pad(5).width(128);
@@ -92,7 +98,7 @@ public class ScoreGUI extends LayoutBehavior{
 //		ILeaderboard le = ss.getBoard();
 //		le.submitScore("test", "t e s", (int) score);
 
-		BitmapFont fnt = mSimController.mSimulationRenderer.mAssets.getFont(Constants.font);
+		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(Constants.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		
 		if(!Constants.hard)
@@ -100,18 +106,16 @@ public class ScoreGUI extends LayoutBehavior{
 		else
 			scoreLabel = new Label(player.score + " pts.",s);
 		name = new Label("_ _ _",s);
-		version = new Label("v"+v,s);
 		end = new Label("The last of the Lonestars has fallen.\n Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
 		end2.setFontScale(0.5f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
-		layout.add(version);
-		layout.row();
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.valid));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.mSimulationRenderer.mAssets.getNinePatch(Textures.pressed));
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.valid));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(Textures.pressed));
 		layout.setPosition(0,0);	
 		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
+		fnt.setScale(0.5f);
 		st.font = fnt;
 		valid = new TextButton("Send", st);
 		reset = new TextButton("Reset", st);
@@ -162,7 +166,6 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(end2);
 		layout.row().pad(5);
 		layout.add(restart).width(Constants.screenw/7).height(Constants.screenh/10);
-		//layout.add(refresh).width(Constants.screenw/8).height(Constants.screenh/8);
 
 	}
 	private boolean inserted = false;

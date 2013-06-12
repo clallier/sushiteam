@@ -6,14 +6,14 @@ import engine.behavior.Behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
+import engine.message.ShowAnimation;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
-import game.message.SwitchAnim;
 
 public class MoveController extends Behavior{
 
 	private Vector2 m = new Vector2();
-	private float speed = 10;
+	private float speed = 15;
 	private float factor = 1;
 
 	public float getSpeed() {
@@ -48,10 +48,10 @@ public class MoveController extends Behavior{
 		Vector2 v = m.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
 		if(m.x != 0 || m.y != 0){
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "running",-1));
+			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "running",-1));
 		}
 		else{
-			mSimController.sendMessage(new SwitchAnim(mEntity.getId(), "default",-1));
+			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "default",-1));
 		}
 		mEntity.getBody().setLinearVelocity(vel);
 

@@ -2,14 +2,14 @@ package game.behavior;
 
 import com.badlogic.gdx.utils.ObjectMap;
 
-import engine.Entity;
-import engine.OrientedAnim;
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
+import engine.entity.Entity;
 import engine.message.BaseMessage;
+import engine.message.ShowAnimation;
+import engine.render.OrientedAnim;
 import game.message.SushiMessageType;
-import game.message.SwitchAnim;
 
 public class AnimSwapper extends Behavior{
 
@@ -20,16 +20,16 @@ public class AnimSwapper extends Behavior{
 	public int count;
 	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
-		this.animations.putAll(anims);
+		for (String k : anims.keys()) {
+			animations.put(k, new OrientedAnim(anims.get(k)));
+		}
 	}
-
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		switchToDefault();
 	}
-
 
 	protected void switchToDefault() {
 		switchAnim("default",1);
@@ -42,7 +42,7 @@ public class AnimSwapper extends Behavior{
 	@Override
 	public boolean handleMessage(BaseMessage msg) {
 		if(msg.messageType == SushiMessageType.switchAnim){
-			SwitchAnim s = (SwitchAnim) msg;
+			ShowAnimation s = (ShowAnimation) msg;
 			switchAnim(s.state,s.count);
 		}
 		return false;
@@ -58,7 +58,7 @@ public class AnimSwapper extends Behavior{
 			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
 			switchMods(animations.get(state));
 			if(animations.containsKey(state)){
-				b.setOrientedTexture(animations.get(state));
+				b.setTexture(animations.get(state));
 			}else{
 				throw new IllegalArgumentException("state " +state + " does not exist");
 			}
