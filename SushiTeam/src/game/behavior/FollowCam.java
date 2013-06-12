@@ -3,18 +3,17 @@ package game.behavior;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
+import engine.defines.EngineValues;
 import game.Constants;
 
 public class FollowCam extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-		/*
 		float w = EngineValues.viewportW;
 		float h = EngineValues.viewportH;
 		int ww = (int) (Constants.worldw*mEntity.getScaleFactor());
 		int wh = (int) (Constants.worldh*mEntity.getScaleFactor());
-		*/
 		Vector2 pos = mEntity.getBody().getPosition().cpy();
 		pos.mul(mEntity.getScaleFactor());
 		

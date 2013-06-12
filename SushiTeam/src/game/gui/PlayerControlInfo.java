@@ -3,11 +3,12 @@ package game.gui;
 import engine.InputController.InputType;
 import engine.KeyNames;
 import engine.SimulationController;
+import engine.defines.EngineSounds;
+import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
-import engine.defines.EngineSounds;
-import engine.defines.EngineTextures;
+import game.Constants;
 import game.gui.ControlGUI.InputData;
 
 import java.io.FileNotFoundException;
@@ -328,7 +329,7 @@ public class PlayerControlInfo extends Table{
 		if(data != null)
 			updateInputs();
 		else{
-			typeLabel.setText(EngineValues.anyKeyText);
+			typeLabel.setText(Constants.anyKeyText);
 		}
 	}
 

@@ -1,8 +1,6 @@
 package game.behavior.weapon;
 
 import engine.message.PlaySound;
-import game.Ammo;
-import game.Ammo.AmmoType;
 import game.Sounds;
 import game.Textures;
 import game.entity.Bullet;

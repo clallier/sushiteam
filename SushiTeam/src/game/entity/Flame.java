@@ -1,7 +1,5 @@
 package game.entity;
 
-import com.badlogic.gdx.graphics.Color;
-
 import engine.behavior.tools.Acceleration;
 import engine.entity.Entity;
 import game.Textures;

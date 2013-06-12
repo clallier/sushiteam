@@ -3,6 +3,8 @@ package game;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
+import engine.defines.EngineValues;
+
 public class Constants {
 
 	public enum Drop {Ammo,Conso,Turret,Weapon, revive, life};
@@ -13,8 +15,6 @@ public class Constants {
 	public enum lang{en,fr};
 	public static lang language = lang.en;
 	
-	public static final float bodyScale = 10;
-	public static final float GUIIconSize = 32;
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
@@ -30,13 +30,9 @@ public class Constants {
 	// version
 	public static final String version = "1.2";
 	/*Graphics*/
-	public static int screenw = 700;
-	public static int screenh = 600;
 	public static int menuH = 80;
-	public static float viewportw = 400;
-	public static float viewporth = 400;
-	public static int w = (int) (screenw/bodyScale);
-	public static int h = (int) (screenh/bodyScale);
+	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
+	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
 
 	public static float worldh = 40;
 	public static float worldw = 50f;
@@ -55,18 +51,13 @@ public class Constants {
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
 
-	public static final String texturesPath = "texture";	
-	public static final String font = "data/font/default.fnt";
 	
 	//Should be false	
-	public static boolean box2DDebug = false;
 	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;
 	public static final boolean mobDebug = false;
-	public static final boolean fullScreenDebug = true;
-	public static final boolean texturePackingDebug = false;
 
 	//Should be true
 	public static final boolean showGUIScreen = true;

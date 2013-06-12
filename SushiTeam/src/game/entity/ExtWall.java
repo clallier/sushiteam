@@ -6,7 +6,6 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.tags.WallTAG;
 
 public class ExtWall extends Entity{

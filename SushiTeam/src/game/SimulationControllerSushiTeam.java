@@ -1,8 +1,8 @@
 package game;
 
 import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -48,18 +48,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		this.board = l;
 	}
 	
-	
-
 
 	@Override
 	public void init(String file) {
 		getSimulationRenderer().setCamViewport(EngineValues.viewportW, EngineValues.viewportH); 
 
-//		try {
-//			printKeysToFile("KeyNames.java");
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		}
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -94,13 +87,14 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	private boolean launched = false;
 	public boolean p = false;
 	
+	@SuppressWarnings("unused")
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
 		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
 			if(!p){
 				p = true;
-				Constants.box2DDebug = !Constants.box2DDebug;
+				EngineValues.box2DDebug = !EngineValues.box2DDebug;
 			}
 		}else
 			p = false;

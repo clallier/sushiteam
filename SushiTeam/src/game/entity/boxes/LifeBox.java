@@ -1,11 +1,11 @@
 package game.entity.boxes;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.render.OrientedAnim;
 import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.LifeContainer;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class LifeBox extends Box{
 	LifeContainer life;

@@ -1,5 +1,10 @@
 package game.behavior.collision;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Array;
+
 import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
@@ -7,11 +12,6 @@ import engine.message.PlaySound;
 import game.Sounds;
 import game.entity.Bullet;
 import game.entity.Projectile;
-
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-import com.badlogic.gdx.utils.Array;
 
 public class Explode extends Collision{
 	protected boolean triggered = false;

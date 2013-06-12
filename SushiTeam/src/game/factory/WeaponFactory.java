@@ -6,7 +6,6 @@ import game.Constants.WeaponDrop;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
-import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;

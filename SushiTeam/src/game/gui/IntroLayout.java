@@ -12,11 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.Assets;
 import engine.behavior.LayoutBehavior;
+import engine.defines.EngineSounds;
+import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.message.PlaySound;
 import game.SimulationControllerSushiTeam;
-import engine.defines.EngineSounds;
-import engine.defines.EngineTextures;
 import game.Textures;
 
 public class IntroLayout extends LayoutBehavior {
