@@ -93,10 +93,10 @@ public class ScoreGUI extends LayoutBehavior{
 
 	@Override
 	protected void initGUI() {
-//		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
-//		ILeaderboard le = ss.getBoard();
-//		le.submitScore("test", "t e s", (int) score);
-
+		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
+		ILeaderboard le = ss.getBoard();
+		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime);
+		
 		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		

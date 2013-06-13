@@ -28,7 +28,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.2";
+	public static final String version = "1.3";
 	/*Graphics*/
 	public static int menuH = 80;
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);

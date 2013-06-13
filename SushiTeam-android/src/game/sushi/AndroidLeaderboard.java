@@ -17,5 +17,11 @@ public class AndroidLeaderboard extends Leaderboard {
 		return "";
 	}
 
+	@Override
+	public void submitStat(int score, int wave, int time, int combo) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 }
