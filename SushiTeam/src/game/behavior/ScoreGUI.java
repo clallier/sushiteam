@@ -96,7 +96,7 @@ public class ScoreGUI extends LayoutBehavior{
 	protected void initGUI() {
 		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard le = ss.getBoard();
-		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime);
+		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime,Constants.nbPlayer);
 		
 		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
@@ -264,7 +264,7 @@ public class ScoreGUI extends LayoutBehavior{
 		}else{
 			if(valid.isPressed() && cnt >= 3){
 				submited = true;
-				s.getBoard().submitScore(Constants.leaderBoardName,player);	
+				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer,player);	
 			}
 			if(reset.isPressed()){
 				cnt = 0;
@@ -276,7 +276,7 @@ public class ScoreGUI extends LayoutBehavior{
 
 		if(restart.isPressed() && cnt >= 3 ){
 			if(!submited)
-				s.getBoard().submitScore(Constants.leaderBoardName, player);	
+				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer, player);	
 			
 			submited = true;
 			mEntity.destroy();
