@@ -3,17 +3,14 @@ package game.gui;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
-import com.badlogic.gdx.utils.Array;
 
-import engine.behavior.LayoutBehavior;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
-import game.Constants;
+import engine.gui.HeroesGUI;
 import game.Textures;
-import game.entity.Hero;
+import game.entity.SushiHero;
 
-public class HeroesGUI extends LayoutBehavior {
-	Array<HeroInfo> infos = new Array<HeroInfo>();
+public class SushiHeroesGUI extends HeroesGUI {
 
 	@Override
 	protected void initGUI() {
@@ -21,8 +18,8 @@ public class HeroesGUI extends LayoutBehavior {
 		Table table2 = new Table();
 		int i = 0;
 		for (Entity e : mSimController.getPlayers()) {
-			Hero h = (Hero)e;
-			HeroInfo info = new HeroInfo(h,mSimController);
+			SushiHero h = (SushiHero)e;
+			SushiHeroInfo info = new SushiHeroInfo(h,mSimController);
 			Table t = table1;
 			if(i%2 == 1)
 				t = table2;
@@ -31,22 +28,14 @@ public class HeroesGUI extends LayoutBehavior {
 			infos.add(info);
 			i++;
 		}
-		layout.add(table1).width(Constants.menuH).top();
+		layout.add(table1).width(EngineValues.menuH).top();
 		layout.row();
-		layout.add(table2).width(Constants.menuH).bottom();
+		layout.add(table2).width(EngineValues.menuH).bottom();
 
-		layout.setSize(Constants.menuH, EngineValues.screenh);
+		layout.setSize(EngineValues.menuH, EngineValues.screenh);
 		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
 		layout.setColor(Color.BLACK);
 		layout.setPosition(-(EngineValues.screenw/2), -EngineValues.screenh/2);
-	}
-
-	@Override
-	protected void updateGUI(float dt) {
-		for (HeroInfo i : infos) {
-			i.update(dt);
 		}
-		
-	}
 
 }

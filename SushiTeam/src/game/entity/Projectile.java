@@ -3,6 +3,7 @@ package game.entity;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.entity.Entity;
+import engine.entity.Particle;
 import game.behavior.collision.Dammage;
 import game.behavior.tags.AllyTag;
 

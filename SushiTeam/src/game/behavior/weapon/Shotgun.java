@@ -1,5 +1,6 @@
 package game.behavior.weapon;
 
+import engine.entity.Particle;
 import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
@@ -10,7 +11,6 @@ import game.Sounds;
 import game.Textures;
 import game.entity.Beam;
 import game.entity.Bullet;
-import game.entity.Particle;
 import game.entity.Projectile;
 import game.entity.ShellBullet;
 

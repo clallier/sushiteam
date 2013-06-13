@@ -5,7 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
 import engine.behavior.tools.Acceleration;
-import game.entity.Particle;
+import engine.entity.Particle;
 
 public class SayanAura extends Behavior{
 	int nbP = 10;

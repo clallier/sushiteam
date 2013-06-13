@@ -2,7 +2,9 @@ package game;
 
 import com.badlogic.gdx.utils.OrderedMap;
 
-public class PlayerScore {
+import engine.IPlayerScore;
+
+public class PlayerScore implements IPlayerScore{
 	public String name = "_ _ _";
 	public int score = 0;
 	public int time = 100000;
@@ -19,6 +21,31 @@ public class PlayerScore {
 		if(object.containsKey("comboTime"))
 			maxComboTime = Integer.parseInt((String)object.get("comboTime"));
 
+	}
+
+	@Override
+	public int getScore() {
+		return score;
+	}
+
+	@Override
+	public String getName() {
+		return name;
+	}
+
+	@Override
+	public int getTime() {
+		return time;
+	}
+
+	@Override
+	public int getLvl() {
+		return lvl;
+	}
+
+	@Override
+	public int getMaxComboTime() {
+		return maxComboTime;
 	}
 
 }

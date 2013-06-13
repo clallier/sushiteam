@@ -8,11 +8,11 @@ import com.badlogic.gdx.utils.Array;
 import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
+import engine.entity.Particle;
 import engine.message.PlaySound;
 import game.Sounds;
 import game.behavior.tags.AllyTag;
 import game.entity.Bullet;
-import game.entity.Particle;
 
 public class MobSuicide extends Collision{
 	private float nbBullet = 10;

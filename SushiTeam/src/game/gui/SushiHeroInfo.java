@@ -2,9 +2,10 @@ package game.gui;
 
 import engine.SimulationController;
 import engine.defines.EngineValues;
+import engine.gui.HeroInfo;
 import game.Textures;
 import game.behavior.weapon.Weapon;
-import game.entity.Hero;
+import game.entity.SushiHero;
 
 import java.io.FileNotFoundException;
 
@@ -20,9 +21,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
 
-public class HeroInfo extends Table{
+public class SushiHeroInfo extends Table implements HeroInfo{
 
-	public Hero h;
+	public SushiHero h;
 	public Image life;
 	public Label lifeCnt;
 
@@ -40,7 +41,7 @@ public class HeroInfo extends Table{
 	private Label secLabel;
 	private Label killCount;
 
-	public HeroInfo(Hero h,SimulationController sim){
+	public SushiHeroInfo(SushiHero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
 		portrait = new Image(h.getPortrait());

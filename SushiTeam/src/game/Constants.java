@@ -14,7 +14,7 @@ public class Constants {
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	public enum lang{en,fr};
 	public static lang language = lang.en;
-	
+
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
@@ -30,7 +30,7 @@ public class Constants {
 	// version
 	public static final String version = "1.3";
 	/*Graphics*/
-	public static int menuH = 80;
+	//public static int menuH = 40;
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
 	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
 
@@ -50,7 +50,7 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
-
+	
 	
 	//Should be false	
 	public static final boolean cheatEnabled = false;
@@ -143,8 +143,6 @@ public class Constants {
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
-	public static CharSequence anyKeyText = "Press any key on\nKeyboard, numpad or Gamepad";
-
 
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();

@@ -1,7 +1,7 @@
 package game.client;
 
+import engine.IPlayerScore;
 import game.Leaderboard;
-import game.PlayerScore;
 
 import com.google.gwt.http.client.URL;
 import com.google.gwt.jsonp.client.JsonpRequestBuilder;
@@ -15,8 +15,8 @@ public class WebLeaderboard extends Leaderboard implements KongregateAPI {
 	}
 	
 	@Override
-	public void submitScore(String leaderboard, PlayerScore p) {
-		String r = url+"?game="+leaderboard+"&type=post&name="+p.name+"&score="+p.score+"&comboTime="+p.maxComboTime+"&time="+p.time+"&level="+p.lvl;
+	public void submitScore(String leaderboard, IPlayerScore p) {
+		String r = url+"?game="+leaderboard+"&type=post&name="+p.getName()+"&score="+p.getScore()+"&comboTime="+p.getMaxComboTime()+"&time="+p.getTime()+"&level="+p.getLvl();
 		r = encode(r, "utf-8");
 		JsonpRequestBuilder builder = new JsonpRequestBuilder();
 		builder.requestString(r, new AsyncCallback<String>() {

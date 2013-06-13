@@ -7,9 +7,9 @@ import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
+import engine.message.MessageType;
 import engine.message.ShowAnimation;
 import engine.render.OrientedAnim;
-import game.message.SushiMessageType;
 
 public class AnimSwapper extends Behavior{
 
@@ -41,7 +41,7 @@ public class AnimSwapper extends Behavior{
 
 	@Override
 	public boolean handleMessage(BaseMessage msg) {
-		if(msg.messageType == SushiMessageType.switchAnim){
+		if(msg.messageType == MessageType.switchAnim){
 			ShowAnimation s = (ShowAnimation) msg;
 			switchAnim(s.state,s.count);
 		}
