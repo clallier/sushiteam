@@ -71,7 +71,7 @@ public class Textures {
 	public static String mine0 			= "weapon/mine0";
 	public static String mine1 			= "weapon/mine1";
 	
-	public static final String particle = "ammo/particle";
+	public static String particle = "ammo/particle";
 	
 	//Ammo guid
 	public static String bullet = "ammo/bullet";

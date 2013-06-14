@@ -51,7 +51,6 @@ public class WaveGenome implements Comparable<WaveGenome> /*, Json.Serializable 
 		
 		// add new random skill sets in order to fit the max cost  
 		while(cost < gen.bugdet){
-			System.out.println(cost +" < " + gen.bugdet);
 			cost += createRandomSkillSet(g, gen);
 		}
 		
