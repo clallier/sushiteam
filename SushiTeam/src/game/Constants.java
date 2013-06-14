@@ -29,6 +29,9 @@ public class Constants {
 
 	// version
 	public static final String version = "1.3";
+	//Text
+	public static CharSequence anyKeyText = "Press space to use keyboard";
+	
 	/*Graphics*/
 	//public static int menuH = 40;
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
