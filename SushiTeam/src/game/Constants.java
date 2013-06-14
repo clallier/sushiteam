@@ -28,10 +28,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.3";
-	//Text
-	public static CharSequence anyKeyText = "Press space to use keyboard";
-	
+	public static final String version = "1.0";
 	/*Graphics*/
 	//public static int menuH = 40;
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
@@ -45,7 +42,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
-	public static final int BaseBudget =  100;
+	public static final int BaseBudget =  10;
 	public static final int BossIncBudget = 25;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -54,7 +51,7 @@ public class Constants {
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 10;
 	
-	
+	public static int nbPlayer = 1;
 	//Should be false	
 	public static final boolean cheatEnabled = false;
 	public static final boolean simulation = false;
@@ -69,7 +66,8 @@ public class Constants {
 	
 	public static final float mobDrop = 1/8f;
 	
-	public static final int healbox = 1;
+	
+	public static final int healbox = 2;
 	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
 	

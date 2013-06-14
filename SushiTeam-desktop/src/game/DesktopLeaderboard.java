@@ -18,7 +18,7 @@ public class DesktopLeaderboard extends Leaderboard{
 	}
 
 	@Override
-	public void submitStat(int score, int wave, int time, int combo) {
+	public void submitStat(int score, int wave, int time, int combo,int nbp) {
 		// TODO Auto-generated method stub
 		
 	}

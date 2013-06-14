@@ -173,6 +173,7 @@ public class Mob extends Entity {
 						anims.put("running", Models.leader);
 						anims.put("bash", Models.leaderBash);
 						box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+						body.setDensity(10);
 						setSize(Constants.mobSize.x, Constants.mobSize.y);
 					}else{
 						anims.put("default", Models.mobStop);

@@ -11,6 +11,7 @@ import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.behavior.FollowCam;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.gui.PlayerControlInfo;
@@ -31,6 +32,7 @@ import game.entity.boxes.ConsoBox;
 import game.factory.WeaponFactory;
 import game.genetics.MoveGene;
 import game.gui.IntroScreen;
+import game.gui.SushiGUI;
 import game.state.RandomMotion;
 
 
@@ -112,7 +114,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
-		board.getLeaderboard(Constants.leaderBoardName);
+		board.getLeaderboard(Constants.leaderBoardName+"-"+Constants.nbPlayer);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
 	}
 
@@ -145,6 +147,10 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(new SushiHero(d.mouseRot,d.lockRot), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
+		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw*EngineValues.bodyScale,Constants.worldh*EngineValues.bodyScale));
+		
+		createEntity(new SushiGUI(), 0,0);
+		
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}

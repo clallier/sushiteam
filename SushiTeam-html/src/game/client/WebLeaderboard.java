@@ -46,13 +46,14 @@ public class WebLeaderboard extends Leaderboard implements KongregateAPI {
 	}
 
 	@Override
-	public void submitStat(int score,int wave,int time,int combo) {
-		send(score, wave, time, combo);
+	public void submitStat(int score,int wave,int time,int combo,int nbp) {
+		send(score, wave, time, combo,nbp);
 		
 	}
 
-	public native void send(int score,int wave,int time,int combo)/*-{
- 		$wnd.parent.kongregate.stats.submit("MaxScore",score);
+	public native void send(int score,int wave,int time,int combo,int nbp)/*-{
+		var sc = "MaxScore";
+ 		$wnd.parent.kongregate.stats.submit(sc.concat(nbp).concat("p"),score);
  		$wnd.parent.kongregate.stats.submit("MaxWave",wave);
  		$wnd.parent.kongregate.stats.submit("TimeSurvived",time);
  		$wnd.parent.kongregate.stats.submit("MaxCombo",combo);
