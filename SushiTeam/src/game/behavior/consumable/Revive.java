@@ -3,6 +3,7 @@ package game.behavior.consumable;
 import engine.entity.Entity;
 import game.Constants;
 import game.Textures;
+import game.behavior.Dammageable;
 import game.behavior.tags.KO;
 import game.entity.SushiHero;
 import game.message.DammageMessage;
@@ -22,10 +23,13 @@ public class Revive extends Consumable{
 				return true;
 			}
 		}
-		SushiHero h = (SushiHero) mEntity;
-		if(h != null && h.dammageable.getRatio() < 1){
-			h.dammageable.hit(-Constants.heroHp,-1);
-			return true;
+		
+		if (mEntity.hasBehaviour(Dammageable.class)) {
+			SushiHero h = (SushiHero) mEntity;
+			if(h != null && h.dammageable.getRatio() < 1){
+				h.dammageable.hit(-Constants.heroHp,-1);
+				return true;
+			}
 		}
 		return false;
 	}

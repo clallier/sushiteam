@@ -27,6 +27,6 @@ public class AndroidScoreGUI extends ScoreGUI {
 			}
 		};
 
-		Gdx.input.getTextInput(listener, "Enter your name (3 characters)", "___");
+		Gdx.input.getTextInput(listener, "Enter your name (3 characters)", "");
 	}
 }
