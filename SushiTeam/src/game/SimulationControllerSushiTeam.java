@@ -1,7 +1,6 @@
 package game;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -12,16 +11,12 @@ import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
-import engine.behavior.ButtonsGUI;
 import engine.behavior.FollowCam;
-import engine.behavior.TouchpadGUI;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
-import engine.entity.GUI;
-import engine.entity.Hero;
-import engine.gui.ControlGUI.InputData;
 import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
+import engine.input.InputData;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
 import game.behavior.weapon.MobSuicide;
@@ -189,8 +184,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		FollowCam cam = (FollowCam) getPlayers().get(0).createBehavior(new FollowCam());
-		cam.setMaxLimits(Constants.worldw, Constants.worldh);
+		FollowCam cam = (FollowCam) getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
 	}
 
 	@Override

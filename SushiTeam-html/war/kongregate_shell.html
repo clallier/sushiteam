@@ -29,28 +29,8 @@
         var params = "kongregate_user_id=" + kongregate.services.getUserId() + 
                    "&kongregate_game_auth_token=" + kongregate.services.getGameAuthToken() +
                    "&random=" + (Math.random() * 1000000000);
-	   // kongregateAPI.embedFrame("index.html?" + params);
-	   
-		function handleMouseDown(evt) {
-		  document.getElementById("game").focus();
-		  window.focus();  
-		  evt.preventDefault();
-		  evt.stopPropagation();
-		  evt.target.style.cursor = 'default';
-		}
-		
-		function handleMouseUp(evt) {
-		  document.getElementById("game").focus();		
-		  evt.preventDefault();
-		  evt.stopPropagation();
-		  evt.target.style.cursor = '';
-		  
-		}
-		
-		document.getElementById('embed-game.GwtDefinition').addEventListener('mousedown', 
-handleMouseDown, false);
-		document.getElementById('embed-game.GwtDefinition').addEventListener('mouseup', handleMouseUp, 
-false);
+	  //  kongregateAPI.embedFrame("index.html?" + params);
+	    
       }
       
       // Begin the process of loading the Kongregate API:

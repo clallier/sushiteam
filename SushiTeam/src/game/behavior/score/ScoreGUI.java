@@ -1,4 +1,4 @@
-package game.behavior;
+package game.behavior.score;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -23,7 +23,7 @@ import game.Constants;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
 
-public class ScoreGUI extends LayoutBehavior{
+public abstract class ScoreGUI extends LayoutBehavior{
 	int nbline = 10;
 	Array<scoreRow> scoreTable = new Array<scoreRow>();
 	Label end ;
@@ -40,7 +40,7 @@ public class ScoreGUI extends LayoutBehavior{
 	private Array<IPlayerScore> scores;
 	PlayerScore player;
 	private TextButton reset;
-	
+
 	public class scoreRow extends Table{
 		public Label index;
 		public Label name;
@@ -48,7 +48,7 @@ public class ScoreGUI extends LayoutBehavior{
 		public Label score;
 		public Label time;
 		public Label combo;
-		
+
 		public scoreRow(int i ,LabelStyle s){
 			super();
 			setTransform(true);
@@ -71,7 +71,7 @@ public class ScoreGUI extends LayoutBehavior{
 			add(time).pad(5).width(128);
 			add(combo);
 		}
-		
+
 		@Override
 		public void setColor(Color color) {
 			index.setColor(color);
@@ -82,8 +82,8 @@ public class ScoreGUI extends LayoutBehavior{
 			combo.setColor(color);
 		}
 	}
-	
-	
+
+
 	public ScoreGUI(float score,int w,int time,int combo){ //TODO Put info somewhere else
 		this.player = new PlayerScore();
 		this.player.score = (int) score;
@@ -97,10 +97,10 @@ public class ScoreGUI extends LayoutBehavior{
 		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard le = ss.getBoard();
 		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime,Constants.nbPlayer);
-		
+
 		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
-		
+
 		if(!Constants.hard)
 			scoreLabel = new Label("000" + " pts. No score for you, easy player!" ,s);
 		else
@@ -157,21 +157,21 @@ public class ScoreGUI extends LayoutBehavior{
 		layout.add(score);
 		layout.row();
 		Table b = new Table();
-		b.add(valid).width(80).height(30);
-		b.add(reset).width(80).height(30);
+		b.add(valid).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
+		b.add(reset).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
 		layout.add(b);
 		layout.row();
 		layout.add(end);
 		layout.row();
 		layout.add(end2);
 		layout.row().pad(5);
-		layout.add(restart).width(EngineValues.screenw/7).height(EngineValues.screenh/10);
-
+		layout.add(restart).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
 	}
+
 	private boolean inserted = false;
 	private int myRank = 11;
 	private boolean submited = false;
-	private float timeToListen = 1000f;
+	protected float timeToListen = 1000f;
 
 	@Override
 	protected void updateGUI(float dt) {
@@ -190,7 +190,7 @@ public class ScoreGUI extends LayoutBehavior{
 			cnt--;
 			nameArr[cnt] = '_';
 		}
-		
+
 		//Insert score in array when retrieved
 		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard l = s.getBoard();
@@ -227,35 +227,6 @@ public class ScoreGUI extends LayoutBehavior{
 			if(myRank < nbline)
 				scoreTable.get(myRank).setColor(Color.RED);
 		}
-		
-		//Char array for name
-		Character c = mSimController.getInputs().getGlobal().consumeKey();
-		if(c != null && isAccepted(c)  && cnt < 3 && timeToListen  < 0){
-			nameArr[cnt] = c;
-			cnt++;
-		}else{
-			timeToListen-=dt;
-		}
-		
-		//Name line edit
-		if(cnt < 4){
-			time += dt;
-			String n = "";
-			for(int i = 0 ; i < cnt;i++)
-				n+=nameArr[i]+" ";
-			if(cnt < 3){
-				if(((time/100)&2) == 0){
-					n+="_ ";
-				}else{
-					n+="  ";
-				}
-				for(int i = cnt+1;i < 3;i++){
-					n+="_ ";
-				}
-			}
-			name.setText(n);
-			player.name = name.getText().toString();
-		}
 
 		//valid button
 		if(submited){
@@ -277,7 +248,7 @@ public class ScoreGUI extends LayoutBehavior{
 		if(restart.isPressed() && cnt >= 3 ){
 			if(!submited)
 				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer, player);	
-			
+
 			submited = true;
 			mEntity.destroy();
 			s.restart();
@@ -302,8 +273,14 @@ public class ScoreGUI extends LayoutBehavior{
 		return hh+":"+mm+":"+ss;
 	}
 
-	private boolean isAccepted(Character c) {
+	protected boolean isAccepted(Character c) {
 		return Character.isLetterOrDigit(c) || c.equals(' ');
+	}
+	
+	protected void setName(String n) {
+		n.substring(0, 2);
+		name.setText(n);
+		player.name = name.getText().toString();
 	}
 
 }

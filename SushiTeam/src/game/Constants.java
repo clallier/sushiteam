@@ -42,7 +42,7 @@ public class Constants {
 	public static final float chainBonus = 0.22f; // in %
 	public static final float maxChain = 50;
 	public static final int IncBudget = 50;
-	public static final int BaseBudget =  100;
+	public static final int BaseBudget =  10;
 	public static final int BossIncBudget = 25;
 	public static final int BossBaseBudget = 1;
 	public static final int waveTransition = 5000;
@@ -67,7 +67,7 @@ public class Constants {
 	public static final float mobDrop = 1/8f;
 	
 	
-	public static final int healbox = 1;
+	public static final int healbox = 2;
 	public static final float textProba = 0.2f;
 	public static float stimTimer = 10000;
 	
