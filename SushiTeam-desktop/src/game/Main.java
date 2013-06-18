@@ -8,7 +8,6 @@ import engine.defines.EngineValues;
 
 public class Main {
 	
-	@SuppressWarnings("unused")
 	public static void main(String[] args) {
 		LwjglApplicationConfiguration cfg = new LwjglApplicationConfiguration();
 		cfg.title = "SushiTeam";

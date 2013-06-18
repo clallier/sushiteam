@@ -1,9 +1,13 @@
 package game.entity;
 
-import engine.entity.Entity;
-import game.behavior.ScoreGUI;
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 
-public class ScoreScreen extends Entity{
+import engine.entity.Entity;
+import game.behavior.score.AndroidScoreGUI;
+import game.behavior.score.DesktopScoreGUI;
+
+public class ScoreScreen extends Entity {
 
 	private float score;
 	private int wave;
@@ -25,7 +29,9 @@ public class ScoreScreen extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new ScoreGUI(score,wave,time,combo));
+		if(Gdx.app.getType() == ApplicationType.Android)
+			createBehavior(new AndroidScoreGUI(score,wave,time,combo));
+		else 
+			createBehavior(new DesktopScoreGUI(score,wave,time,combo));
 	}
-		
 }

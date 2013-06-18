@@ -180,6 +180,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
 
 	}
+	
+	@Override
+	protected void createGameGUI() {
+		super.createGameGUI();
+		FollowCam cam = (FollowCam) getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
+	}
 
 	@Override
 	public void resize(int width, int height) {

@@ -1,5 +1,6 @@
 package game.behavior;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 
 import engine.behavior.Behavior;
@@ -68,6 +69,7 @@ public class Dammageable extends Behavior {
 	public void hit (float hitPoints, int src) {
 		mPV -= hitPoints;
 		mEntity.getRenderer().setColor(Color.RED);
+		Gdx.input.vibrate(50);
 
 		mHitTimer = mHitTimerMax;
 		

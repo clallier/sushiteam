@@ -23,7 +23,7 @@ public class Revive extends Consumable{
 			}
 		}
 		SushiHero h = (SushiHero) mEntity;
-		if(h.dammageable.getRatio() < 1){
+		if(h != null && h.dammageable.getRatio() < 1){
 			h.dammageable.hit(-Constants.heroHp,-1);
 			return true;
 		}
