@@ -64,13 +64,20 @@ public class IntroLayout extends LayoutBehavior {
 	}
 
 	public void start(){
+		System.out.println("cast test");
 		SimulationControllerSushiTeam c = (SimulationControllerSushiTeam) mSimController;
+		System.out.println("create test");
 		c.createControlScreen();
 	}
-
+	
+	float time = 1500;
 	@Override
 	protected void updateGUI(float dt) {
-
+		time -= dt;
+		if(time < 0){
+			System.out.println("start test");
+			start();
+		}
 	}
 
 

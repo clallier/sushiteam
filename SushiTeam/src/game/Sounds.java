@@ -32,7 +32,7 @@ public class Sounds {
 	
 	public static String[] sounds = {bullet,laser,rocketBlast,rocketHit,bulletHit,bashHit,drop,take,flameThrower,scan,targetLost,shotgun,bossSensor,shortLaser,spit,/*button,newPlayer,*/laserFireN
 		,laserFireS,sensorRocket,spitExplode,splatch,flameBurst,acid};
-	public static String[] musics = {theme};
+	public static String[] musics = {};
 
 }
 
