@@ -1,4 +1,6 @@
 eclipse.preferences.version=1
-lastWarOutDir=C\:/Users/for example john/Desktop/qilineggs-scoreboard/war
+jarsExcludedFromWebInfLib=
+lastWarOutDir=C\:/Users/for example john/Desktop/sushiteam/SushiTeam-html/war
 launchConfigExternalUrlPrefix=
-warSrcDirIsOutput=false
+warSrcDir=war
+warSrcDirIsOutput=true

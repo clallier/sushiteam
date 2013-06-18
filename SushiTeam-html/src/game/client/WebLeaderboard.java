@@ -1,6 +1,7 @@
 package game.client;
 
 import engine.IPlayerScore;
+import engine.defines.EngineValues;
 import game.Leaderboard;
 
 import com.google.gwt.http.client.URL;
@@ -47,8 +48,8 @@ public class WebLeaderboard extends Leaderboard implements KongregateAPI {
 
 	@Override
 	public void submitStat(int score,int wave,int time,int combo,int nbp) {
-		send(score, wave, time, combo,nbp);
-		
+		if(EngineValues.KongregateAPI)
+			send(score, wave, time, combo,nbp);
 	}
 
 	public native void send(int score,int wave,int time,int combo,int nbp)/*-{

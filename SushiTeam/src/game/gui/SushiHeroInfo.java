@@ -10,6 +10,7 @@ import game.entity.SushiHero;
 import java.io.FileNotFoundException;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -37,25 +38,22 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 	private Image portrait;
 	private Image loader;
 	private Image secWeapon;
-	private Skin skin;
 	private Label secLabel;
 	private Label killCount;
+	private BitmapFont fnt;
 
 	public SushiHeroInfo(SushiHero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
 		portrait = new Image(h.getPortrait());
-		skin = new Skin();
-		skin.add("default", sim.getSimulationRenderer().mAssets.getFont(EngineValues.font));
 		LabelStyle s = new LabelStyle();
-		
-		s.font = skin.getFont("default");
-		skin.add("default", s);
+		fnt =  sim.getAssets().getFont(EngineValues.font);
+		s.font = fnt;
 		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
-		lifeCnt = new Label("",skin);
+		lifeCnt = new Label("",s);
 		lifeCnt.setFontScale(0.5f);
-		killCount = new Label("",skin);
+		killCount = new Label("",s);
 		killCount.setFontScale(0.5f);
 		lifeT.add(portrait).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).right();
@@ -98,8 +96,8 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		Table t = new Table();
 		t.setTransform(true);
 		try {
-			secWeapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
-			secLabel = new Label("secondary",new LabelStyle(skin.getFont("default"), Color.WHITE));
+			secWeapon = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
+			secLabel = new Label("secondary",new LabelStyle(fnt, Color.WHITE));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
@@ -112,11 +110,11 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		Table t = new Table();
 		t.align(Align.left);
 		try {
-			weapon = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
-			ammo = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			ammoImg = new Image((sim.getSimulationRenderer().mAssets.getTexture("default")));
-			loaders = new Label(" ", new LabelStyle(skin.getFont("default"), Color.WHITE));
-			loader = new Image(sim.getSimulationRenderer().mAssets.getTexture("default"));
+			weapon = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
+			ammo = new Label(" ", new LabelStyle(fnt, Color.WHITE));
+			ammoImg = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
+			loaders = new Label(" ", new LabelStyle(fnt, Color.WHITE));
+			loader = new Image(sim.getSimulationRenderer().mAssets.getTexture(Textures.def));
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 		}
