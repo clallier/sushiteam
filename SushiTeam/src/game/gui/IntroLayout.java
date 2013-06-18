@@ -2,22 +2,26 @@ package game.gui;
 
 import java.io.FileNotFoundException;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
+import com.badlogic.gdx.utils.Array;
 
 import engine.Assets;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineSounds;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
+import engine.gui.PlayerControlInfo;
 import engine.message.PlaySound;
 import game.Constants;
 import game.SimulationControllerSushiTeam;
@@ -64,9 +68,10 @@ public class IntroLayout extends LayoutBehavior {
 	}
 
 	public void start(){
-		System.out.println("cast test");
 		SimulationControllerSushiTeam c = (SimulationControllerSushiTeam) mSimController;
-		System.out.println("create test");
+		if(Gdx.app.getType() == ApplicationType.Android || Gdx.app.getType() == ApplicationType.iOS){
+			c.createGameScreen(new Array<PlayerControlInfo>());
+		}
 		c.createControlScreen();
 	}
 	
@@ -75,7 +80,6 @@ public class IntroLayout extends LayoutBehavior {
 	protected void updateGUI(float dt) {
 		time -= dt;
 		if(time < 0){
-			System.out.println("start test");
 			start();
 		}
 	}

@@ -159,11 +159,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			FireWeapon f = (FireWeapon) new FireWeapon();
 			m.createBehavior(f);
 			m.createBehavior(new MobSuicide());
-			//			Weapon w = (Weapon) m.createBehavior(new Spit());
-			//			f.setCooldown(10000);
-			//			f.setExecTime(100);
-			//			f.setweapon(w);
-			//m.createBehavior(new HasteAura());
 
 			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
@@ -184,7 +179,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		FollowCam cam = (FollowCam) getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
 	}
 
 	@Override
