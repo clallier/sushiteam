@@ -1,6 +1,7 @@
 package game.entity;
 
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
@@ -10,12 +11,14 @@ import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.Constants;
+import game.Textures;
 import game.behavior.tags.WallTAG;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
 public class Wall extends Entity {
 	TextureRenderer r;
+	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		super.sendMessage(msg);
@@ -47,8 +50,9 @@ public class Wall extends Entity {
 		createBehavior(new WallTAG());
 		//*
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture("building2");
-	
+		String textureName = Textures.building;
+		textureName += Integer.toString(MathUtils.random(Textures.building_max));
+		r.setTexture(textureName);
 	}
 
 	@Override

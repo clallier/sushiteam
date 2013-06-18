@@ -32,11 +32,11 @@ public class Box extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		 timer = (Temporary) createBehavior(new Temporary());
+		timer = (Temporary) createBehavior(new Temporary());
 		timer.setTimer(40000);
 		createBehavior(new CollectableTag());
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setLayer(Layer.ActorBG);
+		r.setLayer(Layer.ActorFG);
 	}
 
 	@Override

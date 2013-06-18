@@ -150,7 +150,7 @@ public class Models {
 		SplatcherBash.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		SplatcherStop.addMod(	"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 		
-		E = S = N = W = new Vector2(-4,-3);
+		E = S = N = W = new Vector2(-5,-5);
 		bulletCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //bulletCrate); 
 		laserCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //laserCrate);
 		oilCrate.addMod(		"shadow", new HotPoint(N,S,E,W, Layer.ActorBG));  //oilCrate);

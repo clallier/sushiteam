@@ -7,6 +7,7 @@ import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import game.Constants;
+import game.Textures;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
 
@@ -29,7 +30,7 @@ public class SimulationMap extends Entity {
 		float h = getSize().y;
 		getBody().setTransform(new Vector2(w/2,h/2), 0);
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture("ground");	
+		r.setTexture(Textures.ground);
 		r.setmScale(new Vector2((Constants.worldw)/30f,(Constants.worldh+1)/35f));
 		generateBuildings(s, w, h);
 		generateLimits(w, h);

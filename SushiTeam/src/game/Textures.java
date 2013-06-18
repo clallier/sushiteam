@@ -394,7 +394,8 @@ public class Textures {
 	public static String moblife  	= "moblife";
 	
 	public static String extwall 	= "building";
-	public static String building 	= "building2";
+	public static String building 	= "building";
+	public static int building_max 	= 5;
 	public static String ground 	= "ground";
 	public static String shadow		= "shadow";
 	public static String shadowbig	= "shadow_big";

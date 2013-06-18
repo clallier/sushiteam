@@ -271,9 +271,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		if(s < 10)
 			ss = "0"+s;
 		return hh+":"+mm+":"+ss;
-	}
-
-	protected boolean isAccepted(Character c) {
+	}	protected boolean isAccepted(Character c) {
 		return Character.isLetterOrDigit(c) || c.equals(' ');
 	}
 	
