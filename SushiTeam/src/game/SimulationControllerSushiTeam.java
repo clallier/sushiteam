@@ -179,7 +179,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
 	}
 
 	@Override
