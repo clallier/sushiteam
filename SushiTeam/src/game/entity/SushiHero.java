@@ -239,7 +239,7 @@ public class SushiHero extends Hero {
 	/*Method for touchpad*/
 
 	public void sendMessage(){
-		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,dir, A, B));
+		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,new Vector2(), A, B));
 	}
 
 	@Override
