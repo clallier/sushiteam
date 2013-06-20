@@ -41,5 +41,7 @@ public class Mine extends Entity{
 		r.setTexture(Models.mine);
 		createBehavior(new Explode(src));
 	}
+	
+	
 
 }

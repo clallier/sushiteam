@@ -27,7 +27,7 @@ public class SushiGame extends Game {
 		mAssets.loadSounds(Sounds.sounds);
 		mAssets.loadMusics(Sounds.musics);
 		
-		if(Gdx.app.getType() == ApplicationType.Android){
+		if(Gdx.app.getType() == ApplicationType.Android || EngineValues.androidDebug){
 			//Full screen
 			EngineValues.screenh = Gdx.graphics.getHeight();
 			EngineValues.screenw = Gdx.graphics.getWidth();

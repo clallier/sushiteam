@@ -23,11 +23,29 @@ public class Revive extends Consumable{
 				return true;
 			}
 		}
-		
+
 		if (mEntity.hasBehaviour(Dammageable.class)) {
 			SushiHero h = (SushiHero) mEntity;
 			if(h != null && h.dammageable.getRatio() < 1){
 				h.dammageable.hit(-Constants.heroHp,-1);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	@Override
+	public boolean canFire() {
+		if(!super.canFire())
+			return false;
+		for (Entity e : mSimController.getPlayers()) {
+			if(e.hasBehaviour(KO.class)){
+				return true;
+			}
+		}
+		if (mEntity.hasBehaviour(Dammageable.class)) {
+			SushiHero h = (SushiHero) mEntity;
+			if(h != null && h.dammageable.getRatio() < 1){
 				return true;
 			}
 		}
@@ -43,7 +61,7 @@ public class Revive extends Consumable{
 
 	@Override
 	public String getName() {
-		return "Defibrilator";
+		return "Defibrilator \n(+10hp)";
 	}
 
 }
