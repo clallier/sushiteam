@@ -1,6 +1,5 @@
 package game;
 
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
@@ -12,13 +11,10 @@ import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
-import engine.behavior.ButtonsGUI;
+import engine.ad.IActivityRequestHandler;
 import engine.behavior.FollowCam;
-import engine.behavior.TouchpadGUI;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
-import engine.entity.GUI;
-import engine.entity.Hero;
 import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
@@ -44,9 +40,11 @@ import game.state.RandomMotion;
 public class SimulationControllerSushiTeam extends SimulationController {
 	private WaveController waves;
 	private boolean score = false;
-
-	public SimulationControllerSushiTeam(ILeaderboard l){
+	IActivityRequestHandler requestHandler;
+	
+	public SimulationControllerSushiTeam(ILeaderboard l, IActivityRequestHandler requestHandler){
 		this.board = l;
+		this.requestHandler = requestHandler;
 	}
 	
 
@@ -55,7 +53,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void init(String file) {
 		getSimulationRenderer().setCamViewport(EngineValues.viewportW, EngineValues.viewportH); 
-		
+
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -84,6 +82,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		clearGameScreen();
 		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new IntroScreen(), new Vector2());
+		requestHandler.show(true);
 	}
 
 	public boolean p = false;
@@ -121,6 +120,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
 		board.getLeaderboard(Constants.leaderBoardName+"-"+Constants.nbPlayer);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
+		requestHandler.show(true);
 	}
 
 	@Override
@@ -129,6 +129,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		if(waves != null)
 			waves.dispose();
+		
+		requestHandler.show(false);
 	}
 
 	public void createControlScreen() {
@@ -143,7 +145,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
-			createPlayer(new SushiHero(false,true), Constants.worldw/2, Constants.worldh/2,
+			createPlayer(new SushiHero(true,false), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
 		}else{
 			for (PlayerControlInfo info : infos) {
@@ -153,7 +155,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}
 		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw*EngineValues.bodyScale,Constants.worldh*EngineValues.bodyScale));
-
+		
 		createEntity(new SushiGUI(), 0,0);
 		
 		if(Constants.wavesActive){
@@ -184,13 +186,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		Entity gui = createEntity(new GUI(), 0, 0);
-		if(Gdx.app.getType()==ApplicationType.Android || EngineValues.androidDebug){
-			SushiHero h = (SushiHero) getPlayers().get(0);
-			h.setLock(true);
-			gui.createBehavior(new TouchpadGUI((Hero) getPlayers().get(0)));
-			gui.createBehavior(new ButtonsGUI((Hero) getPlayers().get(0)));
-		}
 	}
 
 	@Override

@@ -205,6 +205,9 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public void	onUpdateWhileToggled(float dt){
+		if(mEntity == null || mSimController == null)
+			return;
+		
 		if(continuousFire && canFire()){
 			mSimController.sendMessage(new LockRotMessage(mEntity.getId(),true));
 			fire();
