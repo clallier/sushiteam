@@ -11,6 +11,7 @@ import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.ad.IActivityRequestHandler;
 import engine.behavior.FollowCam;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
@@ -39,9 +40,11 @@ import game.state.RandomMotion;
 public class SimulationControllerSushiTeam extends SimulationController {
 	private WaveController waves;
 	private boolean score = false;
-
-	public SimulationControllerSushiTeam(ILeaderboard l){
+	IActivityRequestHandler requestHandler;
+	
+	public SimulationControllerSushiTeam(ILeaderboard l, IActivityRequestHandler requestHandler){
 		this.board = l;
+		this.requestHandler = requestHandler;
 	}
 	
 
@@ -79,6 +82,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		clearGameScreen();
 		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new IntroScreen(), new Vector2());
+		requestHandler.show(true);
 	}
 
 	public boolean p = false;
@@ -116,6 +120,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
 		board.getLeaderboard(Constants.leaderBoardName+"-"+Constants.nbPlayer);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
+		requestHandler.show(true);
 	}
 
 	@Override
@@ -124,6 +129,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		if(waves != null)
 			waves.dispose();
+		
+		requestHandler.show(false);
 	}
 
 	public void createControlScreen() {
@@ -179,7 +186,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
+		//getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw, Constants.worldh));
 	}
 
 	@Override

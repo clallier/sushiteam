@@ -4,6 +4,7 @@ import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import engine.PackerBoy;
+import engine.ad.DesktopRequestHandler;
 import engine.defines.EngineValues;
 
 public class Main {
@@ -26,6 +27,6 @@ public class Main {
 		}
 		PackerBoy.packTo("../SushiTeam-android/assets/data/atlas/");
 
-		new LwjglApplication(new SushiGame(new DesktopLeaderboard()), cfg);
+		new LwjglApplication(new SushiGame(new DesktopLeaderboard(), new DesktopRequestHandler()), cfg);
 	}
 }

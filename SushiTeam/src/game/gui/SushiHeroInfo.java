@@ -1,12 +1,5 @@
 package game.gui;
 
-import engine.SimulationController;
-import engine.defines.EngineValues;
-import engine.gui.HeroInfo;
-import game.Textures;
-import game.behavior.weapon.Weapon;
-import game.entity.SushiHero;
-
 import java.io.FileNotFoundException;
 
 import com.badlogic.gdx.graphics.Color;
@@ -15,12 +8,18 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Scaling;
+
+import engine.SimulationController;
+import engine.defines.EngineValues;
+import engine.gui.HeroInfo;
+import game.Textures;
+import game.behavior.weapon.Weapon;
+import game.entity.SushiHero;
 
 public class SushiHeroInfo extends Table implements HeroInfo{
 

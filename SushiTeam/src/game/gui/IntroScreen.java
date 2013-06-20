@@ -13,6 +13,7 @@ public class IntroScreen extends Entity{
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new IntroLayout());
+		
 	}
 
 }

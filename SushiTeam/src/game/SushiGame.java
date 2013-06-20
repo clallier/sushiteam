@@ -8,6 +8,7 @@ import engine.Assets;
 import engine.GameScreen;
 import engine.ILeaderboard;
 import engine.SimulationRenderer;
+import engine.ad.IActivityRequestHandler;
 import engine.defines.EngineValues;
 
 
@@ -15,10 +16,13 @@ public class SushiGame extends Game {
 	Assets mAssets;
 	GameScreen gameScreen;
 	ILeaderboard board;
+	IActivityRequestHandler requestHandler;
 
-	public SushiGame(ILeaderboard board){
+	
+	public SushiGame(ILeaderboard board, IActivityRequestHandler handler){
 		super();
 		this.board = board;
+        requestHandler = handler;
 	}
 	
 	@Override
@@ -35,12 +39,12 @@ public class SushiGame extends Game {
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(
-					new SimulationControllerSushiTeam(board),
+					new SimulationControllerSushiTeam(board, requestHandler),
 					new SimulationRenderer(mAssets));
 			Gdx.graphics.setVSync(false);
 		}else{
 			gameScreen = new GameScreen(
-					new SimulationControllerSushiTeam(board),
+					new SimulationControllerSushiTeam(board, requestHandler),
 					new SimulationRenderer(mAssets));
 
 		}
