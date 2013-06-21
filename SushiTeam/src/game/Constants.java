@@ -53,7 +53,7 @@ public class Constants {
 	
 	public static int nbPlayer = 1;
 	//Should be false	
-	public static final boolean cheatEnabled = false;
+	public static final boolean cheatEnabled = true;
 	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
 	public static final boolean bossDebug =  false;

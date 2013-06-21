@@ -29,6 +29,7 @@ public class OrientController extends Behavior{
 			return true;
 		}
 		if(msg.messageType == SushiMessageType.LockRotation){
+			
 			LockRotMessage m = (LockRotMessage) msg;
 			if(def)
 				lockRotation(m.lock);
@@ -45,15 +46,19 @@ public class OrientController extends Behavior{
 			m.y = d.y;
 			m.nor();
 		}
-		if(m.y != 0 && !rotationLocked){
+		if(Math.abs(m.y) >0.5f && !rotationLocked){
 			mEntity.updateOrient((float) (Math.signum(m.y)*Math.PI/2));
 		}
-		if(m.x != 0 && !rotationLocked){
+		if(Math.abs(m.x) >0.5f && !rotationLocked){
 			mEntity.updateOrient((float) (-Math.PI/2 + Math.signum(m.x)*Math.PI/2));
 		}
 	}
 
 	public void lockRotation(boolean b) {
 		rotationLocked = b;
+	}
+
+	public void setLock(boolean lock) {
+		this.def = lock;
 	}
 }

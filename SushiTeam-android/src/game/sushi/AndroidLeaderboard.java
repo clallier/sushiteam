@@ -1,9 +1,9 @@
 package game.sushi;
 
+import game.Leaderboard;
+
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-
-import game.Leaderboard;
 
 public class AndroidLeaderboard extends Leaderboard {
 

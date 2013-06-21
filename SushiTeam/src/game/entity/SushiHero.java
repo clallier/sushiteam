@@ -51,6 +51,7 @@ public class SushiHero extends Hero {
 	private boolean lock;
 
 	public int nbKill = 0;
+	private OrientController orientController;
 	
 	public SushiHero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
@@ -85,9 +86,9 @@ public class SushiHero extends Hero {
 		}else{
 			createBehavior(new MoveController());
 			if(mouse){
-				createBehavior(new MouseOrientController());
+				orientController = (OrientController) createBehavior(new MouseOrientController());
 			}else{
-				createBehavior(new OrientController(lock));
+				orientController = (OrientController)createBehavior(new OrientController(lock));
 
 			}
 			dammageable.setValues(Constants.heroHp, 0f);
@@ -123,6 +124,7 @@ public class SushiHero extends Hero {
 		swapper.setMod("weapon", primary.getOrientedTexture());
 	}
 
+	
 	int cw = 0;
 	int cc = 0;
 	boolean cwp = false;
@@ -272,6 +274,11 @@ public class SushiHero extends Hero {
 
 		if(changed)
 			sendMessage();
+	}
+	
+	public void setLock(boolean lock) {
+		this.lock = lock;
+		orientController.setLock(lock);
 	}
 
 	public Drawable getPortrait() {
