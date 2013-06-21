@@ -30,12 +30,6 @@ public class SushiGame extends Game {
 		mAssets = new Assets();
 		mAssets.loadSounds(Sounds.sounds);
 		mAssets.loadMusics(Sounds.musics);
-		
-		if(Gdx.app.getType() == ApplicationType.Android){
-			//Full screen
-			EngineValues.screenh = Gdx.graphics.getHeight();
-			EngineValues.screenw = Gdx.graphics.getWidth();
-		}
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(

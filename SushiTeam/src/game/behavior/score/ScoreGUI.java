@@ -279,6 +279,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		n = n.substring(0, 3);
 		name.setText(n);
 		player.name = name.getText().toString();
+		cnt = n.length();
 	}
 
 }

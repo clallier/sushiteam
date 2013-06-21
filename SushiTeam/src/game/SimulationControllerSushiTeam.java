@@ -1,6 +1,7 @@
 package game;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -52,8 +53,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	@Override
 	public void init(String file) {
-		getSimulationRenderer().setCamViewport(EngineValues.viewportW, EngineValues.viewportH); 
-
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
@@ -82,7 +81,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		clearGameScreen();
 		createEntity(new VolumeWidget(), 0,0);
 		createEntity(new IntroScreen(), new Vector2());
-		requestHandler.show(true);
 	}
 
 	public boolean p = false;
