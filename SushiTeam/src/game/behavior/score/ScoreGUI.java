@@ -154,8 +154,8 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		layout.row();
 		
 		Table b = new Table();
-		b.add(valid).width(EngineValues.viewportW/8).height(EngineValues.viewportH/12);
-		b.add(reset).width(EngineValues.viewportW/8).height(EngineValues.viewportH/12);
+		b.add(valid);
+		b.add(reset);
 		layout.add(b).colspan(1);
 		layout.row().pad(20);
 		
@@ -168,7 +168,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		layout.add(end2);
 		layout.row().pad(5);
 		
-		layout.add(restart).width(EngineValues.viewportW/6).height(EngineValues.viewportH/12);
+		layout.add(restart);
 	}
 
 	private boolean inserted = false;
