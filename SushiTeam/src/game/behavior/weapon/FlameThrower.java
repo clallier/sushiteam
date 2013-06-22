@@ -65,13 +65,15 @@ public class FlameThrower extends Weapon{
 			p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 
 			Flame bullet = (Flame) mSimController.createParticle(new Flame(-1,mEntity), new Vector2());
-			Body b = bullet.getBody();
-			b.setTransform(p, mEntity.getAngle());
-			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
-			b.setLinearVelocity(vel);
-			bullets.add(bullet);
-			Temporary t = (Temporary) bullet.createBehavior(new Temporary());
-			t.setTimer(range/power);
+			if(bullet != null) {
+				Body b = bullet.getBody();
+				b.setTransform(p, mEntity.getAngle());
+				Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
+				b.setLinearVelocity(vel);
+				bullets.add(bullet);
+				Temporary t = (Temporary) bullet.createBehavior(new Temporary());
+				t.setTimer(range/power);
+			}
 		}
 		if(special){
 			if(burstTime <= 0){
