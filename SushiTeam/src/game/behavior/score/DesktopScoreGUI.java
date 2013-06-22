@@ -20,24 +20,8 @@ public class DesktopScoreGUI extends ScoreGUI {
 		}
 
 		//Name line edit
-		if(cnt < 4){
-			time += dt;
-			String n = "";
-			for(int i = 0 ; i < cnt;i++)
-				n+=nameArr[i]+" ";
-			if(cnt < 3){
-				if(((time/100)&2) == 0){
-					n+="_ ";
-				}else{
-					n+="  ";
-				}
-				for(int i = cnt+1;i < 3;i++){
-					n+="_ ";
-				}
-			}
+
 			
-			super.setName(n);
-		}
 	}
 
 }

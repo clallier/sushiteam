@@ -43,6 +43,7 @@ public class SushiGame extends Game {
 					new SimulationRenderer(mAssets));
 			Gdx.graphics.setVSync(false);
 		}else{
+			Gdx.graphics.setVSync(true);
 			gameScreen = new GameScreen(
 					new SimulationControllerSushiTeam(board, requestHandler),
 					new SimulationRenderer(mAssets));

@@ -53,31 +53,38 @@ public abstract class Leaderboard implements ILeaderboard{
 	}
 
 	@Override
-	public void submitScore(String leaderboard, IPlayerScore player) {
+	public void submitScore(final String leaderboard, final IPlayerScore player) {
 		if(!Constants.hard)
 			return;
-		HashMap<String,String> parameters = new HashMap<String, String>();
-		parameters.put("game", leaderboard);
-		parameters.put("name", player.getName());
-		parameters.put("score", ""+ player.getScore());
-		parameters.put("comboTime", ""+ player.getMaxComboTime());
-		parameters.put("time", ""+ player.getTime());
-		parameters.put("level", ""+ player.getLvl());
 
-		HttpRequest r = new HttpRequest(HttpMethods.POST);
-		r.setUrl(url);
-		r.setContent(convertHttpParameters(parameters));
-		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
+		new Thread(new Runnable() {
 			@Override
-			public void handleHttpResponse(HttpResponse arg0) {
-				sumbitCallback(true);
-			}
+			public void run() {
+				HashMap<String,String> parameters = new HashMap<String, String>();
+				parameters.put("game", leaderboard);
+				parameters.put("name", player.getName());
+				parameters.put("score", ""+ player.getScore());
+				parameters.put("comboTime", ""+ player.getMaxComboTime());
+				parameters.put("time", ""+ player.getTime());
+				parameters.put("level", ""+ player.getLvl());
 
-			@Override
-			public void failed(Throwable arg0) {	
-				sumbitCallback(false);				
+				HttpRequest r = new HttpRequest(HttpMethods.POST);
+				r.setUrl(url);
+				r.setContent(convertHttpParameters(parameters));
+				Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
+					@Override
+					public void handleHttpResponse(HttpResponse arg0) {
+						sumbitCallback(true);
+					}
+
+					@Override
+					public void failed(Throwable arg0) {	
+						sumbitCallback(false);				
+					}
+				});				
 			}
-		});
+		}).start();
+		
 	}			
 	Entity n;
 	public void newNotif(String s, Vector2 pos){
@@ -94,24 +101,31 @@ public abstract class Leaderboard implements ILeaderboard{
 	}
 
 	@Override
-	public void getLeaderboard(String leaderboard) {
-		HashMap<String,String> parameters = new HashMap<String, String>();
-		parameters.put("game", leaderboard);
-		HttpRequest r = new HttpRequest(HttpMethods.GET);
-		r.setUrl(url);
-		r.setContent(convertHttpParameters(parameters));
-		newNotif("request " + r.getUrl() + r.getContent(), notifpos2);
-		Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
+	public void getLeaderboard(final String leaderboard) {
+		new Thread(new Runnable() {
+			
 			@Override
-			public void handleHttpResponse(HttpResponse arg0) {
-				System.out.println("result status code" + arg0.getStatus().getStatusCode());
-				leaderBoardCallback(true, arg0.getResultAsString());
+			public void run() {
+				HashMap<String,String> parameters = new HashMap<String, String>();
+				parameters.put("game", leaderboard);
+				HttpRequest r = new HttpRequest(HttpMethods.GET);
+				r.setUrl(url);
+				r.setContent(convertHttpParameters(parameters));
+				newNotif("request " + r.getUrl() + r.getContent(), notifpos2);
+				Gdx.net.sendHttpRequest(r, new HttpResponseListener() {
+					@Override
+					public void handleHttpResponse(HttpResponse arg0) {
+						System.out.println("result status code" + arg0.getStatus().getStatusCode());
+						leaderBoardCallback(true, arg0.getResultAsString());
+					}
+					@Override
+					public void failed(Throwable arg0) {
+						leaderBoardCallback(false, arg0.getLocalizedMessage());
+					}
+				});				
 			}
-			@Override
-			public void failed(Throwable arg0) {
-				leaderBoardCallback(false, arg0.getLocalizedMessage());
-			}
-		});
+		}).start();
+		
 	}
 
 	@Override

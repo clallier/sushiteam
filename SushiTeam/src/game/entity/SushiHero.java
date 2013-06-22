@@ -40,7 +40,7 @@ public class SushiHero extends Hero {
 	private boolean A;	
 	private boolean B;
 	private Vector2 dir = new Vector2();
-	
+
 	public Weapon primary;
 	public Weapon secondary;
 	public Weapon backup; 
@@ -52,7 +52,7 @@ public class SushiHero extends Hero {
 
 	public int nbKill = 0;
 	private OrientController orientController;
-	
+
 	public SushiHero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
 		this.lock = lockRot;
@@ -100,7 +100,7 @@ public class SushiHero extends Hero {
 		createBehavior(new Interaction());
 
 		setBackup(new Gun());
-		
+
 
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
@@ -124,7 +124,7 @@ public class SushiHero extends Hero {
 		swapper.setMod("weapon", primary.getOrientedTexture());
 	}
 
-	
+
 	int cw = 0;
 	int cc = 0;
 	boolean cwp = false;
@@ -132,11 +132,11 @@ public class SushiHero extends Hero {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
+
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
-	
+
 		if(secondary != null && secondary.isDestroyed())
 			secondary = null;
 	}
@@ -241,7 +241,8 @@ public class SushiHero extends Hero {
 	/*Method for touchpad*/
 
 	public void sendMessage(){
-		mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,new Vector2(), A, B));
+		if(mSimController.getPlayers().size > 0)
+			mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,new Vector2(), A, B));
 	}
 
 	@Override
@@ -252,7 +253,7 @@ public class SushiHero extends Hero {
 
 		return super.sendMessage(msg);
 	}
-	
+
 	public void setDir(Vector2 dir) {
 		if(dir.x != this.dir.x || dir.y != this.dir.y){
 			this.dir = dir.cpy();
@@ -275,7 +276,7 @@ public class SushiHero extends Hero {
 		if(changed)
 			sendMessage();
 	}
-	
+
 	public void setLock(boolean lock) {
 		this.lock = lock;
 		orientController.setLock(lock);

@@ -34,7 +34,6 @@ public abstract class ScoreGUI extends LayoutBehavior{
 	Label scoreLabel ;
 	Button restart;
 	Button valid;
-	char nameArr[] = new char[3];
 	int cnt = 0;
 	int time = 0;
 	private Array<IPlayerScore> scores;
@@ -148,43 +147,56 @@ public abstract class ScoreGUI extends LayoutBehavior{
 				break;
 			}
 		}	
-
-		layout.add(t).colspan(2);
-		layout.row();
 		Table score = new Table();
-		score.add(scoreLabel);
-		score.add(name).pad(20);
-		layout.add(score);
+		score.add(scoreLabel).center();
+		score.add(name).pad(20).center();
+		layout.add(score).colspan(1).center();
 		layout.row();
+		
 		Table b = new Table();
-		b.add(valid).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
-		b.add(reset).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
-		layout.add(b);
+		b.add(valid).width(EngineValues.viewportW/8).height(EngineValues.viewportH/12);
+		b.add(reset).width(EngineValues.viewportW/8).height(EngineValues.viewportH/12);
+		layout.add(b).colspan(1);
+		layout.row().pad(20);
+		
+		layout.add(t).colspan(1);
 		layout.row();
+
 		layout.add(end);
 		layout.row();
+		
 		layout.add(end2);
 		layout.row().pad(5);
-		layout.add(restart).width(EngineValues.viewportW/10).height(EngineValues.viewportH/10);
+		
+		layout.add(restart).width(EngineValues.viewportW/6).height(EngineValues.viewportH/12);
 	}
 
 	private boolean inserted = false;
 	private int myRank = 11;
 	private boolean submited = false;
 	protected float timeToListen = 1000f;
+	int nbchar = 3;
+	char nameArr[] = new char[nbchar];
 
 	@Override
 	protected void updateGUI(float dt) {
-		if(cnt >= 3){
-			restart.setVisible(true);
+		if(cnt >= nbchar){
 			reset.setVisible(true);
 			if(Constants.hard)
 				valid.setVisible(true);
 		}else{
-			restart.setVisible(false);
 			reset.setVisible(false);
 			valid.setVisible(false);
 		}
+		
+		Character c = mSimController.getInputs().getGlobal().consumeKey();
+		if(c != null && isAccepted(c)  && cnt < nbchar && timeToListen  < 0){
+			nameArr[cnt] = c;
+			cnt++;
+		}else{
+			timeToListen-=dt;
+		}
+		
 		//Backspace
 		if(!submited && Gdx.input.isKeyPressed(Keys.BACKSPACE) && cnt > 0){
 			cnt--;
@@ -209,7 +221,8 @@ public abstract class ScoreGUI extends LayoutBehavior{
 				scores.insert(ind,player);
 			}
 		}
-		//Score retrived , show them!
+		
+		//Score retrieved , show them!
 		if(scores != null){
 			int i = 0;
 			for(IPlayerScore p : scores){
@@ -228,12 +241,31 @@ public abstract class ScoreGUI extends LayoutBehavior{
 				scoreTable.get(myRank).setColor(Color.RED);
 		}
 
+		//display blinking char
+		if(cnt < nbchar+1){
+			time += dt;
+			String n = "";
+			for(int i = 0 ; i < cnt;i++)
+				n+=nameArr[i]+" ";
+			if(cnt < nbchar){
+				if(((time/100)&2) == 0){
+					n+="_ ";
+				}else{
+					n+="  ";
+				}
+				for(int i = cnt+1;i < nbchar;i++){
+					n+="_ ";
+				}
+			}
+			name.setText(n);
+		}
+		
 		//valid button
 		if(submited){
 			valid.remove();
 			reset.remove();
 		}else{
-			if(valid.isPressed() && cnt >= 3){
+			if(valid.isPressed() && cnt >= nbchar){
 				submited = true;
 				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer,player);	
 			}
@@ -245,7 +277,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 			}
 		}
 
-		if(restart.isPressed() && cnt >= 3 ){
+		if(restart.isPressed()){
 			if(!submited)
 				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer, player);	
 
@@ -274,11 +306,6 @@ public abstract class ScoreGUI extends LayoutBehavior{
 	}	protected boolean isAccepted(Character c) {
 		return Character.isLetterOrDigit(c) || c.equals(' ');
 	}
-	
-	protected void setName(String n) {
-		n = n.substring(0, 3);
-		name.setText(n);
-		player.name = name.getText().toString();
-	}
+
 
 }

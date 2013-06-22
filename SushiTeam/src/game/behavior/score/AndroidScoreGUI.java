@@ -14,19 +14,32 @@ public class AndroidScoreGUI extends ScoreGUI {
 	@Override
 	protected void initGUI() {
 		super.initGUI();
-		listener = new TextInputListener() {
+	
+//		listener = new TextInputListener() {
+//
+//			@Override
+//			public void input(String text) {
+//				setName(text);
+//			}
+//
+//			@Override
+//			public void canceled() {
+//				setName("___");
+//			}
+//		};
+//
+//		Gdx.input.getTextInput(listener, "Enter your name (3 characters)", "");
+	}
+	
+	@Override
+	protected void updateGUI(float dt) {
+		super.updateGUI(dt);
 
-			@Override
-			public void input(String text) {
-				setName(text);
-			}
-
-			@Override
-			public void canceled() {
-				setName("___");
-			}
-		};
-
-		Gdx.input.getTextInput(listener, "Enter your name (3 characters)", "");
+		if(cnt < nbchar){
+			Gdx.input.setOnscreenKeyboardVisible(true);
+		}
+		else{
+			Gdx.input.setOnscreenKeyboardVisible(false);
+		}
 	}
 }

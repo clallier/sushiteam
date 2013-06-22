@@ -1,6 +1,7 @@
 package game;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -12,7 +13,9 @@ import engine.ILeaderboard;
 import engine.InputController.InputType;
 import engine.SimulationController;
 import engine.ad.IActivityRequestHandler;
+import engine.behavior.ButtonsGUI;
 import engine.behavior.FollowCam;
+import engine.behavior.TouchpadGUI;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.gui.PlayerControlInfo;
@@ -145,7 +148,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
-			createPlayer(new SushiHero(true,false), Constants.worldw/2, Constants.worldh/2,
+			createPlayer(new SushiHero(false,true), Constants.worldw/2, Constants.worldh/2,
 					new InputData(0, InputType.Keyboard));
 		}else{
 			for (PlayerControlInfo info : infos) {
@@ -186,6 +189,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
+		if(Gdx.app.getType() == ApplicationType.Android || EngineValues.androidDebug){
+			SushiHero h = (SushiHero) getPlayers().get(0);
+			h.createBehavior(new TouchpadGUI(h));
+			h.createBehavior(new ButtonsGUI(h));
+		}
 	}
 
 	@Override
