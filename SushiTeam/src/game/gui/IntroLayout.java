@@ -2,8 +2,6 @@ package game.gui;
 
 import java.io.FileNotFoundException;
 
-import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -14,14 +12,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
-import com.badlogic.gdx.utils.Array;
 
 import engine.Assets;
+import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineSounds;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
-import engine.gui.PlayerControlInfo;
 import engine.message.PlaySound;
 import game.Constants;
 import game.SimulationControllerSushiTeam;
@@ -69,13 +66,13 @@ public class IntroLayout extends LayoutBehavior {
 
 	public void start(){
 		SimulationControllerSushiTeam c = (SimulationControllerSushiTeam) mSimController;
-		if(Gdx.app.getType() == ApplicationType.Android || Gdx.app.getType() == ApplicationType.iOS){
-			c.createGameScreen(new Array<PlayerControlInfo>());
-		}
-		c.createControlScreen();
+		if(SimulationController.isMobileDevice()){
+			c.createGameScreen(null);
+		}else
+			c.createControlScreen();
 	}
 	
-	float time = 1500;
+	float time = 4000;
 	@Override
 	protected void updateGUI(float dt) {
 		time -= dt;

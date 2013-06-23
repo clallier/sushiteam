@@ -84,7 +84,6 @@ public abstract class Leaderboard implements ILeaderboard{
 				});				
 			}
 		}).start();
-		
 	}			
 	Entity n;
 	public void newNotif(String s, Vector2 pos){

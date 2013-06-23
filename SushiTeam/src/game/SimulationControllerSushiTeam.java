@@ -25,6 +25,7 @@ import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Weapon;
+import game.entity.AdScreen;
 import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.Mob;
@@ -43,11 +44,11 @@ import game.state.RandomMotion;
 public class SimulationControllerSushiTeam extends SimulationController {
 	private WaveController waves;
 	private boolean score = false;
-	IActivityRequestHandler requestHandler;
+	
 	
 	public SimulationControllerSushiTeam(ILeaderboard l, IActivityRequestHandler requestHandler){
+		super(requestHandler);
 		this.board = l;
-		this.requestHandler = requestHandler;
 	}
 	
 
@@ -59,6 +60,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
 		System.out.println(seed);
+		EngineValues.screenh = 600;
+
 		MathUtils.random.setSeed(seed);
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
@@ -90,6 +93,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
 		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
 			if(!p){
 				p = true;
@@ -97,15 +101,19 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}else
 			p = false;
+		
 		if(!launched)
 			return;
+		
 		for (Entity e : getPlayers()) {
 			if(!e.hasBehaviour(KO.class)){
 				return;
 			}
 		}
+		
 		if(waves == null)
 			return;
+		
 		if(!score){
 			score = true;
 			float s = waves.gameScore;
@@ -120,7 +128,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
 		board.getLeaderboard(Constants.leaderBoardName+"-"+Constants.nbPlayer);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
-		requestHandler.show(true);
+		mRequestHandler.show(true);
 	}
 
 	@Override
@@ -130,7 +138,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(waves != null)
 			waves.dispose();
 		
-		requestHandler.show(false);
+		mRequestHandler.show(false);
 	}
 
 	public void createControlScreen() {
@@ -186,7 +194,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
-		if(Gdx.app.getType() == ApplicationType.Android || EngineValues.androidDebug){
+		if(isMobileDevice()){
 			SushiHero h = (SushiHero) getPlayers().get(0);
 			h.createBehavior(new TouchpadGUI(h));
 			h.createBehavior(new ButtonsGUI(h));
@@ -206,8 +214,16 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void restart() {
-		createGameScreen(infos);
-		score = false;
+		if(isMobileDevice()){
+			clearGameScreen();
+			createEntity(new AdScreen(5000,new Runnable() {
+				@Override
+				public void run() {
+					createGameScreen(infos);
+					score = false;
+				}
+			}), new Vector2());
+		}
 	}
 
 }

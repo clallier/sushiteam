@@ -1,12 +1,12 @@
 package game;
 
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 
 import engine.Assets;
 import engine.GameScreen;
 import engine.ILeaderboard;
+import engine.SimulationController;
 import engine.SimulationRenderer;
 import engine.ad.IActivityRequestHandler;
 import engine.defines.EngineValues;
@@ -17,6 +17,7 @@ public class SushiGame extends Game {
 	GameScreen gameScreen;
 	ILeaderboard board;
 	IActivityRequestHandler requestHandler;
+
 
 	
 	public SushiGame(ILeaderboard board, IActivityRequestHandler handler){
@@ -31,10 +32,14 @@ public class SushiGame extends Game {
 		mAssets.loadSounds(Sounds.sounds);
 		mAssets.loadMusics(Sounds.musics);
 
-		if(Gdx.app.getType() == ApplicationType.Android || EngineValues.androidDebug){
+		if(SimulationController.isMobileDevice()){
 			//Full screen
 			EngineValues.screenh = Gdx.graphics.getHeight();
 			EngineValues.screenw = Gdx.graphics.getWidth();
+			EngineValues.viewportH = EngineValues.viewportW = Gdx.graphics.getWidth()/EngineValues.viewportRatio;
+
+			Constants.worldw = EngineValues.viewportW/EngineValues.bodyScale +10;
+			Constants.worldh = EngineValues.viewportH/EngineValues.bodyScale ;
 		}
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes

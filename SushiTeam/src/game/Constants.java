@@ -60,7 +60,7 @@ public class Constants {
 	public static final boolean mobDebug = false;
 
 	//Should be true
-	public static final boolean showGUIScreen = false;
+	public static final boolean showGUIScreen = true;
 	public static final boolean wavesActive = true;
 
 	
@@ -74,7 +74,7 @@ public class Constants {
 	//Hard mode game constants
 	public static boolean hard = true;
 
-	public static final float HHp = 15;
+	public static final float HHp = 1;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;

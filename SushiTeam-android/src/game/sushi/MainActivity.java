@@ -14,6 +14,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.ad.AdsVisibility;
 import engine.ad.IActivityRequestHandler;
+import engine.defines.EngineValues;
 import game.SushiGame;
 
 @SuppressLint("HandlerLeak")
@@ -43,6 +44,7 @@ public class MainActivity extends AndroidApplication implements IActivityRequest
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         // SushiGame
         sushiGame = new SushiGame(new AndroidLeaderboard(), this);
         
