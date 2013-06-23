@@ -14,7 +14,6 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.ad.AdsVisibility;
 import engine.ad.IActivityRequestHandler;
-import engine.defines.EngineValues;
 import game.SushiGame;
 
 @SuppressLint("HandlerLeak")

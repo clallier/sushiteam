@@ -21,9 +21,10 @@ public class OrientController extends Behavior{
 
 	@Override
 	public boolean handleMessage(BaseMessage msg) {
-
+		
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
+			System.out.println("test " + me.mDirXY);
 			m.x = me.mDirXY.x;
 			m.y = me.mDirXY.y;
 			return true;
@@ -41,9 +42,9 @@ public class OrientController extends Behavior{
 	@Override
 	public void update(float dTime) {
 		if(def){
-			Vector2 d = mEntity.getBody().getLinearVelocity();
-			m.x = d.x;
-			m.y = d.y;
+//			Vector2 d = mEntity.getBody().getLinearVelocity();
+//			m.x = d.x;
+//			m.y = d.y;
 			m.nor();
 		}
 		if(Math.abs(m.y) >0.5f && !rotationLocked){

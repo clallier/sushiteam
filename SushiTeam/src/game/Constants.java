@@ -61,7 +61,7 @@ public class Constants {
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
-	public static final boolean wavesActive = true;
+	public static final boolean wavesActive = false;
 
 	
 	public static final float mobDrop = 1/8f;
