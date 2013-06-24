@@ -40,6 +40,7 @@ public class SushiHero extends Hero {
 	private boolean A;	
 	private boolean B;
 	private Vector2 dir = new Vector2();
+	private Vector2 aim = new Vector2();
 
 	public Weapon primary;
 	public Weapon secondary;
@@ -241,8 +242,9 @@ public class SushiHero extends Hero {
 	/*Method for touchpad*/
 
 	public void sendMessage(){
-		if(mSimController.getPlayers().size > 0)
-			mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,new Vector2(), A, B));
+		if(mSimController.getPlayers().size > 0){
+			mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,aim, A, B));
+		}
 	}
 
 	@Override
@@ -298,6 +300,15 @@ public class SushiHero extends Hero {
 		backup = w;
 		backup.setUseAmmo(false);
 		backup.setPrimary(true);
+	}
+
+	@Override
+	public void aimAt(Vector2 d) {
+		if(d.x != this.aim.x || d.y != this.aim.y){
+			this.aim = d.cpy();
+			sendMessage();
+		}
+		
 	}
 
 }

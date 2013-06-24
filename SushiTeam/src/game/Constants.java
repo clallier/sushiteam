@@ -49,7 +49,7 @@ public class Constants {
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 4;
-	public static final float heroHp = 10;
+	public static final float heroHp = 15;
 	
 	public static int nbPlayer = 1;
 	//Should be false	
@@ -74,7 +74,7 @@ public class Constants {
 	//Hard mode game constants
 	public static boolean hard = true;
 
-	public static final float HHp = 1;
+	public static final float HHp = 15;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;

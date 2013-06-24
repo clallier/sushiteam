@@ -14,8 +14,8 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.ad.AdsVisibility;
 import engine.ad.IActivityRequestHandler;
-import engine.defines.EngineValues;
 import game.SushiGame;
+import game.sushi.AdView.adType;
 
 @SuppressLint("HandlerLeak")
 public class MainActivity extends AndroidApplication implements IActivityRequestHandler {
@@ -67,7 +67,7 @@ public class MainActivity extends AndroidApplication implements IActivityRequest
         layout.addView(gameView);
         
         // Ad view
-        adView = new AdView(this, new Vector2(640, 100), "410995621");
+        adView = new AdView(this, adType.banner320x50, "410995621");
     }
 
 	@Override
