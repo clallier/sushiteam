@@ -36,7 +36,7 @@ public class SushiGame extends Game {
 			//Full screen
 			EngineValues.screenh = Gdx.graphics.getHeight();
 			EngineValues.screenw = Gdx.graphics.getWidth();
-			EngineValues.viewportH = EngineValues.viewportW = Gdx.graphics.getWidth()/EngineValues.viewportRatio;
+			EngineValues.viewportH = EngineValues.viewportW = Gdx.graphics.getHeight()/EngineValues.viewportRatio;
 		}
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
