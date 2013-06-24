@@ -44,7 +44,7 @@ public class AdView {
 		if(type == adType.banner320x50)
 			size = new Vector2(320, 50);
 		if(type == adType.wall)
-			size = new Vector2(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+			size = new Vector2(Gdx.graphics.getWidth()*EngineValues.viewportRatio, Gdx.graphics.getHeight()*EngineValues.viewportRatio);
 		return size;
 	}
 
