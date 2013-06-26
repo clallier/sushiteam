@@ -21,7 +21,7 @@ public class OrientController extends Behavior{
 
 	@Override
 	public boolean handleMessage(BaseMessage msg) {
-
+		
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
 			m.x = me.mDirXY.x;
