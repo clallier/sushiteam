@@ -90,6 +90,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		player.lvl = w;
 		player.time = time;
 		player.maxComboTime = combo;
+		SimulationController.initInternetTest();
 	}
 
 	@Override

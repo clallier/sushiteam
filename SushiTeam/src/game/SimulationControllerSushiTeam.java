@@ -213,7 +213,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void restart() {
-		if(isMobileDevice()){
+		if(isMobileDevice() && getInternetTest()){
 			clearGameScreen();
 			createEntity(new AdScreen(Constants.screenTTL,new Runnable() {
 				@Override
