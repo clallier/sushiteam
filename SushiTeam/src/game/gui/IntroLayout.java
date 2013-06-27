@@ -72,7 +72,7 @@ public class IntroLayout extends LayoutBehavior {
 			c.createControlScreen();
 	}
 	
-	float time = 4000;
+	float time = Constants.screenTTL;
 	@Override
 	protected void updateGUI(float dt) {
 		time -= dt;

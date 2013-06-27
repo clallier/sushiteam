@@ -20,7 +20,7 @@ public class AdScreen extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		mSimController.toggleAds(true);
+		mSimController.showAds(false);
 	}
 
 	@Override
@@ -28,7 +28,7 @@ public class AdScreen extends Entity{
 		super.update(dTime);
 		ttl -= dTime;
 		if(ttl < 0){
-			mSimController.toggleAds(false);
+			mSimController.hideAds();
 			callback.run();
 		}
 	}

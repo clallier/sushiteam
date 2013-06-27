@@ -30,7 +30,7 @@ public class Constants {
 	// version
 	public static final String version = "1.0";
 	/*Graphics*/
-	//public static int menuH = 40;
+
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
 	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
 
@@ -73,7 +73,6 @@ public class Constants {
 	
 	//Hard mode game constants
 	public static boolean hard = true;
-
 	public static final float HHp = 15;
 	//Gunac
 	public static final float HGunRange = 7000;
@@ -145,6 +144,13 @@ public class Constants {
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
 
+
+	public static final float screenTTL = 10000; //in ms
+
+	/*Ads const*/
+	public static final String adBanner = "410995621";
+	public static final String adWall = "516489865";
+	
 	public static void load() {
 		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
 		Array<WeaponDrop> t2 = new Array<WeaponDrop>();
@@ -173,10 +179,5 @@ public class Constants {
 		bossTexts.add("Sensor calibrated");
 		bossTexts.add("Brrrr Zing");
 		bossTexts.add("bip... bip... bip...");
-	}
-	
-	/*Weapon const*/
-	
-	
-	
+	}	
 }

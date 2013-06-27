@@ -1,52 +1,22 @@
 package game.sushi;
 
-import android.annotation.SuppressLint;
+import game.SushiGame;
+import game.sushi.AdView.adType;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
 
 import com.badlogic.gdx.backends.android.AndroidApplication;
-import com.badlogic.gdx.math.Vector2;
 
-import engine.ad.AdsVisibility;
-import engine.ad.IActivityRequestHandler;
-import game.SushiGame;
-import game.sushi.AdView.adType;
-
-@SuppressLint("HandlerLeak")
-public class MainActivity extends AndroidApplication implements IActivityRequestHandler {
+public class MainActivity extends AndroidApplication {
 	protected AdView adView;
 	protected SushiGame sushiGame;
-
-	protected Handler handler = new Handler()
-    {
-        @Override
-        public void handleMessage(Message msg) {
-            switch(msg.what) {
-                case AdsVisibility.SHOW_ADS:
-                {
-                    adView.setVisibility(View.VISIBLE);
-                    break;
-                }
-                case AdsVisibility.HIDE_ADS:
-                {
-                    adView.setVisibility(View.GONE);
-                    break;
-                }
-            }
-        }
-    };
 	
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // SushiGame
-        sushiGame = new SushiGame(new AndroidLeaderboard(), this);
         
         // Window config
         requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -55,23 +25,20 @@ public class MainActivity extends AndroidApplication implements IActivityRequest
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
 
         super.onCreate(savedInstanceState);
-        // SushiGame
-        sushiGame = new SushiGame(new AndroidLeaderboard(), this);
         
         // Add layout into content view
         setContentView(R.layout.main);
         
+
+        // Ad view
+        adView = new AdView(this, adType.wall);
+        
+        // SushiGame
+        sushiGame = new SushiGame(new AndroidLeaderboard(), new AndroidRequestHandler(adView));
+        
         // Game view
         View gameView = initializeForView(sushiGame, false);
-        FrameLayout layout = (FrameLayout)findViewById(R.id.layout);
+        RelativeLayout layout = (RelativeLayout)findViewById(R.id.layout);
         layout.addView(gameView);
-        
-        // Ad view
-        adView = new AdView(this, adType.banner320x50, "410995621");
     }
-
-	@Override
-	public void show(boolean show) {
-		 handler.sendEmptyMessage(show ? AdsVisibility.SHOW_ADS : AdsVisibility.HIDE_ADS);
-	}
 }

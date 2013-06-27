@@ -137,7 +137,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		if(waves != null)
 			waves.dispose();
 		
-		mRequestHandler.show(false);
+		mRequestHandler.hide();
 	}
 
 	public void createControlScreen() {
@@ -215,7 +215,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	public void restart() {
 		if(isMobileDevice()){
 			clearGameScreen();
-			createEntity(new AdScreen(5000,new Runnable() {
+			createEntity(new AdScreen(Constants.screenTTL,new Runnable() {
 				@Override
 				public void run() {
 					createGameScreen(infos);

@@ -1,41 +1,62 @@
 package game.sushi;
 
+import engine.defines.EngineValues;
+import game.Constants;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;
 import android.webkit.WebView;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
 
-import engine.defines.EngineValues;
-
 public class AdView {
-	WebView wv;
 	enum adType {banner320x50, wall};
 	
-	@SuppressLint("SetJavaScriptEnabled")
-	public AdView(Activity activity, adType type, String key) {
+	WebView wv;
+	adType type;
+	
+	public AdView(Activity activity, adType type) {
+     	this.type = type;
      	wv = (WebView)activity.findViewById(R.id.web);
-		
-     	Vector2 size = getSize(type);
-     	wv.getLayoutParams().width = (int) size.x;
-		wv.getLayoutParams().height= (int) size.y;
+     	init();
+	}
+
+	@SuppressLint("SetJavaScriptEnabled")
+	protected void init() {
 		wv.getSettings().setJavaScriptEnabled(true);
 		wv.setBackgroundColor(Color.TRANSPARENT);
-		String html = getAd(type, key);
-		wv.loadData(html, "text/html", "utf-8");
+		String key = getKey(type);
+		loadData(type, key);
+		
+		Vector2 size = getSize(type); 
+     	wv.getLayoutParams().width = (int) size.x;
+		wv.getLayoutParams().height= (int) size.y;
 		wv.bringToFront();
 	}
 
-	protected String getAd(adType type, String key) {
+	private String getKey(adType type) {
+		String key = "";
+		if(type == adType.banner320x50)
+			key = Constants.adBanner;
+		else
+			key = Constants.adWall;
+		return key;
+	}
+
+	protected String loadData(adType type, String key) {
 		String html = "";
-		if(EngineValues.adDebug)
+		if(EngineValues.adDebug) {
 			html = "<html><body style='margin:0;padding:0;'> <img src='https://lh3.googleusercontent.com/-ChjaHNWsJXE/UcQ0n--jEKI/AAAAAAAACmc/DH7mYyrfMSE/s320/ad_test.png'/></body></html>";
-		else if(type == adType.banner320x50)
+			wv.loadData(html, "text/html", "utf-8");
+		} 
+		else if(type == adType.banner320x50) {
 			html = "<html><body style='margin:0;padding:0;'> <script type='text/javascript' src='http://ad.leadboltads.net/show_app_ad.js?section_id="+key+"'></script></body></html>";
-		else if(type == adType.wall)
+			wv.loadData(html, "text/html", "utf-8");
+		}
+		else if(type == adType.wall) {
 			html = "http://ad.leadboltads.net/show_app_wall?section_id="+key;
+			wv.loadUrl(html);
+		}
 		return html;
 	}	
 
@@ -44,7 +65,9 @@ public class AdView {
 		if(type == adType.banner320x50)
 			size = new Vector2(320, 50);
 		if(type == adType.wall)
-			size = new Vector2(Gdx.graphics.getWidth()*EngineValues.viewportRatio, Gdx.graphics.getHeight()*EngineValues.viewportRatio);
+			size = new Vector2(EngineValues.screenw, EngineValues.screenh);
+		
+		size.mul(EngineValues.viewportRatio);
 		return size;
 	}
 
@@ -52,6 +75,11 @@ public class AdView {
 	public void setVisibility(int visible) {
 		if(wv != null)
 			wv.setVisibility(visible);
+	}
+
+	public void setType(adType type) {
+		this.type = type;
+		init();
 	}
 
 }

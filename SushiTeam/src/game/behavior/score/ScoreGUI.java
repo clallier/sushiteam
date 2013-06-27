@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.ILeaderboard;
 import engine.IPlayerScore;
+import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
@@ -149,8 +150,14 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		}	
 		Table score = new Table();
 		score.add(scoreLabel).center();
-		score.add(name).pad(20).center();
-		layout.add(score).colspan(1).center();
+		if(SimulationController.isMobileDevice()) {
+			score.add(name).pad(20).center().pad(20);
+			layout.add(score).colspan(1).right();
+		}
+		else {
+			score.add(name).pad(20).center();
+			layout.add(score).colspan(1).center();
+		}
 		layout.row();
 		
 		Table b = new Table();
