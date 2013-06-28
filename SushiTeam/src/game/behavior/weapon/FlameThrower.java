@@ -149,5 +149,11 @@ public class FlameThrower extends Weapon{
 	protected int getAmmoConsumed(float dt) {
 		return 1;
 	}
+	
+	@Override
+	public void dispose() {
+		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		super.dispose();
+	}
 
 }
