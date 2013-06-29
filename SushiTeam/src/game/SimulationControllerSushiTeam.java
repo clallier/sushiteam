@@ -213,16 +213,17 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void restart() {
-		if(isMobileDevice() && getInternetTest()){
-			clearGameScreen();
-			createEntity(new AdScreen(Constants.screenTTL,new Runnable() {
-				@Override
-				public void run() {
-					createGameScreen(infos);
-					score = false;
-				}
-			}), new Vector2());
-		}
-	}
+		float time = 0;
+		if(isMobileDevice() && getInternetTest())
+			time = Constants.screenTTL;
 
+		clearGameScreen();
+		createEntity(new AdScreen(time,new Runnable() {
+			@Override
+			public void run() {
+				createGameScreen(infos);
+				score = false;
+			}
+		}), new Vector2());
+	}
 }
