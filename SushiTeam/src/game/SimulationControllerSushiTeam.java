@@ -197,7 +197,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			SushiHero h = (SushiHero) getPlayers().get(0);
 			h.createBehavior(new TouchpadGUI(h));
 			h.createBehavior(new ButtonsGUI(h));
-		}
+		} else 
+			createEntity(new VolumeWidget(), 0,0);
 	}
 
 	@Override
