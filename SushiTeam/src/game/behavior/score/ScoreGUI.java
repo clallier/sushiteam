@@ -98,8 +98,12 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard le = ss.getBoard();
 		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime,Constants.nbPlayer);
-
+		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
+		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
 		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
+		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
+		fnt.setScale(0.5f);
+		st.font = fnt;
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 
 		if(!Constants.hard)
@@ -112,12 +116,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		end2.setFontScale(0.5f);
 		end.setAlignment(Align.center);
 		end2.setAlignment(Align.center);
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
 		layout.setPosition(0,0);	
-		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
-		fnt.setScale(0.5f);
-		st.font = fnt;
 		valid = new TextButton("Send", st);
 		reset = new TextButton("Reset", st);
 		//		refresh = new TextButton("Refresh",st);

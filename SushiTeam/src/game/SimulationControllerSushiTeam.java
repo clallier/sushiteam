@@ -59,7 +59,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
 		System.out.println(seed);
-		EngineValues.screenh = 600;
 
 		MathUtils.random.setSeed(seed);
 		Constants.load();
