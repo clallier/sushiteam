@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import engine.behavior.LayoutBehavior;
@@ -21,7 +22,10 @@ public class WaveGUI extends LayoutBehavior{
 	@Override
 	protected void initGUI() {
 		w = (WaveController) mEntity;
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
+		
+		Skin skin = mSimController.getSimulationRenderer().getSkin();
+		
+		BitmapFont fnt = skin.getFont(EngineValues.font);
 		fnt.setScale(0.5f);
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 

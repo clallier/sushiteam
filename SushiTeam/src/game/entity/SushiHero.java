@@ -1,14 +1,13 @@
 package game.entity;
 
 
-import java.io.FileNotFoundException;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 import engine.behavior.OrientedTextureRenderer;
@@ -285,12 +284,8 @@ public class SushiHero extends Hero {
 	}
 
 	public Drawable getPortrait() {
-		try {
-			return mSimController.getSimulationRenderer().mAssets.getTexture(HeroAnimFactory.getPortrait(heroId));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-		return null;
+		Skin skin = mSimController.getSimulationRenderer().getSkin();
+		return skin.getDrawable(HeroAnimFactory.getPortrait(heroId));
 	}
 
 	public void setBackup(Weapon w) {

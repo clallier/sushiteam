@@ -1,8 +1,8 @@
 package game.gui;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 import engine.defines.EngineValues;
 import engine.entity.Entity;
@@ -14,6 +14,8 @@ public class SushiHeroesGUI extends HeroesGUI {
 
 	@Override
 	protected void initGUI() {
+		Skin skin = mSimController.getSimulationRenderer().getSkin();
+
 		Table table1 = new Table();
 		Table table2 = new Table();
 		int i = 0;
@@ -33,7 +35,7 @@ public class SushiHeroesGUI extends HeroesGUI {
 		layout.add(table2).width(EngineValues.menuH).bottom();
 
 		layout.setSize(EngineValues.menuH, EngineValues.screenh);
-		layout.setBackground(new NinePatchDrawable(mSimController.getAssets().getNinePatch(Textures.heroBg)));
+		layout.setBackground(skin.getDrawable(Textures.heroBg));
 		layout.setColor(Color.BLACK);
 		layout.setPosition(-(EngineValues.screenw/2), -EngineValues.screenh/2);
 		}

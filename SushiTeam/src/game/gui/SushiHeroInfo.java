@@ -1,13 +1,10 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
@@ -39,20 +36,19 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 	private Image secWeapon;
 	private Label secLabel;
 	private Label killCount;
-	private BitmapFont fnt;
 
 	public SushiHeroInfo(SushiHero h,SimulationController sim){
 		this.sim = sim;
 		this.h = h;
 		portrait = new Image(h.getPortrait());
-		LabelStyle s = new LabelStyle();
-		fnt =  sim.getAssets().getFont(EngineValues.font);
-		s.font = fnt;
+
 		Table lifeT = new Table();
 		life = new Image(getLifeIcon());
-		lifeCnt = new Label("",s);
+		
+		Skin skin = sim.getSimulationRenderer().getSkin();
+		lifeCnt = new Label("", skin, EngineValues.labelStyle);
 		lifeCnt.setFontScale(0.5f);
-		killCount = new Label("",s);
+		killCount = new Label("",skin, EngineValues.labelStyle);
 		killCount.setFontScale(0.5f);
 		lifeT.add(portrait).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).right();
@@ -83,40 +79,34 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		else if(r<0.05)
 			texture = Textures.GUILife5;
 
-		try {
-			return new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(texture));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-		return null;
+		Skin skin = sim.getSimulationRenderer().getSkin();
+		TextureRegionDrawable t = (TextureRegionDrawable) skin.getDrawable(texture);
+		return t;
 	}
 
 	private Actor createSecondary() {
+		Skin skin = sim.getSimulationRenderer().getSkin();
+
 		Table t = new Table();
 		t.setTransform(true);
-		try {
-			secWeapon = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
-			secLabel = new Label("secondary",new LabelStyle(fnt, Color.WHITE));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		secWeapon = new Image(skin.getDrawable(Textures.def));
+		secLabel = new Label("secondary", skin, EngineValues.font, Color.WHITE);
 		t.add(secWeapon).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
 		//t.add(secLabel);
 		return t;
 	}
 
 	private Actor createPrimary() {
+		Skin skin = sim.getSimulationRenderer().getSkin();
+		
 		Table t = new Table();
 		t.align(Align.left);
-		try {
-			weapon = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
-			ammo = new Label(" ", new LabelStyle(fnt, Color.WHITE));
-			ammoImg = new Image((sim.getSimulationRenderer().mAssets.getTexture(Textures.def)));
-			loaders = new Label(" ", new LabelStyle(fnt, Color.WHITE));
-			loader = new Image(sim.getSimulationRenderer().mAssets.getTexture(Textures.def));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		
+		weapon = new Image(skin.getDrawable(Textures.def));
+		ammo = new Label(" ", skin, EngineValues.font, Color.WHITE);
+		ammoImg = new Image(skin.getDrawable(Textures.def));
+		loaders = new Label(" ", skin, EngineValues.font, Color.WHITE);
+		loader = new Image(skin.getDrawable(Textures.def));
 		weapon.setScaling(Scaling.stretch);
 		loader.setScaling(Scaling.stretch);
 		ammoImg.setScaling(Scaling.stretch);
@@ -137,22 +127,16 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 	}
 
 	private void  refreshPrimary(){
-		try {
-			weapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getWeaponTexture())));
-			ammoImg.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getAmmoTexture())));
-			loader.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.primary.getLoaderTexture())));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		Skin skin = sim.getSimulationRenderer().getSkin();
+		weapon.setDrawable(skin.getDrawable(h.primary.getWeaponTexture()));
+		ammoImg.setDrawable(skin.getDrawable(h.primary.getAmmoTexture()));
+		loader.setDrawable(skin.getDrawable(h.primary.getLoaderTexture()));
 	}
 
 	private void  refreshSecondary(){
-		try {
-			secWeapon.setDrawable(new TextureRegionDrawable(sim.getSimulationRenderer().mAssets.getTexture(h.secondary.getWeaponTexture())));
-			secLabel.setText(h.getSecondary().getName());
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		Skin skin = sim.getSimulationRenderer().getSkin();
+		secWeapon.setDrawable(skin.getDrawable(h.secondary.getWeaponTexture()));
+		secLabel.setText(h.getSecondary().getName());
 	}
 
 	void refreshWeapons(){
@@ -161,12 +145,14 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		if(h.secondary != null)
 			refreshSecondary();
 	}
+	
 	int blinkt = 500;
 	int time = blinkt;
 	private boolean newPrim;
 	private boolean lowLife;
 	private boolean reload;
 	private boolean overload;
+	
 	public void update(float dt){
 		time -= dt;
 		life.setDrawable(getLifeIcon());

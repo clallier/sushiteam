@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
@@ -98,14 +99,18 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
 		ILeaderboard le = ss.getBoard();
 		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime,Constants.nbPlayer);
-		NinePatchDrawable up = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnUp));
-		NinePatchDrawable down = new NinePatchDrawable(mSimController.getSimulationRenderer().mAssets.getNinePatch(EngineTextures.defaultBtnDown));
-		BitmapFont fnt = mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font);
-		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up);
-		fnt.setScale(0.5f);
-		st.font = fnt;
-		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+		
+		Skin skin = mSimController.getSimulationRenderer().getSkin();
+		NinePatchDrawable up = (NinePatchDrawable) skin.getDrawable(EngineTextures.defaultBtnUp);
+		NinePatchDrawable down = (NinePatchDrawable) skin.getDrawable(EngineTextures.defaultBtnDown);
+		BitmapFont fnt = skin.getFont(EngineValues.font);
 
+		fnt.setScale(0.5f);
+		
+		TextButtonStyle st = new TextButton.TextButtonStyle(up,down,up, fnt);
+		
+		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
+		
 		if(!Constants.hard)
 			scoreLabel = new Label("000" + " pts. No score for you, easy player!" ,s);
 		else

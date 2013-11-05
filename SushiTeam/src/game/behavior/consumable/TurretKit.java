@@ -31,7 +31,7 @@ public class TurretKit extends Consumable{
 
 	@Override
 	public String getName() {
-		return "T-6.28318530718 Construction kit \n (Defense turret)";
+		return "T6-2831 Defence kit\n(turret)";
 	}
 	
 }

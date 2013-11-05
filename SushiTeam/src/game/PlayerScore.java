@@ -1,6 +1,6 @@
 package game;
 
-import com.badlogic.gdx.utils.OrderedMap;
+import com.badlogic.gdx.utils.JsonValue;
 
 import engine.IPlayerScore;
 
@@ -11,15 +11,18 @@ public class PlayerScore implements IPlayerScore{
 	public int lvl = 0;
 	public int maxComboTime = 100000;
 
-	public void read(OrderedMap<String, Object> object){
-		name = (String) object.get("name");
-		score = Integer.parseInt((String)object.get("score"));
-		if(object.containsKey("time"))
-			time = Integer.parseInt((String)object.get("time"));
-		if(object.containsKey("level"))
-			lvl = Integer.parseInt((String)object.get("level"));
-		if(object.containsKey("comboTime"))
-			maxComboTime = Integer.parseInt((String)object.get("comboTime"));
+	public void read(JsonValue current){
+		name = current.getString("name");
+		score = current.getInt("score");
+		
+		if(current.hasChild("time"))
+			time = current.getInt("time");
+		
+		if(current.hasChild("level"))
+			lvl = current.getInt("level");
+		
+		if(current.hasChild("comboTime"))
+			maxComboTime = current.getInt("comboTime");
 
 	}
 

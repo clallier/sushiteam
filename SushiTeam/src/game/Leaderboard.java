@@ -12,7 +12,7 @@ import com.badlogic.gdx.Net.HttpResponseListener;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonReader;
-import com.badlogic.gdx.utils.OrderedMap;
+import com.badlogic.gdx.utils.JsonValue;
 
 import engine.ILeaderboard;
 import engine.IPlayerScore;
@@ -133,16 +133,16 @@ public abstract class Leaderboard implements ILeaderboard{
 			//hnewNotif(data,notifpos2);
 			scores = new Array<IPlayerScore>();
 			JsonReader reader = new JsonReader();
-			@SuppressWarnings("unchecked")
-			OrderedMap<String, Object> o = (OrderedMap<String, Object>) reader.parse(data);
+			JsonValue o = reader.parse(data);
 			if(o != null){
-				@SuppressWarnings("unchecked")
-				Array<OrderedMap<String, Object>> jsonArray = (Array<OrderedMap<String, Object>>) o.get("data");
-				if(jsonArray != null){
-					for (OrderedMap<String, Object> object : jsonArray) {
+				JsonValue jsonArray = o.get("data");
+				if(jsonArray != null) {
+					JsonValue current = jsonArray.child;
+					while (current != null) {
 						PlayerScore p = new PlayerScore();
-						p.read(object);
+						p.read(current);
 						scores.add(p);
+						current = current.next;
 					}
 				}
 			}

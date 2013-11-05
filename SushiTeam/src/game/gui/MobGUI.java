@@ -1,13 +1,10 @@
 package game.gui;
 
-import java.io.FileNotFoundException;
-
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Scaling;
 
 import engine.SimulationController;
@@ -32,15 +29,10 @@ public class MobGUI extends LayoutBehavior{
 	@Override
 	protected void initGUI() {
 		relative = false;
-		TextureRegionDrawable life = null;
-		try {
-			life = new TextureRegionDrawable(mSimController.getSimulationRenderer().mAssets.getTexture(Textures.moblife));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-		lifebar = new Image(life);
+		Skin skin = mSimController.getSimulationRenderer().getSkin();
+		lifebar = new Image(skin.getDrawable(Textures.moblife));
 		lifebar.setScaling(Scaling.stretch);
-		lifedebug = new Label("",new LabelStyle(mSimController.getSimulationRenderer().mAssets.getFont(EngineValues.font),Color.WHITE));
+		lifedebug = new Label("",skin, EngineValues.font,Color.WHITE);
 		lifedebug.setFontScale(0.4f);
 		layout.add(lifebar).height(2);
 		
