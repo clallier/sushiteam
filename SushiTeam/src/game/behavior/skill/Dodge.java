@@ -28,7 +28,7 @@ public class Dodge extends Skill{
 			dir.x = sgn*100;
 			dir.y = 1;
 		}
-		mEntity.getBody().applyLinearImpulse(dir, mEntity.getBody().getLocalCenter());
+		mEntity.getBody().applyLinearImpulse(dir, mEntity.getBody().getLocalCenter(), true);
 	}
 	
 	@Override

@@ -43,8 +43,8 @@ public class Oscilate extends Behavior{
 			damping.x = 0;
 			force.y = amp*(center.y-body.getPosition().y);
 		}
-		body.applyForceToCenter(force);
-		body.applyForceToCenter(damping);
+		body.applyForceToCenter(force, true);
+		body.applyForceToCenter(damping, true);
 		
 	}
 

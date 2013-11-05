@@ -67,7 +67,7 @@ public class AdView {
 		if(type == adType.wall)
 			size = new Vector2(EngineValues.screenw, EngineValues.screenh);
 		
-		size.mul(EngineValues.viewportRatio);
+		size.scl(EngineValues.viewportRatio);
 		return size;
 	}
 

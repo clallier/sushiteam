@@ -77,21 +77,21 @@ public class TheLaser extends Weapon{
 		}
 		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
 			e.createBehavior(new Oscilate(pos,false, amp, dec));
-			e.getBody().applyLinearImpulse(new Vector2(0,init),e.getBody().getLocalCenter());
+			e.getBody().applyLinearImpulse(new Vector2(0,init),e.getBody().getLocalCenter(), true);
 		}
 		else{
 			e.createBehavior(new Oscilate(pos,true, amp, dec));
-			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter());
+			e.getBody().applyLinearImpulse(new Vector2(init,0),e.getBody().getLocalCenter(), true);
 		}
 
 		e = createProjectile(pos, new EnergyBullet(-1,mEntity), power, range,0);
 		if(mEntity.getOrient() == Orientation.W || mEntity.getOrient() == Orientation.E){
 			e.createBehavior(new Oscilate(pos,false, amp, dec));
-			e.getBody().applyLinearImpulse(new Vector2(0,-init),e.getBody().getLocalCenter());
+			e.getBody().applyLinearImpulse(new Vector2(0,-init),e.getBody().getLocalCenter(), true);
 		}
 		else{
 			e.createBehavior(new Oscilate(pos,true, amp, dec));
-			e.getBody().applyLinearImpulse(new Vector2(-init,0),e.getBody().getLocalCenter());
+			e.getBody().applyLinearImpulse(new Vector2(-init,0),e.getBody().getLocalCenter(), true);
 		}
 
 

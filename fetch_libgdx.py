@@ -23,7 +23,7 @@ def cpTree(fromRep, toRep, treeName):
     shutil.copytree(fromRep+"/"+treeName, "./"+toRep+treeName)
 
 
-rem_file = "https://libgdx.googlecode.com/files/libgdx-0.9.8.zip"
+rem_file = "http://libgdx.badlogicgames.com/nightlies/libgdx-nightly-latest.zip"
 loc_file = "libgdx.zip"
 project_name = "SushiTeam"
 loc_dir = tempfile.mkdtemp()

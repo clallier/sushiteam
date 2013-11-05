@@ -31,7 +31,7 @@ public class SayanAura extends Behavior{
 				Acceleration a = (Acceleration) pa.createBehavior(new Acceleration());
 				a.setAcc(150);
 				a.setAngle(MathUtils.PI/2);
-				pa.getBody().applyLinearImpulse(v, pa.getBody().getLocalCenter());
+				pa.getBody().applyLinearImpulse(v, pa.getBody().getLocalCenter(), true);
 
 			}
 		}

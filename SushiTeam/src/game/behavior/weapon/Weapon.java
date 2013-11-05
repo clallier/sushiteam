@@ -107,9 +107,9 @@ public abstract class Weapon extends Behavior{
 
 	protected  HotPoint initFirePoint(){
 		Vector2 e = new Vector2(width+weaponW,0);
-		Vector2 w = e.cpy().mul(-1,1);
+		Vector2 w = e.cpy().scl(-1,1);
 		Vector2 n = new Vector2(0,height+weaponH);
-		Vector2 s = n.cpy().mul(0,-1);
+		Vector2 s = n.cpy().scl(0,-1);
 		return new HotPoint(n,s,e,w);
 	}
 
