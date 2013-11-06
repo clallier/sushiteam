@@ -28,7 +28,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.0";
+	public static final String version = "1.1";
 	/*Graphics*/
 
 	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
@@ -125,7 +125,8 @@ public class Constants {
 	public static final float mobBudget = 10;
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
-	public static final String leaderBoardName = "lonestars-kong";
+	public static final String leaderBoardNameDesktop= "lonestars-kong";
+	public static final String leaderBoardNameMobile = "lonestars-mobile";
 	//*
 	public static int SpitterWave = 4;
 	public static int SplatcherWave = 8;

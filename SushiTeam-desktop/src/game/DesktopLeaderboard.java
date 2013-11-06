@@ -23,5 +23,10 @@ public class DesktopLeaderboard extends Leaderboard{
 		
 	}
 
+	@Override
+	public String leaderboardName() {
+		return Constants.leaderBoardNameDesktop;
+	}
+
 }
 

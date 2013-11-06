@@ -21,9 +21,12 @@ import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
+import engine.message.PlaySound;
+import engine.message.PlaySound.Order;
 import game.Constants;
 import game.PlayerScore;
 import game.SimulationControllerSushiTeam;
+import game.Sounds;
 
 public abstract class ScoreGUI extends LayoutBehavior{
 	int nbline = 10;
@@ -176,11 +179,14 @@ public abstract class ScoreGUI extends LayoutBehavior{
 
 		layout.add(end);
 		layout.row();
-		
+
 		layout.add(end2);
 		layout.row().pad(5);
 		
 		layout.add(restart);
+		
+		// stop music
+		mSimController.sendMessage(new PlaySound(Sounds.breakALeg, -1, true, false, Order.stop));
 	}
 
 	private boolean inserted = false;
@@ -279,7 +285,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		}else{
 			if(valid.isPressed() && cnt >= nbchar){
 				submited = true;
-				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer,player);	
+				s.getBoard().submitScore(mSimController.leaderBoardName()+"-"+Constants.nbPlayer,player);	
 			}
 			if(reset.isPressed()){
 				cnt = 0;
@@ -291,7 +297,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 
 		if(restart.isPressed()){
 			if(!submited)
-				s.getBoard().submitScore(Constants.leaderBoardName+"-"+Constants.nbPlayer, player);	
+				s.getBoard().submitScore(mSimController.leaderBoardName()+"-"+Constants.nbPlayer, player);	
 
 			submited = true;
 			mEntity.destroy();

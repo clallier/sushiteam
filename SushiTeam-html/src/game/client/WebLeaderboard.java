@@ -2,6 +2,7 @@ package game.client;
 
 import engine.IPlayerScore;
 import engine.defines.EngineValues;
+import game.Constants;
 import game.Leaderboard;
 
 import com.google.gwt.http.client.URL;
@@ -59,5 +60,10 @@ public class WebLeaderboard extends Leaderboard implements KongregateAPI {
  		$wnd.parent.kongregate.stats.submit("TimeSurvived",time);
  		$wnd.parent.kongregate.stats.submit("MaxCombo",combo);
 	}-*/;
+
+	@Override
+	public String leaderboardName() {
+		return Constants.leaderBoardNameDesktop;
+	}
 
 }

@@ -1,12 +1,12 @@
 package game;
 
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 
 import engine.Assets;
 import engine.GameScreen;
 import engine.ILeaderboard;
-import engine.SimulationController;
 import engine.SimulationRenderer;
 import engine.ad.IActivityRequestHandler;
 import engine.defines.EngineValues;
@@ -32,7 +32,7 @@ public class SushiGame extends Game {
 		mAssets.loadSounds(Sounds.sounds);
 		mAssets.loadMusics(Sounds.musics);
 
-		if(SimulationController.isMobileDevice()){
+		if(Gdx.app.getType() != ApplicationType.WebGL ){
 			//Full screen
 			EngineValues.screenh = Gdx.graphics.getHeight();
 			EngineValues.screenw = Gdx.graphics.getWidth();

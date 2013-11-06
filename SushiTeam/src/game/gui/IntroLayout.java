@@ -26,7 +26,7 @@ public class IntroLayout extends LayoutBehavior {
 
 	Image qilin, logo;
 	TextButton start;
-	Label version ;
+	Label version, music;
 	@Override
 	protected void initGUI() {
 		Skin skin = mSimController.getSimulationRenderer().getSkin();
@@ -38,14 +38,17 @@ public class IntroLayout extends LayoutBehavior {
 		
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		version = new Label("v"+Constants.version,s);
+		music = new Label("Music: RoccoW-\"Break a Leg\"",s);
 		qilin = new Image(skin.getRegion(Textures.team));
 		logo = new Image(skin.getRegion(Textures.intro));
 		start = new TextButton("Start", check);
 		layout.add(version);
 		layout.row();
-		layout.add(logo).width(512).height(260).pad(32);
+		layout.add(logo).width(512).height(260).pad(16);
 		layout.row();
 		layout.add(qilin).width(296).height(72);
+		layout.row();
+		layout.add(music);
 		layout.row();
 		layout.add(start);
 		start.addListener(new ChangeListener() {

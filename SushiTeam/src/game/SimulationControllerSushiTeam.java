@@ -24,7 +24,6 @@ import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Weapon;
-import game.entity.AdScreen;
 import game.entity.Boss;
 import game.entity.ControlConfigurator;
 import game.entity.Mob;
@@ -124,7 +123,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	private void buildScoreScreen(float s, int w,float t, float maxT) {
-		board.getLeaderboard(Constants.leaderBoardName+"-"+Constants.nbPlayer);
+		board.getLeaderboard(board.leaderboardName()+"-"+Constants.nbPlayer);
 		createEntity(new ScoreScreen(s,w,(int)t,(int)maxT),0,0);
 		mRequestHandler.show(true);
 	}
@@ -213,6 +212,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public void restart() {
+		createGameScreen(infos);
+		score = false;
+		/*
 		float time = 0;
 		if(isMobileDevice() && getInternetTest())
 			time = Constants.screenTTL;
@@ -225,5 +227,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				score = false;
 			}
 		}), new Vector2());
+		*/
 	}
 }

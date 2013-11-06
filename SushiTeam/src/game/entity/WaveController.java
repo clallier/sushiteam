@@ -12,6 +12,7 @@ import engine.SimulationController;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
+import engine.message.PlaySound.Order;
 import game.Ammo.AmmoType;
 import game.Constants;
 import game.Constants.Drop;
@@ -152,7 +153,11 @@ public class WaveController extends Entity {
 			upgradeBackup();
 			drop();	
 		}
+		
 		id++;
+		
+		if(getWaveId()%cycle == 1 || isBoss())
+			mSimController.sendMessage(new PlaySound(Sounds.breakALeg, -1, true, false, Order.play));
 		
 		timeLimit = Constants.waveTimeLimit;
 		if(isBoss())
@@ -276,7 +281,7 @@ public class WaveController extends Entity {
 	}
 	
 	public void drop()  {
-		if((getWaveId()+1)%3 == 0){
+		if((getWaveId()+1)%3  == 0){
 			drop(Drop.Weapon);
 		}
 		

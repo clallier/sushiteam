@@ -20,11 +20,9 @@ import engine.SimulationController;
 import engine.entity.Entity;
 
 public abstract class Leaderboard implements ILeaderboard{
-	//protected static final String url = "http://localhost:8888/scoreboard";
-
+	
 	protected static final String url = Constants.leaderBoardServer;
-	//protected static final String url = "http://qilinboard.appspot.com/scoreboard";
-
+	
 	Array<IPlayerScore> scores;
 	public static String nameValueSeparator = "=";
 	public static String parameterSeparator = "&";

@@ -15,7 +15,7 @@ public class NextWave extends EntityState{
 	@Override
 	public void onEnter() {
 		WaveController c = (WaveController) mEntity;
-		System.out.println("NEW WAVE " + c.getWaveId());
+		System.out.println("NEW WAVE " + c.getWaveId());		
 		c.next();
 		t.setTime(Constants.waveTransition); //Transition for this wave
 	}

@@ -74,6 +74,7 @@ libs = project_name+"-android/libs/"
 shutil.rmtree(libs, "true")
 cpTree(root,    libs, "armeabi")
 cpTree(root,    libs, "armeabi-v7a")
+cpTree(root,    libs, "x86")
 cp(sources,     libs, "gdx-backend-android-sources.jar")
 cp(root,        libs, "gdx-backend-android.jar")
 cp(controllers, libs, "gdx-controllers-android.jar")

@@ -25,7 +25,7 @@ public class Main {
 			cfg.width = EngineValues.screenw;    
 			cfg.height = EngineValues.screenh;
 		}
-		//PackerBoy.packTo("../SushiTeam-android/assets/data/atlas/");
+		PackerBoy.packTo("../SushiTeam-android/assets/data/atlas/");
 
 		new LwjglApplication(new SushiGame(new DesktopLeaderboard(), new DesktopRequestHandler()), cfg);
 	}
