@@ -1,7 +1,6 @@
 package game.sushi;
 
 import game.SushiGame;
-import game.sushi.AdView.adType;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -11,7 +10,7 @@ import android.widget.RelativeLayout;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 
 public class MainActivity extends AndroidApplication {
-	protected AdView adView;
+	//protected AdView adView;
 	protected SushiGame sushiGame;
 	
     @Override
@@ -31,10 +30,10 @@ public class MainActivity extends AndroidApplication {
         
 
         // Ad view
-        adView = new AdView(this, adType.wall);
+        //adView = new AdView(this, adType.wall);
         
         // SushiGame
-        sushiGame = new SushiGame(new AndroidLeaderboard(), new AndroidRequestHandler(adView));
+        sushiGame = new SushiGame(new AndroidLeaderboard(), new AndroidRequestHandler(null));
         
         // Game view
         View gameView = initializeForView(sushiGame, false);

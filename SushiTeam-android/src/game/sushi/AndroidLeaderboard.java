@@ -1,5 +1,6 @@
 package game.sushi;
 
+import game.Constants;
 import game.Leaderboard;
 
 import java.io.UnsupportedEncodingException;
@@ -23,5 +24,8 @@ public class AndroidLeaderboard extends Leaderboard {
 		
 	}
 
-
+	@Override
+	public String leaderboardName() {
+		return Constants.leaderBoardNameMobile;
+	}
 }
