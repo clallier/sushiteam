@@ -10,6 +10,7 @@ import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
 import game.state.Follow;
+import game.state.HeatmapMotion;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -109,7 +110,7 @@ public class GeneticController {
 			int size = (int) (budget/Constants.bomberBudget);
 			for(int i = 0;i < size;i++){
 				SkillSet s = new SkillSet();
-				s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new MobSuicide(),0));
+				s.init(this, new MoveGene(new HeatmapMotion(null),0), null, new BehaviorGene(new MobSuicide(),0));
 				g.popSkills.add(s);
 			}
 			g.repartition.add(size);
@@ -117,7 +118,7 @@ public class GeneticController {
 			size = (int) (budget/Constants.hordeBudget);
 			for(int i = 0;i < size;i++){
 				SkillSet s = new SkillSet();
-				s.init(this, new MoveGene(new Follow(null),0), null,null);
+				s.init(this, new MoveGene(new HeatmapMotion(null),0), null,null);
 				g.popSkills.add(s);
 			}
 			g.repartition.add(size);
@@ -145,7 +146,7 @@ public class GeneticController {
 		int size = 0;
 		for(int i = 0;i < nbLeader;i++){
 			SkillSet s = new SkillSet();
-			s.init(this, new MoveGene(new Follow(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
+			s.init(this, new MoveGene(new HeatmapMotion(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
 			g.popSkills.add(s);
 			size += (budget/(Constants.mobBudget*nbLeader)+1);
 
@@ -178,7 +179,7 @@ public class GeneticController {
 									sk = new SkillGene(skill,1);
 								}
 
-				s.init(this, new MoveGene(new Follow(null),0), sk,b);//Group
+				s.init(this, new MoveGene(new HeatmapMotion(null),0), sk,b);//Group
 				g.popSkills.add(s);
 			}
 		}

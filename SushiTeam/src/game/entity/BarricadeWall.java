@@ -15,15 +15,15 @@ public class BarricadeWall extends Entity {
 	PolygonShape wall;
 	private float height;
 	private float width;
-	private float speed;
+	private float speed = 10;
 	private float w = 0.5f;
 	private float h = 0.5f;
 	public  Dammageable dammage;
+	
 	public void setSize(float w,float h){
 		super.setSize(w, h);
 		width = w;
 		height = h;
-		speed = 10;
 		wall.setAsBox(this.w,this.h);
 	}
 
@@ -39,6 +39,8 @@ public class BarricadeWall extends Entity {
 
 	@Override
 	protected void initActions() {
+		super.initActions();
+		mSimController.addObstacle(this);
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(15, 0);
 		createBehavior(new AllyTag());
@@ -52,6 +54,7 @@ public class BarricadeWall extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
 		if(h < height){
 			h+=speed*dTime/1000;
 			if(h > height)

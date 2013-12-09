@@ -19,9 +19,12 @@ import game.Constants;
 import game.Constants.HeroIdentity;
 import game.Models;
 import game.OrientController;
+import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
+import game.behavior.HeatActor;
+import game.behavior.Heatmap;
 import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.collision.Interaction;
@@ -34,7 +37,7 @@ import game.factory.WeaponFactory;
 import game.message.KillCount;
 import game.state.Charge;
 
-public class SushiHero extends Hero {
+public class SushiHero extends Hero implements HeatActor{
 
 	private boolean A;	
 	private boolean B;
@@ -49,7 +52,8 @@ public class SushiHero extends Hero {
 	private HeroIdentity heroId;
 	private boolean mouse = true;
 	private boolean lock;
-
+	
+	public float gridScale = 1f; 
 	public int nbKill = 0;
 	private OrientController orientController;
 
@@ -60,7 +64,7 @@ public class SushiHero extends Hero {
 
 	@Override
 	protected void initFixture() {
-		PolygonShape s = new PolygonShape();
+		PolygonShape s = new PolygonShape();		
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
 		getBody().createFixture(s,100f);
 		getBody().setFixedRotation(true);
@@ -76,6 +80,8 @@ public class SushiHero extends Hero {
 	@Override
 	protected void initActions() {
 		super.initActions();
+		heatmap = (Heatmap) createBehavior(new Heatmap(this, (SushiController.TILE_SIZE*gridScale), (SushiController.TILE_SIZE*gridScale)));
+		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		if(Constants.simulation){
 			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
@@ -129,10 +135,15 @@ public class SushiHero extends Hero {
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
+	
+	private Heatmap heatmap;
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-
+		
+		
+		
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
@@ -304,6 +315,25 @@ public class SushiHero extends Hero {
 			sendMessage();
 		}
 		
+	}
+
+	@Override
+	public int getHeatValue() {
+		return 0;
+	}
+
+	@Override
+	public Vector2 getCenterOfHeat() {
+		return getBody().getPosition();
+	}
+
+	@Override
+	public int getRange() {
+		return 0;
+	}
+
+	public Heatmap getHeatMap() {
+		return heatmap;
 	}
 
 }

@@ -19,7 +19,7 @@ import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.message.PlaySound;
 import game.Constants;
-import game.SimulationControllerSushiTeam;
+import game.SushiController;
 import game.Textures;
 
 public class IntroLayout extends LayoutBehavior {
@@ -61,7 +61,7 @@ public class IntroLayout extends LayoutBehavior {
 	}
 
 	public void start(){
-		SimulationControllerSushiTeam c = (SimulationControllerSushiTeam) mSimController;
+		SushiController c = (SushiController) mSimController;
 		if(SimulationController.isMobileDevice()){
 			c.createGameScreen(null);
 		}else

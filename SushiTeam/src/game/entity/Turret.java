@@ -16,7 +16,6 @@ import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
-import game.behavior.tags.AllyTag;
 import game.behavior.weapon.FlameThrower;
 import game.state.Attacking;
 import game.state.Rotate;
@@ -38,7 +37,7 @@ public class Turret extends Entity{
 		getBody().createFixture(s1,0);
 		getBody().setLinearDamping(5f);
 		getBody().setFixedRotation(true);
-		getBody().setType(BodyType.DynamicBody);
+		getBody().setType(BodyType.KinematicBody);
 	}
 
 	@Override
@@ -59,8 +58,7 @@ public class Turret extends Entity{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		
-		createBehavior(new AllyTag());
+		mSimController.addObstacle(this);
 		Dammageable d = (Dammageable) createBehavior(new Dammageable());
 		d.setValues(5, 0);
 		
@@ -88,6 +86,5 @@ public class Turret extends Entity{
 		swapper.setMod("shadow", Models.shadow);
 	}
 
-	
 	
 }

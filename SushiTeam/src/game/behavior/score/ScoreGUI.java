@@ -25,7 +25,7 @@ import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
 import game.Constants;
 import game.PlayerScore;
-import game.SimulationControllerSushiTeam;
+import game.SushiController;
 import game.Sounds;
 
 public abstract class ScoreGUI extends LayoutBehavior{
@@ -99,7 +99,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 
 	@Override
 	protected void initGUI() {
-		SimulationControllerSushiTeam ss = (SimulationControllerSushiTeam) mSimController;
+		SushiController ss = (SushiController) mSimController;
 		ILeaderboard le = ss.getBoard();
 		le.submitStat(player.score, player.lvl, player.time, player.maxComboTime,Constants.nbPlayer);
 		
@@ -222,7 +222,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		}
 
 		//Insert score in array when retrieved
-		SimulationControllerSushiTeam s = (SimulationControllerSushiTeam) mSimController;
+		SushiController s = (SushiController) mSimController;
 		ILeaderboard l = s.getBoard();
 		if(!inserted){
 			scores = l.getScores();

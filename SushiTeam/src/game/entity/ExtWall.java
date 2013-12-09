@@ -12,6 +12,10 @@ public class ExtWall extends Entity{
 	PolygonShape wall;
 	private TextureRenderer r;
 
+	public ExtWall(){
+		setObstacle(true);
+	}
+	
 	public void setSize(float w,float h){
 		super.setSize(w,h);
 		wall.setAsBox(w,h);

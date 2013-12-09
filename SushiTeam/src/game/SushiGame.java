@@ -41,13 +41,13 @@ public class SushiGame extends Game {
 
 		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
 			gameScreen = new SimulationGameScreen(
-					new SimulationControllerSushiTeam(board, requestHandler),
+					new SushiController(board, requestHandler),
 					new SimulationRenderer(mAssets));
 			Gdx.graphics.setVSync(false);
 		}else{
 			Gdx.graphics.setVSync(true);
 			gameScreen = new GameScreen(
-					new SimulationControllerSushiTeam(board, requestHandler),
+					new SushiController(board, requestHandler),
 					new SimulationRenderer(mAssets));
 
 		}

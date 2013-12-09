@@ -1,36 +1,34 @@
 package game.behavior.consumable;
 
-import game.Textures;
-import game.entity.BarricadeWall;
-
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 
-public class Barricade extends Consumable{
+import engine.SimulationController;
+import engine.entity.Entity;
+import game.Textures;
+import game.behavior.consumable.placable.Placable;
+import game.entity.testWall;
+
+public class Barricade extends Placable{
+
+	
+	@Override
+	public void init(Entity entity, SimulationController simController) {
+		super.init(entity, simController);
+		angleOffset = MathUtils.PI/2;
+	}
 	
 	public Barricade() {
 		weaponTexture = Textures.GUIbarricade;
 	}
-	
-	@Override
-	protected boolean use() {
-			BarricadeWall e = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 0, 0); 
-			e.setSize(2.6f, 1);
-			Body src = mEntity.getBody();
-			Body b = e.getBody();
-			Vector2 pos = src.getPosition();
-			double cos = MathUtils.cos(mEntity.getAngle());
-			double sin = MathUtils.sin(mEntity.getAngle());
-			pos.x += (mEntity.getSize().x+ 1 + e.getSize().x)*cos;
-			pos.y += (mEntity.getSize().y+1+ e.getSize().y)*sin;
-			b.setTransform(pos, mEntity.getAngle()+MathUtils.PI/2);
-		return true;
-	}
-	
+
 	@Override
 	public String getName() {
 		return "Insta-Wall";
+	}
+
+	@Override
+	public Entity getModel() {
+		return new testWall();
 	}
 
 }

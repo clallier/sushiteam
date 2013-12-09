@@ -19,6 +19,10 @@ import game.message.SushiMessageType;
 public class Wall extends Entity {
 	TextureRenderer r;
 	
+	public Wall() {
+		setObstacle(true);
+	}
+	
 	@Override
 	public boolean sendMessage(BaseMessage msg) {
 		super.sendMessage(msg);
@@ -38,17 +42,18 @@ public class Wall extends Entity {
 	
 	@Override
 	protected void initFixture() {
+		
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.buildinSize.x, Constants.buildinSize.y);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
+		setSize(Constants.buildinSize.x, Constants.buildinSize.y);
 	}
 	
 	@Override
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new WallTAG());
-		//*
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		String textureName = Textures.building;
 		textureName += Integer.toString(MathUtils.random(Textures.building_max));

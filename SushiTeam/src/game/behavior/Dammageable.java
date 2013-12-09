@@ -17,7 +17,7 @@ public class Dammageable extends Behavior {
 	protected float mPV;
 	protected float mRegenFactor;
 	protected float mHitTimerMax = 100, mHitTimer=0; 
-
+	protected boolean hit = false;
 	public void setValues(float PVMax, float regenFactor) {
 		mPVMax = mPV = PVMax;
 		mRegenFactor = regenFactor;
@@ -38,11 +38,11 @@ public class Dammageable extends Behavior {
 		if(mPV > mPVMax)
 			mPV = mPVMax;
 		
-		if(mHitTimer >= 0)
+		if(hit)
 			mHitTimer -= dTime;
 		
-		if(mHitTimer < 0) {
-			mHitTimer = 100;
+		if(hit && mHitTimer < 0) {
+			hit = false;
 			mEntity.getRenderer().setColor(Color.WHITE);
 		}
 	}
@@ -69,8 +69,9 @@ public class Dammageable extends Behavior {
 	public void hit (float hitPoints, int src) {
 		mPV -= hitPoints;
 		mEntity.getRenderer().setColor(Color.RED);
+		mHitTimer = 100;
 		Gdx.input.vibrate(50);
-
+		hit = true;
 		mHitTimer = mHitTimerMax;
 		
 		if(mPV <= 0){

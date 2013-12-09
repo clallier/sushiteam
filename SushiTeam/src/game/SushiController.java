@@ -20,9 +20,9 @@ import engine.entity.Entity;
 import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
+import game.behavior.HeatActor;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
-import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Weapon;
 import game.entity.Boss;
 import game.entity.ControlConfigurator;
@@ -36,21 +36,20 @@ import game.factory.WeaponFactory;
 import game.genetics.MoveGene;
 import game.gui.IntroScreen;
 import game.gui.SushiGUI;
+import game.state.HeatmapMotion;
 import game.state.RandomMotion;
 
 
-public class SimulationControllerSushiTeam extends SimulationController {
+public class SushiController extends SimulationController {
+	public static final float TILE_SIZE = 1.6f;
 	private WaveController waves;
 	private boolean score = false;
-	
-	
-	public SimulationControllerSushiTeam(ILeaderboard l, IActivityRequestHandler requestHandler){
+
+
+	public SushiController(ILeaderboard l, IActivityRequestHandler requestHandler){
 		super(requestHandler);
 		this.board = l;
 	}
-	
-
-
 
 	@Override
 	public void init(String file) {
@@ -76,7 +75,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}
 		getSimulationRenderer().setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
-
 	}
 
 	private void showIntro() {
@@ -86,11 +84,11 @@ public class SimulationControllerSushiTeam extends SimulationController {
 	}
 
 	public boolean p = false;
-	
+
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
+
 		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
 			if(!p){
 				p = true;
@@ -98,19 +96,19 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			}
 		}else
 			p = false;
-		
+
 		if(!launched)
 			return;
-		
+
 		for (Entity e : getPlayers()) {
 			if(!e.hasBehaviour(KO.class)){
 				return;
 			}
 		}
-		
+
 		if(waves == null)
 			return;
-		
+
 		if(!score){
 			score = true;
 			float s = waves.gameScore;
@@ -134,7 +132,7 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 		if(waves != null)
 			waves.dispose();
-		
+
 		mRequestHandler.hide();
 	}
 
@@ -146,8 +144,6 @@ public class SimulationControllerSushiTeam extends SimulationController {
 
 	@Override
 	protected void createGameEntities(Array<PlayerControlInfo> infos) {
-		// map
-		createEntity(new SimulationMap(), 0, 0);
 
 		if(infos == null){
 			createPlayer(new SushiHero(false,true), Constants.worldw/2, Constants.worldh/2,
@@ -159,10 +155,12 @@ public class SimulationControllerSushiTeam extends SimulationController {
 					createPlayer(new SushiHero(d.mouseRot,d.lockRot), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
+		createEntity(new SimulationMap(), 0, 0);
+
 		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw*EngineValues.bodyScale,Constants.worldh*EngineValues.bodyScale));
-		
+
 		createEntity(new SushiGUI(), 0,0);
-		
+
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}
@@ -170,9 +168,9 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			Mob m = (Mob) createEntity(new Mob(), 10, 10);
 			FireWeapon f = (FireWeapon) new FireWeapon();
 			m.createBehavior(f);
-			m.createBehavior(new MobSuicide());
+			//m.createBehavior(new MobSuicide());
 
-			m.initFsm(new MoveGene(new RandomMotion(m),0), null,0);
+			m.initFsm(new MoveGene(new HeatmapMotion(m),0), null,0);
 			m.setValues(waves, 5, 70, 70);
 			m.setFovRadius(5);
 
@@ -184,10 +182,8 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			b.initFsm(new MoveGene(new RandomMotion(b),0), null,15);
 			b.setValues(waves, 5, 70, 70);
 		}
-		//sendMessage(new SoundMessage(Sounds.theme, -1, true, false, Order.play));
-
 	}
-	
+
 	@Override
 	protected void createGameGUI() {
 		super.createGameGUI();
@@ -211,6 +207,30 @@ public class SimulationControllerSushiTeam extends SimulationController {
 			waves.dispose();
 	}
 
+	@Override
+	public void removeEntity(int id) {
+		super.removeEntity(id);
+		Entity e = getEntity(id);
+		if(e instanceof HeatActor){
+			for (Entity p : getPlayers()) {
+				SushiHero h = (SushiHero) p;
+				h.getHeatMap().removeActor(e);
+			}
+		}
+	}
+
+	@Override
+	public Entity createEntity(Entity entity, float i, float j) {
+		entity = super.createEntity(entity, i, j);
+		if(entity instanceof HeatActor){
+			for (Entity p : getPlayers()) {
+				SushiHero h = (SushiHero) p;
+				h.getHeatMap().addActor((HeatActor) entity);
+			}
+		}
+		return entity;
+	}
+	
 	public void restart() {
 		createGameScreen(infos);
 		score = false;
@@ -227,6 +247,13 @@ public class SimulationControllerSushiTeam extends SimulationController {
 				score = false;
 			}
 		}), new Vector2());
-		*/
+		 */
+	}
+
+
+	public static Vector2 snapToGrid(Vector2 pos) {
+		pos.x = (float) Math.floor(pos.x/TILE_SIZE)*TILE_SIZE;
+		pos.y = (float) Math.floor(pos.y/TILE_SIZE)*TILE_SIZE;
+		return pos;
 	}
 }

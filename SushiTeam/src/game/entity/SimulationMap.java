@@ -113,12 +113,14 @@ public class SimulationMap extends Entity {
 		for(int i = 0 ; i <nbW+1; ++i ){
 
 			Wall wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,s/2),0);
+			wall.getBody().setTransform(new Vector2(s/2+i*s,s/2),0);
 			wall.getR().setLayer(Layer.ActorFG);
+			mSimController.addObstacle(wall);
 			
 			wall = (Wall) mSimController.createEntity(new Wall(), i, 0);
-			wall.getBody().setTransform(new Vector2(s/2f+i*s,h-s/2),0);
+			wall.getBody().setTransform(new Vector2(s/2+i*s,h-s/2),0);
 			wall.getR().setLayer(Layer.ActorBG);
+			mSimController.addObstacle(wall);
 		}
 	}
 

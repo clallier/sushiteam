@@ -20,10 +20,12 @@ import game.Constants;
 import game.Models;
 import game.OrientController;
 import game.SlowFog;
+import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.HasteAura;
+import game.behavior.HeatActor;
 import game.behavior.MoveController;
 import game.behavior.collision.Bash;
 import game.behavior.collision.EnnemyTAG;
@@ -46,7 +48,7 @@ import game.transition.HeroTargeted;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
 
-public class Mob extends Entity {
+public class Mob extends Entity implements HeatActor{
 	protected MoveController move;
 	protected WaveController wave;
 	public MoveState ms;
@@ -61,6 +63,7 @@ public class Mob extends Entity {
 	AnimSwapper swapper;
 	private Fixture circle;
 	private Fixture body;
+	
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
 		if(dirX < -1) dirX = -1;
@@ -77,6 +80,8 @@ public class Mob extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
+
+		
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setTexture(new OrientedAnim(Models.mob));
 		// TAG
@@ -217,11 +222,19 @@ public class Mob extends Entity {
 
 	@Override
 	protected void initFixture() {
+
+		
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
 		p.setAsBox(Constants.mushSize.x,Constants.mushSize.y);
-		body = getBody().createFixture(p,1f);
-		box = (PolygonShape) body.getShape();
+		Fixture f = getBody().createFixture(p,1f);
+		f.setSensor(true);
+		box = (PolygonShape) f.getShape();
+		
+		CircleShape c = new CircleShape();
+		c.setRadius(SushiController.TILE_SIZE/2);
+		c.setPosition(new Vector2(0,-Constants.mushSize.y));
+		body = getBody().createFixture(c,1f);
 		getBody().setFixedRotation(true);
 	}
 
@@ -256,6 +269,28 @@ public class Mob extends Entity {
 			circle = getBody().createFixture(circles, 0);	
 			circle.setSensor(true);
 		}
-		circle.getShape().setRadius(radius);
+		circle.getShape().setRadius(0);
+	}
+
+	@Override
+	public int getHeatValue() {
+		return 1;
+	}
+
+	@Override
+	public Vector2 getBodyCenter(){
+		Vector2 p = getBody().getPosition();
+		p.y -= Constants.mushSize.y;
+		return p;
+	}
+	
+	@Override
+	public Vector2 getCenterOfHeat() {
+		return getBody().getPosition();
+	}
+
+	@Override
+	public int getRange() {
+		return 0;
 	}
 }
