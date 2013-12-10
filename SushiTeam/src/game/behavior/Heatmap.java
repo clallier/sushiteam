@@ -89,7 +89,7 @@ public class Heatmap extends Behavior{
 			vectorField.resetData();
 			initHeat(target.getCenterOfHeat());
 			for (HeatActor actor: actors) {
-				applyHeat(actor);
+				//applyHeat(actor);
 			}
 
 			computeVectorField();
