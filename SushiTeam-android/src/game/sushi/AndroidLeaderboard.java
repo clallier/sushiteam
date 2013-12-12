@@ -1,7 +1,7 @@
 package game.sushi;
 
-import game.Constants;
 import game.Leaderboard;
+import game.constants.Constants;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;

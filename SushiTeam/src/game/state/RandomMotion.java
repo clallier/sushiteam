@@ -3,7 +3,7 @@ package game.state;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.entity.Entity;
-import game.Constants;
+import game.constants.Constants;
 
 
 public class RandomMotion extends MoveState {

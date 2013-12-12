@@ -11,12 +11,13 @@ import engine.entity.Entity;
 import engine.fsm.FSM;
 import engine.fsm.state.State;
 import engine.render.OrientedAnim;
-import game.Models;
+import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.collision.FOV;
 import game.behavior.weapon.FlameThrower;
+import game.constants.Models;
 import game.state.Attacking;
 import game.state.Rotate;
 import game.transition.TargetFound;
@@ -24,18 +25,20 @@ import game.transition.TargetLost;
 
 public class Turret extends Entity{
 	
+	public Turret(){
+		setObstacle(true);
+	}
+	
 	@Override
 	protected void initFixture() {
 		PolygonShape c = new PolygonShape();
-		c.setAsBox(1.0f, 1.0f);
+		c.setAsBox(SushiController.TILE_SIZE/2f*0.9f, SushiController.TILE_SIZE/2*0.9f);
 		getBody().createFixture(c,100f);
+		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		PolygonShape s = createFov(8, MathUtils.PI/8);
 		getBody().createFixture(s,1).setSensor(true);
 		
-		PolygonShape s1 = new PolygonShape();
-		s1.setAsBox(1f, .1f);
-		getBody().createFixture(s1,0);
-		getBody().setLinearDamping(5f);
+		
 		getBody().setFixedRotation(true);
 		getBody().setType(BodyType.KinematicBody);
 	}

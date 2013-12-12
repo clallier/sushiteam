@@ -1,14 +1,14 @@
 package game.genetics;
 
-import game.Constants;
-import game.SlowFog;
 import game.behavior.HasteAura;
+import game.behavior.SlowFog;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Rally;
 import game.behavior.skill.Skill;
 import game.behavior.tags.Leader;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
+import game.constants.Constants;
 import game.state.Follow;
 import game.state.HeatmapMotion;
 

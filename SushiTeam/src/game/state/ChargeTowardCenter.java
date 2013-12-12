@@ -4,7 +4,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.entity.Entity;
-import game.Constants;
+import game.constants.Constants;
 
 public class ChargeTowardCenter extends ChargeTo{
 

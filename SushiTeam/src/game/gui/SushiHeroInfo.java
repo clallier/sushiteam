@@ -14,8 +14,8 @@ import com.badlogic.gdx.utils.Scaling;
 import engine.SimulationController;
 import engine.defines.EngineValues;
 import engine.gui.HeroInfo;
-import game.Textures;
 import game.behavior.weapon.Weapon;
+import game.constants.Textures;
 import game.entity.SushiHero;
 
 public class SushiHeroInfo extends Table implements HeroInfo{

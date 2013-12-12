@@ -9,7 +9,7 @@ import engine.SimulationController;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.message.PlaySound;
-import game.Sounds;
+import game.constants.Sounds;
 import game.entity.Bullet;
 import game.entity.Projectile;
 

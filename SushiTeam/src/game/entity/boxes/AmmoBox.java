@@ -3,9 +3,9 @@ package game.entity.boxes;
 import engine.render.OrientedAnim;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.AmmoContainer;
+import game.constants.Models;
 
 import com.badlogic.gdx.utils.ObjectMap;
 

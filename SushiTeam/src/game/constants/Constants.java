@@ -1,4 +1,4 @@
-package game;
+package game.constants;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -61,7 +61,7 @@ public class Constants {
 
 	//Should be true
 	public static final boolean showGUIScreen = true;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 
 	
 	public static final float mobDrop = 1/8f;
@@ -73,7 +73,7 @@ public class Constants {
 	
 	//Hard mode game constants
 	public static boolean hard = true;
-	public static final float HHp = 15;
+	public static final float HHp = 1;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;

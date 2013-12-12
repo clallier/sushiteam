@@ -3,9 +3,9 @@ package game.behavior.collision.collectable;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.message.PlaySound;
-import game.Sounds;
 import game.behavior.stim.Stim;
 import game.behavior.tags.HeroTAG;
+import game.constants.Sounds;
 
 public class StimContainer extends Collectable{
 	Stim stim;

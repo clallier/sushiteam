@@ -14,11 +14,6 @@ import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
 import game.Ammo.AmmoType;
-import game.Constants;
-import game.Constants.Drop;
-import game.Constants.MobType;
-import game.Constants.WeaponDrop;
-import game.Sounds;
 import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.SpawnPoint;
 import game.behavior.consumable.Revive;
@@ -28,6 +23,11 @@ import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
+import game.constants.Constants;
+import game.constants.Sounds;
+import game.constants.Constants.Drop;
+import game.constants.Constants.MobType;
+import game.constants.Constants.WeaponDrop;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
 import game.entity.boxes.LifeBox;
@@ -100,7 +100,7 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(Gdx.input.isKeyPressed(Keys.N) && Constants.cheatEnabled ){
+		if(Gdx.input.isKeyPressed(Keys.N) && Constants.cheatEnabled){
 			if(!n){
 				n = true;
 				next();

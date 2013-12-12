@@ -1,5 +1,7 @@
 package game;
 
+import game.constants.Constants;
+
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 

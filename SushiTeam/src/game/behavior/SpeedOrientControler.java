@@ -1,6 +1,5 @@
 package game.behavior;
 
-import game.OrientController;
 
 public class SpeedOrientControler extends OrientController{
 

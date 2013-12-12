@@ -2,9 +2,9 @@ package game.entity;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Sounds;
-import game.Textures;
 import game.behavior.DropOnDeath;
+import game.constants.Sounds;
+import game.constants.Textures;
 
 public class SpecialRocket extends Rocket{
 	

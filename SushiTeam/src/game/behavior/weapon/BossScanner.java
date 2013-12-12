@@ -9,7 +9,7 @@ import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Sounds;
+import game.constants.Sounds;
 import game.entity.SensorRocket;
 
 public class BossScanner extends Weapon{

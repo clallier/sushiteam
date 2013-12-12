@@ -7,10 +7,10 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
 import engine.message.PlaySound;
-import game.Models;
-import game.Sounds;
 import game.behavior.AcidDammage;
 import game.behavior.collision.FOV;
+import game.constants.Models;
+import game.constants.Sounds;
 
 public class AcidPuddle extends Entity{
 

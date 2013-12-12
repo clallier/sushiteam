@@ -1,6 +1,6 @@
 package game.behavior.consumable;
 
-import game.Textures;
+import game.constants.Textures;
 import game.entity.Mine;
 
 import com.badlogic.gdx.math.MathUtils;

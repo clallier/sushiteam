@@ -1,9 +1,9 @@
 package game.entity.boxes;
 
 import engine.render.OrientedAnim;
-import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.LifeContainer;
+import game.constants.Models;
 
 import com.badlogic.gdx.utils.ObjectMap;
 

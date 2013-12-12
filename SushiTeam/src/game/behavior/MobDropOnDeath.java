@@ -1,10 +1,10 @@
 package game.behavior;
 
-import game.Constants;
-import game.Constants.WeaponDrop;
 import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
 import game.behavior.weapon.Weapon;
+import game.constants.Constants;
+import game.constants.Constants.WeaponDrop;
 import game.entity.SushiHero;
 import game.entity.WaveController;
 import game.entity.boxes.AmmoBox;

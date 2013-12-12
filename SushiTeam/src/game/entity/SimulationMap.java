@@ -6,10 +6,10 @@ import com.badlogic.gdx.math.Vector2;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Constants;
-import game.Textures;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
+import game.constants.Constants;
+import game.constants.Textures;
 
 public class SimulationMap extends Entity {
 

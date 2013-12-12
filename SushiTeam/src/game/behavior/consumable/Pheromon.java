@@ -1,6 +1,6 @@
 package game.behavior.consumable;
 
-import game.Textures;
+import game.constants.Textures;
 import game.entity.PheromonVial;
 import game.message.PheromoneMessage;
 

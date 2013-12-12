@@ -1,8 +1,8 @@
 package game.behavior.weapon;
 
 import engine.message.PlaySound;
-import game.Sounds;
-import game.Textures;
+import game.constants.Sounds;
+import game.constants.Textures;
 import game.entity.Bullet;
 
 import com.badlogic.gdx.math.MathUtils;

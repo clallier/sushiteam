@@ -4,8 +4,8 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.collision.SensorWave;
+import game.constants.Textures;
 
 public class SensorWaveEntity extends Entity{
 

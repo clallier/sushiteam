@@ -1,8 +1,8 @@
 package game.state;
 
 import engine.entity.Entity;
-import game.Constants;
 import game.behavior.collision.FOV;
+import game.constants.Constants;
 
 import com.badlogic.gdx.math.Vector2;
 

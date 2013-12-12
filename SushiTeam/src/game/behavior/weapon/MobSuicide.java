@@ -10,8 +10,8 @@ import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.entity.Particle;
 import engine.message.PlaySound;
-import game.Sounds;
 import game.behavior.tags.AllyTag;
+import game.constants.Sounds;
 import game.entity.Bullet;
 
 public class MobSuicide extends Collision{

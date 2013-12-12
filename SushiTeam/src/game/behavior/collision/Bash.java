@@ -4,8 +4,8 @@ import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.message.PlaySound;
 import engine.message.ShowAnimation;
-import game.Sounds;
 import game.behavior.tags.AllyTag;
+import game.constants.Sounds;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
 

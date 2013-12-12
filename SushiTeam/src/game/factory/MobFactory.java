@@ -1,6 +1,6 @@
 package game.factory;
 
-import game.Constants.MobType;
+import game.constants.Constants.MobType;
 import game.entity.Boss;
 import game.entity.Mob;
 

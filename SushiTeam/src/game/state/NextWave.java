@@ -1,7 +1,7 @@
 package game.state;
 
 import engine.fsm.transition.TimeTransition;
-import game.Constants;
+import game.constants.Constants;
 import game.entity.WaveController;
 
 public class NextWave extends EntityState{

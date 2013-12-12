@@ -3,8 +3,8 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 
 import engine.entity.Entity;
-import game.Sounds;
-import game.Textures;
+import game.constants.Sounds;
+import game.constants.Textures;
 
 public class Bullet extends Projectile{
 	public Bullet(float ttl,Entity src) {

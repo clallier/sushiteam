@@ -1,4 +1,4 @@
-package game;
+package game.behavior;
 
 import com.badlogic.gdx.math.Vector2;
 

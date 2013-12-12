@@ -23,10 +23,10 @@ import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
-import game.Constants;
 import game.PlayerScore;
 import game.SushiController;
-import game.Sounds;
+import game.constants.Constants;
+import game.constants.Sounds;
 
 public abstract class ScoreGUI extends LayoutBehavior{
 	int nbline = 10;
@@ -301,7 +301,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 
 			submited = true;
 			mEntity.destroy();
-			s.restart();
+			mSimController.switchScene("Scenario", true);
 		}
 	}
 

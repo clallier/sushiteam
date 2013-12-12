@@ -2,8 +2,8 @@ package game.entity;
 
 import engine.behavior.tools.Acceleration;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.collision.Burn;
+import game.constants.Textures;
 
 public class Flame extends Bullet{
 

@@ -1,7 +1,6 @@
 package game.entity.boxes;
 
 import engine.render.OrientedAnim;
-import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
@@ -16,6 +15,7 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
+import game.constants.Models;
 
 import com.badlogic.gdx.utils.ObjectMap;
 

@@ -2,7 +2,7 @@ package game.behavior.tags;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import game.Constants;
+import game.constants.Constants;
 import game.entity.Mob;
 
 

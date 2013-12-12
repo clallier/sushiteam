@@ -3,9 +3,9 @@ package game.behavior.weapon;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
-import game.Models;
-import game.Textures;
+import game.constants.Constants;
+import game.constants.Models;
+import game.constants.Textures;
 
 public class MiniGun extends BaseGun{
 	private float baseRange;

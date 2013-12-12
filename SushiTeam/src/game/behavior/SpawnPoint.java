@@ -10,10 +10,10 @@ import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Trigger;
 import engine.entity.Entity;
-import game.Constants;
-import game.Constants.MobType;
 import game.behavior.MobDropOnDeath.dropType;
 import game.behavior.skill.Skill;
+import game.constants.Constants;
+import game.constants.Constants.MobType;
 import game.entity.Boss;
 import game.entity.Mob;
 import game.entity.WaveController;

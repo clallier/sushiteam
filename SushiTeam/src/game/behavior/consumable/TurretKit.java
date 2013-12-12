@@ -1,8 +1,8 @@
 package game.behavior.consumable;
 
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.consumable.placable.Placable;
+import game.constants.Textures;
 import game.entity.Turret;
 
 public class TurretKit extends Placable{

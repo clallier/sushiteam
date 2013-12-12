@@ -1,7 +1,7 @@
 package game.entity;
 
 import engine.entity.Entity;
-import game.Textures;
+import game.constants.Textures;
 
 public class ShellBullet extends Bullet {
 

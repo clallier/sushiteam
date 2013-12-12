@@ -16,10 +16,12 @@ import engine.behavior.Behavior;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.Constants;
-import game.Textures;
+import game.constants.Constants;
+import game.constants.Textures;
 
 public class Heatmap extends Behavior{
+
+	public static boolean debugdisplay = false;
 
 	float tile_w = 0, tile_h = 0;
 	ArrayGrid<Integer> heatmap;
@@ -47,11 +49,13 @@ public class Heatmap extends Behavior{
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		for(int col = 0; col < w;col ++){
-			for(int line = 0; line < h ;line++){
-				GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),col*tile_w+tile_w/2,line*tile_h+tile_w/2);
-				GridCoord c = getGridCoordFromWorld(t.getBody().getPosition(), debug);
-				debug.add(t, c.line, c.col);
+		if(debugdisplay){
+			for(int col = 0; col < w;col ++){
+				for(int line = 0; line < h ;line++){
+					GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),col*tile_w+tile_w/2,line*tile_h+tile_w/2);
+					GridCoord c = getGridCoordFromWorld(t.getBody().getPosition(), debug);
+					debug.add(t, c.line, c.col);
+				}
 			}
 		}
 	}
@@ -77,7 +81,7 @@ public class Heatmap extends Behavior{
 	public void removeObstacle(Rectangle r){
 
 	}
-	
+
 	float p = 200;
 	float time = p;
 	@Override
@@ -96,8 +100,8 @@ public class Heatmap extends Behavior{
 
 			//heatmap.print();
 			//vectorField.print();
-
-			debugDisplay();
+			if(debugdisplay)
+				debugDisplay();
 			//printArea(mEntity.getBody().getPosition());
 		}
 	}
@@ -243,7 +247,8 @@ public class Heatmap extends Behavior{
 		GridCoord v = getGridCoordFromWorld(position,heatmap);
 		int c = v.col;
 		int l = v.line;
-		debug.get(l, c).getRenderer().setColor(Color.BLUE);
+		if(debugdisplay)
+			debug.get(l, c).getRenderer().setColor(Color.BLUE);
 		System.out.println("----- Print area " + v + " -------");
 
 		System.out.println("  " + getHeat(l-1, c,-1)+ "  ");

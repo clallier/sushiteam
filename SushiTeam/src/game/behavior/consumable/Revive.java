@@ -1,10 +1,10 @@
 package game.behavior.consumable;
 
 import engine.entity.Entity;
-import game.Constants;
-import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.tags.KO;
+import game.constants.Constants;
+import game.constants.Textures;
 import game.entity.SushiHero;
 import game.message.DammageMessage;
 

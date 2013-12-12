@@ -10,9 +10,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
-import game.Constants;
-import game.Textures;
 import game.behavior.tags.WallTAG;
+import game.constants.Constants;
+import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 

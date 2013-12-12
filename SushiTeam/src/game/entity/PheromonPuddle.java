@@ -7,8 +7,8 @@ import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.PheromonBeacon;
+import game.constants.Textures;
 
 public class PheromonPuddle extends Entity {
 
