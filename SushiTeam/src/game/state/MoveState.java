@@ -4,7 +4,7 @@ import engine.entity.Entity;
 import game.behavior.collision.FOV;
 import game.behavior.collision.MobCollider;
 import game.behavior.collision.WaypointListener;
-import game.entity.Mob;
+import game.entity.mobs.Mob;
 
 
 public abstract class MoveState extends EntityState{

@@ -1,8 +1,8 @@
 package game.factory;
 
 import game.Constants.MobType;
-import game.entity.Boss;
-import game.entity.Mob;
+import game.entity.mobs.Boss;
+import game.entity.mobs.Mob;
 
 public class MobFactory {
 	public static Mob create(MobType m) {

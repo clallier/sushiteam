@@ -7,10 +7,11 @@ import engine.defines.EngineValues;
 
 public class Constants {
 
+	public enum Block {None, Wall, Barricade, SpawnPoint, DropPoint};
 	public enum Drop {Ammo,Conso,Turret,Weapon, revive, life};
 	public enum ConsoDrop{TurretKit, Pheromon, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
-	public enum MobType{Mob, Boss}
+	public enum MobType{leader, leaker, Tomato, Potato, Mushroom, Boss}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	public enum lang{en,fr};
 	public static lang language = lang.en;

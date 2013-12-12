@@ -2,7 +2,7 @@ package game.genetics;
 
 import engine.behavior.Behavior;
 import game.behavior.skill.Skill;
-import game.entity.Mob;
+import game.entity.mobs.Mob;
 
 import com.badlogic.gdx.math.MathUtils;
 

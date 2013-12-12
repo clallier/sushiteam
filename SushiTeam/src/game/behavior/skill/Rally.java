@@ -3,8 +3,8 @@ package game.behavior.skill;
 import engine.SimulationController;
 import engine.entity.Entity;
 import game.behavior.collision.FOV;
-import game.entity.Mob;
 import game.entity.RallyPoint;
+import game.entity.mobs.Mob;
 
 public class Rally extends Skill{
 	FOV fov;

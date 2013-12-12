@@ -1,0 +1,32 @@
+package game.entity.mobs;
+
+import com.badlogic.gdx.utils.ObjectMap;
+
+import engine.render.OrientedAnim;
+import game.Constants;
+import game.Models;
+import game.behavior.weapon.Spit;
+import game.behavior.AnimSwapper;
+
+public class Mushroom extends Mob{
+		
+	@Override
+	protected void initActions() {
+		super.initActions();
+		createBehavior(new Spit());
+	}
+	
+	protected void initTexture() {
+		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+		dammage.setValues(Constants.spitterHP,	0);
+		
+		box.setAsBox(Constants.mushSize.x, Constants.mushSize.y);
+		setSize(Constants.mushSize.x, Constants.mushSize.y);
+		anims.put("default", Models.mushStop);
+		anims.put("running", Models.mush);
+		anims.put("bash", Models.mushBash);
+			
+		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+		swapper.setMod("shadow", Models.shadow);
+	}
+}

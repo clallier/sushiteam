@@ -1,4 +1,4 @@
-package game.entity;
+package game.entity.mobs;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -6,7 +6,6 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
@@ -19,12 +18,10 @@ import engine.render.OrientedAnim;
 import game.Constants;
 import game.Models;
 import game.OrientController;
-import game.SlowFog;
 import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
-import game.behavior.HasteAura;
 import game.behavior.HeatActor;
 import game.behavior.MoveController;
 import game.behavior.collision.Bash;
@@ -34,9 +31,7 @@ import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
 import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
-import game.behavior.tags.Leader;
-import game.behavior.weapon.MobSuicide;
-import game.behavior.weapon.Spit;
+import game.entity.WaveController;
 import game.genetics.MoveGene;
 import game.gui.MobGUI;
 import game.message.GameScoreMsg;
@@ -48,21 +43,21 @@ import game.transition.HeroTargeted;
 import game.transition.TargetFound;
 import game.transition.TargetLost;
 
-public class Mob extends Entity implements HeatActor{
+public abstract class Mob extends Entity implements HeatActor{
 	protected MoveController move;
 	protected WaveController wave;
 	public MoveState ms;
 	protected FSM fsm;
 	public FOV fov;
 	protected float score = 17;
-	private Dammageable dammage;
+	protected Dammageable dammage;
 	protected OrientedTextureRenderer r;
 	private MobCollider collider;
 	private WaypointListener listener;
-	private PolygonShape box;
+	protected PolygonShape box;
 	AnimSwapper swapper;
 	private Fixture circle;
-	private Fixture body;
+	protected Fixture body;
 	
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -144,73 +139,8 @@ public class Mob extends Entity implements HeatActor{
 		initTexture();
 
 	}
-
-	private void initTexture() {
-		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-
-		if(hasBehaviour(Spit.class)){
-			dammage.setValues(Constants.spitterHP,	0);
-			box.setAsBox(Constants.mushSize.x, Constants.mushSize.y);
-			setSize(Constants.mushSize.x, Constants.mushSize.y);
-			anims.put("default", Models.mushStop);
-			anims.put("running", Models.mush);
-			anims.put("bash", Models.mushBash);
-		}else{
-			if(hasBehaviour(MobSuicide.class)){
-				removeBehavior(Bash.class);
-				anims.put("default", Models.SplatcherStop);
-				anims.put("running", Models.Splatcher);
-				dammage.setValues(Constants.bombersHP,	0);
-				box.setAsBox(Constants.splatcherSize.x, Constants.splatcherSize.y);
-				setSize(Constants.splatcherSize.x, Constants.splatcherSize.y);
-			}else{
-				if(hasBehaviour(SlowFog.class)){
-					dammage.setValues(Constants.masherHP,	0);
-					anims.put("default", Models.masherStop);
-					anims.put("running", Models.masher);
-					anims.put("bash", Models.masherBash);
-					box.setAsBox(Constants.masherSize.x, Constants.masherSize.y);
-					setSize(Constants.masherSize.x, Constants.masherSize.y);
-				}else{
-					if(hasBehaviour(Leader.class)){
-						dammage.setValues(Constants.leaderHP,	0);
-						anims.put("default", Models.leaderStop);
-						anims.put("running", Models.leader);
-						anims.put("bash", Models.leaderBash);
-						box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
-						body.setDensity(10);
-						setSize(Constants.mobSize.x, Constants.mobSize.y);
-					}else{
-						anims.put("default", Models.mobStop);
-						anims.put("running", Models.mob);
-						anims.put("bash", Models.mobBash);
-						box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
-						setSize(Constants.mobSize.x, Constants.mobSize.y);
-					}
-				}
-			}
-		}
-		
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-		swapper.setMod("shadow", Models.shadow);
-		setKarma();
-	}
-
-	private void setKarma() {
-		// haste 
-		if(hasBehaviour(HasteAura.class)) {
-			swapper.setMod("karma", Models.karmaBlue);
-			setFovRadius(6f);
-
-		} 
-		
-		// Sayan !
-		else if(hasBehaviour(SlowFog.class)) {
-			swapper.setMod("karma", Models.karmaRed);
-			setFovRadius(6f);
-
-		}
-	}
+	
+	protected abstract void initTexture();
 
 	public MoveState getMs() {
 		return ms;

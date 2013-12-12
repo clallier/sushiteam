@@ -24,18 +24,20 @@ import game.behavior.HeatActor;
 import game.behavior.skill.FireWeapon;
 import game.behavior.tags.KO;
 import game.behavior.weapon.Weapon;
-import game.entity.Boss;
 import game.entity.ControlConfigurator;
-import game.entity.Mob;
 import game.entity.ScoreScreen;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
 import game.entity.WaveController;
 import game.entity.boxes.ConsoBox;
+import game.entity.mobs.Boss;
+import game.entity.mobs.Mob;
 import game.factory.WeaponFactory;
 import game.genetics.MoveGene;
 import game.gui.IntroScreen;
 import game.gui.SushiGUI;
+import game.levels.GameLevel;
+import game.levels.Scenario;
 import game.state.HeatmapMotion;
 import game.state.RandomMotion;
 
@@ -44,11 +46,12 @@ public class SushiController extends SimulationController {
 	public static final float TILE_SIZE = 1.6f;
 	private WaveController waves;
 	private boolean score = false;
-
+	protected GameLevel mCurrentLevel;
 
 	public SushiController(ILeaderboard l, IActivityRequestHandler requestHandler){
 		super(requestHandler);
 		this.board = l;
+		mCurrentLevel = Scenario.getNext();
 	}
 
 	@Override
@@ -155,12 +158,16 @@ public class SushiController extends SimulationController {
 					createPlayer(new SushiHero(d.mouseRot,d.lockRot), Constants.worldw/2, Constants.worldh/2, d);
 			}
 		}
+		
+		// TODO: should use the Game level to init the SimulationMap 
 		createEntity(new SimulationMap(), 0, 0);
 
 		getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw*EngineValues.bodyScale,Constants.worldh*EngineValues.bodyScale));
 
 		createEntity(new SushiGUI(), 0,0);
 
+		// TODO: should use the Game level to set the victory condition
+		// TODO: should use the Game level to init the WaveController
 		if(Constants.wavesActive){
 			waves = (WaveController) createEntity(new WaveController(), 0, 0);
 		}

@@ -12,7 +12,7 @@ import engine.behavior.LayoutBehavior;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import game.Textures;
-import game.entity.Mob;
+import game.entity.mobs.Mob;
 
 public class MobGUI extends LayoutBehavior{
 	

@@ -6,7 +6,7 @@ import game.behavior.HasteAura;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Rally;
 import game.behavior.skill.Skill;
-import game.behavior.tags.Leader;
+import game.behavior.tags.LeaderBehavior;
 import game.behavior.weapon.MobSuicide;
 import game.behavior.weapon.Spit;
 import game.state.Follow;
@@ -48,7 +48,7 @@ public class GeneticController {
 
 		behaviors.add(new BehaviorGene(new MobSuicide(),4));
 		behaviors.add(new BehaviorGene(new HasteAura(),4));
-		behaviors.add(new BehaviorGene(new Leader(),4));
+		behaviors.add(new BehaviorGene(new LeaderBehavior(),4));
 		behaviors.add(new BehaviorGene(new SlowFog(),4));
 
 		compar = new Comparator<WaveGenome>() {
@@ -146,7 +146,7 @@ public class GeneticController {
 		int size = 0;
 		for(int i = 0;i < nbLeader;i++){
 			SkillSet s = new SkillSet();
-			s.init(this, new MoveGene(new HeatmapMotion(null),0), null, new BehaviorGene(new Leader(),0));//LEADER
+			s.init(this, new MoveGene(new HeatmapMotion(null),0), null, new BehaviorGene(new LeaderBehavior(),0));//LEADER
 			g.popSkills.add(s);
 			size += (budget/(Constants.mobBudget*nbLeader)+1);
 

@@ -1,4 +1,4 @@
-package game.entity;
+package game.entity.mobs;
 
 import engine.entity.Notification;
 import engine.fsm.action.EntityAction;
@@ -56,6 +56,11 @@ public class Boss extends Mob{
 		super.initActions();
 		removeBehavior(Bash.class);
 		score = 5009;
+	}
+	
+
+	@Override
+	protected void initTexture() {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default",Models.bossStop);
 		anims.put("running",Models.boss);
@@ -144,5 +149,6 @@ public class Boss extends Mob{
 		super.update(dTime);
 
 	}
+
 
 }
