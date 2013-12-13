@@ -96,7 +96,7 @@ public class Heatmap extends Behavior{
 			//heatmap.print();
 			//vectorField.print();
 
-			debugDisplay();
+			//debugDisplay();
 			//printArea(mEntity.getBody().getPosition());
 		}
 	}
@@ -306,7 +306,7 @@ public class Heatmap extends Behavior{
 		protected void initActions() {
 			super.initActions();
 			TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
-			r.setTexture(Textures.barricade);
+			//r.setTexture(Textures.barricade);
 			r.setSize(SushiController.TILE_SIZE,SushiController.TILE_SIZE);
 			r.setLayer(Layer.AbsoluteGUI);
 		}

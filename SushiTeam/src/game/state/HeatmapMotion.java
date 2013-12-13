@@ -33,7 +33,7 @@ public class HeatmapMotion extends MoveState{
 
 	private void updateDirection() {
 		Heatmap m = target.getHeatMap();
-		m.printArea(mEntity.getBodyCenter());
+		//m.printArea(mEntity.getBodyCenter());
 		Vector2 v = m.getVector(mEntity.getBodyCenter());
 		if(v != null)
 			sendMessage(v, false, false);

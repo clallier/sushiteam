@@ -13,7 +13,7 @@ public class Constants {
 	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	public enum lang{en,fr};
-	public static lang language = lang.en;
+	public static lang language = lang.fr;
 
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
@@ -46,13 +46,10 @@ public class Constants {
 	public static int nbPlayer = 1;
 	//Should be false	
 	public static final boolean cheatEnabled = true;
-	//public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
-	//public static final boolean bossDebug =  false;
-	//public static final boolean mobDebug = true;
 
 	//Should be true
-	public static final boolean showGUIScreen = true;
+	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = true;
 	
 	public static final int healbox = 2;
@@ -103,31 +100,10 @@ public class Constants {
 	public static final float FogSlow = 0.65f;
 	public static final float mobSpeed = 8;
 	
-	//Waves
-	/*,
-	public static final int bomberWave = 9;
-	public static final int hordeWave = 11;
-	
-	public static final float bomberBudget = 8;
-	public static final float hordeBudget = 5;
-	public static final float leaderBudget = 100;
-	public static final float mobBudget = 10;
-	*/
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
 	public static final String leaderBoardNameDesktop= "lonestars-kong";
 	public static final String leaderBoardNameMobile = "lonestars-mobile";
-	/*
-	public static int SpitterWave = 4;
-	public static int SplatcherWave = 8;
-	public static int HasteWave = 16;
-	public static int MasherWave = 13;
-	public static int RallyWave = 17;
-	public static int SpitterWave = 0;
-	public static int SplatcherWave = 0;
-	public static int HasteWave = 0;
-	public static int MasherWave = 0;
-	public static int RallyWave = 0;
-	//*/
+	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();

@@ -89,7 +89,9 @@ public abstract class GameLevel {
 	}
 
 	public DropType reward(int id) {
-		return rewards.get(id);
+		if(id>0 && id<rewards.size)
+			return rewards.get(id);
+		else return DropType.none;
 	}
 
 	public WaveType getSubWaveType(int waveId, int subWaveId) {
@@ -119,6 +121,7 @@ public abstract class GameLevel {
 		Boolean isBoss = false;
 		
 		if(waveId < waves.size)	subWaves = waves.get(waveId);
+		if(subWaves != null)
 			isBoss = subWaves.containsKey(WaveType.BossWave);
 		return isBoss;
 	}

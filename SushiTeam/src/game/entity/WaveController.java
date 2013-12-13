@@ -41,7 +41,7 @@ import game.message.ScoreMessage;
 import game.message.SushiMessageType;
 
 /**
- * Should use the current level data to produce waves
+ * Use the current level data to produce waves
  * @author Godjam
  *
  */

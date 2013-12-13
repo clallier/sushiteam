@@ -244,6 +244,6 @@ public class SushiController extends SimulationController {
 		this.TILE_W = w;
 		this.TILE_H = h;
 		this.WORLD_W = TILE_W * TILE_SIZE;
-		this.WORLD_W = TILE_H * TILE_SIZE;
+		this.WORLD_H = TILE_H * TILE_SIZE;
 	}
 }

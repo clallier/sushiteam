@@ -6,6 +6,7 @@ import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
 import game.Constants.Block;
+import game.SushiController;
 import game.Textures;
 
 public class SimulationMap extends Entity {
@@ -26,7 +27,7 @@ public class SimulationMap extends Entity {
 	@Override
 	protected Vector2 initSize() {
 		mSimController.setWorldSize(w, h);
-		return new Vector2(mSimController.WORLD_W, mSimController.WORLD_H);
+		return new Vector2(mSimController.WORLD_W, mSimController.WORLD_H); //in pix
 	}
 
 	@Override
@@ -86,13 +87,17 @@ public class SimulationMap extends Entity {
 				
 				// indestructible walls
 				if(currentMap.get(j, i) == Block.Wall.ordinal()) {
-					Wall wall = (Wall) mSimController.createEntity(new Wall(), i, j);
+					Wall wall = (Wall) mSimController.createEntity(new Wall(), 
+							i*SushiController.TILE_SIZE, 
+							j*SushiController.TILE_SIZE);
 					mSimController.addObstacle(wall);
 				}
 				
 				// barricades
 				else if (currentMap.get(j, i) == Block.Barricade.ordinal()) {
-					BarricadeWall barricade = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), i, j);
+					BarricadeWall barricade = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 
+							i*SushiController.TILE_SIZE, 
+							j*SushiController.TILE_SIZE);
 					mSimController.addObstacle(barricade); //TODO 
 				}
 			}

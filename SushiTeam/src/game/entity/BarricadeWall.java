@@ -13,8 +13,8 @@ import game.behavior.tags.AllyTag;
 public class BarricadeWall extends Entity {
 
 	PolygonShape wall;
-	private float height;
-	private float width;
+	private float height=1;
+	private float width=1;
 	private float speed = 10;
 	private float w = 0.5f;
 	private float h = 0.5f;
