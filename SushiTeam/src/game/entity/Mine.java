@@ -7,8 +7,8 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
-import game.Models;
 import game.behavior.collision.Explode;
+import game.constants.Models;
 
 
 public class Mine extends Entity{

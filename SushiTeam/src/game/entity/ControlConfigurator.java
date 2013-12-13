@@ -2,7 +2,7 @@ package game.entity;
 
 import engine.entity.Entity;
 import engine.gui.ControlGUI;
-import game.Constants;
+import game.constants.Constants;
 
 public class ControlConfigurator extends Entity { 
 	

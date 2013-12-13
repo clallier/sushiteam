@@ -9,9 +9,9 @@ import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
-import game.Constants;
 import game.behavior.AnimSwapper;
 import game.behavior.tags.CollectableTag;
+import game.constants.Constants;
 
 public class Box extends Entity {
 

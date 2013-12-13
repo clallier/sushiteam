@@ -1,7 +1,7 @@
 package game.levels;
 
-import game.Constants.DropType;
-import game.Constants.WaveType;
+import game.constants.Constants.DropType;
+import game.constants.Constants.WaveType;
 import game.entity.CleanWavesCondition;
 
 

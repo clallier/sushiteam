@@ -1,4 +1,4 @@
-package game;
+package game.constants;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
@@ -13,7 +13,7 @@ public class Constants {
 	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	public enum lang{en,fr};
-	public static lang language = lang.fr;
+	public static lang language = lang.en;
 
 
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
@@ -58,7 +58,7 @@ public class Constants {
 	
 	//Hard mode game constants
 	public static boolean hard = true;
-	public static final float HHp = 15;
+	public static final float HHp = 1;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;

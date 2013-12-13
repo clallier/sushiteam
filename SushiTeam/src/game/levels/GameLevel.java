@@ -1,8 +1,8 @@
 package game.levels;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.Constants.DropType;
-import game.Constants.WaveType;
+import game.constants.Constants.DropType;
+import game.constants.Constants.WaveType;
 import game.entity.CleanWavesCondition;
 
 import com.badlogic.gdx.utils.Array;

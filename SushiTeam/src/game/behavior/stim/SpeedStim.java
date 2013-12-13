@@ -1,7 +1,7 @@
 package game.behavior.stim;
 
 import engine.render.OrientedAnim;
-import game.Models;
+import game.constants.Models;
 import game.message.SpeedStimMsg;
 
 public class SpeedStim extends Stim{

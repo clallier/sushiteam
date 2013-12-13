@@ -1,8 +1,8 @@
 package game.factory;
 
 import game.SubWaveInfos;
-import game.Constants.MobType;
-import game.Constants.WaveType;
+import game.constants.Constants.MobType;
+import game.constants.Constants.WaveType;
 
 public class WaveFactory {
 

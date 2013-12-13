@@ -11,7 +11,7 @@ import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
-import game.Textures;
+import game.constants.Textures;
 import game.entity.mobs.Mob;
 
 public class MobGUI extends LayoutBehavior{

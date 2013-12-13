@@ -2,9 +2,9 @@ package game.behavior;
 
 import engine.behavior.Behavior;
 import engine.message.PlaySound;
-import game.Constants;
-import game.Sounds;
 import game.behavior.collision.FOV;
+import game.constants.Constants;
+import game.constants.Sounds;
 import game.message.DammageMessage;
 
 public class AcidDammage extends Behavior{

@@ -3,7 +3,7 @@ package game.behavior.weapon;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
+import game.constants.Constants;
 
 public class Gun extends BaseGun {
 

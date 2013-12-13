@@ -3,8 +3,8 @@ package game.behavior.collision.collectable;
 import engine.entity.BouncingNotification;
 import engine.entity.Entity;
 import engine.entity.Notification;
-import game.Constants;
 import game.behavior.tags.HeroTAG;
+import game.constants.Constants;
 import game.entity.SushiHero;
 import game.message.DammageMessage;
 

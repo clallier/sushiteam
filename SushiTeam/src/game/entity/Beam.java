@@ -7,8 +7,8 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.collision.Dammage;
+import game.constants.Textures;
 
 public class Beam extends Projectile{
 

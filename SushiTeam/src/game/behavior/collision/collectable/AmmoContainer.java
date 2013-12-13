@@ -5,8 +5,8 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.message.PlaySound;
 import game.Ammo;
-import game.Sounds;
 import game.behavior.tags.HeroTAG;
+import game.constants.Sounds;
 import game.entity.SushiHero;
 
 public class AmmoContainer extends Collectable{

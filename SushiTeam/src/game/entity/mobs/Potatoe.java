@@ -1,10 +1,10 @@
 package game.entity.mobs;
 
 import engine.render.OrientedAnim;
-import game.Constants;
-import game.Models;
-import game.SlowFog;
 import game.behavior.AnimSwapper;
+import game.behavior.SlowFog;
+import game.constants.Constants;
+import game.constants.Models;
 
 import com.badlogic.gdx.utils.ObjectMap;
 

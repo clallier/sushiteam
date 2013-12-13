@@ -1,7 +1,7 @@
 package game.entity.mobs;
 
-import game.Models;
 import game.behavior.HasteAura;
+import game.constants.Models;
 
 public class LeekHaste extends Leek {
 	@Override

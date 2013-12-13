@@ -2,9 +2,7 @@ package game.state;
 
 import engine.entity.Entity;
 import game.behavior.collision.WaypointListener;
-
 import com.badlogic.gdx.math.Vector2;
-
 
 public class RandomMotion extends MoveState {
 	Vector2 mDirection;

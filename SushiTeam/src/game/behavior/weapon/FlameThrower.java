@@ -7,10 +7,10 @@ import engine.message.PlaySound.Order;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
-import game.Constants;
-import game.Models;
-import game.Sounds;
-import game.Textures;
+import game.constants.Constants;
+import game.constants.Models;
+import game.constants.Sounds;
+import game.constants.Textures;
 import game.entity.Flame;
 
 import com.badlogic.gdx.math.MathUtils;

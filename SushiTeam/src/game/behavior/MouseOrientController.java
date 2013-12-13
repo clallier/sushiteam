@@ -3,7 +3,6 @@ package game.behavior;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import game.OrientController;
 
 public class MouseOrientController extends OrientController{
 

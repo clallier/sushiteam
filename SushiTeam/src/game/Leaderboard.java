@@ -18,6 +18,7 @@ import engine.ILeaderboard;
 import engine.IPlayerScore;
 import engine.SimulationController;
 import engine.entity.Entity;
+import game.constants.Constants;
 
 public abstract class Leaderboard implements ILeaderboard{
 	

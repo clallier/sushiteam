@@ -1,7 +1,7 @@
 package game.factory;
 
 import engine.entity.Entity;
-import game.Constants.Block;
+import game.constants.Constants.Block;
 import game.entity.BarricadeWall;
 
 public class BlockFactory {

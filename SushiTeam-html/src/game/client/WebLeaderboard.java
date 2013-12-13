@@ -2,8 +2,8 @@ package game.client;
 
 import engine.IPlayerScore;
 import engine.defines.EngineValues;
-import game.Constants;
 import game.Leaderboard;
+import game.constants.Constants;
 
 import com.google.gwt.http.client.URL;
 import com.google.gwt.jsonp.client.JsonpRequestBuilder;

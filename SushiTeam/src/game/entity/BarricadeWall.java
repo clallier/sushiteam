@@ -5,10 +5,10 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.Dammageable;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
+import game.constants.Textures;
 
 public class BarricadeWall extends Entity {
 

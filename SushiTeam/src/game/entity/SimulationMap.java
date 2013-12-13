@@ -5,9 +5,9 @@ import com.badlogic.gdx.math.Vector2;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.Constants.Block;
 import game.SushiController;
-import game.Textures;
+import game.constants.Constants.Block;
+import game.constants.Textures;
 
 public class SimulationMap extends Entity {
 

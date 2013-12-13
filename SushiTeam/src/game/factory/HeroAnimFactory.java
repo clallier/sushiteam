@@ -4,10 +4,10 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.render.OrientedAnim;
-import game.Constants;
-import game.Constants.HeroIdentity;
-import game.Models;
-import game.Textures;
+import game.constants.Constants;
+import game.constants.Models;
+import game.constants.Textures;
+import game.constants.Constants.HeroIdentity;
 
 public class HeroAnimFactory {
 	public static ObjectMap<String, OrientedAnim> create(HeroIdentity hero) {

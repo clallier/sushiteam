@@ -5,9 +5,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.PheromonBeacon;
 import game.behavior.collision.DropOnCollide;
+import game.constants.Textures;
 
 public class PheromonVial extends Entity{
 

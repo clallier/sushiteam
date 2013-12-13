@@ -2,8 +2,8 @@ package game.behavior;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import game.Constants;
 import game.behavior.collision.FOV;
+import game.constants.Constants;
 import game.message.SpeedStimMsg;
 
 public class HasteAura extends FOV{

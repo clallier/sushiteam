@@ -1,6 +1,7 @@
 package game;
 
-import game.Constants.MobType;
+
+import game.constants.Constants.MobType;
 
 import com.badlogic.gdx.utils.ArrayMap;
 

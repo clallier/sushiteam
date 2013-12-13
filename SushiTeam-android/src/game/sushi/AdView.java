@@ -1,7 +1,7 @@
 package game.sushi;
 
 import engine.defines.EngineValues;
-import game.Constants;
+import game.constants.Constants;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;

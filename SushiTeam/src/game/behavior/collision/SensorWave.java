@@ -3,7 +3,7 @@ package game.behavior.collision;
 import engine.SimulationController;
 import engine.entity.Entity;
 import engine.message.PlaySound;
-import game.Sounds;
+import game.constants.Sounds;
 import game.entity.Projectile;
 import game.entity.SensorBullet;
 

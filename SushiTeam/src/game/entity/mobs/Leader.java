@@ -3,10 +3,10 @@ package game.entity.mobs;
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.render.OrientedAnim;
-import game.Constants;
-import game.Models;
 import game.behavior.AnimSwapper;
 import game.behavior.tags.LeaderBehavior;
+import game.constants.Constants;
+import game.constants.Models;
 
 public class Leader extends Mob{
 

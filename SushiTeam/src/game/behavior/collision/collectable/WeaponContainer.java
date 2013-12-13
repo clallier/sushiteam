@@ -7,9 +7,9 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
-import game.Sounds;
 import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
+import game.constants.Sounds;
 import game.entity.SushiHero;
 
 import com.badlogic.gdx.utils.Array;

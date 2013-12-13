@@ -2,7 +2,6 @@ package game.state;
 
 import engine.entity.Entity;
 import game.behavior.collision.FOV;
-
 import com.badlogic.gdx.math.Vector2;
 
 public class ChargeToTarget extends ChargeTo {

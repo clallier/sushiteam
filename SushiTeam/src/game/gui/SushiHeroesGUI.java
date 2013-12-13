@@ -7,7 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.gui.HeroesGUI;
-import game.Textures;
+import game.constants.Textures;
 import game.entity.SushiHero;
 
 public class SushiHeroesGUI extends HeroesGUI {

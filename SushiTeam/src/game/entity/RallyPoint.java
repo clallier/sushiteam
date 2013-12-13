@@ -6,7 +6,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import engine.behavior.TextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
-import game.Textures;
+import game.constants.Textures;
 import game.message.RallyingMessage;
 
 public class RallyPoint extends Entity {

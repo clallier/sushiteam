@@ -5,10 +5,10 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.Dammageable;
+import game.constants.Textures;
 
-public class testWall extends Entity {
+public class TestWall extends Entity {
 
 	PolygonShape wall;
 	public  Dammageable dammage;
@@ -41,7 +41,6 @@ public class testWall extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-
 	}
 
 }

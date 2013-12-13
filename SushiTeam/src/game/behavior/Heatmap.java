@@ -17,9 +17,10 @@ import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
 import game.SushiController;
-import game.Textures;
 
 public class Heatmap extends Behavior{
+
+	public static boolean debugdisplay = false;
 
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
@@ -44,6 +45,7 @@ public class Heatmap extends Behavior{
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
+		if(debugdisplay){
 		for(int col = 0; col < w;col ++){
 			for(int line = 0; line < h ;line++){
 				GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),
@@ -53,6 +55,7 @@ public class Heatmap extends Behavior{
 				debug.add(t, c.line, c.col);
 			}
 		}
+	}
 	}
 
 	public void addActor(HeatActor a){
@@ -95,8 +98,8 @@ public class Heatmap extends Behavior{
 
 			//heatmap.print();
 			//vectorField.print();
-
-			//debugDisplay();
+			if(debugdisplay)
+				debugDisplay();
 			//printArea(mEntity.getBody().getPosition());
 		}
 	}
@@ -242,6 +245,7 @@ public class Heatmap extends Behavior{
 		GridCoord v = getGridCoordFromWorld(position,heatmap);
 		int c = v.col;
 		int l = v.line;
+		if(debugdisplay)
 		debug.get(l, c).getRenderer().setColor(Color.BLUE);
 		System.out.println("----- Print area " + v + " -------");
 
@@ -296,7 +300,6 @@ public class Heatmap extends Behavior{
 		@Override
 		protected void initFixture(){
 			PolygonShape p = new PolygonShape();
-			p.setAsBox(SushiController.TILE_SIZE/2,SushiController.TILE_SIZE/2);
 			Fixture body = getBody().createFixture(p,1f);
 			getBody().setType(BodyType.StaticBody);
 			body.setSensor(true);
@@ -306,8 +309,6 @@ public class Heatmap extends Behavior{
 		protected void initActions() {
 			super.initActions();
 			TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
-			//r.setTexture(Textures.barricade);
-			r.setSize(SushiController.TILE_SIZE,SushiController.TILE_SIZE);
 			r.setLayer(Layer.AbsoluteGUI);
 		}
 

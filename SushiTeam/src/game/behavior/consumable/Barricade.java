@@ -4,9 +4,9 @@ import com.badlogic.gdx.math.MathUtils;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import game.Textures;
 import game.behavior.consumable.placable.Placable;
-import game.entity.testWall;
+import game.constants.Textures;
+import game.entity.TestWall;
 
 public class Barricade extends Placable{
 
@@ -28,7 +28,7 @@ public class Barricade extends Placable{
 
 	@Override
 	public Entity getModel() {
-		return new testWall();
+		return new TestWall();
 	}
 
 }

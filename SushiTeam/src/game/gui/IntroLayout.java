@@ -18,9 +18,9 @@ import engine.defines.EngineSounds;
 import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.message.PlaySound;
-import game.Constants;
 import game.SushiController;
-import game.Textures;
+import game.constants.Constants;
+import game.constants.Textures;
 
 public class IntroLayout extends LayoutBehavior {
 
@@ -33,7 +33,6 @@ public class IntroLayout extends LayoutBehavior {
 		NinePatchDrawable up = (NinePatchDrawable) skin.getDrawable(EngineTextures.defaultBtnUp);
 		NinePatchDrawable down = (NinePatchDrawable) skin.getDrawable(EngineTextures.defaultBtnDown);
 		BitmapFont fnt = skin.getFont(EngineValues.font);
-		//fnt.setScale(0.5f);
 		TextButtonStyle check = new TextButtonStyle(up,down,down, fnt);
 		
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
@@ -63,9 +62,9 @@ public class IntroLayout extends LayoutBehavior {
 	public void start(){
 		SushiController c = (SushiController) mSimController;
 		if(SimulationController.isMobileDevice()){
-			c.createGameScreen(null);
+			c.switchScene("Scenario", true);
 		}else
-			c.createControlScreen();
+			c.switchScene("Config", true);
 	}
 	
 	float time = Constants.screenTTL;
