@@ -8,6 +8,11 @@ import game.Models;
 import game.behavior.AnimSwapper;
 
 public class Leek extends Mob {
+	@Override
+	protected void initActions() {
+		super.initActions();
+		initFsm(null);
+	}
 	
 	protected void initTexture () {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();

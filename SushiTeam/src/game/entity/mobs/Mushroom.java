@@ -5,6 +5,8 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.render.OrientedAnim;
 import game.Constants;
 import game.Models;
+import game.behavior.skill.FireWeapon;
+import game.behavior.skill.Skill;
 import game.behavior.weapon.Spit;
 import game.behavior.AnimSwapper;
 
@@ -13,7 +15,8 @@ public class Mushroom extends Mob{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new Spit());
+		Skill skill = new FireWeapon(new Spit()); skill.setCooldown(3000); skill.setExecTime(100);
+		initFsm(skill);
 	}
 	
 	protected void initTexture() {

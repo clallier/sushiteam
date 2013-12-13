@@ -4,63 +4,55 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.Trigger;
 import engine.entity.Entity;
-import game.Constants;
+import game.SubWaveInfos;
+import game.Constants.DropType;
 import game.Constants.MobType;
-import game.behavior.MobDropOnDeath.dropType;
-import game.behavior.skill.Skill;
 import game.entity.WaveController;
-import game.entity.mobs.Boss;
 import game.entity.mobs.Mob;
 import game.factory.MobFactory;
-import game.genetics.SkillSet;
-import game.genetics.WaveGenome;
 
-public class SpawnPoint extends Trigger{
+public class SpawnPoint extends Trigger {
 
-	int nbMob;
-	int mobs;
 	double mobPerStep;
 	float speed;
 	boolean init;
 	Rectangle area;
-	Vector2 direction;
-	Array<MobType> spawns = new Array<MobType>();
-	Array<Entity> spawned = new Array<Entity>();
-	WaveGenome genome;
+	Array<MobType> toSpawn = new Array<MobType>();
+	Array<Mob> spawned = new Array<Mob>();
+	SubWaveInfos genome;
 	WaveController waveController;
+	Array<DropType> drops;
 
-	ObjectMap<Integer, dropType> drops = new ObjectMap<Integer, MobDropOnDeath.dropType>();
-
-	public void init(WaveController waveController, WaveGenome genome,Rectangle area,MobType spawn,double mobPerStep,Vector2 dir, float speed,Array<dropType> drop){
+	public void init(WaveController waveController, SubWaveInfos genome, Rectangle area, Array<DropType> drops){
 		this.waveController = waveController;
 		this.area = area;
 		this.genome = genome;
-		this.spawns.add(spawn);
-		this.mobPerStep = mobPerStep;
-		nbMob = genome.getRepartition(0);
-		this.mobs = nbMob;
-		this.direction = dir.cpy();
-		this.speed = speed;
-		this.init =  true;
-		/*Initialize drop*/
-		int i = 1;
-		for (dropType d : drop) {
-			int id = nbMob-i; 
-			drops.put(id, d);
-			i++;
+		this.drops = drops;
+		this.mobPerStep = 2;
+				
+		// fill toSpawn with <popSize> number of MobType, randomly picked from genome.pop
+		for(int i=0; i< genome.popSize; ++i) {
+			Float r = MathUtils.random.nextFloat();
+			
+			for(int j=0;j<genome.mobType.size;++j) {
+				if(r<genome.mobType.getValueAt(j)){
+					this.toSpawn.add( genome.mobType.getKeyAt(j) );
+					continue;
+				}
+			}
 		}
+		
+		init = true;
 	}
 
 
 	@Override
 	public void run() {
-		Iterator<Entity> it = spawned.iterator();
+		Iterator<Mob> it = spawned.iterator();
 		while(it.hasNext()) {
 			Entity n = it.next();
 			if(n == null || n.isDead()){
@@ -76,46 +68,25 @@ public class SpawnPoint extends Trigger{
 		if(r < 1){
 			r = 1;
 		}
-		if(Constants.simulation)
-			r = nbMob;
 
 		for(int i = 0; i < r;i++){
-			if(nbMob <= 0)return;
+			if(toSpawn.size == 0)return;
 			generateNewMob();
-			nbMob--;
 		}
 	}
 
 
 	protected void generateNewMob() {
-		int e = MathUtils.random.nextInt(spawns.size);
 		int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
 		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
-		int id = mobs - nbMob;
-		Mob mob = (MobFactory.create(spawns.get(e)));
+		
+		Mob mob = (MobFactory.create(toSpawn.pop()));
 		mSimController.createEntity(mob, x, y);
-		mob.setFovRadius(9f);
-		if(drops.containsKey(id)){
-			mob.createBehavior(new MobDropOnDeath(waveController,drops.get(id)));
-		}
-		spawned.add(mob);	
-		SkillSet genes = genome.getPopSkills(id);
-		initMob(mob,genes);
-	}
 
-	protected void initMob(Entity mob,SkillSet genes) {
-		if(mob instanceof Mob) {
-			Mob b = (Mob)mob;
-			if(mob instanceof Boss){
-				b.initFsm(genes.mv,null,waveController.getWaveId());
-				b.setValues(waveController, speed, direction.x, direction.y);
-			}else{
-				Skill s = genes.createSkill(b);
-				genes.createBehavior(b);
-				b.initFsm(genes.mv,s,waveController.getWaveId());
-				b.setValues(waveController, speed, direction.x, direction.y);
-			}
-		}
+		if(MathUtils.random.nextFloat() < drops.size / genome.popSize)
+			mob.createBehavior(new MobDropOnDeath(waveController,drops.pop()));
+
+		spawned.add(mob);
 	}
 
 	public void clear(){
@@ -127,7 +98,7 @@ public class SpawnPoint extends Trigger{
 	}
 
 	public boolean isOver() {
-		return nbMob <= 0 && spawned.size == 0;
+		return toSpawn.size == 0 && spawned.size == 0;
 	}
 
 

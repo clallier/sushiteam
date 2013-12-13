@@ -12,17 +12,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
-import engine.fsm.FSM;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import game.Constants;
 import game.Constants.HeroIdentity;
 import game.Models;
 import game.OrientController;
-import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
-import game.behavior.FSMBehaviour;
 import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.behavior.MouseOrientController;
@@ -35,7 +32,6 @@ import game.behavior.weapon.Weapon;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
 import game.message.KillCount;
-import game.state.Charge;
 
 public class SushiHero extends Hero implements HeatActor{
 
@@ -80,27 +76,20 @@ public class SushiHero extends Hero implements HeatActor{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		heatmap = (Heatmap) createBehavior(new Heatmap(this, (SushiController.TILE_SIZE*gridScale), (SushiController.TILE_SIZE*gridScale)));
+		heatmap = (Heatmap) createBehavior(new Heatmap(this, mSimController.TILE_W, mSimController.TILE_H));
 		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
-		if(Constants.simulation){
-			FSMBehaviour fsmb = (FSMBehaviour) createBehavior(new FSMBehaviour());		
-			FSM fsm = fsmb.getFsm();
-			Charge s = (Charge) fsm.createState(new Charge(this));
-			dammageable.setValues(1000f, 1000f); //GOD MODE!
-			s.setOrientation(0, 1);
+		createBehavior(new MoveController());
+		if(mouse){
+			orientController = (OrientController) createBehavior(new MouseOrientController());
 		}else{
-			createBehavior(new MoveController());
-			if(mouse){
-				orientController = (OrientController) createBehavior(new MouseOrientController());
-			}else{
-				orientController = (OrientController)createBehavior(new OrientController(lock));
+			orientController = (OrientController)createBehavior(new OrientController(lock));
 
-			}
-			dammageable.setValues(Constants.heroHp, 0f);
-			if(Constants.hard)
-				dammageable.setValues(Constants.HHp, 0);
 		}
+		dammageable.setValues(Constants.heroHp, 0f);
+		if(Constants.hard)
+			dammageable.setValues(Constants.HHp, 0);
+		
 		createBehavior(new HeroTAG());
 		createBehavior(new AllyTag());
 		createBehavior(new Interaction());
@@ -115,7 +104,6 @@ public class SushiHero extends Hero implements HeatActor{
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 		swapper.setMod("shadow", Models.shadow);
-
 	}
 
 

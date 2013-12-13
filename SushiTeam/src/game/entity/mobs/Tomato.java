@@ -14,6 +14,7 @@ public class Tomato extends Mob {
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new MobSuicide());
+		initFsm(null);
 	}
 	
 	protected void initTexture() {

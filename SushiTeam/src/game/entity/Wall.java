@@ -11,6 +11,7 @@ import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.Constants;
+import game.SushiController;
 import game.Textures;
 import game.behavior.tags.WallTAG;
 import game.message.DestroyWall;
@@ -44,10 +45,10 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(Constants.buildinSize.x, Constants.buildinSize.y);
+		p.setAsBox(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
-		setSize(Constants.buildinSize.x, Constants.buildinSize.y);
+		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
 	}
 	
 	@Override

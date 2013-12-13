@@ -15,6 +15,7 @@ public class Leader extends Mob{
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new LeaderBehavior());
+		initFsm(null);
 	}
 
 	

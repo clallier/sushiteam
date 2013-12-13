@@ -15,7 +15,6 @@ import game.behavior.skill.Skill;
 import game.behavior.weapon.BossLaser;
 import game.behavior.weapon.BossScanner;
 import game.behavior.weapon.Weapon;
-import game.genetics.MoveGene;
 import game.state.ChargeTo;
 import game.state.ChargeToTarget;
 import game.state.ChargeTowardCenter;
@@ -56,6 +55,7 @@ public class Boss extends Mob{
 		super.initActions();
 		removeBehavior(Bash.class);
 		score = 5009;
+		initFsm(null);
 	}
 	
 
@@ -70,15 +70,15 @@ public class Boss extends Mob{
 	}
 	
 	@Override
-	public void initFsm(MoveGene mv, Skill s,int waveId){
-		bossId = waveId/Constants.waveCycle;
+	public void initFsm(Skill s){
+		bossId = 1/Constants.waveCycle;
 		if(bossId == 0)
 			bossId = 1;
 		getDammage().setValues((float) (20*(bossId)), 0);
 
 
 		Vector2 p = getBody().getPosition();
-		Vector2 c = new Vector2(p.x,(Constants.worldw/2-p.y)/2+Constants.worldh/2);
+		Vector2 c = new Vector2(p.x,(mSimController.WORLD_W/2-p.y)/2+mSimController.WORLD_H/2);
 		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId, bossId));
 		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
 

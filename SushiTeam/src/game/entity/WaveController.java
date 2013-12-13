@@ -15,11 +15,11 @@ import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
 import game.Ammo.AmmoType;
 import game.Constants;
-import game.Constants.Drop;
-import game.Constants.MobType;
+import game.Constants.Block;
+import game.Constants.DropType;
 import game.Constants.WeaponDrop;
 import game.Sounds;
-import game.behavior.MobDropOnDeath.dropType;
+import game.SubWaveInfos;
 import game.behavior.SpawnPoint;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
@@ -32,40 +32,65 @@ import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
 import game.entity.boxes.LifeBox;
 import game.entity.boxes.WeaponBox;
+import game.factory.WaveFactory;
 import game.factory.WeaponFactory;
-import game.genetics.GeneticController;
-import game.genetics.WaveGenome;
 import game.gui.WaveGUI;
-import game.message.DestroyWall;
+import game.levels.GameLevel;
 import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
 
+/**
+ * Should use the current level data to produce waves
+ * @author Godjam
+ *
+ */
 public class WaveController extends Entity {
-	Array<SpawnPoint> waves = new Array<SpawnPoint>();
+	Array<SpawnPoint> spawnPoints = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
-	GeneticController genc = new GeneticController();
-	int id = 0;
-	int cycle = Constants.waveCycle;
+	Rectangle dropZone;
+	int waveId = 0;
 	int score = 0;
-	int maxLvl = 100;
-
+	
 	protected float chainModifierTime = Constants.chainReleaseTime;
 	protected float chainModifier = 0;
+	int decRate = 1;
 	public float gameScore = 0;
 	public float timeLimit = Constants.waveTimeLimit;
 	private float transitionTime = Constants.waveTransition;
 
 	public float timeAtMax = 0;
 	public float time = 0;
+	
+	boolean n = false;
+	boolean p;
+	private GameLevel currentLevel;
 
-	float consoDrop = Constants.consoPerCycle/cycle;
-	private WaveGenome g;
+	public WaveController(GameLevel currentLevel) {
+		this.currentLevel = currentLevel;
+	}
+
+	private void generateZones() {
+		for(int i=0 ; i<currentLevel.getMap().getWidth(); ++i ){
+			for(int j=0 ; j<currentLevel.getMap().getHeight(); ++j ){
+				
+				// spawn points
+				if(currentLevel.getMap().get(j, i) == Block.SpawnPoint.ordinal()) {
+					areas.add(new Rectangle(i, j, 1, 1));
+				}
+				
+				// drop zone
+				else if (currentLevel.getMap().get(j, i) == Block.DropZone.ordinal()) {
+					dropZone = new Rectangle(i, j, 1, 1);
+				}
+			}
+		}
+	}
 
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		areas.add(new Rectangle(Constants.worldw-1,Constants.worldh/2-Constants.worldh/4,1,Constants.worldh/2));
+		generateZones();
 	}
 
 	@Override
@@ -95,8 +120,6 @@ public class WaveController extends Entity {
 		return super.sendMessage(msg);
 	}
 
-	boolean n = false;
-	boolean p;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
@@ -109,14 +132,13 @@ public class WaveController extends Entity {
 			n = false;
 
 
-		
 		time += dTime;
 		if(chainModifier == 50)
 			timeAtMax += dTime;
 		if(timeLimit >0)
 			timeLimit -= dTime;
 
-		if(areWavesOver()){
+		if(areSubwavesOver()){
 			if(timeLimit > 0){
 				addScore(Math.min(timeLimit, 30*dTime)/1000*37);
 				timeLimit -= 30*dTime;
@@ -136,114 +158,46 @@ public class WaveController extends Entity {
 	}
 
 	private void addScore(float f) {
-		gameScore += (id)*f;
+		gameScore += (waveId)*f;
 	}
 
 	public void next() {
-		if(Constants.simulation){
-			deleteWaves(); //Clear mobs after every wave for simulation!
-			for (Entity p : mSimController.getPlayers()) {
-				p.getBody().setTransform(10, Constants.worldh/2, 0);
-			}
-			submitScore();
-			score = 0;
-			if(getWaveId() >= maxLvl)
-				id = 0;
-		}else{
-			upgradeBackup();
-			drop();	
-		}
-		
-		id++;
-		
-		if(getWaveId()%cycle == 1 || isBoss())
-			mSimController.sendMessage(new PlaySound(Sounds.breakALeg, -1, true, false, Order.play));
-		
-		timeLimit = Constants.waveTimeLimit;
-		if(isBoss())
-			timeLimit+=20000;
-		transitionTime = Constants.waveTransition;
-		
-		SpawnPoint w = null;
-		clearWaves();
-		
-		int timer = 1;
-		if(Constants.simulation)
-			timer = 0;
-		
-		float x = 0;
-		float y = 0;
 
-
-		if(isBoss() && !(areas.size > 20) && !Constants.simulation){
-			x = (Constants.worldw/6 + MathUtils.random(Constants.worldw/2));
-			y = (Constants.worldh-Constants.buildinSize.y*2);
-
-			SpawnBoss(timer,new Vector2(x,y));
-			x = (Constants.worldw/8 + MathUtils.random(Constants.worldw/2));
-			y = Constants.buildinSize.y*2;
-			if(getWaveId() >6)
-				SpawnBoss(timer,new Vector2(x,y));
-		}
-		int  area = 0;
-
+		upgradeBackup();
+		if(waveId> 0)
+			drop(currentLevel.reward(waveId-1));
+		playMusic();
+		updateTimeLimit();
+		clearSubWaves();
+		++waveId;
+		
+		SpawnPoint w = null; 
+		int subWaveId = 0;
 		for (Rectangle a : areas) {
-			g = genc.getWave(computeBudget()/areas.size,getWaveId());
-			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
-			Vector2 p = new Vector2(0,0);
-			p.x = Constants.worldw/2;
-			p.y = Constants.worldh/2;
-			p.x -= a.x+a.width/2;
-			p.y -= a.y+a.height/2;
-			Array<dropType> drops = new Array<dropType>();
-			if(area == 0){
-				drops.add(dropType.life);
-
-				drops.add(dropType.stim);
-			}
-			area ++;
-
-			w.init(this, g,a, MobType.Mob,g.getRepartition(0)/10f,p,getWaveSpeed(),drops);
-			addWave(w);
+			SubWaveInfos subWave = WaveFactory.create(	currentLevel.getSubWaveType(waveId, subWaveId), 
+														currentLevel.getSubWaveCount(waveId, subWaveId));
+			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
+			w.init(this, subWave, a, currentLevel.loots(waveId));
+			addSpawnPoint(w);
+			++subWaveId;
 		}
 		addScore(137);
 	}
 
-
-	private void SpawnBoss(int timer,Vector2 pos) {
-		g = genc.getBoss();
-		float x = pos.x;
-		float y = pos.y;
-		int size = 2;
-		Rectangle area = new Rectangle(x-Constants.buildinSize.x*2*size/2,y,size*Constants.buildinSize.x*2,Constants.buildinSize.y*2);
-		areas.add(area);
-		SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, timer, -2);
-		Vector2 p = new Vector2(Constants.w/2,Constants.h/2);
-		p.x -= area.x;
-		p.y -= area.y;
-		Array<dropType> drops = new Array<dropType>();
-		drops.add(dropType.overdrive);
-		w.init(this, g,area, MobType.Boss,2,p,getWaveSpeed(),drops);
-		addWave(w);
-		size = 4;
-		Rectangle r = new Rectangle(x-Constants.buildinSize.x*2*size/2,y-2*Constants.buildinSize.y,size*Constants.buildinSize.x*2,Constants.buildinSize.y*8);
-		mSimController.sendMessage(new DestroyWall(r));
+	private void updateTimeLimit() {
+		timeLimit = Constants.waveTimeLimit;
+		if(isBoss())
+			timeLimit+=20000;
+		transitionTime = Constants.waveTransition;
 	}
 
-	public void addWave(SpawnPoint w){
-		waves.add(w);
+	private void playMusic() {
+		if(getWaveId()%5 == 1 || isBoss())
+			mSimController.sendMessage(new PlaySound(Sounds.breakALeg, -1, true, false, Order.play));
 	}
 
-	private float computeBudget() {
-		float w = (1f*id)/cycle;
-		if(isBoss()){
-			return mSimController.getPlayers().size*Constants.BossBaseBudget+mSimController.getPlayers().size*Constants.BossIncBudget*(w-1);
-		}
-		return mSimController.getPlayers().size*Constants.BaseBudget+mSimController.getPlayers().size*Constants.IncBudget*(w);
-	}
-
-	private float getWaveSpeed() {
-		return Constants.mobSpeed;//(6+id/cycle);
+	public void addSpawnPoint(SpawnPoint w){
+		spawnPoints.add(w);
 	}
 
 	public void upgradeBackup(){
@@ -280,34 +234,13 @@ public class WaveController extends Entity {
 		}
 	}
 	
-	public void drop()  {
-		if((getWaveId()+1)%3  == 0){
-			drop(Drop.Weapon);
-		}
+	public void drop(DropType d) {
 		
-		if(getWaveId()%10 == 0){
-			drop(Drop.revive);
-			return;
-		}
-
-		if(isBoss()){
-			drop(Drop.life);
-		}
-		
-		if(getWaveId()%3 == 1){
-			drop(Drop.Conso);
-			return;
-		}
-		
-	}
-
-
-	public void drop(Drop d) {
-		float x = MathUtils.random.nextInt((int) Constants.worldw/4)+5;
-		float y = (int) (MathUtils.random(Constants.worldh/2)+Constants.worldh/4);
+		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
+		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;
 
 		switch (d) {
-		case Ammo:
+		case ammo:
 			AmmoBox a = (AmmoBox) mSimController.createEntity(new AmmoBox(), x, y);
 			Array<Entity> players = mSimController.getPlayers();
 			SushiHero h = (SushiHero) players.get(MathUtils.random(players.size-1));
@@ -316,11 +249,11 @@ public class WaveController extends Entity {
 			else
 				a.setAmmo(AmmoType.Bullet);
 			break;
-		case Conso:
+		case conso:
 			ConsoBox b = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 			break;
-		case Weapon:
+		case weapon:
 			WeaponBox c = new WeaponBox();
 			int i = MathUtils.random.nextInt(Constants.weapons.size);
 			WeaponDrop drop = Constants.weapons.get(i);
@@ -344,23 +277,18 @@ public class WaveController extends Entity {
 		mSimController.sendMessage(new PlaySound(Sounds.drop));
 	}
 
-	void submitScore(){
-		if(g != null)
-			genc.submitWave(g,score);
-	}
-
-	void deleteWaves(){
-		for (SpawnPoint p : waves) {
+	void deleteSpawnPoints(){
+		for (SpawnPoint p : spawnPoints) {
 			p.clear();
 			p.cancel();
 		}
 	}
 
-	public boolean areWavesOver() {
+	public boolean areSubwavesOver() {
 		if(timeLimit <= 0 ){
 			return true;
 		}
-		for (SpawnPoint w  : waves) {
+		for (SpawnPoint w  : spawnPoints) {
 			if(!w.isOver() )
 				return false;
 		}
@@ -371,28 +299,27 @@ public class WaveController extends Entity {
 		return transitionTime <= 0;
 	}
 
-	public Array<SpawnPoint> getWaves() {
-		return waves;
+	public Array<SpawnPoint> getSpawnpoints() {
+		return spawnPoints;
 	}
 
-	public void clearWaves(){
-		for (SpawnPoint p : waves) {
+	public void clearSubWaves(){
+		for (SpawnPoint p : spawnPoints) {
 			if(p.isOver())
 				p.cancel();
 		}
-		waves.clear();
+		spawnPoints.clear();
 	}
 
 	public int getWaveId(){
-		return id;
+		return waveId;
 	}
 
-	public int getCycle() {
-		return cycle;
-	}
-
+	/**
+	 * It's a boss wave if the wavetype is set to boss
+	 */
 	public boolean isBoss() {
-		return getWaveId()%cycle == 0;
+		return currentLevel.isBoss(waveId);
 	}
 
 	public int getTimeUntilNextWave(){
@@ -401,7 +328,7 @@ public class WaveController extends Entity {
 
 	public int getRemaining() {
 		int cnt = 0;
-		for (SpawnPoint p : waves) {
+		for (SpawnPoint p : spawnPoints) {
 			cnt += p.getRemaining();
 		}
 		return cnt;
@@ -409,11 +336,9 @@ public class WaveController extends Entity {
 
 	public void dispose() {
 		super.dispose();
-		deleteWaves();
-		//genc.saveGenomes();
+		deleteSpawnPoints();
 	}
 
-	int decRate = 1;
 	public float updateChainModifier(float modifier) {
 		float v = 1f + chainModifier * Constants.chainBonus;
 		if((modifier <0 &&chainModifier > 0) || (modifier >0 && chainModifier < Constants.maxChain))

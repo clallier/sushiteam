@@ -1,50 +1,146 @@
 package game.levels;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.Constants;
-import game.Constants.ConsoDrop;
-import game.Constants.WeaponDrop;
-import game.behavior.weapon.Weapon;
-import game.entity.boxes.Box;
-import game.genetics.GeneticController.waveType;
+import game.Constants.DropType;
+import game.Constants.WaveType;
+import game.entity.CleanWavesCondition;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 
 /**
  * Represent a game level
  * Used by the SimulationController to store the current level
  * @author Godjam
- *
+ * 
+ * A level is :
+ * 0) An intro phrase : giving the order to the player or the actual wave count (could be null)
+ * 1) A set of waves, each wave is defined by a type (what kind of enemies) plus a number of enemies by wave  
+ * 2) A reward when the level is finished (ex weapon), could be null
+ * 3) A small rewards set (choosen randomly) used as loot after mob's death, could be null
+ * 4) A victory condition (clean all the waves, survive for 2 minutes, catch the flag, etc)
+ * 5) The level map, witch inform of :
+ *      * map size				
+ *      * none					// = 0
+ *      * indestructible walls	// = 1
+ *      * deployed barricades 	// = 2
+ *      * spawn points 			// = 3
+ * 		* the drop zone 		// = 4
+ *      * triggers zones		// = 5+ (TODO)
  */
 public abstract class GameLevel {
-	protected ArrayGrid<Integer> blocks;
+	
+	// sub waves helper
+	protected class SubWaveArray extends ArrayMap<WaveType, Integer> {}
+	
+	protected int waveCount;
+	protected Array<SubWaveArray> waves; 			// type of subwave + number of mob in each subwave
+	protected Array<DropType> rewards; 				// rewards at the end of each wave (could be empty) 
+	protected Array<DropType> loots;				// randomly chosen rewards at the end of each wave (could be empty)
 	protected String intro;
-	protected Array<waveType> waves;
-	protected Array<WeaponDrop> weapons;
-	protected Array<ConsoDrop> loots;
-	protected Entity victoryCondition;
+	protected DropType levelReward;					// reward at the end of the level (could be empty) 
+	protected Entity victoryCondition;				// victory condition 
+	protected ArrayGrid<Integer> blocks;			// the actual 2d level
+	protected SubWaveArray buffer;					// internal subwave array buffer 
 	
-	public GameLevel(int h, int w) {
-		blocks = new ArrayGrid<Integer>(w, h);
-		intro = new String();
-		waves = new Array<waveType>();
-		weapons = new Array<WeaponDrop>();
-		loots = new Array<ConsoDrop>();
-		victoryCondition = new Entity(); // TODO
+	
+	public GameLevel(String intro, int[][] map) {
+		this.intro = intro;
+		setMap(map);
+		this.waveCount = 0;
+		this.waves = new Array<SubWaveArray>();
+		this.rewards = new Array<DropType>();
+		this.loots = new Array<DropType>();
+		this.victoryCondition = new CleanWavesCondition(); // TODO check waveleft == 0 and mobs == 0
 	}
-	
-	/**
-	 * Permit to set the blocks grid
-	 */
-	public abstract void init();
-	
-	private void setGridValue(int x, int y, int value) {
+
+	protected void setGridValue(int x, int y, int value) {
 		blocks.add(value, y, x);
 	}
 	
-	private void addWaveInfos(waveType wave, WeaponDrop weapon, ConsoDrop conso) {
-		waves.add(wave);
-		weapons.add(weapon);
-		loots.add(conso);
+	protected void addSubWave(int count, WaveType wave, DropType reward, DropType[] loots) {
+		if(wave != null)
+			this.buffer.put(wave, count);
+		else this.buffer.put(WaveType.empty, 0);
+	
+		if(reward != null)
+			this.rewards.add(reward);
+		else this.rewards.add(DropType.none);
+		
+		if(loots != null)
+			this.loots.addAll(loots);
+		else this.rewards.add(DropType.none);
+	}
+	
+	protected void beginWave() {
+		if(buffer != null)
+			buffer = null;
+		buffer = new SubWaveArray();
+	}
+	
+	protected void endWave() {
+		waves.add(buffer);
+		buffer = null;
+		waveCount++;
+	}
+
+	public Array<DropType> loots(int id) {
+		return loots;
+	}
+
+	public DropType reward(int id) {
+		return rewards.get(id);
+	}
+
+	public WaveType getSubWaveType(int waveId, int subWaveId) {
+		SubWaveArray subWaves = null;
+		WaveType type = null;
+		
+		if(waveId < waves.size)	subWaves = waves.get(waveId);
+		if(subWaves != null && subWaveId < subWaves.size) 
+			type = subWaves.getKeyAt(subWaveId);
+		
+		return type;
+	}
+
+	public int getSubWaveCount(int waveId, int subWaveId) {
+		SubWaveArray subWaves = null;
+		int count = 0;
+		
+		if(waveId < waves.size)	subWaves = waves.get(waveId);
+		if(subWaves != null && subWaveId < subWaves.size) 
+			count = subWaves.getValueAt(subWaveId);
+		
+		return count;
+	}
+
+	public boolean isBoss(int waveId) {
+		SubWaveArray subWaves = null;
+		Boolean isBoss = false;
+		
+		if(waveId < waves.size)	subWaves = waves.get(waveId);
+			isBoss = subWaves.containsKey(WaveType.BossWave);
+		return isBoss;
+	}
+	
+	private void setMap(int[][] map) {
+		int h = map.length;
+		int w = (h>0)?map[0].length:0;
+		
+		blocks = new ArrayGrid<Integer>(w, h);
+		
+		for(int i=0; i<w; ++i) {
+			for(int j=0; j<h; ++j) {
+				blocks.add(map[j][i], j, i);
+			}
+		}
+	}
+	
+	protected void setVictoryCondition(Entity victoryCondition) {
+		this.victoryCondition = victoryCondition;
+	}
+
+	public ArrayGrid<Integer> getMap() {
+		return blocks;
 	}
 }

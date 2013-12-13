@@ -1,14 +1,15 @@
 package game.state;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.entity.Entity;
-import game.Constants;
+import game.behavior.collision.WaypointListener;
+
+import com.badlogic.gdx.math.Vector2;
 
 
 public class RandomMotion extends MoveState {
 	Vector2 mDirection;
 	float mDelayMax = 400, mDelay = 0;
+	WaypointListener mWaypointListener = null;
 	
 	public RandomMotion(Entity e){
 		super(e);
@@ -17,7 +18,7 @@ public class RandomMotion extends MoveState {
 
 	@Override
 	public void onEnter() {
-		Vector2 v = new Vector2(Constants.worldw/2f,Constants.worldh/2f);
+		Vector2 v = new Vector2(getSimulation().WORLD_W/2f,getSimulation().WORLD_H/2f);
 		Vector2 v2 = v.sub(mEntity.getBody().getPosition());  
 		Vector2 v3 = v2.nor();
 		mDirection = v3;
@@ -59,7 +60,7 @@ public class RandomMotion extends MoveState {
 	}
 
 	protected void changeDirection() {
-		if(mEntity.getBody().getPosition().y > Constants.worldh/2f)
+		if(mEntity.getBody().getPosition().y > getSimulation().WORLD_H/2f)
 			mDirection.rotate(90f);
 		else 
 			mDirection.rotate(-90f);

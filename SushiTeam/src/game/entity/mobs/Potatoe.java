@@ -1,14 +1,12 @@
 package game.entity.mobs;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.render.OrientedAnim;
 import game.Constants;
 import game.Models;
 import game.SlowFog;
 import game.behavior.AnimSwapper;
-import game.behavior.HasteAura;
-import game.behavior.weapon.MobSuicide;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class Potatoe extends Mob {
 
@@ -16,8 +14,9 @@ public class Potatoe extends Mob {
 	protected void initActions() {
 		super.initActions();
 		createBehavior(new SlowFog());
+		initFsm(null);
 	}
-		
+	
 	@Override
 	protected void initTexture () {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
@@ -31,12 +30,7 @@ public class Potatoe extends Mob {
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("shadow", Models.shadow);
 		
-		if(hasBehaviour(HasteAura.class)) {
-			swapper.setMod("karma", Models.karmaBlue);
-			
-		if(hasBehaviour(SlowFog.class)) {
-			swapper.setMod("karma", Models.karmaRed);
-			
+		swapper.setMod("karma", Models.karmaRed);
 		setFovRadius(6f);
 	}
 }

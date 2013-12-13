@@ -29,13 +29,12 @@ import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
 import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
-import game.behavior.collision.WaypointListener;
 import game.behavior.skill.Skill;
 import game.entity.WaveController;
-import game.genetics.MoveGene;
 import game.gui.MobGUI;
 import game.message.GameScoreMsg;
 import game.state.ExecSkill;
+import game.state.HeatmapMotion;
 import game.state.MoveState;
 import game.state.StickTarget;
 import game.transition.CooldownReady;
@@ -53,7 +52,6 @@ public abstract class Mob extends Entity implements HeatActor{
 	protected Dammageable dammage;
 	protected OrientedTextureRenderer r;
 	private MobCollider collider;
-	private WaypointListener listener;
 	protected PolygonShape box;
 	AnimSwapper swapper;
 	private Fixture circle;
@@ -82,7 +80,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		// TAG
 		createBehavior(new EnnemyTAG());
 		// CollisionListener
-		listener = (WaypointListener) createBehavior(new WaypointListener());
+//		listener = (WaypointListener) createBehavior(new WaypointListener());
 		collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
@@ -110,14 +108,13 @@ public abstract class Mob extends Entity implements HeatActor{
 		}
 	}
 
-	public void initFsm(MoveGene mv, Skill s, int waveId) {
+	public void initFsm(/*MoveGene mv,*/ Skill s/*, int waveId*/) {
 
 		// seeking
-		mv.behaviour.setEntity(this);
-		MoveState move = (MoveState) fsm.createState(mv.behaviour);
+		MoveState move = (MoveState) fsm.createState(new HeatmapMotion(this));
 		ms = move;
 		ms.setFov(fov);
-		ms.setColliders(listener, collider);
+		ms.setColliders(collider);
 
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)

@@ -39,18 +39,10 @@ public class SushiGame extends Game {
 			EngineValues.viewportH = EngineValues.viewportW = Gdx.graphics.getHeight()/EngineValues.viewportRatio;
 		}
 
-		if(Constants.simulation){ //Simulates game at high speed to generate waves genomes
-			gameScreen = new SimulationGameScreen(
-					new SushiController(board, requestHandler),
-					new SimulationRenderer(mAssets));
-			Gdx.graphics.setVSync(false);
-		}else{
-			Gdx.graphics.setVSync(true);
-			gameScreen = new GameScreen(
-					new SushiController(board, requestHandler),
-					new SimulationRenderer(mAssets));
+		gameScreen = new GameScreen(
+				new SushiController(board, requestHandler),
+				new SimulationRenderer(mAssets));
 
-		}
 		setScreen(gameScreen);
 
 		Gdx.input.setInputProcessor(gameScreen.getInputProcessors());
