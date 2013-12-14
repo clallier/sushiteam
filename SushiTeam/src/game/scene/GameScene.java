@@ -45,8 +45,8 @@ public class GameScene extends Scene{
 		initPlayers();
 
 		getSim().getPlayers().get(0).createBehavior(new FollowCam(
-				SushiController.TILE_SIZE * EngineValues.bodyScale,
-				SushiController.TILE_SIZE * EngineValues.bodyScale));
+				getSim().WORLD_W * EngineValues.bodyScale,
+				getSim().WORLD_H* EngineValues.bodyScale));
 
 		registerEntity(new SushiGUI(), new Vector2());
 		
@@ -62,8 +62,8 @@ public class GameScene extends Scene{
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
 			registerPlayer(new SushiHero(false,true), new Vector2(
-					SushiController.TILE_SIZE / 2, 
-					SushiController.TILE_SIZE / 2),
+					getSim().WORLD_W / 2, 
+					getSim().WORLD_H / 2),
 					new InputData(0, InputType.Keyboard));
 		}else{
 			for (PlayerControlInfo info : infos) {
