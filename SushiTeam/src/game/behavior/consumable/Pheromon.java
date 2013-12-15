@@ -23,7 +23,7 @@ public class Pheromon extends Consumable{
 		double sin = MathUtils.sin(mEntity.getAngle());
 		pos.x += (4)*cos;
 		pos.y += (4)*sin;
-		p.setTransform(pos, mEntity.getBody().getAngle());
+		p.setLocalTransform(pos, mEntity.getBody().getAngle());
 		p.getBody().setAngularVelocity(10);
 		Vector2 vel = new Vector2((float)(8*cos),(float)(8*sin));
 		p.getBody().setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));

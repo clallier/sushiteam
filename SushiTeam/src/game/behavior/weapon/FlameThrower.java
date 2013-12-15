@@ -66,7 +66,7 @@ public class FlameThrower extends Weapon{
 
 			Flame bullet = (Flame) mSimController.createParticle(new Flame(-1,mEntity), new Vector2());
 			if(bullet != null) {
-				bullet.setTransform(p, mEntity.getAngle());
+				bullet.setLocalTransform(p, mEntity.getAngle());
 				Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
 				bullet.getBody().setLinearVelocity(vel);
 				bullets.add(bullet);
@@ -86,7 +86,7 @@ public class FlameThrower extends Weapon{
 					p.x = ent.x + firePoint.getPoint(mEntity.getOrient()).x+d*cos; 
 					p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 					Particle bullet = mSimController.createParticle(new Flame(-1,mEntity), new Vector2());
-					bullet.setTransform(p, mEntity.getBody().getAngle());
+					bullet.setLocalTransform(p, mEntity.getBody().getAngle());
 					Vector2 vel = new Vector2((float)(power*cos)*2,(float)(power*sin)*2);	
 					bullet.getBody().setLinearVelocity(vel);
 					bullets.add(bullet);

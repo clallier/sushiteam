@@ -60,7 +60,7 @@ public class SushiController extends SimulationController {
 			if(Constants.showGUIScreen){
 				switchScene("Splash", true);
 			}else{
-				switchScene("Scenario", true);
+				switchScene("Scenario", true,new Vector2(3,5));//TEST OFFSET
 			}
 		}
 		getSimulationRenderer().setCamPos(WORLD_W * 10/2,

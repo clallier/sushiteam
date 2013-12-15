@@ -53,12 +53,11 @@ public abstract class Weapon extends Behavior{
 
 	public Particle createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
-		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getAngle());
+		bullet.setLocalTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
 		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-		b.setLinearVelocity(vel);
+		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
 		return bullet;
 	}

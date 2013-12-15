@@ -52,7 +52,7 @@ public class SensorWave extends Explode{
 			pos.y += (1)*sin;
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
-			b.setTransform(pos, a+angle);
+			bullet.setLocalTransform(pos, a+angle);
 			bullets.add(bullet);
 			
 		} 

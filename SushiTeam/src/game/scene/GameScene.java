@@ -15,7 +15,6 @@ import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
 import game.PlayerScore;
-import game.SushiController;
 import game.behavior.tags.KO;
 import game.constants.Constants;
 import game.entity.SimulationMap;
@@ -71,8 +70,8 @@ public class GameScene extends Scene{
 				if(d != null)
 					registerPlayer(new SushiHero(d.mouseRot,d.lockRot), 
 							new Vector2(
-									SushiController.TILE_SIZE / 2, 
-									SushiController.TILE_SIZE / 2), d);
+									getSim().WORLD_W / 2, 
+									getSim().WORLD_H / 2), d);
 			}
 		}			
 	}

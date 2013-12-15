@@ -12,4 +12,8 @@ public class Scenario {
 	public static GameLevel getNext() {
 		return createLevel(level++);
 	}
+
+	public static void reset() {
+		level = 0;		
+	}
 }

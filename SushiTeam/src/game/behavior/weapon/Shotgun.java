@@ -64,7 +64,7 @@ public class Shotgun extends Weapon{
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y+ (d)*sin;
 			if(special){
 				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
-				e.setTransform(e.getRelativePosition(), mEntity.getAngle()+a);
+				e.setLocalTransform(e.getRelativePosition(), mEntity.getAngle()+a);
 			}else{
 				createProjectile(p, new ShellBullet(-1,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 			}

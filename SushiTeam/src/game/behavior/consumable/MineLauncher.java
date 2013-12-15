@@ -22,7 +22,7 @@ public class MineLauncher extends Consumable{
 		float sin = MathUtils.sin(a);
 		pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
 		pos.y += (mEntity.getSize().y+ 5 + m.getSize().y)*sin;
-		m.setTransform(pos, a);
+		m.setLocalTransform(pos, a);
 		return true;	
 	}
 	

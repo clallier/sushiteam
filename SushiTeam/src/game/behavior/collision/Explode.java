@@ -2,7 +2,6 @@ package game.behavior.collision;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
@@ -70,6 +69,7 @@ public class Explode extends Collision{
 		} 
 		for (Projectile bullet : bullets) {
 			bullet.getBody().setActive(true);
+			System.out.println(bullet.getRelativePosition());
 			Vector2 pos = mEntity.getRelativePosition();
 			pos.add(bullet.getRelativePosition());
 			bullet.setPosition(pos);

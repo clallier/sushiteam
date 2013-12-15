@@ -80,7 +80,7 @@ public class Heatmap extends Behavior{
 
 	}
 	
-	float p = 200;
+	float p = 2000;
 	float time = p;
 	@Override
 	public void update(float dTime) {

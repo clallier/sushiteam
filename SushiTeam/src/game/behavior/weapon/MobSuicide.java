@@ -43,7 +43,7 @@ public class MobSuicide extends Collision{
 			pos.y += (2)*sin;
 			Vector2 vel = new Vector2((float)(power *cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
-			b.setTransform(pos, a);
+			bullet.setLocalTransform(pos, a);
 			bullets.add(bullet);
 		} 
 	}
