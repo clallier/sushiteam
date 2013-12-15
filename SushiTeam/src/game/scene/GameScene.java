@@ -35,7 +35,7 @@ public class GameScene extends Scene{
 	}
 
 	@Override
-	public void onStart() {
+	public void onStart(Vector2 pos) {
 		
 		mCurrentLevel = Scenario.getNext();
 		// use the Game level to init the SimulationMap 
