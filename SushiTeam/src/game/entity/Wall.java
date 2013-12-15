@@ -30,9 +30,11 @@ public class Wall extends Entity {
 		if(msg.messageType == SushiMessageType.DestroyWall){
 			DestroyWall w = (DestroyWall) msg;
 			Rectangle a = w.area;
-			Vector2 v = getRelativePosition();
-			if(a.x < v.x && a.width+a.x > v.x){
-				if(a.y < v.y && a.height + a.y > v.y){
+			Vector2 v = getAbsolutePosition();
+			System.out.println(v + " " + a);
+			if(a.x <= v.x && a.width+a.x >= v.x){
+				if(a.y <= v.y && a.height + a.y >= v.y){
+					System.out.println("destroy");
 					destroy();
 				}
 			}
@@ -45,7 +47,7 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
+		p.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
@@ -59,6 +61,7 @@ public class Wall extends Entity {
 		String textureName = Textures.building;
 		textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);
+		r.setSize(getSize().x, getSize().y);
 	}
 
 	@Override

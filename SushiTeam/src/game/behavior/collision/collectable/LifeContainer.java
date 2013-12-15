@@ -30,11 +30,11 @@ public class LifeContainer extends Collectable{
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mEntity.destroy();
 				mSimController.sendMessage(new DammageMessage(h.getId(),-heal,-1));
-				mSimController.createEntity(new Notification("+" + heal+"HP",2000), mEntity.getRelativePosition());
+				mSimController.registerEntity(new Notification("+" + heal+"HP",2000), mEntity.getRelativePosition());
 				return true;
 			}else{
 				if(fullnotif == null || fullnotif.isDead())
-					fullnotif = mSimController.createEntity(new BouncingNotification("HP full",2000),mEntity.getRelativePosition());
+					fullnotif = mSimController.registerEntity(new BouncingNotification("HP full",2000),mEntity.getRelativePosition());
 				return false;
 			}
 		}

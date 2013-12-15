@@ -241,7 +241,7 @@ public class WaveController extends Entity {
 
 		switch (d) {
 		case ammo:
-			AmmoBox a = (AmmoBox) mSimController.createEntity(new AmmoBox(), x, y);
+			AmmoBox a = (AmmoBox) mSimController.registerEntity(new AmmoBox(), x, y);
 			Array<Entity> players = mSimController.getPlayers();
 			SushiHero h = (SushiHero) players.get(MathUtils.random(players.size-1));
 			if(h.getPrimary() != null)
@@ -250,7 +250,7 @@ public class WaveController extends Entity {
 				a.setAmmo(AmmoType.Bullet);
 			break;
 		case conso:
-			ConsoBox b = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			ConsoBox b = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
 			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
 			break;
 		case weapon:
@@ -258,18 +258,18 @@ public class WaveController extends Entity {
 			int i = MathUtils.random.nextInt(Constants.weapons.size);
 			WeaponDrop drop = Constants.weapons.get(i);
 			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
-			mSimController.createEntity(c,x,y);	
+			mSimController.registerEntity(c,x,y);	
 			break;
 		case Turret:
-			ConsoBox t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			ConsoBox t = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
 			t.setWeapon((Weapon) t.createBehavior(new TurretKit()));
 			break;
 		case revive:
-			t = (ConsoBox) mSimController.createEntity(new ConsoBox(), x, y);
+			t = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
 			t.setWeapon((Weapon) t.createBehavior(new Revive()));
 			break;
 		case life:
-			mSimController.createEntity(new LifeBox((int) (Constants.heroHp/2)), x,y);
+			mSimController.registerEntity(new LifeBox((int) (Constants.heroHp/2)), x,y);
 			break;
 		default:
 			break;

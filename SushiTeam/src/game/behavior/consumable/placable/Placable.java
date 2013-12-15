@@ -28,7 +28,7 @@ public abstract class Placable extends Consumable{
 		}else{
 			selected = true;
 			model = getModel();
-			mSimController.createEntity(model, new Vector2());
+			mSimController.registerEntity(model, new Vector2());
 			model.getRenderer().setColor(grey);
 			model.getBody().setActive(false);
 			preview();
@@ -40,7 +40,7 @@ public abstract class Placable extends Consumable{
 
 	@Override
 	protected boolean use() {
-		Entity e =  mSimController.createEntity(getModel(), 0, 0); 
+		Entity e =  mSimController.registerEntity(getModel(), 0, 0); 
 		e.updateOrient(mEntity.getAngle());
 		model.setLocalTransform(getPosition(), mEntity.getAngle()+angleOffset);
 		if(e.isObstacle())

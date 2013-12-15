@@ -14,6 +14,7 @@ import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
+import engine.trigger.PositionTrigger.Target;
 import game.PlayerScore;
 import game.behavior.tags.KO;
 import game.constants.Constants;
@@ -23,44 +24,52 @@ import game.entity.WaveController;
 import game.gui.SushiGUI;
 import game.levels.GameLevel;
 import game.levels.Scenario;
+import game.trigger.MapExit;
 
 public class GameScene extends Scene{
 
 	protected GameLevel mCurrentLevel;
 	private WaveController waves;
-
+	private MapExit exit;
+	
 	public GameScene(SimulationController c) {
 		super(c);
 	}
 
 	@Override
 	public void onStart(Vector2 pos) {
-		
-		mCurrentLevel = Scenario.getNext();
-		// use the Game level to init the SimulationMap 
-		registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
-				
-
+		nextLvl();
 		initPlayers();
 
 		getSim().getPlayers().get(0).createBehavior(new FollowCam(
 				getSim().WORLD_W * EngineValues.bodyScale,
 				getSim().WORLD_H* EngineValues.bodyScale));
 
-		registerEntity(new SushiGUI(), new Vector2());
-		
-		// use the Game level to generate waves 
-		if(Constants.wavesActive){
-			waves = (WaveController) registerEntity(new WaveController(mCurrentLevel), new Vector2());
-		}
-		
+		getSim().createEntity(new SushiGUI(), 0, 0);
 		initGUI();
 	}
 
+	private void initTriggers() {
+		exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
+	}
+	
+	public void nextLvl(){
+		pos.add(new Vector2(getSim().WORLD_W,0));
+		mCurrentLevel = Scenario.getNext();
+		// use the Game level to init the SimulationMap 
+		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
+
+		// use the Game level to generate waves 
+		if(Constants.wavesActive){
+			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel), new Vector2());
+		}
+		initTriggers();
+	}
+	
 	private void initPlayers() {
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
-			registerPlayer(new SushiHero(false,true), new Vector2(
+			getSim().createPlayer(new SushiHero(false,true), new Vector2(
 					getSim().WORLD_W / 2, 
 					getSim().WORLD_H / 2),
 					new InputData(0, InputType.Keyboard));
@@ -68,7 +77,7 @@ public class GameScene extends Scene{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();
 				if(d != null)
-					registerPlayer(new SushiHero(d.mouseRot,d.lockRot), 
+					getSim().createPlayer(new SushiHero(d.mouseRot,d.lockRot), 
 							new Vector2(
 									getSim().WORLD_W / 2, 
 									getSim().WORLD_H / 2), d);
@@ -82,7 +91,7 @@ public class GameScene extends Scene{
 			h.createBehavior(new TouchpadGUI(h));
 			h.createBehavior(new ButtonsGUI(h));
 		} else 
-			registerEntity(new VolumeWidget(), new Vector2());		
+			getSim().registerEntity(new VolumeWidget(), new Vector2());		
 	}
 
 	@Override
@@ -104,6 +113,8 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onUpdate(float dt) {
+		exit.update(); //TODO Deplacer dans simc
+
 		for (Entity e : getSim().getPlayers()) { 
 			if(!e.hasBehaviour(KO.class)){
 				return;
@@ -116,6 +127,7 @@ public class GameScene extends Scene{
 		score.maxComboTime = (int) waves.timeAtMax;
 		GlobalVariables.score = score;
 		getSim().switchScene("Score", true);
+		
 	}
 
 }

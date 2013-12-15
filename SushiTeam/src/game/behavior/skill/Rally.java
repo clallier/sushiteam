@@ -18,7 +18,7 @@ public class Rally extends Skill{
 
 	@Override
 	protected void execute() {
-		Entity e = mSimController.createEntity(new RallyPoint(), 0, 0);
+		Entity e = mSimController.registerEntity(new RallyPoint(), 0, 0);
 		Entity tar = mSimController.getEntity(fov.getFirstTarget());
 		if(tar != null){
 			e.setPosition(mEntity.getRelativePosition());

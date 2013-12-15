@@ -17,7 +17,7 @@ public class Pheromon extends Consumable{
 	
 	@Override
 	protected boolean use() {
-		PheromonVial p = (PheromonVial) mSimController.createEntity(new PheromonVial(), 0, 0);
+		PheromonVial p = (PheromonVial) mSimController.registerEntity(new PheromonVial(), 0, 0);
 		Vector2 pos = mEntity.getRelativePosition();
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());

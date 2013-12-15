@@ -69,7 +69,7 @@ public abstract class Weapon extends Behavior{
 
 	public Entity createEntityProj(Vector2 pos, Entity type, float power,
 			float range, float dev, float angle) {
-		Entity bullet = mSimController.createEntity(type, new Vector2());
+		Entity bullet = mSimController.registerEntity(type, new Vector2());
 		bullet.setPosition(pos);
 		float cos = MathUtils.cos(mEntity.getAngle()+dev);
 		float sin = MathUtils.sin(mEntity.getAngle()+dev);
@@ -196,7 +196,7 @@ public abstract class Weapon extends Behavior{
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
 		mSimController.sendMessage(new PlaySound(reloadSound)); 
-		mSimController.createEntity(new Notification(Strings.reloading), mEntity.getRelativePosition());
+		mSimController.registerEntity(new Notification(Strings.reloading), mEntity.getRelativePosition());
 	}
 
 	protected void onToggledOff(){

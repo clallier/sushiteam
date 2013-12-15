@@ -43,19 +43,19 @@ public class SimulationMap extends Entity {
 
 	protected void generateLimits(float w, float h) {
 		
-		ExtWall wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
+		ExtWall wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setSize(w*10, 2);
 		wall.setPosition(new Vector2(w/2,h+2));
 
-		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
+		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setPosition(new Vector2(w/2,-2));
 		wall.setSize(w*10, 2);
 
-		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
+		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setSize(2, h*10);
 		wall.setPosition(new Vector2(-2,h/2));
 		
-		wall = (ExtWall) mSimController.createEntity(new ExtWall(), 0, 0);
+		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setSize(2, h*10);
 		wall.setPosition(new Vector2(w+2,h/2));
 
@@ -87,17 +87,17 @@ public class SimulationMap extends Entity {
 				
 				// indestructible walls
 				if(currentMap.get(j, i) == Block.Wall.ordinal()) {
-					Wall wall = (Wall) mSimController.createEntity(new Wall(), 
-							i*SushiController.TILE_SIZE, 
-							j*SushiController.TILE_SIZE);
+					Wall wall = (Wall) mSimController.registerEntity(new Wall(), 
+							i*SushiController.TILE_SIZE*1, 
+							j*SushiController.TILE_SIZE*1);
 					mSimController.addObstacle(wall);
 				}
 				
 				// barricades
 				else if (currentMap.get(j, i) == Block.Barricade.ordinal()) {
-					BarricadeWall barricade = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 
-							i*SushiController.TILE_SIZE, 
-							j*SushiController.TILE_SIZE);
+					BarricadeWall barricade = (BarricadeWall) mSimController.registerEntity(new BarricadeWall(), 
+							i*SushiController.TILE_SIZE*1, 
+							j*SushiController.TILE_SIZE*1);
 					mSimController.addObstacle(barricade); //TODO 
 				}
 			}
