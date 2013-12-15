@@ -93,7 +93,7 @@ public class WeaponContainer extends Collectable{
 		bind = mSimController.getInputs().getInputType(h.getId());
 		if(pressNotif == null){
 			pressNotif = (Notification) mSimController.createEntity(new BouncingNotification("X to switch"),
-					(int) h.getBody().getPosition().x,(int) (h.getBody().getPosition().y+h.getSize().y*2));
+					(int) h.getRelativePosition().x,(int) (h.getRelativePosition().y+h.getSize().y*2));
 		}
 		if(bind == null)
 			return;

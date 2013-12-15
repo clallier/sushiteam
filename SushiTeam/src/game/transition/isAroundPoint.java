@@ -20,7 +20,7 @@ public class isAroundPoint extends Transition {
 	}
 	@Override
 	public boolean isVerified() {
-		Vector2 p = e.getBody().getPosition();
+		Vector2 p = e.getRelativePosition();
 		return p.dst(point) < error;
 	}
 

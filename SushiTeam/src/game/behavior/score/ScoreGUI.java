@@ -27,6 +27,7 @@ import game.PlayerScore;
 import game.SushiController;
 import game.constants.Constants;
 import game.constants.Sounds;
+import game.levels.Scenario;
 
 public abstract class ScoreGUI extends LayoutBehavior{
 	int nbline = 10;
@@ -301,8 +302,9 @@ public abstract class ScoreGUI extends LayoutBehavior{
 
 			submited = true;
 			mEntity.destroy();
+			Scenario.reset();
 			mSimController.switchScene("Scenario", true);
-		}
+}
 	}
 
 	private String getTimeString(int time) {

@@ -20,6 +20,7 @@ import game.Ammo;
 import game.constants.Constants;
 import game.constants.Models;
 import game.constants.Sounds;
+import game.constants.Strings;
 import game.constants.Textures;
 import game.message.LockRotMessage;
 import game.message.SpecialModeMsg;
@@ -52,12 +53,11 @@ public abstract class Weapon extends Behavior{
 
 	public Particle createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
-		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getAngle());
+		bullet.setLocalTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
 		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-		b.setLinearVelocity(vel);
+		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
 		return bullet;
 	}
@@ -70,12 +70,11 @@ public abstract class Weapon extends Behavior{
 	public Entity createEntityProj(Vector2 pos, Entity type, float power,
 			float range, float dev, float angle) {
 		Entity bullet = mSimController.createEntity(type, new Vector2());
-		Body b = bullet.getBody();
-		b.setTransform(pos, angle);
+		bullet.setPosition(pos);
 		float cos = MathUtils.cos(mEntity.getAngle()+dev);
 		float sin = MathUtils.sin(mEntity.getAngle()+dev);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-		b.setLinearVelocity(vel);
+		bullet.getBody().setLinearVelocity(vel);
 		bullet.createBehavior(new Temporary(range/power));
 		return bullet;
 	}
@@ -197,7 +196,7 @@ public abstract class Weapon extends Behavior{
 		reloadTime = reloadTimer;
 		getAmmo().nextCharger();
 		mSimController.sendMessage(new PlaySound(reloadSound)); 
-		mSimController.createEntity(new Notification("Second! I reload"), (int)mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+		mSimController.createEntity(new Notification(Strings.reloading), mEntity.getRelativePosition());
 	}
 
 	protected void onToggledOff(){

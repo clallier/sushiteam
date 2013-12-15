@@ -2,7 +2,6 @@ package game.behavior.collision;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
@@ -58,24 +57,22 @@ public class Explode extends Collision{
 		for(int i = 0;i < nbBullet;i++){
 			Bullet bullet = (Bullet) mSimController.createParticle(new Bullet(-1,src), new Vector2());
 			bullet.getBody().setActive(false);
-			Body b = bullet.getBody();
 			Vector2 pos = new Vector2();
 			float cos = MathUtils.cos(a*i);
 			float sin = MathUtils.sin(a*i);
 			pos.x += (1)*cos;
 			pos.y += (1)*sin;
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-			b.setLinearVelocity(vel);
-			b.setTransform(pos, a);
+			bullet.getBody().setLinearVelocity(vel);
+			bullet.setPosition(pos);
 			bullets.add(bullet);
 		} 
 		for (Projectile bullet : bullets) {
 			bullet.getBody().setActive(true);
-			Body b = bullet.getBody();
-			Body src = mEntity.getBody();
-			Vector2 pos = src.getPosition();
-			pos.add(b.getPosition());
-			b.setTransform(pos, mEntity.getAngle());
+			System.out.println(bullet.getRelativePosition());
+			Vector2 pos = mEntity.getRelativePosition();
+			pos.add(bullet.getRelativePosition());
+			bullet.setPosition(pos);
 			bullet.setTTL(400);
 		}
 		mSimController.sendMessage(new PlaySound(Sounds.rocketBlast));

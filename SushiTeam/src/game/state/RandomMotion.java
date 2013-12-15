@@ -17,7 +17,7 @@ public class RandomMotion extends MoveState {
 	@Override
 	public void onEnter() {
 		Vector2 v = new Vector2(getSimulation().WORLD_W/2f,getSimulation().WORLD_H/2f);
-		Vector2 v2 = v.sub(mEntity.getBody().getPosition());  
+		Vector2 v2 = v.sub(mEntity.getRelativePosition());  
 		Vector2 v3 = v2.nor();
 		mDirection = v3;
 		mDelay = mDelayMax;
@@ -58,7 +58,7 @@ public class RandomMotion extends MoveState {
 	}
 
 	protected void changeDirection() {
-		if(mEntity.getBody().getPosition().y > getSimulation().WORLD_H/2f)
+		if(mEntity.getRelativePosition().y > getSimulation().WORLD_H/2f) //NOT GOOD
 			mDirection.rotate(90f);
 		else 
 			mDirection.rotate(-90f);

@@ -39,7 +39,7 @@ public class Spit extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		Vector2 pos = new Vector2(mEntity.getBody().getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		createEntityProj(pos, new AcidSpit(), power, range, 0,mEntity.getAngle()+MathUtils.PI);

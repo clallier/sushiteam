@@ -60,7 +60,7 @@ public class SushiController extends SimulationController {
 			if(Constants.showGUIScreen){
 				switchScene("Splash", true);
 			}else{
-				switchScene("Scenario", true);
+				switchScene("Scenario", true,new Vector2(3,5));//TEST OFFSET
 			}
 		}
 		getSimulationRenderer().setCamPos(WORLD_W * 10/2,
@@ -82,8 +82,8 @@ public class SushiController extends SimulationController {
 
 	public void addObstacle(Entity e){
 		Rectangle r = new Rectangle();
-		r.x = e.getBody().getPosition().x-e.getSize().x;
-		r.y = e.getBody().getPosition().y-e.getSize().y;
+		r.x = e.getRelativePosition().x-e.getSize().x;
+		r.y = e.getRelativePosition().y-e.getSize().y;
 		r.width = 2*e.getSize().x;
 		r.height = 2*e.getSize().y;
 		for (Entity p : getPlayers()) {

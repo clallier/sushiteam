@@ -28,12 +28,11 @@ public class LaserSource extends Behavior{
 	
 	public Entity createProjectile(Vector2 pos,float a, Projectile type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
-		Body b = bullet.getBody();
-		b.setTransform(pos, mEntity.getAngle());
+		bullet.setLocalTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(a);
 		float sin = MathUtils.sin(a);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
-		b.setLinearVelocity(vel);
+		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
 		return bullet;
 	}
@@ -45,7 +44,7 @@ public class LaserSource extends Behavior{
 		float a = 0;
 		float angle = mEntity.getBody().getAngle();
 		for(int i = 0;i < nbPperStep;i++){
-			Vector2 pos = new Vector2(mEntity.getBody().getPosition());
+			Vector2 pos = new Vector2(mEntity.getRelativePosition());
 			float cos = MathUtils.cos(a+angle);
 			float sin = MathUtils.sin(a+angle);
 			pos.add(cos*0.2f,sin*0.2f);

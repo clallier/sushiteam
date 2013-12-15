@@ -42,7 +42,7 @@ public class FireWeapon extends Skill{
 		if(players.size == 0)
 			return;
 		Entity p = players.get(MathUtils.random.nextInt(players.size));
-		Vector2 pos = p.getBody().getPosition();
+		Vector2 pos = p.getRelativePosition();
 		mEntity.lookAt(pos);
 	}
 

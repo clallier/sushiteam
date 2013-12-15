@@ -42,8 +42,7 @@ public class BossLaser extends TheLaser{
 		float amp = 200;
 		float dec = 0.1f;
 	
-		Body src = mEntity.getBody();
-		Vector2 pos = new Vector2(src.getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		

@@ -51,7 +51,7 @@ public class Heatmap extends Behavior{
 				GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),
 						col*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2,
 						line*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
-				GridCoord c = getGridCoordFromWorld(t.getBody().getPosition(), debug);
+				GridCoord c = getGridCoordFromWorld(t.getRelativePosition(), debug);
 				debug.add(t, c.line, c.col);
 			}
 		}
@@ -80,7 +80,7 @@ public class Heatmap extends Behavior{
 
 	}
 	
-	float p = 200;
+	float p = 2000;
 	float time = p;
 	@Override
 	public void update(float dTime) {

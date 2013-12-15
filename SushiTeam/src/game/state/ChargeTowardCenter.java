@@ -20,7 +20,7 @@ public class ChargeTowardCenter extends ChargeTo{
 	public void newDir(){
 		pos.x = getSimulation().WORLD_W/2;
 		pos.y = getSimulation().WORLD_H/2;
-		Vector2 c = mEntity.getBody().getPosition();
+		Vector2 c = mEntity.getRelativePosition();
 		float a = MathUtils.atan2(pos.y-c.y, pos.x-c.x); //Angle of the trajectory;
 		float d = 20*MathUtils.random();
 		pos.add(d*MathUtils.cos(a),d*MathUtils.sin(a));
@@ -29,7 +29,7 @@ public class ChargeTowardCenter extends ChargeTo{
 	@Override
 	public void onUpdate(float dTime) {
 		super.onUpdate(dTime);
-		Vector2 c = mEntity.getBody().getPosition();
+		Vector2 c = mEntity.getRelativePosition();
 		if(pos.dst(c) < 0.1f){
 			newDir();
 		}

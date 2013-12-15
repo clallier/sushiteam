@@ -18,17 +18,15 @@ public class Pheromon extends Consumable{
 	@Override
 	protected boolean use() {
 		PheromonVial p = (PheromonVial) mSimController.createEntity(new PheromonVial(), 0, 0);
-		Body src = mEntity.getBody();
-		Body b = p.getBody();
-		Vector2 pos = src.getPosition();
+		Vector2 pos = mEntity.getRelativePosition();
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		pos.x += (4)*cos;
 		pos.y += (4)*sin;
-		b.setTransform(pos, src.getAngle());
-		b.setAngularVelocity(10);
+		p.setLocalTransform(pos, mEntity.getBody().getAngle());
+		p.getBody().setAngularVelocity(10);
 		Vector2 vel = new Vector2((float)(8*cos),(float)(8*sin));
-		b.setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));
+		p.getBody().setLinearVelocity(vel.add(mEntity.getBody().getLinearVelocity()));
 		mSimController.sendMessage(new PheromoneMessage(p.getId()));
 		return true;
 	}

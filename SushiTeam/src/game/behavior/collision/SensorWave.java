@@ -52,7 +52,7 @@ public class SensorWave extends Explode{
 			pos.y += (1)*sin;
 			Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 			b.setLinearVelocity(vel);
-			b.setTransform(pos, a+angle);
+			bullet.setLocalTransform(pos, a+angle);
 			bullets.add(bullet);
 			
 		} 
@@ -72,11 +72,9 @@ public class SensorWave extends Explode{
 	protected void explode() {
 		for (Projectile bullet : waves.removeIndex(0)) {
 			bullet.getBody().setActive(true);
-			Body b = bullet.getBody();
-			Body src = mEntity.getBody();
-			Vector2 pos = src.getPosition();
-			pos.add(b.getPosition());
-			b.setTransform(pos, mEntity.getAngle());
+			Vector2 pos = mEntity.getRelativePosition();
+			pos.add(bullet.getRelativePosition());
+			bullet.setPosition(pos);
 			bullet.setTTL(600);
 		}
 		mSimController.sendMessage(new PlaySound(Sounds.bossSensor));
@@ -87,7 +85,7 @@ public class SensorWave extends Explode{
 	public void update(float dTime) {
 		time -= dTime;
 		ttl-=dTime;
-		if((ttl < 0 ||mEntity.getBody().getPosition().dst(loc) < 0.1f) && waves.size > 0 && time <= 0){
+		if((ttl < 0 || mEntity.getRelativePosition().dst(loc) < 0.1f) && waves.size > 0 && time <= 0){
 			mEntity.getBody().setLinearVelocity(0,0);
 			explode();
 			nbWave--;

@@ -30,7 +30,7 @@ public class Wall extends Entity {
 		if(msg.messageType == SushiMessageType.DestroyWall){
 			DestroyWall w = (DestroyWall) msg;
 			Rectangle a = w.area;
-			Vector2 v = getBody().getPosition();
+			Vector2 v = getRelativePosition();
 			if(a.x < v.x && a.width+a.x > v.x){
 				if(a.y < v.y && a.height + a.y > v.y){
 					destroy();

@@ -19,7 +19,7 @@ public class SayanAura extends Behavior{
 		time -= dTime;
 		for(int i = 0;i < nbP;i++){
 			if(MathUtils.random() < p){
-				Vector2 p = new Vector2(mEntity.getBody().getPosition());
+				Vector2 p = new Vector2(mEntity.getRelativePosition());
 				Vector2 v = new Vector2();
 				p = p.add(0,-mEntity.getSize().y-0.5f);
 				v.y = 5;

@@ -20,7 +20,7 @@ public class Score extends Scene{
 	}
 
 	@Override
-	public void onStart() {
+	public void onStart(Vector2 pos) {
 		score = GlobalVariables.score;
 		getSim().getBoard().getLeaderboard(getSim().getBoard().leaderboardName()+"-"+Constants.nbPlayer);
 		registerEntity(new ScoreScreen(score.score,score.lvl,(int)score.time,(int)score.maxComboTime),new Vector2());

@@ -53,7 +53,7 @@ public class FlameThrower extends Weapon{
 		Array<Particle> bullets = new Array<Particle>();
 		float a = 0;
 		float d = 0;
-		Vector2 ent = mEntity.getBody().getPosition();
+		Vector2 ent = mEntity.getRelativePosition();
 		float ma = mEntity.getAngle();
 		for (int i = 0;i < nbFrag;i++) {
 			a = MathUtils.random(angle)-angle/2;
@@ -66,10 +66,9 @@ public class FlameThrower extends Weapon{
 
 			Flame bullet = (Flame) mSimController.createParticle(new Flame(-1,mEntity), new Vector2());
 			if(bullet != null) {
-				Body b = bullet.getBody();
-				b.setTransform(p, mEntity.getAngle());
+				bullet.setLocalTransform(p, mEntity.getAngle());
 				Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));	
-				b.setLinearVelocity(vel);
+				bullet.getBody().setLinearVelocity(vel);
 				bullets.add(bullet);
 				Temporary t = (Temporary) bullet.createBehavior(new Temporary());
 				t.setTimer(range/power);
@@ -87,11 +86,9 @@ public class FlameThrower extends Weapon{
 					p.x = ent.x + firePoint.getPoint(mEntity.getOrient()).x+d*cos; 
 					p.y = ent.y + firePoint.getPoint(mEntity.getOrient()).y+d*sin;
 					Particle bullet = mSimController.createParticle(new Flame(-1,mEntity), new Vector2());
-					Body src = mEntity.getBody();
-					Body b = bullet.getBody();
-					b.setTransform(p, src.getAngle());
+					bullet.setLocalTransform(p, mEntity.getBody().getAngle());
 					Vector2 vel = new Vector2((float)(power*cos)*2,(float)(power*sin)*2);	
-					b.setLinearVelocity(vel);
+					bullet.getBody().setLinearVelocity(vel);
 					bullets.add(bullet);
 					Temporary t = (Temporary) bullet.createBehavior(new Temporary());
 					t.setTimer(range/power*8);

@@ -44,8 +44,8 @@ public class StickTarget extends EntityState{
 			target = newtar;
 		}
 		if(t != null){
-			Vector2 pos = getEntity().getBody().getPosition();
-			Vector2 tar = t.getBody().getPosition(); 
+			Vector2 pos = getEntity().getRelativePosition();
+			Vector2 tar = t.getRelativePosition(); 
 			pos = pos.add(-tar.x,-tar.y);
 
 			dir.x = -pos.x;

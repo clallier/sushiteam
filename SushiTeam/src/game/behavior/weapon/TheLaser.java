@@ -66,8 +66,7 @@ public class TheLaser extends Weapon{
 			mSimController.sendMessage(new PlaySound(Sounds.laserFireN));
 			
 		}
-		Body src = mEntity.getBody();
-		Vector2 pos = new Vector2(src.getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 		pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
 		Entity e = createProjectile(pos, new EnergyBullet(-1,mEntity), power, range,0);

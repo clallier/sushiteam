@@ -36,9 +36,9 @@ public class Follow extends RandomMotion{
 		
 		leader = (Mob) getSimulation().getEntity(fov.getFirstLeader());
 		if(leader != null){
-			Vector2 diff = leader.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy();
+			Vector2 diff = leader.getRelativePosition().sub(mEntity.getRelativePosition()).cpy();
 			diff = diff.nor();
-			float d = leader.getBody().getPosition().dst(mEntity.getBody().getPosition());
+			float d = leader.getRelativePosition().dst(mEntity.getRelativePosition());
 			if(d >= 4*mEntity.getSize().x+2*leader.getSize().x){
 				sendMessage(diff, false, false);
 			}else

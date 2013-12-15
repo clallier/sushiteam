@@ -23,7 +23,7 @@ public class Charge extends MoveState{
 	
 	@Override
 	public void onEnter() {
-		lastPosition = new Vector2(mEntity.getBody().getPosition());
+		lastPosition = new Vector2(mEntity.getRelativePosition());
 	}
 
 	@Override
@@ -34,12 +34,12 @@ public class Charge extends MoveState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		if(lastPosition.epsilonEquals(mEntity.getBody().getPosition(),0f)){
+		if(lastPosition.epsilonEquals(mEntity.getRelativePosition(),0f)){
 			mDirection = generateDirection();
 			sendMessage(mDirection, false, false);
 		}
-		lastPosition.x = mEntity.getBody().getPosition().x;
-		lastPosition.y = mEntity.getBody().getPosition().y;
+		lastPosition.x = mEntity.getRelativePosition().x;
+		lastPosition.y = mEntity.getRelativePosition().y;
 	}
 	protected Vector2 generateDirection() {
 		float dX = 0; float dY = 0;

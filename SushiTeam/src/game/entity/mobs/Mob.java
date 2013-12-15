@@ -104,7 +104,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		super.update(dTime);
 		if(MathUtils.random.nextFloat() < Constants.textProba/1000){
 			int i = MathUtils.random.nextInt(Constants.texts.size);
-			mSimController.createEntity(new Notification(Constants.texts.get(i)), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+			mSimController.createEntity(new Notification(Constants.texts.get(i)),getRelativePosition());
 		}
 	}
 
@@ -184,7 +184,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		if(getDammage().getPV() == 0){
 			if(wave != null){
 				int s = (int)(score * wave.updateChainModifier(1));
-				mSimController.createEntity(new Notification("+"+s), (int)getBody().getPosition().x, (int)getBody().getPosition().y);
+				mSimController.createEntity(new Notification("+"+s),getRelativePosition());
 				mSimController.sendMessage(new GameScoreMsg(s));
 			}
 		}
