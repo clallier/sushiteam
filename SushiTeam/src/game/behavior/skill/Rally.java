@@ -21,7 +21,7 @@ public class Rally extends Skill{
 		Entity e = mSimController.createEntity(new RallyPoint(), 0, 0);
 		Entity tar = mSimController.getEntity(fov.getFirstTarget());
 		if(tar != null){
-			e.getBody().setTransform(tar.getBody().getPosition(), mEntity.getAngle());
+			e.setPosition(mEntity.getRelativePosition());
 		}
 	}
 

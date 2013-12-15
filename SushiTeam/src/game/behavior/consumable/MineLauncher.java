@@ -15,14 +15,14 @@ public class MineLauncher extends Consumable{
 	
 	@Override
 	protected boolean use() {
-		Vector2 pos = new Vector2(mEntity.getBody().getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		float a = mEntity.getAngle();
 		Mine m = (Mine) mSimController.createEntity(new Mine(mEntity),0, 0);
 		float cos = MathUtils.cos(a);
 		float sin = MathUtils.sin(a);
 		pos.x += (mEntity.getSize().x+ 5 + m.getSize().x)*cos;
 		pos.y += (mEntity.getSize().y+ 5 + m.getSize().y)*sin;
-		m.getBody().setTransform(pos, a);
+		m.setTransform(pos, a);
 		return true;	
 	}
 	

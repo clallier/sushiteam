@@ -46,7 +46,7 @@ public class MobGUI extends LayoutBehavior{
 		lifedebug.setText(""+(int)m.getDammage().getPV());
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
-		Vector2 v = m.getBody().getPosition();
+		Vector2 v = m.getRelativePosition();
 		layout.setPosition(v.x*scale,(v.y+size/2+1f)*scale);
 
 	}

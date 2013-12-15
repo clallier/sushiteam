@@ -34,14 +34,14 @@ public class AmmoContainer extends Collectable{
 						a.addCharger();
 						mEntity.destroy();
 						mSimController.sendMessage(new PlaySound(Sounds.take));
-						mSimController.createEntity(new Notification("+1 Loader",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+						mSimController.createEntity(new Notification("+1 Loader",2000),mEntity.getRelativePosition());
 						return true;
 					}else{
-						mSimController.createEntity(new BouncingNotification("Full",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+						mSimController.createEntity(new BouncingNotification("Full",2000),mEntity.getRelativePosition());
 						return false;
 					}
 				}else{
-					mSimController.createEntity(new BouncingNotification("Wrong ammo",2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+					mSimController.createEntity(new BouncingNotification("Wrong ammo",2000),mEntity.getRelativePosition());
 					return false;
 				}
 			}

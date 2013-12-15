@@ -77,7 +77,7 @@ public class Boss extends Mob{
 		getDammage().setValues((float) (20*(bossId)), 0);
 
 
-		Vector2 p = getBody().getPosition();
+		Vector2 p = getRelativePosition();
 		Vector2 c = new Vector2(p.x,(mSimController.WORLD_W/2-p.y)/2+mSimController.WORLD_H/2);
 		Weapon l =  (Weapon) createBehavior(new BossScanner(bossId, bossId));
 		FireWeapon fireLaser = (FireWeapon) createBehavior(new FireWeapon());
@@ -107,7 +107,7 @@ public class Boss extends Mob{
 		found.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {
-				e.getSimulation().createEntity(new Notification(Strings.BossTarFound), e.getBody().getPosition());
+				e.getSimulation().createEntity(new Notification(Strings.BossTarFound), e.getRelativePosition());
 			}
 		});
 		
@@ -115,7 +115,7 @@ public class Boss extends Mob{
 		lost.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {
-				e.getSimulation().createEntity(new Notification(Strings.BossTarLost), e.getBody().getPosition());
+				e.getSimulation().createEntity(new Notification(Strings.BossTarLost), e.getRelativePosition());
 			}
 		});
 		

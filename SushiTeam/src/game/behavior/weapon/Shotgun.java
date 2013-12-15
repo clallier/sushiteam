@@ -51,7 +51,7 @@ public class Shotgun extends Weapon{
 		Array<Bullet> bullets = new Array<Bullet>();
 		float a = 0;
 		float d = 0;
-		Vector2 ent = mEntity.getBody().getPosition();
+		Vector2 ent = mEntity.getRelativePosition();
 		float ma = mEntity.getAngle();
 
 		for (int i = 0;i < nbFrag;i++) {
@@ -64,7 +64,7 @@ public class Shotgun extends Weapon{
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y+ (d)*sin;
 			if(special){
 				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
-				e.getBody().setTransform(e.getBody().getPosition(), mEntity.getAngle()+a);
+				e.setTransform(e.getRelativePosition(), mEntity.getAngle()+a);
 			}else{
 				createProjectile(p, new ShellBullet(-1,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
 			}

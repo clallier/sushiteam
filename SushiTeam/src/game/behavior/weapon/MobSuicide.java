@@ -68,11 +68,9 @@ public class MobSuicide extends Collision{
 			exploded = true;
 			mEntity.getBody().setActive(false);
 			for (Particle bullet : bullets) {
-				Body b = bullet.getBody();
-				Body src = mEntity.getBody();
-				Vector2 pos = b.getPosition();
-				pos.add(src.getPosition());
-				b.setTransform(pos, mEntity.getAngle());
+				Vector2 pos = bullet.getRelativePosition();
+				pos.add(mEntity.getRelativePosition());
+				bullet.setPosition(pos);
 				bullet.setTTL(400);
 				bullet.getBody().setActive(true);
 			}

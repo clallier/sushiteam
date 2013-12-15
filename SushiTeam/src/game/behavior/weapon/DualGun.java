@@ -12,7 +12,6 @@ import game.entity.Beam;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 public class DualGun extends BaseGun{
@@ -73,8 +72,7 @@ public class DualGun extends BaseGun{
 	}
 
 	private Vector2 getGunPos() {
-		Body src = mEntity.getBody();
-		Vector2 pos = src.getPosition().cpy();
+		Vector2 pos = mEntity.getRelativePosition();
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()*oscil);

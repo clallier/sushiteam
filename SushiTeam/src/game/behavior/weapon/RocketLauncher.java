@@ -52,8 +52,7 @@ public class RocketLauncher extends Weapon{
 
 	@Override
 	protected boolean fire() {
-		Body src = mEntity.getBody();
-		Vector2 pos = new Vector2(src.getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
 		if(special)

@@ -17,7 +17,7 @@ public class StimContainer extends Collectable{
 			from.createBehavior(stim);
 			mEntity.destroy();
 			mSimController.sendMessage(new PlaySound(Sounds.take));
-			mSimController.createEntity(new Notification(stim.getText(),2000),(int) mEntity.getBody().getPosition().x, (int)mEntity.getBody().getPosition().y);
+			mSimController.createEntity(new Notification(stim.getText(),2000),mEntity.getRelativePosition());
 			return true;
 		}
 		return false;

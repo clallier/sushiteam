@@ -24,8 +24,7 @@ public abstract class BaseGun extends Weapon {
 	}
 
 	public Array<Vector2> getFirePosition(){
-		Body src = mEntity.getBody();
-		Vector2 pos = new Vector2(src.getPosition());
+		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()-0.5)*oscil;

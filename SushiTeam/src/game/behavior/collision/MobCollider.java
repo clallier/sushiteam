@@ -27,7 +27,7 @@ public class MobCollider extends Collision {
 		if(other.hasBehaviour(EnnemyTAG.class)) {
 			isColliding = true;
 			
-			Vector2 d = other.getBody().getPosition().sub(mEntity.getBody().getPosition()).cpy().nor();
+			Vector2 d = other.getRelativePosition().sub(mEntity.getRelativePosition()).cpy().nor();
 			mDir = d.rotate(-90);
 			Vector2 o = d.rotate(90);
 			other.sendMessage(new MobCollideMessage(otherId, o));

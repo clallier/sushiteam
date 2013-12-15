@@ -59,6 +59,7 @@ public abstract class GameLevel {
 	}
 	
 	protected void addSubWave(int count, WaveType wave, DropType reward, DropType[] loots) {
+		
 		if(wave != null)
 			this.buffer.put(wave, count);
 		else this.buffer.put(WaveType.empty, 0);

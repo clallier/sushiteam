@@ -16,7 +16,7 @@ public class DropOnDeath extends Behavior{
 		dropped = true;
 		for (Entity s : entitiesToDrop) {
 			mSimController.createEntity(s, 0, 0);
-			s.getBody().setTransform(pos, 0);
+			s.setPosition(pos);
 		}
 	}
 
@@ -34,7 +34,6 @@ public class DropOnDeath extends Behavior{
 
 	@Override
 	public void update(float dTime) {
-		pos.x = mEntity.getBody().getPosition().x;
-		pos.y = mEntity.getBody().getPosition().y;
+		pos = mEntity.getRelativePosition();
 	}
 }

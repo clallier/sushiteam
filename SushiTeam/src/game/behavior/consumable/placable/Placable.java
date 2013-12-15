@@ -41,9 +41,8 @@ public abstract class Placable extends Consumable{
 	@Override
 	protected boolean use() {
 		Entity e =  mSimController.createEntity(getModel(), 0, 0); 
-		Body b = e.getBody();
 		e.updateOrient(mEntity.getAngle());
-		b.setTransform(getPosition(), mEntity.getAngle()+angleOffset);
+		model.setTransform(getPosition(), mEntity.getAngle()+angleOffset);
 		if(e.isObstacle())
 			mSimController.addObstacle(e);
 
@@ -53,9 +52,8 @@ public abstract class Placable extends Consumable{
 	public abstract Entity getModel();
 
 	public Vector2 getPosition(){
-		Body src = mEntity.getBody();
-		Vector2 grid = src.getPosition();
-		
+		Vector2 grid = mEntity.getRelativePosition();
+	
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		grid.x += (pad)*cos;
@@ -67,9 +65,8 @@ public abstract class Placable extends Consumable{
 	}
 
 	private void preview() {
-		Body b = model.getBody();
 		model.updateOrient(mEntity.getAngle());
-		b.setTransform((getPosition()), mEntity.getAngle()+angleOffset);
+		model.setTransform((getPosition()), mEntity.getAngle()+angleOffset);
 	}
 
 	@Override

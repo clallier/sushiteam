@@ -19,7 +19,7 @@ public class ChargeToTarget extends ChargeTo {
 		super.onEnter();
 		Entity e =  getSimulation().getEntity(fov.getFirstTarget());
 		if(e != null){
-			pos.x = e.getBody().getPosition().x;
+			pos.x = e.getRelativePosition().x;
 			pos.y = getSimulation().WORLD_W/2;
 		}
 	}
@@ -33,7 +33,7 @@ public class ChargeToTarget extends ChargeTo {
 		super.onUpdate(dTime);
 		Entity e =  getSimulation().getEntity(fov.getFirstTarget());
 		if(e != null){
-			pos.x = e.getBody().getPosition().x;
+			pos.x = e.getRelativePosition().x;
 			pos.y = getSimulation().WORLD_W/2;
 		}
 	}

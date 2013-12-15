@@ -56,12 +56,12 @@ public class BossScanner extends Weapon{
 		for(int i = 0;i < nb;i++){
 			float aa = MathUtils.random(MathUtils.PI/2)+a-MathUtils.PI/4;
 			float d = MathUtils.random(10)+5;
-			Vector2 pos = new Vector2(mEntity.getBody().getPosition());
+			Vector2 pos = new Vector2(mEntity.getRelativePosition());
 			pos.x += (firePoint.getPoint(mEntity.getOrient()).x);
 			pos.y += (firePoint.getPoint(mEntity.getOrient()).y);
-			Vector2 tar = mEntity.getBody().getPosition().cpy().add((d+mEntity.getSize().y)*MathUtils.cos(aa),(d+mEntity.getSize().y)*MathUtils.sin(aa));
+			Vector2 tar = mEntity.getRelativePosition().cpy().add((d+mEntity.getSize().y)*MathUtils.cos(aa),(d+mEntity.getSize().y)*MathUtils.sin(aa));
 			SensorRocket r = (SensorRocket) mSimController.createParticle(new SensorRocket(d*1000/10,nbWave, mEntity,2), new Vector2());
-			r.getBody().setTransform(pos, 0);
+			r.setPosition(pos);
 			r.getBody().applyLinearImpulse(new Vector2((tar.x-pos.x)/10,(tar.y-pos.y)/10), r.getBody().getLocalCenter(), true);
 			mSimController.sendMessage(new PlaySound(Sounds.sensorRocket));
 

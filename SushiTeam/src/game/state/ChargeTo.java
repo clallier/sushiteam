@@ -26,7 +26,7 @@ public class ChargeTo extends EntityState{
 
 	@Override
 	public void onUpdate(float dTime) {
-		Vector2 p = mEntity.getBody().getPosition();
+		Vector2 p = mEntity.getRelativePosition();
 		getSimulation().sendMessage(new InputMessage(mEntity.getId(),new Vector2(pos.x-p.x,pos.y-p.y),new Vector2(pos.x-p.x,pos.y-p.y),false,false));
 	}
 
