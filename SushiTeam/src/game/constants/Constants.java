@@ -58,7 +58,7 @@ public class Constants {
 	
 	//Hard mode game constants
 	public static boolean hard = true;
-	public static final float HHp = 1;
+	public static final float HHp = 150;
 	//Gunac
 	public static final float HGunRange = 7000;
 	public static final float HGunPower = 40;

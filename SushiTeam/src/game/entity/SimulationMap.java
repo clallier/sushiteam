@@ -5,9 +5,9 @@ import com.badlogic.gdx.math.Vector2;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.SushiController;
 import game.constants.Constants.Block;
 import game.constants.Textures;
+import game.factory.BlockFactory;
 
 public class SimulationMap extends Entity {
 
@@ -84,22 +84,7 @@ public class SimulationMap extends Entity {
 		
 		for(int i=0 ; i<currentMap.getWidth(); ++i ){
 			for(int j=0 ; j<currentMap.getHeight(); ++j ){
-				
-				// indestructible walls
-				if(currentMap.get(j, i) == Block.Wall.ordinal()) {
-					Wall wall = (Wall) mSimController.createEntity(new Wall(), 
-							i*SushiController.TILE_SIZE, 
-							j*SushiController.TILE_SIZE);
-					mSimController.addObstacle(wall);
-				}
-				
-				// barricades
-				else if (currentMap.get(j, i) == Block.Barricade.ordinal()) {
-					BarricadeWall barricade = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 
-							i*SushiController.TILE_SIZE, 
-							j*SushiController.TILE_SIZE);
-					mSimController.addObstacle(barricade); //TODO 
-				}
+				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j);
 			}
 		}
 	

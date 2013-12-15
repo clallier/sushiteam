@@ -49,6 +49,9 @@ public class Wall extends Entity {
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
+		setPosition(new Vector2(
+				this.getRelativePosition().x, 
+				this.getRelativePosition().y + SushiController.TILE_SIZE/2));
 	}
 	
 	@Override
