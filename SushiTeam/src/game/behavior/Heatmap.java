@@ -16,14 +16,12 @@ import engine.behavior.Behavior;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.constants.Constants;
-import game.constants.Textures;
+import game.SushiController;
 
 public class Heatmap extends Behavior{
 
 	public static boolean debugdisplay = false;
 
-	float tile_w = 0, tile_h = 0;
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
 	ArrayGrid<Integer> obstacles;
@@ -33,12 +31,10 @@ public class Heatmap extends Behavior{
 	ArrayGrid<GridDebugTile> debug;
 	private int w,h;
 
-	public Heatmap(HeatActor target,float tile_w,float tile_h) {
+	public Heatmap(HeatActor target,int w, int h) {
+		this.w = w; 
+		this.h = h;
 		this.target = target;
-		this.tile_w =  tile_w;
-		this.tile_h =  tile_h;
-		h = (int) (Constants.worldh/tile_h);
-		w = (int) (Constants.worldw/tile_w);
 		heatmap = new ArrayGrid<Integer>(w, h);
 		vectorField = new ArrayGrid<Vector2>(w, h);
 		obstacles = new ArrayGrid<Integer>(w,h);
@@ -50,14 +46,16 @@ public class Heatmap extends Behavior{
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		if(debugdisplay){
-			for(int col = 0; col < w;col ++){
-				for(int line = 0; line < h ;line++){
-					GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),col*tile_w+tile_w/2,line*tile_h+tile_w/2);
-					GridCoord c = getGridCoordFromWorld(t.getBody().getPosition(), debug);
-					debug.add(t, c.line, c.col);
-				}
+		for(int col = 0; col < w;col ++){
+			for(int line = 0; line < h ;line++){
+				GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),
+						col*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2,
+						line*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
+				GridCoord c = getGridCoordFromWorld(t.getBody().getPosition(), debug);
+				debug.add(t, c.line, c.col);
 			}
 		}
+	}
 	}
 
 	public void addActor(HeatActor a){
@@ -69,8 +67,8 @@ public class Heatmap extends Behavior{
 		GridCoord v = getGridCoordFromWorld(new Vector2(r.x,r.y), heatmap);
 		int col = v.col;
 		int line = v.line;
-		int w = (int) (r.width/tile_w);
-		int h = (int) (r.height/tile_h);
+		int w = (int) (r.width/SushiController.TILE_SIZE);
+		int h = (int) (r.height/SushiController.TILE_SIZE);
 		for(int c = 0;c < w;c++)
 			for(int l = 0;l < h;l++){
 				System.out.println("Add obstacle on " + (c+col) + " " + (line-l));
@@ -81,7 +79,7 @@ public class Heatmap extends Behavior{
 	public void removeObstacle(Rectangle r){
 
 	}
-
+	
 	float p = 200;
 	float time = p;
 	@Override
@@ -221,7 +219,7 @@ public class Heatmap extends Behavior{
 	}
 
 	public GridCoord getGridCoordFromWorld(Vector2 v,ArrayGrid<?> grid) {
-		return new GridCoord((int)(v.x/tile_w),grid.getHeight()-1-(int)(v.y/tile_h));
+		return new GridCoord((int)(v.x/SushiController.TILE_SIZE),grid.getHeight()-1-(int)(v.y/SushiController.TILE_SIZE));
 	}
 
 
@@ -248,7 +246,7 @@ public class Heatmap extends Behavior{
 		int c = v.col;
 		int l = v.line;
 		if(debugdisplay)
-			debug.get(l, c).getRenderer().setColor(Color.BLUE);
+		debug.get(l, c).getRenderer().setColor(Color.BLUE);
 		System.out.println("----- Print area " + v + " -------");
 
 		System.out.println("  " + getHeat(l-1, c,-1)+ "  ");
@@ -302,7 +300,6 @@ public class Heatmap extends Behavior{
 		@Override
 		protected void initFixture(){
 			PolygonShape p = new PolygonShape();
-			p.setAsBox(tile_w/2,tile_h/2);
 			Fixture body = getBody().createFixture(p,1f);
 			getBody().setType(BodyType.StaticBody);
 			body.setSensor(true);
@@ -312,8 +309,6 @@ public class Heatmap extends Behavior{
 		protected void initActions() {
 			super.initActions();
 			TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
-			r.setTexture(Textures.barricade);
-			r.setSize(tile_w,tile_h);
 			r.setLayer(Layer.AbsoluteGUI);
 		}
 

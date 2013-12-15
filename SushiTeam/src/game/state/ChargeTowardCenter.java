@@ -2,9 +2,7 @@ package game.state;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-
 import engine.entity.Entity;
-import game.constants.Constants;
 
 public class ChargeTowardCenter extends ChargeTo{
 
@@ -20,8 +18,8 @@ public class ChargeTowardCenter extends ChargeTo{
 	}
 	
 	public void newDir(){
-		pos.x = Constants.worldw/2;
-		pos.y = Constants.worldh/2;
+		pos.x = getSimulation().WORLD_W/2;
+		pos.y = getSimulation().WORLD_H/2;
 		Vector2 c = mEntity.getBody().getPosition();
 		float a = MathUtils.atan2(pos.y-c.y, pos.x-c.x); //Angle of the trajectory;
 		float d = 20*MathUtils.random();

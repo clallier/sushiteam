@@ -18,7 +18,7 @@ public class WavesOver extends Transition{
 	
 	@Override
 	public boolean isVerified() {
-		return controller.areWavesOver();
+		return controller.areSubwavesOver();
 	}
 
 	@Override

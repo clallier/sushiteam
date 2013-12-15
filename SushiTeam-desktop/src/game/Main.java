@@ -14,12 +14,12 @@ public class Main {
 		cfg.title = "SushiTeam";
 		cfg.useGL20 = false;
 		DisplayMode[] modeList = LwjglApplicationConfiguration.getDisplayModes();
-		int l = modeList.length ; 
+		int l = modeList.length; 
 		if(l > 1 && !EngineValues.fullScreenDebug) {
 			DisplayMode mode = modeList[l-1];
 			cfg.width = mode.width;
 			cfg.height = mode.height;
-			cfg.fullscreen = true;
+			//cfg.fullscreen = true;
 		}
 		else {
 			cfg.width = EngineValues.screenw;    

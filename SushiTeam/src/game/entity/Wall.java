@@ -10,6 +10,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
+import game.SushiController;
 import game.behavior.tags.WallTAG;
 import game.constants.Constants;
 import game.constants.Textures;
@@ -44,10 +45,10 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(Constants.buildinSize.x, Constants.buildinSize.y);
+		p.setAsBox(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
-		setSize(Constants.buildinSize.x, Constants.buildinSize.y);
+		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
 	}
 	
 	@Override

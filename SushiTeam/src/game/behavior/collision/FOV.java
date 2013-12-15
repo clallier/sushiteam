@@ -9,7 +9,7 @@ import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;
 import game.behavior.tags.AllyTag;
-import game.behavior.tags.Leader;
+import game.behavior.tags.LeaderBehavior;
 import game.message.RallyingMessage;
 import game.message.SushiMessageType;
 
@@ -67,7 +67,7 @@ public class FOV extends Collision{
 				if(ennemy){
 					ennemies.insert(ennemies.size, otherId);
 				}else{
-					if(e.hasBehaviour(Leader.class)){
+					if(e.hasBehaviour(LeaderBehavior.class)){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);
@@ -75,7 +75,7 @@ public class FOV extends Collision{
 			}
 			if(e.hasBehaviour(EnnemyTAG.class)){
 				if(ennemy){
-					if(e.hasBehaviour(Leader.class)){
+					if(e.hasBehaviour(LeaderBehavior.class)){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);

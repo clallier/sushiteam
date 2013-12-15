@@ -3,8 +3,7 @@ package game.state;
 import engine.entity.Entity;
 import game.behavior.collision.FOV;
 import game.behavior.collision.MobCollider;
-import game.behavior.collision.WaypointListener;
-import game.entity.Mob;
+import game.entity.mobs.Mob;
 
 
 public abstract class MoveState extends EntityState{
@@ -12,7 +11,6 @@ public abstract class MoveState extends EntityState{
 	protected FOV fov;
 	protected Mob leader;
 	protected MobCollider mCollider;
-	protected WaypointListener mWaypointListener;
 
 	public FOV getFov() {
 		return fov;
@@ -35,8 +33,7 @@ public abstract class MoveState extends EntityState{
 		return "";
 	}
 	
-	public void setColliders(WaypointListener listener, MobCollider collider) {
-		mWaypointListener = listener;
+	public void setColliders(MobCollider collider) {
 		mCollider = collider;
 	}
 	

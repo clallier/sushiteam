@@ -18,14 +18,15 @@ import game.constants.Anims;
 import game.constants.Constants;
 import game.constants.Models;
 import game.entity.SushiHero;
+import game.scene.GameScene;
 import game.scene.Options;
-import game.scene.Scenario;
 import game.scene.Score;
 import game.scene.Splash;
 
 
 public class SushiController extends SimulationController {
 	public static final float TILE_SIZE = 1.6f;
+	public boolean p = false;
 
 	public SushiController(ILeaderboard l, IActivityRequestHandler requestHandler){
 		super(requestHandler);
@@ -38,7 +39,7 @@ public class SushiController extends SimulationController {
 		s.setAsBox(0.1f, 0.1f); 
 		long seed = s.toString().hashCode(); //seed is the address of the shape :D
 		MathUtils.random.setSeed(seed);
-		
+
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
 		Models.load(mSimulationRenderer.mAssets);
@@ -50,7 +51,7 @@ public class SushiController extends SimulationController {
 		
 		addScene("Splash", new Splash(this));
 		addScene("Config", new Options(this));
-		addScene("Scenario", new Scenario(this));
+		addScene("Scenario", new GameScene(this));
 		addScene("Score", new Score(this));
 
 		if(Constants.ScoreDebug){
@@ -62,23 +63,22 @@ public class SushiController extends SimulationController {
 				switchScene("Scenario", true);
 			}
 		}
-		getSimulationRenderer().setCamPos(Constants.worldw*10/2,Constants.worldh*10/2);
+		getSimulationRenderer().setCamPos(WORLD_W * 10/2,
+										  WORLD_H * 10/2);
 	}
 
-	public boolean p = false;
-	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
-		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled){
+
+		if(Gdx.input.isKeyPressed(Keys.TAB) && Constants.cheatEnabled ){
 			if(!p){
 				p = true;
 				EngineValues.box2DDebug = !EngineValues.box2DDebug;
 			}
 		}else
 			p = false;
-	}
+			}
 
 	public void addObstacle(Entity e){
 		Rectangle r = new Rectangle();
@@ -125,11 +125,18 @@ public class SushiController extends SimulationController {
 		}
 		return entity;
 	}
-
+	
 	public static Vector2 snapToGrid(Vector2 pos) {
 		pos.x = (float) Math.floor(pos.x/TILE_SIZE)*TILE_SIZE;
 		pos.y = (float) Math.floor(pos.y/TILE_SIZE)*TILE_SIZE;
 		return pos;
 	}
-
+	
+	@Override
+	public void setWorldSize(int w, int h) {
+		this.TILE_W = w;
+		this.TILE_H = h;
+		this.WORLD_W = TILE_W * TILE_SIZE;
+		this.WORLD_H = TILE_H * TILE_SIZE;
+	}
 }

@@ -4,6 +4,7 @@ import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
+import game.constants.Constants.DropType;
 import game.constants.Constants.WeaponDrop;
 import game.entity.SushiHero;
 import game.entity.WaveController;
@@ -18,11 +19,10 @@ import com.badlogic.gdx.math.MathUtils;
 
 public class MobDropOnDeath extends DropOnDeath {
 
-	public enum dropType{ammo,life,stim,overdrive, weapon};
-	public dropType type;
+	public DropType type;
 	public WaveController w;
 
-	public MobDropOnDeath(WaveController wave, dropType d){
+	public MobDropOnDeath(WaveController wave, DropType d){
 		this.type = d;
 		this.w = wave;
 	}

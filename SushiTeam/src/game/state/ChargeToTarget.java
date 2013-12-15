@@ -2,8 +2,6 @@ package game.state;
 
 import engine.entity.Entity;
 import game.behavior.collision.FOV;
-import game.constants.Constants;
-
 import com.badlogic.gdx.math.Vector2;
 
 public class ChargeToTarget extends ChargeTo {
@@ -22,7 +20,7 @@ public class ChargeToTarget extends ChargeTo {
 		Entity e =  getSimulation().getEntity(fov.getFirstTarget());
 		if(e != null){
 			pos.x = e.getBody().getPosition().x;
-			pos.y = Constants.worldw/2;
+			pos.y = getSimulation().WORLD_W/2;
 		}
 	}
 	
@@ -36,7 +34,7 @@ public class ChargeToTarget extends ChargeTo {
 		Entity e =  getSimulation().getEntity(fov.getFirstTarget());
 		if(e != null){
 			pos.x = e.getBody().getPosition().x;
-			pos.y = Constants.worldw/2;
+			pos.y = getSimulation().WORLD_W/2;
 		}
 	}
 

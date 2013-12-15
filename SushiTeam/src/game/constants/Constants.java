@@ -3,14 +3,14 @@ package game.constants;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
-import engine.defines.EngineValues;
-
 public class Constants {
 
-	public enum Drop {Ammo,Conso,Turret,Weapon, revive, life};
+	public enum Block {None, Wall, Barricade, SpawnPoint, DropZone, TriggerPoint};
 	public enum ConsoDrop{TurretKit, Pheromon, Barricade, MineLauncher};
 	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
-	public enum MobType{Mob, Boss}
+	public enum DropType{none, ammo, conso, life, revive, stim, Turret, overdrive, weapon};
+	public enum MobType{leader, leek, leekHaste, tomato, potatoe, mushroom, boss}
+	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	public enum lang{en,fr};
 	public static lang language = lang.en;
@@ -24,19 +24,11 @@ public class Constants {
 	public static final Vector2 splatcherSize = new Vector2(2f,2f);
 	public static final Vector2 masherrSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 boxSize = new Vector2(0.8f,0.8f);
-	public static final Vector2 buildinSize = new Vector2(1.6f,1.6f);
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
 	public static final String version = "1.1";
-	/*Graphics*/
 
-	public static int w = (int) (EngineValues.screenw/EngineValues.bodyScale);
-	public static int h = (int) (EngineValues.screenh/EngineValues.bodyScale);
-
-	public static float worldh = 40;
-	public static float worldw = 50f;
-	
 	public static final int waveCycle = 5; 
 	public static final int chainReleaseTime = 3000; //in ms 
 	public static final float chainBonus = 0.22f; // in %
@@ -54,18 +46,11 @@ public class Constants {
 	public static int nbPlayer = 1;
 	//Should be false	
 	public static final boolean cheatEnabled = true;
-	public static final boolean simulation = false;
 	public static final boolean ScoreDebug = false;
-	public static final boolean bossDebug =  false;
-	public static final boolean mobDebug = true;
 
 	//Should be true
-	public static final boolean showGUIScreen = true;
+	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = true;
-
-	
-	public static final float mobDrop = 1/8f;
-	
 	
 	public static final int healbox = 2;
 	public static final float textProba = 0.2f;
@@ -115,31 +100,10 @@ public class Constants {
 	public static final float FogSlow = 0.65f;
 	public static final float mobSpeed = 8;
 	
-	//Waves ,
-	public static final int bomberWave = 9;
-	public static final int hordeWave = 11;
-	
-	public static final float bomberBudget = 8;
-	public static final float hordeBudget = 5;
-	public static final float leaderBudget = 100;
-	public static final float mobBudget = 10;
-	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
 	public static final String leaderBoardNameDesktop= "lonestars-kong";
 	public static final String leaderBoardNameMobile = "lonestars-mobile";
-	//*
-	public static int SpitterWave = 4;
-	public static int SplatcherWave = 8;
-	public static int HasteWave = 16;
-	public static int MasherWave = 13;
-	public static int RallyWave = 17;
-	/*/
-	public static int SpitterWave = 0;
-	public static int SplatcherWave = 0;
-	public static int HasteWave = 0;
-	public static int MasherWave = 0;
-	public static int RallyWave = 0;
-	//*/
+	
 	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
 	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
 	public static Array<String> texts = new Array<String>();

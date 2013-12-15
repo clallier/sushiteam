@@ -3,10 +3,10 @@ package game.behavior.tags;
 import engine.SimulationController;
 import engine.entity.Entity;
 import game.constants.Constants;
-import game.entity.Mob;
+import game.entity.mobs.Mob;
 
 
-public class Leader extends Tag{
+public class LeaderBehavior extends Tag{
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
