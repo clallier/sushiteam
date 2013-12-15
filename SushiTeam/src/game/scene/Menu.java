@@ -1,5 +1,7 @@
 package game.scene;
 
+import com.badlogic.gdx.math.Vector2;
+
 import engine.SimulationController;
 import engine.scene.Scene;
 
@@ -11,7 +13,7 @@ public class Menu extends Scene{
 	}
 
 	@Override
-	public void onStart() {
+	public void onStart(Vector2 pos) {
 		// TODO Auto-generated method stub
 		
 	}

@@ -14,7 +14,7 @@ public class Splash extends Scene{
 	}
 
 	@Override
-	public void onStart() {
+	public void onStart(Vector2 pos) {
 		registerEntity(new VolumeWidget(),  new Vector2());
 		registerEntity(new IntroScreen(), new Vector2());
 	}

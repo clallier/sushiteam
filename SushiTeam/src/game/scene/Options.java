@@ -15,9 +15,9 @@ public class Options extends Scene{
 	}
 
 	@Override
-	public void onStart() {
-		registerEntity(new VolumeWidget(), new Vector2());
-		registerEntity(new ControlConfigurator(), new Vector2());
+	public void onStart(Vector2 pos) {
+		registerEntity(new VolumeWidget(), pos);
+		registerEntity(new ControlConfigurator(), pos);
 	}
 
 	@Override
@@ -43,5 +43,6 @@ public class Options extends Scene{
 		// TODO Auto-generated method stub
 		
 	}
+
 
 }

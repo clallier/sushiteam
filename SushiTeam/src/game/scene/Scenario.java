@@ -40,17 +40,17 @@ public class Scenario extends Scene{
 	}
 
 	@Override
-	public void onStart() {
+	public void onStart(Vector2 pos) {
 
 		initPlayers();
 
 		getSim().getPlayers().get(0).createBehavior(new FollowCam(Constants.worldw*EngineValues.bodyScale,Constants.worldh*EngineValues.bodyScale));
 
-		registerEntity(new SushiGUI(), new Vector2());
-		registerEntity(new SimulationMap(),new Vector2());
+		registerEntity(new SushiGUI(),pos);
+		registerEntity(new SimulationMap(),pos);
 
 		if(Constants.wavesActive){
-			waves = (WaveController) registerEntity(new WaveController(), new Vector2());
+			waves = (WaveController) registerEntity(new WaveController(), pos);
 		}
 		if(Constants.mobDebug){
 			Mob m = (Mob) registerEntity(new Mob(), new Vector2(10,10));
@@ -71,6 +71,12 @@ public class Scenario extends Scene{
 		}
 
 		initGUI();
+		
+		initTransitions();
+	}
+
+	private void initTransitions() {
+		
 	}
 
 	private void initPlayers() {
@@ -93,7 +99,7 @@ public class Scenario extends Scene{
 			h.createBehavior(new TouchpadGUI(h));
 			h.createBehavior(new ButtonsGUI(h));
 		} else 
-			registerEntity(new VolumeWidget(), new Vector2());		
+			registerEntity(new VolumeWidget(), pos);		
 	}
 
 	@Override
