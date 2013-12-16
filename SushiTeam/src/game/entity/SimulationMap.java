@@ -2,6 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.math.Vector2;
 
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
@@ -37,6 +38,7 @@ public class SimulationMap extends Entity {
 		setPosition(new Vector2(w/2,h/2));
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.ground);
+		r.setLayer(Layer.Background);
 		generateBlocs();
 		generateLimits(w, h);
 	}
