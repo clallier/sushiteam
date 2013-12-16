@@ -192,7 +192,7 @@ public class WaveController extends Entity {
 	}
 
 	private void playMusic() {
-		if(getWaveId()%5 == 1 || isBoss())
+		if(getWaveId()%5 == 0 || isBoss())
 			mSimController.sendMessage(new PlaySound(Sounds.breakALeg, -1, true, false, Order.play));
 	}
 
