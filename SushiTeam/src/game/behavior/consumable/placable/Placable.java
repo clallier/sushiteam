@@ -7,7 +7,6 @@ import game.behavior.consumable.Consumable;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 
 public abstract class Placable extends Consumable{
 	boolean selected = false;
@@ -28,7 +27,7 @@ public abstract class Placable extends Consumable{
 		}else{
 			selected = true;
 			model = getModel();
-			mSimController.createEntity(model, new Vector2());
+			mSimController.registerEntity(model, new Vector2());
 			model.getRenderer().setColor(grey);
 			model.getBody().setActive(false);
 			preview();
@@ -40,7 +39,7 @@ public abstract class Placable extends Consumable{
 
 	@Override
 	protected boolean use() {
-		Entity e =  mSimController.createEntity(getModel(), 0, 0); 
+		Entity e =  mSimController.registerEntity(getModel(), 0, 0); 
 		e.updateOrient(mEntity.getAngle());
 		model.setLocalTransform(getPosition(), mEntity.getAngle()+angleOffset);
 		if(e.isObstacle())

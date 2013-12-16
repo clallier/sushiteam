@@ -15,7 +15,7 @@ public class DropOnDeath extends Behavior{
 	protected void drop() {		
 		dropped = true;
 		for (Entity s : entitiesToDrop) {
-			mSimController.createEntity(s, 0, 0);
+			mSimController.registerEntity(s, 0, 0);
 			s.setPosition(pos);
 		}
 	}

@@ -5,6 +5,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
+import game.SushiController;
 import game.behavior.Dammageable;
 import game.behavior.collision.EnnemyTAG;
 import game.behavior.tags.AllyTag;
@@ -30,7 +31,7 @@ public class BarricadeWall extends Entity {
 	@Override
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(1, 1);
+		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		getBody().setLinearDamping(5f);
 		getBody().setAngularDamping(2000f);
 		getBody().setType(BodyType.KinematicBody);

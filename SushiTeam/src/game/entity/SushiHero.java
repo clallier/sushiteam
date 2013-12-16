@@ -129,7 +129,6 @@ public class SushiHero extends Hero implements HeatActor{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		System.out.println(anchor.getPos() + " " +getAbsolutePosition());
 		
 		
 		checkForBackupWeapon();

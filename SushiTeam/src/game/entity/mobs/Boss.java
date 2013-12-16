@@ -107,7 +107,7 @@ public class Boss extends Mob{
 		found.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {
-				e.getSimulation().createEntity(new Notification(Strings.BossTarFound), e.getRelativePosition());
+				e.getSimulation().registerEntity(new Notification(Strings.BossTarFound), e.getRelativePosition());
 			}
 		});
 		
@@ -115,7 +115,7 @@ public class Boss extends Mob{
 		lost.addAction(new EntityAction(this) {
 			@Override
 			public void exec() {
-				e.getSimulation().createEntity(new Notification(Strings.BossTarLost), e.getRelativePosition());
+				e.getSimulation().registerEntity(new Notification(Strings.BossTarLost), e.getRelativePosition());
 			}
 		});
 		

@@ -48,7 +48,7 @@ public class Heatmap extends Behavior{
 		if(debugdisplay){
 		for(int col = 0; col < w;col ++){
 			for(int line = 0; line < h ;line++){
-				GridDebugTile t = (GridDebugTile) mSimController.createEntity(new GridDebugTile(),
+				GridDebugTile t = (GridDebugTile) mSimController.registerEntity(new GridDebugTile(),
 						col*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2,
 						line*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
 				GridCoord c = getGridCoordFromWorld(t.getRelativePosition(), debug);

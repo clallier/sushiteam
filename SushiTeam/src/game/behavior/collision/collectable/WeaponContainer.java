@@ -92,7 +92,7 @@ public class WeaponContainer extends Collectable{
 		SushiHero h = heroes.get(0);
 		bind = mSimController.getInputs().getInputType(h.getId());
 		if(pressNotif == null){
-			pressNotif = (Notification) mSimController.createEntity(new BouncingNotification("X to switch"),
+			pressNotif = (Notification) mSimController.registerEntity(new BouncingNotification("X to switch"),
 					(int) h.getRelativePosition().x,(int) (h.getRelativePosition().y+h.getSize().y*2));
 		}
 		if(bind == null)

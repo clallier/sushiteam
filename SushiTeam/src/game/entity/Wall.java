@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
@@ -17,6 +18,7 @@ import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
+@SuppressWarnings("unused")
 public class Wall extends Entity {
 	TextureRenderer r;
 	
@@ -30,9 +32,11 @@ public class Wall extends Entity {
 		if(msg.messageType == SushiMessageType.DestroyWall){
 			DestroyWall w = (DestroyWall) msg;
 			Rectangle a = w.area;
-			Vector2 v = getRelativePosition();
-			if(a.x < v.x && a.width+a.x > v.x){
-				if(a.y < v.y && a.height + a.y > v.y){
+			Vector2 v = getAbsolutePosition();
+			System.out.println(v + " " + a);
+			if(a.x <= v.x && a.width+a.x >= v.x){
+				if(a.y <= v.y && a.height + a.y >= v.y){
+					System.out.println("destroy");
 					destroy();
 				}
 			}
@@ -45,7 +49,8 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
+		p.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2, 
+				new Vector2(0, -SushiController.TILE_SIZE/2), 0);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);

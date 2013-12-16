@@ -81,7 +81,7 @@ public class SpawnPoint extends Trigger {
 		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
 		
 		Mob mob = (MobFactory.create(toSpawn.pop()));
-		mSimController.createEntity(mob, x, y);
+		mSimController.registerEntity(mob, x, y);
 
 		if(MathUtils.random.nextFloat() < drops.size / genome.popSize)
 			mob.createBehavior(new MobDropOnDeath(waveController,drops.pop()));

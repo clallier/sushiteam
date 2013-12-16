@@ -35,7 +35,6 @@ public class MobGUI extends LayoutBehavior{
 		lifedebug = new Label("",skin, EngineValues.font,Color.WHITE);
 		lifedebug.setFontScale(0.4f);
 		layout.add(lifebar).height(2);
-		
 	}
 	
 	@Override

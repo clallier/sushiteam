@@ -115,8 +115,8 @@ public class SushiController extends SimulationController {
 	}
 
 	@Override
-	public Entity createEntity(Entity entity, float i, float j) {
-		entity = super.createEntity(entity, i, j);
+	public Entity registerEntity(Entity entity, float i, float j) {
+		entity = super.registerEntity(entity, i, j);
 		if(entity instanceof HeatActor){
 			for (Entity p : getPlayers()) {
 				SushiHero h = (SushiHero) p;

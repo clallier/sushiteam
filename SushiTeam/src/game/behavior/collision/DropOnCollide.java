@@ -23,7 +23,7 @@ public class DropOnCollide extends Explode{
 	@Override
 	protected void explode() {
 		for (Entity s : entitiesToDrop) {
-			Entity e = mSimController.createEntity(s, 0, 0);
+			Entity e = mSimController.registerEntity(s, 0, 0);
 			e.setPosition(mEntity.getRelativePosition());		}
 	}
 

@@ -16,8 +16,8 @@ public class Options extends Scene{
 
 	@Override
 	public void onStart(Vector2 pos) {
-		registerEntity(new VolumeWidget(), pos);
-		registerEntity(new ControlConfigurator(), pos);
+		getSim().registerEntity(new VolumeWidget(), pos);
+		getSim().registerEntity(new ControlConfigurator(), pos);
 	}
 
 	@Override

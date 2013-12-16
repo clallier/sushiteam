@@ -1722,6 +1722,13 @@ none
   orig: 1, 1
   offset: 0, 0
   index: -1
+obstacle
+  rotate: false
+  xy: 792, 483
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
 puddle
   rotate: false
   xy: 980, 910
