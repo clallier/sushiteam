@@ -20,7 +20,6 @@ public class MapExit extends PositionTrigger{
 
 	@Override
 	public void run() {
-		scene.clear();
 		scene.nextLvl();
 		RectArea a = (RectArea) getArea();
 		sim.sendMessage(new DestroyWall(a.getRect()));

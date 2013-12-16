@@ -1,5 +1,7 @@
 package game.scene;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
@@ -31,6 +33,8 @@ public class GameScene extends Scene{
 	protected GameLevel mCurrentLevel;
 	private WaveController waves;
 	private MapExit exit;
+	private FollowCam cam;
+	private ArrayList<Entity> lastLvl;
 	
 	public GameScene(SimulationController c) {
 		super(c);
@@ -38,10 +42,11 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onStart(Vector2 pos) {
-		nextLvl();
+		
+		initLvl();
 		initPlayers();
 
-		getSim().getPlayers().get(0).createBehavior(new FollowCam(
+		cam = (FollowCam)getSim().getPlayers().get(0).createBehavior(new FollowCam(
 				getSim().WORLD_W * EngineValues.bodyScale,
 				getSim().WORLD_H* EngineValues.bodyScale));
 
@@ -49,12 +54,7 @@ public class GameScene extends Scene{
 		initGUI();
 	}
 
-	private void initTriggers() {
-		exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
-	}
-	
-	public void nextLvl(){
-		pos.add(new Vector2(getSim().WORLD_W,0));
+	private void initLvl() {
 		mCurrentLevel = Scenario.getNext();
 		// use the Game level to init the SimulationMap 
 		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
@@ -63,7 +63,27 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel), new Vector2());
 		}
-		initTriggers();
+		initTriggers();		
+	}
+
+	private void initTriggers() {
+		exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
+	}
+	
+	public void nextLvl(){
+		pos.add(new Vector2(getSim().WORLD_W,0));
+		lastLvl = registered;
+		registered = new ArrayList<Entity>();
+		initLvl();
+		cam.startTransition(pos, new Runnable() {
+			
+			@Override
+			public void run() {
+				for (Entity e : lastLvl) {
+					e.destroy();
+				}
+			}
+		});
 	}
 	
 	private void initPlayers() {
