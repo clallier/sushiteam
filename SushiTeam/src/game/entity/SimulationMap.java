@@ -7,6 +7,7 @@ import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
+import game.SushiController;
 import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.behavior.LightMap;
@@ -58,7 +59,7 @@ public class SimulationMap extends Entity {
 		lightmap = (LightMap) createBehavior(new LightMap(null, mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
 
 
-		float w = getSize().x;
+		float w = getSize().x;s
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
