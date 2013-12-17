@@ -1,7 +1,6 @@
 package game.behavior.weapon;
 
 import com.badlogic.gdx.math.Vector2;
-
 import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;

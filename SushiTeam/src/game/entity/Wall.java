@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
@@ -17,6 +18,7 @@ import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
+@SuppressWarnings("unused")
 public class Wall extends Entity {
 	TextureRenderer r;
 	
@@ -47,10 +49,14 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(SushiController.TILE_SIZE/2-0.1f, SushiController.TILE_SIZE/2-0.1f);
+		p.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2, 
+				new Vector2(0, -SushiController.TILE_SIZE/2), 0);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
+		setPosition(new Vector2(
+				this.getRelativePosition().x, 
+				this.getRelativePosition().y + SushiController.TILE_SIZE/2));
 	}
 	
 	@Override
@@ -61,7 +67,6 @@ public class Wall extends Entity {
 		String textureName = Textures.building;
 		textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);
-		r.setSize(getSize().x, getSize().y);
 	}
 
 	@Override

@@ -19,7 +19,7 @@ public class Main {
 			DisplayMode mode = modeList[l-1];
 			cfg.width = mode.width;
 			cfg.height = mode.height;
-			//cfg.fullscreen = true;
+			cfg.fullscreen = true;
 		}
 		else {
 			cfg.width = EngineValues.screenw;    

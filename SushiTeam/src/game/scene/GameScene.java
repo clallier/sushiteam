@@ -46,7 +46,7 @@ public class GameScene extends Scene{
 
 		cam = (FollowCam)getSim().getPlayers().get(0).createBehavior(new FollowCam(
 				getSim().WORLD_W * EngineValues.bodyScale,
-				getSim().WORLD_H* EngineValues.bodyScale));
+				getSim().WORLD_H * EngineValues.bodyScale));
 
 		getSim().createEntity(new SushiGUI(), 0, 0);
 		initGUI();

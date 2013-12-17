@@ -175,7 +175,7 @@ public class SushiHero extends Hero implements HeatActor{
 			if(!ccp){
 				ccp = true;
 				cc ++;
-				if(cc >= Constants.ConsoDrop.values().length)
+				if(cc >= Constants.DropType.values().length)
 					cc = 0;
 
 				setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
