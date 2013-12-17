@@ -2,7 +2,6 @@ package game.behavior;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.SimulationController;
 import engine.behavior.Behavior;
@@ -10,8 +9,6 @@ import engine.entity.Entity;
 import engine.entity.Particle;
 import game.entity.EnergyBullet;
 import game.entity.Projectile;
-
-
 
 public class LaserSource extends Behavior{
 	

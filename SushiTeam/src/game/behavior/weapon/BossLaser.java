@@ -1,7 +1,6 @@
 package game.behavior.weapon;
 
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
 
 import engine.SimulationController;
 import engine.behavior.tools.Acceleration;

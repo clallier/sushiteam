@@ -16,11 +16,12 @@ import engine.behavior.Behavior;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
-import game.SushiController;
+import game.GridCoord;
+import game.constants.Textures;
 
 public class Heatmap extends Behavior{
 
-	public static boolean debugdisplay = false;
+	public  boolean debugdisplay = false;
 
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
@@ -29,49 +30,49 @@ public class Heatmap extends Behavior{
 	ArrayList<HeatActor> actors = new ArrayList<HeatActor>();
 	HeatActor target;
 	ArrayGrid<GridDebugTile> debug;
-	private int w,h;
+	protected int w,h;
+	protected float tilesize;
 
-	public Heatmap(HeatActor target,int w, int h) {
+	public Heatmap(HeatActor target,int w, int h,float tilesize) {
 		this.w = w; 
 		this.h = h;
+		this.tilesize = tilesize;
+
 		this.target = target;
 		heatmap = new ArrayGrid<Integer>(w, h);
 		vectorField = new ArrayGrid<Vector2>(w, h);
 		obstacles = new ArrayGrid<Integer>(w,h);
 		debug = new ArrayGrid<GridDebugTile>(w,h);
-
 	}
 
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
 		if(debugdisplay){
-		for(int col = 0; col < w;col ++){
-			for(int line = 0; line < h ;line++){
-				GridDebugTile t = (GridDebugTile) mSimController.registerEntity(new GridDebugTile(),
-						col*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2,
-						line*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
-				GridCoord c = getGridCoordFromWorld(t.getRelativePosition(), debug);
-				debug.add(t, c.line, c.col);
+			for(int col = 0; col < w;col ++){
+				for(int line = 0; line < h ;line++){
+					GridDebugTile t = (GridDebugTile) mSimController.registerEntity(new GridDebugTile(),
+							col*tilesize+tilesize/2,
+							line*tilesize+tilesize/2);
+					GridCoord c = getGridCoordFromWorld(t.getRelativePosition(), debug);
+					debug.add(t, c.line, c.col);
+				}
 			}
 		}
-	}
 	}
 
 	public void addActor(HeatActor a){
 		actors.add(a);
 	}
 
-
 	public void addObstacle(Rectangle r) {
 		GridCoord v = getGridCoordFromWorld(new Vector2(r.x,r.y), heatmap);
 		int col = v.col;
 		int line = v.line;
-		int w = (int) (r.width/SushiController.TILE_SIZE);
-		int h = (int) (r.height/SushiController.TILE_SIZE);
+		int w = (int) (r.width/tilesize);
+		int h = (int) (r.height/tilesize);
 		for(int c = 0;c < w;c++)
 			for(int l = 0;l < h;l++){
-				System.out.println("Add obstacle on " + (c+col) + " " + (line-l));
 				obstacles.add(1,line-l,c+col);
 			}
 	}
@@ -79,32 +80,28 @@ public class Heatmap extends Behavior{
 	public void removeObstacle(Rectangle r){
 
 	}
+
+	float timer = 2000;
+	float time = timer;
 	
-	float p = 2000;
-	float time = p;
 	@Override
 	public void update(float dTime) {
 		time -= dTime;
 		if(time < 0){
-			time = p;
+			time = timer;
 			heatmap.resetData();
 			vectorField.resetData();
 			initHeat(target.getCenterOfHeat());
 			for (HeatActor actor: actors) {
-				//applyHeat(actor);
+				applyHeat(actor);
 			}
-
 			computeVectorField();
-
-			//heatmap.print();
-			//vectorField.print();
 			if(debugdisplay)
 				debugDisplay();
-			//printArea(mEntity.getBody().getPosition());
 		}
 	}
 
-	private void debugDisplay() {
+	protected void debugDisplay() {
 		for(int col = 0; col < debug.getWidth();col ++){
 			for(int line = 0; line < debug.getHeight() ;line++){
 				GridDebugTile t = debug.get(line, col);
@@ -175,7 +172,7 @@ public class Heatmap extends Behavior{
 		return new Vector2();
 	}
 
-	private void applyHeat(HeatActor actor) {
+	protected void applyHeat(HeatActor actor) {
 		GridCoord center = getGridCoordFromWorld(actor.getCenterOfHeat(), heatmap);
 		int h = actor.getHeatValue();
 		int col = (int) (center.col);
@@ -218,12 +215,9 @@ public class Heatmap extends Behavior{
 		}
 	}
 
-	public GridCoord getGridCoordFromWorld(Vector2 v,ArrayGrid<?> grid) {
-		return new GridCoord((int)(v.x/SushiController.TILE_SIZE),grid.getHeight()-1-(int)(v.y/SushiController.TILE_SIZE));
-	}
 
 
-	private boolean isFree(int l,int c) {
+	protected boolean isFree(int l,int c) {
 		return obstacles.get(l, c) == null;
 	}
 
@@ -241,22 +235,40 @@ public class Heatmap extends Behavior{
 
 	}
 
+
+	public GridCoord getGridCoordFromWorld(Vector2 v,ArrayGrid<?> grid) {
+		float acc = 100;
+		int x = (int) (Math.round(v.x*acc)/tilesize/acc);
+		int y = (int) (Math.round(v.y*acc)/tilesize/acc);
+		return new GridCoord(x,grid.getHeight()-1-y);
+	}
+	
+
+	public Vector2 getWorldCoord(int l, int c,ArrayGrid<?> grid) {
+		return new Vector2(c*tilesize,l*tilesize);
+	}
+
+
 	public void printArea(Vector2 position) {
+		
 		GridCoord v = getGridCoordFromWorld(position,heatmap);
 		int c = v.col;
 		int l = v.line;
-		if(debugdisplay)
-		debug.get(l, c).getRenderer().setColor(Color.BLUE);
+		if(debugdisplay){
+			debug.get(l, c).getRenderer().setColor(Color.GREEN);
+			System.out.println(position+ " " + debug.get(l, c).getRelativePosition() );
+		}
 		System.out.println("----- Print area " + v + " -------");
 
 		System.out.println("  " + getHeat(l-1, c,-1)+ "  ");
 		System.out.println(getHeat(l, c-1,-1)+" " + getHeat(l, c,-1)+ " " + getHeat(l, c+1,-1) );
 		System.out.println("  " + getHeat(l+1, c,-1)+ "  ");
+		System.out.println("----- Print vector " + v + " -------");
 
 		System.out.println("  " + vectorField.get(l-1, c)+ "  ");
 		System.out.println(vectorField.get(l, c-1)+" " + vectorField.get(l, c)+ " " + vectorField.get(l, c+1) );
 		System.out.println("  " + vectorField.get(l+1, c)+ "  ");
-
+		System.out.println("----- Print obstacles " + v + " -------");
 
 		System.out.println("  " + obstacles.get(l-1, c)+ "  ");
 		System.out.println(obstacles.get(l, c-1)+" " + obstacles.get(l, c)+ " " + obstacles.get(l, c+1) );
@@ -264,42 +276,14 @@ public class Heatmap extends Behavior{
 
 	}
 
-	public class GridCoord{
-		public int col;
-		public int line;
-		private int hash;
-		public GridCoord(int col,int line){
-			this.col = col;
-			this.line = line;
-			String s = col+ " " + line;
-			hash = s.hashCode();
-		}
 
-		@Override
-		public String toString() {
-			return "["+col+","+line+"]";
-		}
-
-		@Override
-		public boolean equals(Object obj) {
-			if(obj instanceof GridCoord){
-				GridCoord g = (GridCoord) obj;
-				return col == g.col && line == g.line;
-			}
-			return false;
-		}
-
-		@Override
-		public int hashCode() {
-			return hash;
-		}
-	}
 
 	public class GridDebugTile extends Entity{
 
 		@Override
 		protected void initFixture(){
 			PolygonShape p = new PolygonShape();
+			p.setAsBox(tilesize/2, tilesize/2);
 			Fixture body = getBody().createFixture(p,1f);
 			getBody().setType(BodyType.StaticBody);
 			body.setSensor(true);
@@ -309,6 +293,8 @@ public class Heatmap extends Behavior{
 		protected void initActions() {
 			super.initActions();
 			TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
+			r.setTexture(Textures.def);
+			r.setSize(tilesize, tilesize);
 			r.setLayer(Layer.AbsoluteGUI);
 		}
 
@@ -326,6 +312,18 @@ public class Heatmap extends Behavior{
 
 	public void removeActor(Entity entity) {
 		actors.remove(entity);
+	}
+
+	public void setTarget(HeatActor a) {
+		this.target = a;		
+	}
+	
+	public ArrayGrid<Integer> getHeatmap() {
+		return heatmap;
+	}
+	
+	public float getTilesize() {
+		return tilesize;
 	}
 
 }

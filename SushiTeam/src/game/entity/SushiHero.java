@@ -14,10 +14,12 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
 import engine.message.BaseMessage;
 import engine.message.InputMessage;
+import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.HeatActor;
 import game.behavior.Heatmap;
+import game.behavior.LightMap;
 import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
@@ -27,8 +29,8 @@ import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
-import game.constants.Models;
 import game.constants.Constants.HeroIdentity;
+import game.constants.Models;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
 import game.message.KillCount;
@@ -66,6 +68,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
+		
 	}
 
 	@Override
@@ -76,7 +79,6 @@ public class SushiHero extends Hero implements HeatActor{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		heatmap = (Heatmap) createBehavior(new Heatmap(this, mSimController.TILE_W, mSimController.TILE_H));
 		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		createBehavior(new MoveController());
@@ -124,7 +126,6 @@ public class SushiHero extends Hero implements HeatActor{
 	boolean cwp = false;
 	boolean ccp = false;
 	
-	private Heatmap heatmap;
 	
 	@Override
 	public void update(float dTime) {
@@ -311,16 +312,12 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	public Vector2 getCenterOfHeat() {
-		return getBody().getPosition();
+		return getRelativePosition();
 	}
 
 	@Override
-	public int getRange() {
-		return 0;
-	}
-
-	public Heatmap getHeatMap() {
-		return heatmap;
+	public float getRange() {
+		return 8*SushiController.TILE_SIZE;
 	}
 
 }

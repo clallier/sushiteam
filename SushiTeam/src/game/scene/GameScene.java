@@ -16,7 +16,6 @@ import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
-import engine.trigger.PositionTrigger.Target;
 import game.PlayerScore;
 import game.behavior.tags.KO;
 import game.constants.Constants;
@@ -42,7 +41,6 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onStart(Vector2 pos) {
-		
 		initLvl();
 		initPlayers();
 
@@ -63,11 +61,11 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel), new Vector2());
 		}
-		initTriggers();		
+		initTriggers();
 	}
 
 	private void initTriggers() {
-		exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
+		//exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
 	}
 	
 	public void nextLvl(){
@@ -133,7 +131,7 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onUpdate(float dt) {
-		exit.update(); //TODO Deplacer dans simc
+		//exit.update(); //TODO Deplacer dans simc
 
 		for (Entity e : getSim().getPlayers()) { 
 			if(!e.hasBehaviour(KO.class)){

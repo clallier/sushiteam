@@ -17,7 +17,6 @@ import game.behavior.HeatActor;
 import game.constants.Anims;
 import game.constants.Constants;
 import game.constants.Models;
-import game.entity.SushiHero;
 import game.scene.GameScene;
 import game.scene.Options;
 import game.scene.Score;
@@ -25,7 +24,6 @@ import game.scene.Splash;
 
 
 public class SushiController extends SimulationController {
-	public static final float TILE_SIZE = 1.6f;
 	public boolean p = false;
 
 	public SushiController(ILeaderboard l, IActivityRequestHandler requestHandler){
@@ -43,12 +41,12 @@ public class SushiController extends SimulationController {
 		Constants.load();
 		Anims.load(mSimulationRenderer.mAssets);
 		Models.load(mSimulationRenderer.mAssets);
-		
+
 		board.init(this);
-		
+
 		ContactListenerImpl l = new ContactListenerImpl();
 		mWorld.setContactListener(l);
-		
+
 		addScene("Splash", new Splash(this));
 		addScene("Config", new Options(this));
 		addScene("Scenario", new GameScene(this));
@@ -64,7 +62,7 @@ public class SushiController extends SimulationController {
 			}
 		}
 		getSimulationRenderer().setCamPos(WORLD_W * 10/2,
-										  WORLD_H * 10/2);
+				WORLD_H * 10/2);
 	}
 
 	@Override
@@ -78,7 +76,7 @@ public class SushiController extends SimulationController {
 			}
 		}else
 			p = false;
-			}
+	}
 
 	public void addObstacle(Entity e){
 		Rectangle r = new Rectangle();
@@ -86,10 +84,8 @@ public class SushiController extends SimulationController {
 		r.y = e.getRelativePosition().y-e.getSize().y;
 		r.width = 2*e.getSize().x;
 		r.height = 2*e.getSize().y;
-		for (Entity p : getPlayers()) {
-			SushiHero h = (SushiHero) p;
-			h.getHeatMap().addObstacle(r);
-		}
+
+		getMap().addObstacle(r);
 	}
 
 	@Override
@@ -107,10 +103,7 @@ public class SushiController extends SimulationController {
 		super.removeEntity(id);
 		Entity e = getEntity(id);
 		if(e instanceof HeatActor){
-			for (Entity p : getPlayers()) {
-				SushiHero h = (SushiHero) p;
-				h.getHeatMap().removeActor(e);
-			}
+			getMap().removeActor(e);
 		}
 	}
 
@@ -118,25 +111,16 @@ public class SushiController extends SimulationController {
 	public Entity registerEntity(Entity entity, float i, float j) {
 		entity = super.registerEntity(entity, i, j);
 		if(entity instanceof HeatActor){
-			for (Entity p : getPlayers()) {
-				SushiHero h = (SushiHero) p;
-				h.getHeatMap().addActor((HeatActor) entity);
-			}
+			getMap().addActor((HeatActor) entity);
 		}
 		return entity;
 	}
-	
+
 	public static Vector2 snapToGrid(Vector2 pos) {
 		pos.x = (float) Math.floor(pos.x/TILE_SIZE)*TILE_SIZE;
 		pos.y = (float) Math.floor(pos.y/TILE_SIZE)*TILE_SIZE;
 		return pos;
 	}
-	
-	@Override
-	public void setWorldSize(int w, int h) {
-		this.TILE_W = w;
-		this.TILE_H = h;
-		this.WORLD_W = TILE_W * TILE_SIZE;
-		this.WORLD_H = TILE_H * TILE_SIZE;
-	}
+
+
 }

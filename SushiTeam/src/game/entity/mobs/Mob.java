@@ -201,7 +201,7 @@ public abstract class Mob extends Entity implements HeatActor{
 
 	@Override
 	public int getHeatValue() {
-		return 1;
+		return 0;
 	}
 
 	@Override
@@ -217,7 +217,7 @@ public abstract class Mob extends Entity implements HeatActor{
 	}
 
 	@Override
-	public int getRange() {
+	public float getRange() {
 		return 0;
 	}
 }

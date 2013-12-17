@@ -12,7 +12,7 @@ public class Main {
 	public static void main(String[] args) {
 		LwjglApplicationConfiguration cfg = new LwjglApplicationConfiguration();
 		cfg.title = "SushiTeam";
-		cfg.useGL20 = false;
+		cfg.useGL20 = true;
 		DisplayMode[] modeList = LwjglApplicationConfiguration.getDisplayModes();
 		int l = modeList.length; 
 		if(l > 1 && !EngineValues.fullScreenDebug) {

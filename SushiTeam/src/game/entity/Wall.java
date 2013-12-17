@@ -47,7 +47,7 @@ public class Wall extends Entity {
 	protected void initFixture() {
 		
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
+		p.setAsBox(SushiController.TILE_SIZE/2-0.1f, SushiController.TILE_SIZE/2-0.1f);
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
