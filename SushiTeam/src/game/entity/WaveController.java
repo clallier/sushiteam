@@ -15,6 +15,7 @@ import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
 import game.Ammo.AmmoType;
 import game.SubWaveInfos;
+import game.SushiController;
 import game.behavior.SpawnPoint;
 import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
@@ -71,17 +72,18 @@ public class WaveController extends Entity {
 	}
 
 	private void generateZones() {
+		float s = SushiController.TILE_SIZE;
 		for(int i=0 ; i<currentLevel.getMap().getWidth(); ++i ){
 			for(int j=0 ; j<currentLevel.getMap().getHeight(); ++j ){
 				
 				// spawn points
 				if(currentLevel.getMap().get(j, i) == Block.SpawnPoint.ordinal()) {
-					areas.add(new Rectangle(i, j, 1, 1));
+					areas.add(new Rectangle(i*s, j*s, s, s));
 				}
 				
 				// drop zone
 				else if (currentLevel.getMap().get(j, i) == Block.DropZone.ordinal()) {
-					dropZone = new Rectangle(i, j, 1, 1);
+					dropZone = new Rectangle(i*s, j*s, s, s);
 				}
 			}
 		}
@@ -162,26 +164,25 @@ public class WaveController extends Entity {
 	}
 
 	public void next() {
-
 		upgradeBackup();
 		if(waveId> 0)
 			drop(currentLevel.reward(waveId-1));
-		playMusic();
+		//playMusic();
 		updateTimeLimit();
 		clearSubWaves();
-		++waveId;
 		
-		SpawnPoint w = null; 
 		int subWaveId = 0;
 		for (Rectangle a : areas) {
+			System.out.println("generate wave "+waveId+" subwave "+ subWaveId);
 			SubWaveInfos subWave = WaveFactory.create(	currentLevel.getSubWaveType(waveId, subWaveId), 
 														currentLevel.getSubWaveCount(waveId, subWaveId));
-			w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
+			SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
 			w.init(this, subWave, a, currentLevel.loots(waveId));
 			addSpawnPoint(w);
 			++subWaveId;
 		}
 		addScore(137);
+		++waveId;
 	}
 
 	private void updateTimeLimit() {

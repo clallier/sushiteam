@@ -7,6 +7,8 @@ import game.entity.CleanWavesCondition;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 
 /**
  * Represent a game level
@@ -31,7 +33,7 @@ import com.badlogic.gdx.utils.ArrayMap;
 public abstract class GameLevel {
 	
 	// sub waves helper
-	protected class SubWaveArray extends ArrayMap<WaveType, Integer> {}
+	protected class SubWaveArray extends Array<Entry<WaveType>> {}
 	
 	protected int waveCount;
 	protected Array<SubWaveArray> waves; 			// type of subwave + number of mob in each subwave
@@ -60,9 +62,12 @@ public abstract class GameLevel {
 	
 	protected void addSubWave(int count, WaveType wave, DropType reward, DropType[] loots) {
 		
-		if(wave != null)
-			this.buffer.put(wave, count);
-		else this.buffer.put(WaveType.empty, 0);
+		Entry<WaveType> v = new Entry<WaveType>();
+		if(wave != null) 	v.key = wave;
+		else 				v.key = WaveType.empty;
+			
+		v.value = count;
+		this.buffer.add(v);
 	
 		if(reward != null)
 			this.rewards.add(reward);
@@ -101,7 +106,7 @@ public abstract class GameLevel {
 		
 		if(waveId < waves.size)	subWaves = waves.get(waveId);
 		if(subWaves != null && subWaveId < subWaves.size) 
-			type = subWaves.getKeyAt(subWaveId);
+			type = subWaves.get(subWaveId).key;
 		
 		return type;
 	}
@@ -112,7 +117,7 @@ public abstract class GameLevel {
 		
 		if(waveId < waves.size)	subWaves = waves.get(waveId);
 		if(subWaves != null && subWaveId < subWaves.size) 
-			count = subWaves.getValueAt(subWaveId);
+			count = subWaves.get(subWaveId).value;
 		
 		return count;
 	}
@@ -122,8 +127,11 @@ public abstract class GameLevel {
 		Boolean isBoss = false;
 		
 		if(waveId < waves.size)	subWaves = waves.get(waveId);
-		if(subWaves != null)
-			isBoss = subWaves.containsKey(WaveType.BossWave);
+		if(subWaves != null){
+			for(Entry<WaveType>e : subWaves)
+				if(e.key == WaveType.BossWave)
+					isBoss = true;
+		}
 		return isBoss;
 	}
 	
