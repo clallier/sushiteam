@@ -1,13 +1,11 @@
 package game.levels;
-import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
+import game.conditions.CleanWavesCondition;
+import game.conditions.WaveCondition;
 import game.constants.Constants.DropType;
 import game.constants.Constants.WaveType;
-import game.entity.CleanWavesCondition;
 
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ArrayMap;
-import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 
 /**
@@ -25,10 +23,11 @@ import com.badlogic.gdx.utils.ObjectIntMap.Entry;
  *      * map size				
  *      * none					// = 0
  *      * indestructible walls	// = 1
- *      * deployed barricades 	// = 2
- *      * spawn points 			// = 3
- * 		* the drop zone 		// = 4
- *      * triggers zones		// = 5+ (TODO)
+ *      * indes obstacles 		// = 2
+ *      * deployed barricades 	// = 3
+ *      * spawn points 			// = 4
+ * 		* the drop zone 		// = 5
+ *      * triggers zones		// = 6+ (TODO)
  */
 public abstract class GameLevel {
 	
@@ -41,7 +40,7 @@ public abstract class GameLevel {
 	protected Array<DropType> loots;				// randomly chosen rewards at the end of each wave (could be empty)
 	protected String intro;
 	protected DropType levelReward;					// reward at the end of the level (could be empty) 
-	protected Entity victoryCondition;				// victory condition 
+	protected WaveCondition victoryCondition;			// victory condition 
 	protected ArrayGrid<Integer> blocks;			// the actual 2d level
 	protected SubWaveArray buffer;					// internal subwave array buffer 
 	
@@ -53,7 +52,8 @@ public abstract class GameLevel {
 		this.waves = new Array<SubWaveArray>();
 		this.rewards = new Array<DropType>();
 		this.loots = new Array<DropType>();
-		this.victoryCondition = new CleanWavesCondition(); // TODO check waveleft == 0 and mobs == 0
+		this.victoryCondition = new CleanWavesCondition();
+		this.levelReward = DropType.none;
 	}
 
 	protected void setGridValue(int x, int y, int value) {
@@ -111,7 +111,7 @@ public abstract class GameLevel {
 		return type;
 	}
 
-	public int getSubWaveCount(int waveId, int subWaveId) {
+	public int getSubWaveToSpawnCount(int waveId, int subWaveId) {
 		SubWaveArray subWaves = null;
 		int count = 0;
 		
@@ -148,11 +148,24 @@ public abstract class GameLevel {
 		}
 	}
 	
-	protected void setVictoryCondition(Entity victoryCondition) {
+	protected void setVictoryCondition(WaveCondition victoryCondition, DropType victoryReward) {
 		this.victoryCondition = victoryCondition;
+		this.levelReward = victoryReward;
 	}
 
+	public WaveCondition getVictoryCondition() {
+		return victoryCondition;
+	}
+	
 	public ArrayGrid<Integer> getMap() {
 		return blocks;
+	}
+
+	public int getWaveCount() {
+		return waves.size;
+	}
+
+	public DropType levelReward() {
+		return levelReward;
 	}
 }

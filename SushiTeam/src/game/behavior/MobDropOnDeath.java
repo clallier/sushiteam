@@ -5,7 +5,6 @@ import game.behavior.stim.SpeedStim;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
 import game.constants.Constants.DropType;
-import game.constants.Constants.WeaponDrop;
 import game.entity.SushiHero;
 import game.entity.WaveController;
 import game.entity.boxes.AmmoBox;
@@ -49,7 +48,7 @@ public class MobDropOnDeath extends DropOnDeath {
 		case weapon:
 			WeaponBox c = new WeaponBox();
 			int i = MathUtils.random.nextInt(Constants.weapons.size);
-			WeaponDrop drop = Constants.weapons.get(i);
+			DropType drop = Constants.weapons.get(i);
 			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
 			addDrop(c);
 			break;

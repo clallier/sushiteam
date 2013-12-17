@@ -1,8 +1,8 @@
 package game.levels;
 
+import game.conditions.CleanWavesCondition;
 import game.constants.Constants.DropType;
 import game.constants.Constants.WaveType;
-import game.entity.CleanWavesCondition;
 
 
 public class Level1 extends GameLevel {
@@ -45,11 +45,11 @@ public class Level1 extends GameLevel {
 		
 		beginWave();
 		addSubWave(5, WaveType.HordeWave, DropType.none, new DropType[]{DropType.stim});
-		addSubWave(5, WaveType.BomberWave, DropType.Turret, new DropType[]{DropType.stim, DropType.stim});
+		addSubWave(5, WaveType.BomberWave, DropType.TurretKit, new DropType[]{DropType.stim, DropType.stim});
 		endWave();
 	
 		// victory condition
-		setVictoryCondition(new CleanWavesCondition());
+		setVictoryCondition(new CleanWavesCondition(), DropType.overdrive);
 	}
 
 }

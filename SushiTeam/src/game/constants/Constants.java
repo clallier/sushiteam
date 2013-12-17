@@ -1,14 +1,23 @@
 package game.constants;
 
+import java.util.EnumSet;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
 	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, TriggerPoint};
-	public enum ConsoDrop{TurretKit, Pheromon, Barricade, MineLauncher};
-	public enum WeaponDrop{DualGun,SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun};
-	public enum DropType{none, ammo, conso, life, revive, stim, Turret, overdrive, weapon};
+	
+	public enum DropType {
+		none, ammo, conso, life, revive, stim, overdrive, weapon, 
+		DualGun, SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun, 
+		TurretKit, Pheromon, Barricade, MineLauncher;
+		
+		public static EnumSet<DropType> WeaponDrop = EnumSet.range(DropType.DualGun, DropType.Shotgun);
+		public static EnumSet<DropType> ConsoDrop = EnumSet.range(DropType.TurretKit, DropType.MineLauncher);
+	}
+	
 	public enum MobType{leader, leek, leekHaste, tomato, potatoe, mushroom, boss}
 	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
@@ -104,8 +113,8 @@ public class Constants {
 	public static final String leaderBoardNameDesktop= "lonestars-kong";
 	public static final String leaderBoardNameMobile = "lonestars-mobile";
 	
-	public static Array<WeaponDrop> weapons = new Array<WeaponDrop>();
-	public static Array<Array<WeaponDrop>> weaponsTiers = new Array<Array<WeaponDrop>>();
+	public static Array<DropType> weapons = new Array<DropType>();
+	public static Array<Array<DropType>> weaponsTiers = new Array<Array<DropType>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
 
@@ -117,20 +126,20 @@ public class Constants {
 	public static final String adWall = "516489865";
 	
 	public static void load() {
-		Array<WeaponDrop> t1 = new Array<WeaponDrop>();
-		Array<WeaponDrop> t2 = new Array<WeaponDrop>();
-		Array<WeaponDrop> t3 = new Array<WeaponDrop>();
+		Array<DropType> t1 = new Array<DropType>();
+		Array<DropType> t2 = new Array<DropType>();
+		Array<DropType> t3 = new Array<DropType>();
 		weaponsTiers.add(t1);
 		weaponsTiers.add(t2);
 		weaponsTiers.add(t3);
-		t1.add(WeaponDrop.DualGun);
-		t1.add(WeaponDrop.SMG);
+		t1.add(DropType.DualGun);
+		t1.add(DropType.SMG);
 		
-		t2.add(WeaponDrop.FlameThrower);
-		t2.add(WeaponDrop.Shotgun);
-		t3.add(WeaponDrop.MiniGun);
-		t3.add(WeaponDrop.Laser);
-		t3.add(WeaponDrop.RocketLauncher);
+		t2.add(DropType.FlameThrower);
+		t2.add(DropType.Shotgun);
+		t3.add(DropType.MiniGun);
+		t3.add(DropType.Laser);
+		t3.add(DropType.RocketLauncher);
 
 		weapons.addAll(t1);
 		weapons.addAll(t2);

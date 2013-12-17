@@ -24,10 +24,10 @@ import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.Weapon;
+import game.conditions.WaveCondition;
 import game.constants.Constants;
 import game.constants.Constants.Block;
 import game.constants.Constants.DropType;
-import game.constants.Constants.WeaponDrop;
 import game.constants.Sounds;
 import game.entity.boxes.AmmoBox;
 import game.entity.boxes.ConsoBox;
@@ -50,8 +50,10 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> spawnPoints = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>();
 	Rectangle dropZone;
+	WaveCondition endCondition;
 	int waveId = 0;
 	int score = 0;
+	Boolean isDone = false; 
 	
 	protected float chainModifierTime = Constants.chainReleaseTime;
 	protected float chainModifier = 0;
@@ -69,6 +71,7 @@ public class WaveController extends Entity {
 
 	public WaveController(GameLevel currentLevel) {
 		this.currentLevel = currentLevel;
+		this.endCondition = currentLevel.getVictoryCondition();
 	}
 
 	private void generateZones() {
@@ -145,9 +148,14 @@ public class WaveController extends Entity {
 				addScore(Math.min(timeLimit, 30*dTime)/1000*37);
 				timeLimit -= 30*dTime;
 			}
-			if(transitionOver()){
+			if(transitionOver() && !isDone){
 				transitionTime = 0;
-				next();
+				// end of level ?
+				if(endCondition.isVerified(currentLevel, this) == true) {
+ 					drop(currentLevel.levelReward());
+ 					isDone = true;
+				} else 
+					next();
 			}else{
 				transitionTime -= dTime;
 			}
@@ -165,8 +173,10 @@ public class WaveController extends Entity {
 
 	public void next() {
 		upgradeBackup();
+		// end of wave drop 
 		if(waveId> 0)
 			drop(currentLevel.reward(waveId-1));
+		
 		//playMusic();
 		updateTimeLimit();
 		clearSubWaves();
@@ -175,7 +185,7 @@ public class WaveController extends Entity {
 		for (Rectangle a : areas) {
 			System.out.println("generate wave "+waveId+" subwave "+ subWaveId);
 			SubWaveInfos subWave = WaveFactory.create(	currentLevel.getSubWaveType(waveId, subWaveId), 
-														currentLevel.getSubWaveCount(waveId, subWaveId));
+														currentLevel.getSubWaveToSpawnCount(waveId, subWaveId));
 			SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
 			w.init(this, subWave, a, currentLevel.loots(waveId));
 			addSpawnPoint(w);
@@ -206,7 +216,7 @@ public class WaveController extends Entity {
 			for (Entity e : mSimController.getPlayers()) {
 				SushiHero h = (SushiHero) e;
 				h.setBackup(new DualGun());
-				Constants.weapons.removeValue(WeaponDrop.DualGun, false);
+				Constants.weapons.removeValue(DropType.DualGun, false);
 			}
 		}
 
@@ -214,7 +224,7 @@ public class WaveController extends Entity {
 			for (Entity e : mSimController.getPlayers()) {
 				SushiHero h = (SushiHero) e;
 				h.setBackup(new SMG());
-				Constants.weapons.removeValue(WeaponDrop.SMG, false);
+				Constants.weapons.removeValue(DropType.SMG, false);
 			}
 		}
 
@@ -222,7 +232,7 @@ public class WaveController extends Entity {
 			for (Entity e : mSimController.getPlayers()) {
 				SushiHero h = (SushiHero) e;
 				h.setBackup(new Shotgun());
-				Constants.weapons.removeValue(WeaponDrop.Shotgun, false);
+				Constants.weapons.removeValue(DropType.Shotgun, false);
 			}
 		}
 
@@ -230,7 +240,7 @@ public class WaveController extends Entity {
 			for (Entity e : mSimController.getPlayers()) {
 				SushiHero h = (SushiHero) e;
 				h.setBackup(new FlameThrower());
-				Constants.weapons.removeValue(WeaponDrop.FlameThrower, false);
+				Constants.weapons.removeValue(DropType.FlameThrower, false);
 			}
 		}
 	}
@@ -257,11 +267,11 @@ public class WaveController extends Entity {
 		case weapon:
 			WeaponBox c = new WeaponBox();
 			int i = MathUtils.random.nextInt(Constants.weapons.size);
-			WeaponDrop drop = Constants.weapons.get(i);
+			DropType drop = Constants.weapons.get(i);
 			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
 			mSimController.registerEntity(c,x,y);	
 			break;
-		case Turret:
+		case TurretKit:
 			ConsoBox t = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
 			t.setWeapon((Weapon) t.createBehavior(new TurretKit()));
 			break;

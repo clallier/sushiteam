@@ -13,53 +13,51 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
-import game.constants.Constants;
-import game.constants.Constants.ConsoDrop;
-import game.constants.Constants.WeaponDrop;
+import game.constants.Constants.DropType;
 
 import com.badlogic.gdx.math.MathUtils;
 
 public class WeaponFactory {
 
-	public static Weapon createWeapon(WeaponDrop w) {
-		if(w == WeaponDrop.DualGun)
+	public static Weapon createWeapon(DropType w) {
+		if(w == DropType.DualGun)
 			return new DualGun();
-		else if(w == WeaponDrop.FlameThrower)
+		else if(w == DropType.FlameThrower)
 			return new FlameThrower();
-		else if(w == WeaponDrop.Laser)
+		else if(w == DropType.Laser)
 			return new TheLaser();
-		else if(w == WeaponDrop.MiniGun)
+		else if(w == DropType.MiniGun)
 			return new MiniGun();
-		else if(w == WeaponDrop.RocketLauncher)
+		else if(w == DropType.RocketLauncher)
 			return new RocketLauncher();
-		else if(w == WeaponDrop.Shotgun)
+		else if(w == DropType.Shotgun)
 			return new Shotgun();
-		else if(w == WeaponDrop.SMG)
+		else if(w == DropType.SMG)
 			return new SMG();
 		
 		else return new Gun();
 	}
 	
-	public static Weapon createConso (ConsoDrop c) {
-		if(c == ConsoDrop.Barricade)
+	public static Weapon createConso (DropType c) {
+		if(c == DropType.Barricade)
 			return new Barricade();
-		else if(c == ConsoDrop.MineLauncher)
+		else if(c == DropType.MineLauncher)
 			return new MineLauncher();
-		else if(c == ConsoDrop.Pheromon)
+		else if(c == DropType.Pheromon)
 			return new Pheromon();
 		else return new TurretKit();
 	}
 	
 	public static Weapon createRandomConso() {
-		int r = MathUtils.random.nextInt(Constants.ConsoDrop.values().length);
-		return createConso(Constants.ConsoDrop.values()[r]);
+		int r = MathUtils.random.nextInt(DropType.ConsoDrop.size());
+		return createConso((DropType) DropType.ConsoDrop.toArray()[r]);
 	}
 	
 	public static Weapon createConso(int i) {
-		ConsoDrop d = ConsoDrop.TurretKit;
+		DropType d = DropType.TurretKit;
 		
-		if( i<Constants.ConsoDrop.values().length)
-			d = Constants.ConsoDrop.values()[i];
+		if( i < DropType.ConsoDrop.size())
+			d = (DropType) DropType.ConsoDrop.toArray()[i];
 		
 		return createConso(d);
 	}
