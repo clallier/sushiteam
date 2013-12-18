@@ -53,13 +53,13 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
-		int lightScale = 8;
+		int lightScale = 4;
 
 		heatmap = (Heatmap) createBehavior(new Heatmap(null, mSimController.TILE_W, mSimController.TILE_H, SushiController.TILE_SIZE));
 		lightmap = (LightMap) createBehavior(new LightMap(null, mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
 
 
-		float w = getSize().x;s
+		float w = getSize().x;
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());

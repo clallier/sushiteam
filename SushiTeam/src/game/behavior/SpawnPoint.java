@@ -8,12 +8,15 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.Trigger;
 import engine.entity.Entity;
+import engine.message.PlaySound;
 import game.SubWaveInfos;
 import game.constants.Constants.DropType;
 import game.constants.Constants.MobType;
+import game.constants.Sounds;
 import game.entity.WaveController;
 import game.entity.mobs.Mob;
 import game.factory.MobFactory;
+import game.message.DammageMessage;
 
 public class SpawnPoint extends Trigger {
 
@@ -41,7 +44,7 @@ public class SpawnPoint extends Trigger {
 			for(int j=0;j<genome.mobType.size;++j) {
 				if(r<genome.mobType.getValueAt(j)){
 					this.toSpawn.add( genome.mobType.getKeyAt(j) );
-					continue;
+					break;
 				}
 			}
 		}
@@ -83,7 +86,7 @@ public class SpawnPoint extends Trigger {
 		Mob mob = (MobFactory.create(toSpawn.pop()));
 		mSimController.registerEntity(mob, x, y);
 
-		if(MathUtils.random.nextFloat() < drops.size / genome.popSize)
+		if(MathUtils.random.nextFloat() < (1f * drops.size / genome.popSize))
 			mob.createBehavior(new MobDropOnDeath(waveController,drops.pop()));
 
 		spawned.add(mob);
@@ -104,6 +107,16 @@ public class SpawnPoint extends Trigger {
 
 	public int getRemaining() {
 		return spawned.size;
+	}
+
+
+	public void killAll() {
+		for (Entity e : spawned) {
+			if(e != null) {
+				if(e.sendMessage(new DammageMessage(e.getId(), 10, -1)));
+				mSimController.sendMessage(new PlaySound(Sounds.bashHit));
+			}
+		}
 	}
 
 

@@ -18,8 +18,6 @@ import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.HeatActor;
-import game.behavior.Heatmap;
-import game.behavior.LightMap;
 import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
