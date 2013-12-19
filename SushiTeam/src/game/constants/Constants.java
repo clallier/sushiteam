@@ -56,7 +56,7 @@ public class Constants {
 	//Should be false	
 	public static final boolean cheatEnabled = true;
 	public static final boolean ScoreDebug = false;
-
+	
 	//Should be true
 	public static final boolean showGUIScreen = false;
 	public static final boolean wavesActive = false;

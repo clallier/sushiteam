@@ -25,8 +25,8 @@ public class WaveFactory {
 		
 		// HordeWave : Leeks + leaders
 		else if (t == WaveType.HordeWave) {
-			g.add(MobType.leader, .2f); // 20% to spawn a leader
 			g.add(MobType.leek, 1f);
+			g.add(MobType.leader, .2f); // 20% to spawn a leader
 		}
 		
 		// BossWave

@@ -14,6 +14,8 @@ import game.behavior.weapon.Shotgun;
 import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants.DropType;
+import game.entity.boxes.ConsoBox;
+import game.entity.boxes.WeaponBox;
 
 import com.badlogic.gdx.math.MathUtils;
 
@@ -60,5 +62,17 @@ public class WeaponFactory {
 			d = (DropType) DropType.ConsoDrop.toArray()[i];
 		
 		return createConso(d);
+	}
+	
+	public static WeaponBox createWeaponBox(Weapon w) {
+		WeaponBox box = new WeaponBox();
+		box.setWeapon((Weapon) box.createBehavior(w));
+		return box;
+	}
+
+	public static ConsoBox createConsoBox(Weapon w) {
+		ConsoBox box = new ConsoBox();
+		box.setWeapon((Weapon) box.createBehavior(w));
+		return box;
 	}
 }

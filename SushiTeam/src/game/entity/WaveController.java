@@ -10,31 +10,25 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
 import engine.entity.Entity;
+import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
-import game.Ammo.AmmoType;
 import game.SubWaveInfos;
 import game.SushiController;
 import game.behavior.SpawnPoint;
-import game.behavior.consumable.Revive;
-import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
-import game.behavior.weapon.Weapon;
 import game.conditions.WaveCondition;
 import game.constants.Constants;
+import game.constants.Strings;
 import game.constants.Constants.Block;
 import game.constants.Constants.DropType;
 import game.constants.Sounds;
-import game.entity.boxes.AmmoBox;
-import game.entity.boxes.ConsoBox;
-import game.entity.boxes.LifeBox;
-import game.entity.boxes.WeaponBox;
+import game.factory.DropFactory;
 import game.factory.WaveFactory;
-import game.factory.WeaponFactory;
 import game.gui.WaveGUI;
 import game.levels.GameLevel;
 import game.message.GameScoreMsg;
@@ -128,13 +122,15 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(Gdx.input.isKeyPressed(Keys.N) && Constants.cheatEnabled ){
-			if(!n){
-				n = true;
-				next();
-			}
-		}else
-			n = false;
+
+		if(isDone)	return;
+		
+		boolean timeOver = (timeLimit <= 0);
+		boolean subwavesOver = areSubwavesOver();
+		boolean transitionOver = transitionOver();
+		
+		// cheats
+		checkCheatKeys();
 
 
 		time += dTime;
@@ -143,28 +139,63 @@ public class WaveController extends Entity {
 		if(timeLimit >0)
 			timeLimit -= dTime;
 
-		if(areSubwavesOver()){
-			if(timeLimit > 0){
-				addScore(Math.min(timeLimit, 30*dTime)/1000*37);
-				timeLimit -= 30*dTime;
-			}
-			if(transitionOver() && !isDone){
-				transitionTime = 0;
-				// end of level ?
-				if(endCondition.isVerified(currentLevel, this) == true) {
- 					drop(currentLevel.levelReward());
- 					isDone = true;
-				} else 
-					next();
-			}else{
-				transitionTime -= dTime;
-			}
+		// no more mobs : time left -> bonus
+		if( subwavesOver && !timeOver ){
+			addScore(Math.min(timeLimit, 30*dTime)/1000*37);
+			timeLimit -= 30*dTime;
 		}
-
+		
+		// transition 
+		if( subwavesOver && !transitionOver ) {
+			transitionTime -= dTime;
+		}
+			
+		// check for a drop and end of level
+		if(subwavesOver && transitionOver && !isDone) {
+			transitionTime = 0;
+				
+			// end of wave drop 
+			if(waveId> 0) drop(currentLevel.reward(waveId-1));
+			
+			// checkEndOfLevel
+			checkEndOfLevel();
+		}	
+	
+		// ready for the next wave ?
+		if(subwavesOver && transitionOver && !isDone) {
+			// next wave 
+			next();
+		}
+		
+		// chains combo
 		chainModifierTime -= dTime;
 		if(chainModifierTime <= 0 && chainModifier > 1)
 			updateChainModifier(-1);
 
+	}
+
+	private void checkCheatKeys() {
+		if(Gdx.input.isKeyPressed(Keys.N) && Constants.cheatEnabled ){
+			if(!n){
+				n = true;
+				next();
+			}
+		}else
+			n = false;
+		
+		if(Gdx.input.isKeyPressed(Keys.BACKSPACE) && Constants.cheatEnabled) {
+			for (SpawnPoint w  : spawnPoints)
+				w.killAll();
+		}
+	}
+
+	private void checkEndOfLevel() {
+		if(endCondition.isVerified(currentLevel, this) == false) return;
+		
+		drop(currentLevel.levelReward());
+		mSimController.registerEntity(new Notification(Strings.victory), dropZone.x, dropZone.y);	
+		isDone = true;
+		System.out.println("EOLvl");
 	}
 
 	private void addScore(float f) {
@@ -172,18 +203,19 @@ public class WaveController extends Entity {
 	}
 
 	public void next() {
+		// nothing to spawn in this case
+		if(waveId >= currentLevel.getWaveCount()) return;
+		
 		upgradeBackup();
-		// end of wave drop 
-		if(waveId> 0)
-			drop(currentLevel.reward(waveId-1));
 		
 		//playMusic();
 		updateTimeLimit();
 		clearSubWaves();
+		mSimController.registerEntity(new Notification(Strings.waves + (waveId+1) + " / " +currentLevel.getWaveCount()), dropZone.x, dropZone.y);
 		
 		int subWaveId = 0;
 		for (Rectangle a : areas) {
-			System.out.println("generate wave "+waveId+" subwave "+ subWaveId);
+			System.out.println("wave "+ waveId + " subwave " + subWaveId);
 			SubWaveInfos subWave = WaveFactory.create(	currentLevel.getSubWaveType(waveId, subWaveId), 
 														currentLevel.getSubWaveToSpawnCount(waveId, subWaveId));
 			SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
@@ -249,42 +281,7 @@ public class WaveController extends Entity {
 		
 		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
 		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;
-
-		switch (d) {
-		case ammo:
-			AmmoBox a = (AmmoBox) mSimController.registerEntity(new AmmoBox(), x, y);
-			Array<Entity> players = mSimController.getPlayers();
-			SushiHero h = (SushiHero) players.get(MathUtils.random(players.size-1));
-			if(h.getPrimary() != null)
-				a.setAmmo(h.getPrimary().getAmmo().getType());
-			else
-				a.setAmmo(AmmoType.Bullet);
-			break;
-		case conso:
-			ConsoBox b = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
-			b.setWeapon((Weapon) b.createBehavior(WeaponFactory.createRandomConso()));
-			break;
-		case weapon:
-			WeaponBox c = new WeaponBox();
-			int i = MathUtils.random.nextInt(Constants.weapons.size);
-			DropType drop = Constants.weapons.get(i);
-			c.setWeapon((Weapon)c.createBehavior(WeaponFactory.createWeapon(drop)));
-			mSimController.registerEntity(c,x,y);	
-			break;
-		case TurretKit:
-			ConsoBox t = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
-			t.setWeapon((Weapon) t.createBehavior(new TurretKit()));
-			break;
-		case revive:
-			t = (ConsoBox) mSimController.registerEntity(new ConsoBox(), x, y);
-			t.setWeapon((Weapon) t.createBehavior(new Revive()));
-			break;
-		case life:
-			mSimController.registerEntity(new LifeBox((int) (Constants.heroHp/2)), x,y);
-			break;
-		default:
-			break;
-		}
+		DropFactory.createDrop(mSimController, d, x, y);
 		mSimController.sendMessage(new PlaySound(Sounds.drop));
 	}
 

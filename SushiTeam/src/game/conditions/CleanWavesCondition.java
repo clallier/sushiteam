@@ -8,7 +8,7 @@ public class CleanWavesCondition extends WaveCondition{
 
 	@Override
 	public Boolean isVerified(GameLevel lvl, WaveController waveController) {
-		if(lvl.getWaveCount() == waveController.getWaveId()) {
+		if(lvl.getWaveCount() <= waveController.getWaveId()) {
 			for(SpawnPoint p : waveController.getSpawnpoints()) {
 				if(p.isOver() == false) {
 					return false;

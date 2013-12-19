@@ -37,7 +37,7 @@ public abstract class GameLevel {
 	protected int waveCount;
 	protected Array<SubWaveArray> waves; 			// type of subwave + number of mob in each subwave
 	protected Array<DropType> rewards; 				// rewards at the end of each wave (could be empty) 
-	protected Array<DropType> loots;				// randomly chosen rewards at the end of each wave (could be empty)
+	protected Array<Array<DropType>> loots;			// randomly chosen rewards at mob's death(could be empty)
 	protected String intro;
 	protected DropType levelReward;					// reward at the end of the level (could be empty) 
 	protected WaveCondition victoryCondition;			// victory condition 
@@ -51,7 +51,7 @@ public abstract class GameLevel {
 		this.waveCount = 0;
 		this.waves = new Array<SubWaveArray>();
 		this.rewards = new Array<DropType>();
-		this.loots = new Array<DropType>();
+		this.loots = new Array<Array<DropType>>();
 		this.victoryCondition = new CleanWavesCondition();
 		this.levelReward = DropType.none;
 	}
@@ -74,7 +74,7 @@ public abstract class GameLevel {
 		else this.rewards.add(DropType.none);
 		
 		if(loots != null)
-			this.loots.addAll(loots);
+			this.loots.add(new Array<DropType>(loots));
 		else this.rewards.add(DropType.none);
 	}
 	
@@ -91,11 +91,11 @@ public abstract class GameLevel {
 	}
 
 	public Array<DropType> loots(int id) {
-		return loots;
+		return loots.get(id);
 	}
 
 	public DropType reward(int id) {
-		if(id>0 && id<rewards.size)
+		if(id>=0 && id<rewards.size)
 			return rewards.get(id);
 		else return DropType.none;
 	}

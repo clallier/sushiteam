@@ -5,8 +5,12 @@
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="lib" path="libs/gdx-controllers.jar"/>
 	<classpathentry kind="lib" path="libs/gdx-tools.jar"/>
-	<classpathentry kind="lib" path="libs/gdx.jar" sourcepath="/SushiTeam-desktop/libs/box2dlights-sources.jar"/>
-	<classpathentry kind="lib" path="/SushiTeam-desktop/libs/box2dlights-sources.jar"/>
-	<classpathentry kind="lib" path="/SushiTeam-desktop/libs/box2dlights.jar" sourcepath="/SushiTeam-desktop/libs/box2dlights-sources.jar"/>
+	<classpathentry kind="lib" path="libs/gdx.jar" sourcepath="C:/Users/Godjam/workspace/sushiteam/SushiTeam-html/war/WEB-INF/lib/gdx-sources.jar">
+		<attributes>
+			<attribute name="source_encoding" value="UTF-16"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="libs/box2dlights-sources.jar"/>
+	<classpathentry kind="lib" path="libs/box2dlights.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

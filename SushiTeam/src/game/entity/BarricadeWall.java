@@ -7,8 +7,6 @@ import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import game.SushiController;
 import game.behavior.Dammageable;
-import game.behavior.collision.EnnemyTAG;
-import game.behavior.tags.AllyTag;
 import game.constants.Textures;
 
 public class BarricadeWall extends Entity {
@@ -44,9 +42,6 @@ public class BarricadeWall extends Entity {
 		mSimController.addObstacle(this);
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(15, 0);
-		createBehavior(new AllyTag());
-		createBehavior(new EnnemyTAG());
-		
 		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
 		getRenderer().setmScale(w/width,h/height);
