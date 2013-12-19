@@ -5,6 +5,7 @@ public class GridCoord{
 	public int col;
 	public int line;
 	private int hash;
+	
 	public GridCoord(int col,int line){
 		this.col = col;
 		this.line = line;

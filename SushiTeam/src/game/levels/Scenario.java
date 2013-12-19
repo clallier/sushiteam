@@ -4,7 +4,7 @@ public class Scenario {
 	static int level = 0; 
 
 	public static GameLevel createLevel(int i) {
-		return new Level1();
+		return new Empty();
 	}
 
 	public static GameLevel getNext() {

@@ -1,7 +1,6 @@
 package game.conditions;
 
 import game.behavior.SpawnPoint;
-import game.conditions.WaveCondition;
 import game.entity.WaveController;
 import game.levels.GameLevel;
 

@@ -18,8 +18,6 @@ import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.HeatActor;
-import game.behavior.Heatmap;
-import game.behavior.LightMap;
 import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
@@ -68,7 +66,6 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
-		
 	}
 
 	@Override
@@ -130,7 +127,6 @@ public class SushiHero extends Hero implements HeatActor{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
 		
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
@@ -317,7 +313,17 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	public float getRange() {
-		return 8*SushiController.TILE_SIZE;
+		return 16 *SushiController.TILE_SIZE;
+	}
+
+	@Override
+	public float getHeatOrientation() {
+		return getAngle();
+	}
+
+	@Override
+	public float getHeatAngle() {
+		return (float) (Math.PI/64);
 	}
 
 }

@@ -220,4 +220,14 @@ public abstract class Mob extends Entity implements HeatActor{
 	public float getRange() {
 		return 0;
 	}
+	@Override
+	public float getHeatOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	@Override
+	public float getHeatAngle() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 }

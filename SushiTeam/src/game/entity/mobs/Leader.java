@@ -1,12 +1,12 @@
 package game.entity.mobs;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.render.OrientedAnim;
 import game.behavior.AnimSwapper;
 import game.behavior.tags.LeaderBehavior;
 import game.constants.Constants;
 import game.constants.Models;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class Leader extends Mob{
 

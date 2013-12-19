@@ -32,6 +32,7 @@ public class Level1 extends GameLevel {
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 21
 				                {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}});	// 22
 		
+		
 		// 3 waves, 2 subwaves each
 		beginWave();
 		addSubWave(3, WaveType.HordeWave, DropType.revive, new DropType[]{DropType.stim});
