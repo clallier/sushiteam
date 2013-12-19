@@ -11,7 +11,7 @@ public class LightMap extends Heatmap{
 
 	public LightMap(HeatActor a,int w, int h, float tilesize) {
 		super(a, w, h, tilesize);
-		debugdisplay = false;
+		debugdisplay = true;
 		timer = 0;
 	}
 

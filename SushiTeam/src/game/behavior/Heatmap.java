@@ -21,7 +21,7 @@ import game.constants.Textures;
 
 public class Heatmap extends Behavior{
 
-	public  boolean debugdisplay = false;
+	public  boolean debugdisplay = true;
 
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
@@ -81,7 +81,7 @@ public class Heatmap extends Behavior{
 
 	}
 
-	float timer = 2000;
+	float timer = 200;
 	float time = timer;
 	
 	@Override
@@ -307,7 +307,7 @@ public class Heatmap extends Behavior{
 			else{
 				float v = (float)heat/(float)max;
 				java.awt.Color c = java.awt.Color.getHSBColor(v, 0.85f, 1f);
-				getRenderer().setColor(new Color(c.getRed()/255f,c.getGreen()/255f,c.getBlue()/255f,0.7f));
+				getRenderer().setColor(new Color(c.getRed()/255f,c.getGreen()/255f,c.getBlue()/255f,0.6f));
 			}
 		}
 	}

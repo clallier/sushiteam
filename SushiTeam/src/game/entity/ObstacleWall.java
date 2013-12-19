@@ -21,7 +21,7 @@ public class ObstacleWall extends Entity {
 		p.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		getBody().setType(BodyType.KinematicBody);
 		getBody().createFixture(p, 1f);
-		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
+		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		
 		
 	}

@@ -34,6 +34,8 @@ public class BarricadeWall extends Entity {
 		getBody().setAngularDamping(2000f);
 		getBody().setType(BodyType.KinematicBody);
 		wall = (PolygonShape) getBody().createFixture(s ,1000).getShape();
+		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
+
 	}
 
 	@Override

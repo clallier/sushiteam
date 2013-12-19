@@ -17,8 +17,8 @@ public class BlockFactory {
 		// external walls 16*32
 		if(c == Block.Wall) {
 			e = sim.registerEntity(new Wall(), 
-					tileX*SushiController.TILE_SIZE, 
-					tileY*SushiController.TILE_SIZE);
+					tileX*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2, 
+					tileY*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
 			sim.addObstacle((Wall)e);
 		}
 		
@@ -26,16 +26,16 @@ public class BlockFactory {
 		// Obstacles 16*16
 		else if(c == Block.Obstacle) {
 			e = sim.registerEntity(new ObstacleWall(), 
-					tileX*SushiController.TILE_SIZE, 
-					tileY*SushiController.TILE_SIZE);
+					tileX*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2, 
+					tileY*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
 			sim.addObstacle((ObstacleWall)e); 
 		}
 		
 		// barricades 16*16
 		else if(c == Block.Barricade) {
 			e = sim.registerEntity(new BarricadeWall(), 
-					tileX*SushiController.TILE_SIZE, 
-					tileY*SushiController.TILE_SIZE);
+					tileX*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2, 
+					tileY*SushiController.TILE_SIZE+SushiController.TILE_SIZE/2);
 			sim.addObstacle((BarricadeWall)e); //TODO 
 		}
 		

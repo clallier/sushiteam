@@ -35,19 +35,19 @@ public class Level1 extends GameLevel {
 		
 		// 3 waves, 2 subwaves each
 		beginWave();
-		addSubWave(3, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
+		addSubWave(1, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
 		// second subwave should be null
 		endWave();
 		
-		beginWave();
-		addSubWave(3, WaveType.HordeWave, DropType.TurretKit, new DropType[]{DropType.life});
-		addSubWave(3, WaveType.HordeWave, DropType.overdrive, new DropType[]{DropType.life});
-		endWave();
-		
-		beginWave();
-		addSubWave(15, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
-		addSubWave(5, WaveType.BomberWave, DropType.none, new DropType[]{DropType.life, DropType.stim});
-		endWave();
+//		beginWave();
+//		addSubWave(3, WaveType.HordeWave, DropType.TurretKit, new DropType[]{DropType.life});
+//		addSubWave(3, WaveType.HordeWave, DropType.overdrive, new DropType[]{DropType.life});
+//		endWave();
+//		
+//		beginWave();
+//		addSubWave(15, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
+//		addSubWave(5, WaveType.BomberWave, DropType.none, new DropType[]{DropType.life, DropType.stim});
+//		endWave();
 	
 		// victory condition
 		setVictoryCondition(new CleanWavesCondition(), DropType.DualGun);
