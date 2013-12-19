@@ -39,9 +39,10 @@ public abstract class Placable extends Consumable{
 
 	@Override
 	protected boolean use() {
-		Entity e =  mSimController.registerEntity(getModel(), 0, 0); 
+		Vector2 pos = getPosition();
+		Entity e =  mSimController.registerEntity(getModel(), pos.x, pos.y); 
 		e.updateOrient(mEntity.getAngle());
-		model.setLocalTransform(getPosition(), mEntity.getAngle()+angleOffset);
+		model.setLocalTransform(pos, mEntity.getAngle()+angleOffset);
 		if(e.isObstacle())
 			mSimController.addObstacle(e);
 

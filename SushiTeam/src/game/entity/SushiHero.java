@@ -71,7 +71,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
-		PointLight light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(1,1,1,.5f), 10f*SushiController.TILE_SIZE*10, 0, 0);
+		PointLight light = new PointLight(SimulationRenderer.rayHandler, 32, new Color(1,1,1,.5f), 10f*SushiController.TILE_SIZE, 0, 0);
 		light.attachToBody(getBody(), 0, 0);
 	}
 
