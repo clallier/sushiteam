@@ -157,6 +157,8 @@ public class Heatmap extends Behavior{
 	private Integer getHeat(int line, int col,Integer def) {
 		if(heatmap.isIn(line, col)){
 			Integer i = heatmap.get(line,col);
+			if(i == null)
+				return def;
 			return i;
 		}
 		return def;
@@ -178,7 +180,7 @@ public class Heatmap extends Behavior{
 		int col = (int) (center.col);
 		int line = (int) (center.line);
 		if(isFree(line, col)){
-			int v = getHeat(line, col, 0)+h;
+			Integer v = getHeat(line, col, 0)+h;
 			heatmap.add(v, line, col);
 		}
 	}

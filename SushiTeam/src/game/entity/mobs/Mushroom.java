@@ -1,14 +1,14 @@
 package game.entity.mobs;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.render.OrientedAnim;
+import game.behavior.AnimSwapper;
 import game.behavior.skill.FireWeapon;
 import game.behavior.skill.Skill;
 import game.behavior.weapon.Spit;
-import game.behavior.AnimSwapper;
 import game.constants.Constants;
 import game.constants.Models;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class Mushroom extends Mob{
 		
@@ -31,5 +31,11 @@ public class Mushroom extends Mob{
 			
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("shadow", Models.shadow);
+	}
+
+	@Override
+	public float getHeatOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 }

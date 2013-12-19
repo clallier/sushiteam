@@ -1,11 +1,11 @@
 
 package game.state;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.entity.Entity;
 import game.behavior.Heatmap;
 import game.entity.SushiHero;
+
+import com.badlogic.gdx.math.Vector2;
 
 public class HeatmapMotion extends MoveState{
 

@@ -135,7 +135,6 @@ public class SushiHero extends Hero implements HeatActor{
 	public void update(float dTime) {
 		super.update(dTime);
 		
-		
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
@@ -321,7 +320,17 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	public float getRange() {
-		return 8*SushiController.TILE_SIZE;
+		return 16 *SushiController.TILE_SIZE;
+	}
+
+	@Override
+	public float getHeatOrientation() {
+		return getAngle();
+	}
+
+	@Override
+	public float getHeatAngle() {
+		return (float) (Math.PI/64);
 	}
 
 }

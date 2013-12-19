@@ -5,12 +5,14 @@ import com.badlogic.gdx.math.Vector2;
 
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
+import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
 import game.SushiController;
 import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.behavior.LightMap;
+import game.constants.Constants;
 import game.constants.Constants.Block;
 import game.constants.Textures;
 import game.factory.BlockFactory;
@@ -53,9 +55,11 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
+
 		int lightScale = 4;
 
 		heatmap = (Heatmap) createBehavior(new Heatmap(null, mSimController.TILE_W, mSimController.TILE_H, SushiController.TILE_SIZE));
+		if(EngineValues.awesomeLight);
 		lightmap = (LightMap) createBehavior(new LightMap(null, mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
 
 
@@ -119,17 +123,20 @@ public class SimulationMap extends Entity {
 
 	public void addObstacle(Rectangle r) {
 		heatmap.addObstacle(r);
-		lightmap.addObstacle(r);
+		if(EngineValues.awesomeLight)
+			lightmap.addObstacle(r);
 	}
 
 	public void addActor(HeatActor entity) {
 		heatmap.addActor(entity);
-		lightmap.addActor(entity);
+		if(EngineValues.awesomeLight)
+			lightmap.addActor(entity);
 	}
 
 	public void removeActor(Entity entity) {
 		heatmap.removeActor(entity);
-		lightmap.removeActor(entity);
+		if(EngineValues.awesomeLight)
+			lightmap.removeActor(entity);
 	}
 
 

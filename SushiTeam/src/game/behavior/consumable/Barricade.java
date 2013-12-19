@@ -1,12 +1,12 @@
 package game.behavior.consumable;
 
-import com.badlogic.gdx.math.MathUtils;
-
 import engine.SimulationController;
 import engine.entity.Entity;
 import game.behavior.consumable.placable.Placable;
 import game.constants.Textures;
 import game.entity.TestWall;
+
+import com.badlogic.gdx.math.MathUtils;
 
 public class Barricade extends Placable{
 
