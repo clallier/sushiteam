@@ -10,7 +10,7 @@ import game.entity.Wall;
 
 public class BlockFactory {
 	
-	/*None, Wall, Barricade, SpawnPoint, DropPoint*/
+	/*None, Wall, Barricade, SpawnPoint, DropPoint, NextMap*/
 	public static Entity createBlock(Block c, SimulationController sim, int tileX, int tileY) {
 		Entity e = null;
 
@@ -37,6 +37,14 @@ public class BlockFactory {
 					tileX*SushiController.TILE_SIZE, 
 					tileY*SushiController.TILE_SIZE);
 			sim.addObstacle((BarricadeWall)e); //TODO 
+		}
+		
+		// NextMap 16*32
+		else if(c == Block.NextLevel) {
+			e = sim.registerEntity(new Wall(), 
+					tileX*SushiController.TILE_SIZE, 
+					tileY*SushiController.TILE_SIZE);
+			sim.addObstacle((Wall)e);
 		}
 		
 		return e;

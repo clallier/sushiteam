@@ -14,6 +14,7 @@ import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
+import engine.trigger.PositionTrigger.Target;
 import game.SubWaveInfos;
 import game.SushiController;
 import game.behavior.SpawnPoint;
@@ -23,17 +24,19 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.conditions.WaveCondition;
 import game.constants.Constants;
-import game.constants.Strings;
 import game.constants.Constants.Block;
 import game.constants.Constants.DropType;
 import game.constants.Sounds;
+import game.constants.Strings;
 import game.factory.DropFactory;
 import game.factory.WaveFactory;
 import game.gui.WaveGUI;
 import game.levels.GameLevel;
+import game.message.DestroyWall;
 import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
+import game.trigger.MapExit;
 
 /**
  * Use the current level data to produce waves
@@ -42,7 +45,8 @@ import game.message.SushiMessageType;
  */
 public class WaveController extends Entity {
 	Array<SpawnPoint> spawnPoints = new Array<SpawnPoint>();
-	Array<Rectangle> areas = new Array<Rectangle>();
+	Array<Rectangle> areas = new Array<Rectangle>(); 
+	Array<Rectangle> wallToDestroy = new Array<Rectangle>();
 	Rectangle dropZone;
 	WaveCondition endCondition;
 	int waveId = 0;
@@ -81,6 +85,11 @@ public class WaveController extends Entity {
 				// drop zone
 				else if (currentLevel.getMap().get(j, i) == Block.DropZone.ordinal()) {
 					dropZone = new Rectangle(i*s, j*s, s, s);
+				}
+				
+				// next level zone
+				else if (currentLevel.getMap().get(j, i) == Block.NextLevel.ordinal()) {
+					wallToDestroy.add(new Rectangle(i*s, j*s, s, s));
 				}
 			}
 		}
@@ -196,6 +205,12 @@ public class WaveController extends Entity {
 		mSimController.registerEntity(new Notification(Strings.victory), dropZone.x, dropZone.y);	
 		isDone = true;
 		System.out.println("EOLvl");
+		
+		for(Rectangle area : wallToDestroy) {
+			mSimController.sendMessage(new DestroyWall(area));
+			mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
+		}
+		new MapExit(mSimController, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY);
 	}
 
 	private void addScore(float f) {

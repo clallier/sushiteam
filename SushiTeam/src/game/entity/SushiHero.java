@@ -12,7 +12,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.sun.xml.internal.stream.Entity;
 
 import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;

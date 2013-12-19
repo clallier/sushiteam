@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
-	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, TriggerPoint};
+	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, NextLevel, TriggerPoint};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
@@ -59,7 +59,7 @@ public class Constants {
 	
 	//Should be true
 	public static final boolean showGUIScreen = false;
-	public static final boolean wavesActive = false;
+	public static final boolean wavesActive = true;
 	
 	public static final int healbox = 2;
 	public static final float textProba = 0.2f;

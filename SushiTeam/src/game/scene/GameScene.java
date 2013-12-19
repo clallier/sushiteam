@@ -25,13 +25,11 @@ import game.entity.WaveController;
 import game.gui.SushiGUI;
 import game.levels.GameLevel;
 import game.levels.Scenario;
-import game.trigger.MapExit;
 
 public class GameScene extends Scene{
 
 	protected GameLevel mCurrentLevel;
 	private WaveController waves;
-	private MapExit exit;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl;
 	

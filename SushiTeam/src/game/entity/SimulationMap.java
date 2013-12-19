@@ -12,7 +12,6 @@ import game.SushiController;
 import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.behavior.LightMap;
-import game.constants.Constants;
 import game.constants.Constants.Block;
 import game.constants.Textures;
 import game.factory.BlockFactory;
