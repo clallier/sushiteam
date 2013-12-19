@@ -1,15 +1,20 @@
 package game.entity;
 
 
+import box2dLight.PointLight;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.sun.xml.internal.stream.Entity;
 
+import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
 import engine.message.BaseMessage;
@@ -66,7 +71,8 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
-		
+		PointLight light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(1,1,1,.5f), 10f*SushiController.TILE_SIZE*10, 0, 0);
+		light.attachToBody(getBody(), 0, 0);
 	}
 
 	@Override

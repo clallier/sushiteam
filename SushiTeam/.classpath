@@ -10,5 +10,7 @@
 			<attribute name="source_encoding" value="UTF-16"/>
 		</attributes>
 	</classpathentry>
+	<classpathentry kind="lib" path="libs/box2dlights-sources.jar"/>
+	<classpathentry kind="lib" path="libs/box2dlights.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
