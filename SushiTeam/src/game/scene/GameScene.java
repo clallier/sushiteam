@@ -25,13 +25,11 @@ import game.entity.WaveController;
 import game.gui.SushiGUI;
 import game.levels.GameLevel;
 import game.levels.Scenario;
-import game.trigger.MapExit;
 
 public class GameScene extends Scene{
 
 	protected GameLevel mCurrentLevel;
 	private WaveController waves;
-	private MapExit exit;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl;
 	
@@ -59,7 +57,7 @@ public class GameScene extends Scene{
 
 		// use the Game level to generate waves 
 		if(Constants.wavesActive){
-			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel), new Vector2());
+			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
 		initTriggers();
 	}

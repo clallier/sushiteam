@@ -17,7 +17,6 @@ import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
-@SuppressWarnings("unused")
 public class Wall extends Entity {
 	TextureRenderer r;
 	
@@ -31,7 +30,7 @@ public class Wall extends Entity {
 		if(msg.messageType == SushiMessageType.DestroyWall){
 			DestroyWall w = (DestroyWall) msg;
 			Rectangle a = w.area;
-			Vector2 v = getAbsolutePosition();
+			Vector2 v = getRelativePosition();
 			System.out.println(v + " " + a);
 			if(a.x <= v.x && a.width+a.x >= v.x){
 				if(a.y <= v.y && a.height + a.y >= v.y){
@@ -53,9 +52,6 @@ public class Wall extends Entity {
 		getBody().createFixture(p, 1f);
 		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
-		setPosition(new Vector2(
-				this.getRelativePosition().x, 
-				this.getRelativePosition().y + SushiController.TILE_SIZE/2));
 	}
 	
 	@Override
