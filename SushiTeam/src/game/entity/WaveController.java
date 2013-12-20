@@ -14,6 +14,7 @@ import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
+import engine.trigger.ConditionTrigger;
 import engine.trigger.PositionTrigger.Target;
 import game.SubWaveInfos;
 import game.SushiController;
@@ -36,6 +37,7 @@ import game.message.DestroyWall;
 import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
+import game.scene.GameScene;
 import game.trigger.MapExit;
 
 /**
@@ -47,6 +49,7 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> spawnPoints = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>(); 
 	Array<Rectangle> wallToDestroy = new Array<Rectangle>();
+	//Array<ConditionTrigger> triggers = new Array<ConditionTrigger>();
 	Rectangle dropZone;
 	WaveCondition endCondition;
 	int waveId = 0;
@@ -66,9 +69,11 @@ public class WaveController extends Entity {
 	boolean n = false;
 	boolean p;
 	private GameLevel currentLevel;
+	private GameScene currentScene;
 
-	public WaveController(GameLevel currentLevel) {
+	public WaveController(GameLevel currentLevel, GameScene currentScene) {
 		this.currentLevel = currentLevel;
+		this.currentScene = currentScene;
 		this.endCondition = currentLevel.getVictoryCondition();
 	}
 
@@ -131,6 +136,15 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
+		// update conditionTriggers
+		//for(ConditionTrigger t : triggers)
+			//t.update();
+		
+		// chains combo
+		chainModifierTime -= dTime;
+		if(chainModifierTime <= 0 && chainModifier > 1)
+			updateChainModifier(-1);
 
 		if(isDone)	return;
 		
@@ -175,12 +189,6 @@ public class WaveController extends Entity {
 			// next wave 
 			next();
 		}
-		
-		// chains combo
-		chainModifierTime -= dTime;
-		if(chainModifierTime <= 0 && chainModifier > 1)
-			updateChainModifier(-1);
-
 	}
 
 	private void checkCheatKeys() {
@@ -210,7 +218,9 @@ public class WaveController extends Entity {
 			mSimController.sendMessage(new DestroyWall(area));
 			mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
 		}
-		new MapExit(mSimController, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY);
+		
+		mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
+			0, 0, 1);
 	}
 
 	private void addScore(float f) {

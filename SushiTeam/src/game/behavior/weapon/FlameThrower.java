@@ -148,6 +148,7 @@ public class FlameThrower extends Weapon{
 	
 	@Override
 	public void dispose() {
+		if(mSimController != null)
 		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 		super.dispose();
 	}

@@ -57,7 +57,7 @@ public class GameScene extends Scene{
 
 		// use the Game level to generate waves 
 		if(Constants.wavesActive){
-			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel), new Vector2());
+			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
 		initTriggers();
 	}

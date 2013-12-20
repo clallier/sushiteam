@@ -60,7 +60,7 @@ public class FOV extends Collision{
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
-		if(otherId != mEntity.getId())
+		if(otherId != mEntity.getId() && mSimController != null)
 		{
 			Entity e = mSimController.getEntity(otherId);
 			if(e.hasBehaviour(AllyTag.class)){
