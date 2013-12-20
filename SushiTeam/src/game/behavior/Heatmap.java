@@ -21,7 +21,7 @@ import game.constants.Textures;
 
 public class Heatmap extends Behavior{
 
-	public  boolean debugdisplay = true;
+	public  boolean debugdisplay = false;
 
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
@@ -63,6 +63,7 @@ public class Heatmap extends Behavior{
 
 	public void addActor(HeatActor a){
 		actors.add(a);
+		
 	}
 
 	public void addObstacle(Rectangle r) {
@@ -96,8 +97,10 @@ public class Heatmap extends Behavior{
 				applyHeat(actor);
 			}
 			computeVectorField();
-			if(debugdisplay)
+			if(debugdisplay){
 				debugDisplay();
+			
+			}
 		}
 	}
 

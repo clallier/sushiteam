@@ -1,6 +1,7 @@
 package game.entity;
 
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
@@ -30,12 +31,11 @@ public class BarricadeWall extends Entity {
 	protected void initFixture() {
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
-		getBody().setLinearDamping(5f);
-		getBody().setAngularDamping(2000f);
 		getBody().setType(BodyType.KinematicBody);
-		wall = (PolygonShape) getBody().createFixture(s ,1000).getShape();
+		 Fixture fixture = getBody().createFixture(s ,1000);
+		 fixture.setRestitution(1f);
+		 wall = (PolygonShape) fixture.getShape();
 		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
-
 	}
 
 	@Override

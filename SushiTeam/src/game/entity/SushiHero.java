@@ -2,7 +2,7 @@
 package game.entity;
 
 
-import box2dLight.PointLight;
+import box2dLight.ConeLight;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -57,6 +57,7 @@ public class SushiHero extends Hero implements HeatActor{
 	public float gridScale = 1f; 
 	public int nbKill = 0;
 	private OrientController orientController;
+	private ConeLight light;
 
 	public SushiHero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
@@ -71,8 +72,8 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
-		PointLight light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(1,1,1,.5f), 10f*SushiController.TILE_SIZE, 0, 0);
-		light.attachToBody(getBody(), 0, 0);
+		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 30f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+		//light.attachToBody(getBody(), 0, 0);
 	}
 
 	@Override
@@ -131,11 +132,15 @@ public class SushiHero extends Hero implements HeatActor{
 	boolean cwp = false;
 	boolean ccp = false;
 	
-	
+	float a = 0;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		light.setDirection(getAngle()*MathUtils.radiansToDegrees);
+		light.setPosition(getAbsolutePosition());
 		
+		//large.setDirection(getAngle()*MathUtils.radiansToDegrees);
+		//large.setPosition(getAbsolutePosition());
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
@@ -306,7 +311,6 @@ public class SushiHero extends Hero implements HeatActor{
 			this.aim = d.cpy();
 			sendMessage();
 		}
-		
 	}
 
 	@Override
@@ -331,7 +335,7 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	public float getHeatAngle() {
-		return (float) (Math.PI/64);
+		return (float) (Math.PI);
 	}
 
 }

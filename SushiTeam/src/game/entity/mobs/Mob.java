@@ -1,5 +1,9 @@
 package game.entity.mobs;
 
+import box2dLight.ConeLight;
+import box2dLight.PointLight;
+
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
@@ -7,7 +11,9 @@ import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
+import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;
+import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.fsm.FSM;
@@ -20,6 +26,7 @@ import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.FSMBehaviour;
 import game.behavior.HeatActor;
+import game.behavior.InertiaMoveController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
 import game.behavior.collision.Bash;
@@ -56,6 +63,7 @@ public abstract class Mob extends Entity implements HeatActor{
 	AnimSwapper swapper;
 	private Fixture circle;
 	protected Fixture body;
+	protected ConeLight l;
 	
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -73,20 +81,17 @@ public abstract class Mob extends Entity implements HeatActor{
 	@Override
 	protected void initActions() {
 		super.initActions();
-
-		
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setTexture(new OrientedAnim(Models.mob));
+		l = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0x92FF82ff), 4f*SushiController.TILE_SIZE, 0, 0, 0,10f );
 		// TAG
 		createBehavior(new EnnemyTAG());
-		// CollisionListener
-//		listener = (WaypointListener) createBehavior(new WaypointListener());
 		collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(1f, 0f);
 		//Move random
-		move = (MoveController) createBehavior(new MoveController());
+		move = (InertiaMoveController) createBehavior(new InertiaMoveController());
 		//Bash
 		createBehavior(new Bash());
 		// FOV
@@ -102,6 +107,8 @@ public abstract class Mob extends Entity implements HeatActor{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		l.setPosition(getAbsolutePosition());
+		l.setDirection(getAngle());
 		if(MathUtils.random.nextFloat() < Constants.textProba/1000){
 			int i = MathUtils.random.nextInt(Constants.texts.size);
 			mSimController.registerEntity(new Notification(Constants.texts.get(i)),getRelativePosition());
@@ -136,7 +143,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		initTexture();
 
 	}
-	
+
 	protected abstract void initTexture();
 
 	public MoveState getMs() {
@@ -150,22 +157,23 @@ public abstract class Mob extends Entity implements HeatActor{
 	@Override
 	protected void initFixture() {
 
-		
+
 		getBody().setFixedRotation(true);
 		PolygonShape p = new PolygonShape();
-		p.setAsBox(Constants.mushSize.x,Constants.mushSize.y);
+		p.setAsBox(0.1f,0.1f);
 		Fixture f = getBody().createFixture(p,1f);
 		f.setSensor(true);
 		box = (PolygonShape) f.getShape();
-		
+
 		CircleShape c = new CircleShape();
 		c.setRadius(SushiController.TILE_SIZE/2);
 		c.setPosition(new Vector2(0,-Constants.mushSize.y));
 		body = getBody().createFixture(c,1f);
+		body.setRestitution(0.5f);
 		getBody().setFixedRotation(true);
 	}
 
-	/**
+	/**d
 	 * @return the dammage
 	 */
 	public Dammageable getDammage() {
@@ -210,10 +218,12 @@ public abstract class Mob extends Entity implements HeatActor{
 		p.y -= Constants.mushSize.y;
 		return p;
 	}
-	
+
 	@Override
 	public Vector2 getCenterOfHeat() {
-		return getBody().getPosition();
+		Vector2 pos = getRelativePosition();
+		pos.y -= Constants.mushSize.y;
+		return pos;
 	}
 
 	@Override

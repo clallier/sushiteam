@@ -12,9 +12,9 @@ import game.message.SushiMessageType;
 
 public class MoveController extends Behavior{
 
-	private Vector2 m = new Vector2();
-	private float speed = 5f;
-	private float factor = 1;
+	protected Vector2 dir = new Vector2();
+	protected float speed = 5f;
+	protected float factor = 1;
 
 	public float getSpeed() {
 		return speed;
@@ -28,8 +28,8 @@ public class MoveController extends Behavior{
 	public boolean handleMessage(BaseMessage msg) {
 		if(msg.destEntityID == mEntity.getId() && msg.messageType == MessageType.Input){
 			InputMessage me = (InputMessage) msg;
-			m.x = me.mXY.x;
-			m.y = me.mXY.y;
+			dir.x = me.mXY.x;
+			dir.y = me.mXY.y;
 			return true;
 		}
 
@@ -45,9 +45,9 @@ public class MoveController extends Behavior{
 	public void update(float dTime) {
 		float s = speed*factor;
 
-		Vector2 v = m.cpy().nor();
+		Vector2 v = dir.cpy().nor();
 		Vector2 vel = new Vector2(v.x*s,v.y*s);
-		if(m.x != 0 || m.y != 0){
+		if(dir.x != 0 || dir.y != 0){
 			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "running",-1));
 		}
 		else{

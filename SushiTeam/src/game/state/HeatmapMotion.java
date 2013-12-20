@@ -2,6 +2,7 @@
 package game.state;
 
 import engine.entity.Entity;
+import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.entity.SushiHero;
 
@@ -33,8 +34,8 @@ public class HeatmapMotion extends MoveState{
 
 	private void updateDirection() {
 		Heatmap m = getSimulation().getMap().getHeatMap();
-		//m.printArea(mEntity.getBodyCenter());
-		Vector2 v = m.getVector(mEntity.getBodyCenter());
+		Vector2 v = m.getVector(((HeatActor)mEntity).getCenterOfHeat());
+		System.out.println("dir " + v);
 		if(v != null)
 			sendMessage(v, false, false);
 	}

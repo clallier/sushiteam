@@ -23,10 +23,10 @@ import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
 import game.conditions.WaveCondition;
 import game.constants.Constants;
-import game.constants.Strings;
 import game.constants.Constants.Block;
 import game.constants.Constants.DropType;
 import game.constants.Sounds;
+import game.constants.Strings;
 import game.factory.DropFactory;
 import game.factory.WaveFactory;
 import game.gui.WaveGUI;
@@ -48,7 +48,7 @@ public class WaveController extends Entity {
 	int waveId = 0;
 	int score = 0;
 	Boolean isDone = false; 
-	
+
 	protected float chainModifierTime = Constants.chainReleaseTime;
 	protected float chainModifier = 0;
 	int decRate = 1;
@@ -58,7 +58,7 @@ public class WaveController extends Entity {
 
 	public float timeAtMax = 0;
 	public float time = 0;
-	
+
 	boolean n = false;
 	boolean p;
 	private GameLevel currentLevel;
@@ -72,12 +72,12 @@ public class WaveController extends Entity {
 		float s = SushiController.TILE_SIZE;
 		for(int i=0 ; i<currentLevel.getMap().getWidth(); ++i ){
 			for(int j=0 ; j<currentLevel.getMap().getHeight(); ++j ){
-				
+
 				// spawn points
 				if(currentLevel.getMap().get(j, i) == Block.SpawnPoint.ordinal()) {
 					areas.add(new Rectangle(i*s, j*s, s, s));
 				}
-				
+
 				// drop zone
 				else if (currentLevel.getMap().get(j, i) == Block.DropZone.ordinal()) {
 					dropZone = new Rectangle(i*s, j*s, s, s);
@@ -124,11 +124,10 @@ public class WaveController extends Entity {
 		super.update(dTime);
 
 		if(isDone)	return;
-		
 		boolean timeOver = (timeLimit <= 0);
 		boolean subwavesOver = areSubwavesOver();
 		boolean transitionOver = transitionOver();
-		
+
 		// cheats
 		checkCheatKeys();
 
@@ -144,33 +143,36 @@ public class WaveController extends Entity {
 			addScore(Math.min(timeLimit, 30*dTime)/1000*37);
 			timeLimit -= 30*dTime;
 		}
-		
+
 		// transition 
 		if( subwavesOver && !transitionOver ) {
 			transitionTime -= dTime;
 		}
-			
+
 		// check for a drop and end of level
 		if(subwavesOver && transitionOver && !isDone) {
 			transitionTime = 0;
-				
+
 			// end of wave drop 
-			if(waveId> 0) drop(currentLevel.reward(waveId-1));
-			
 			// checkEndOfLevel
 			checkEndOfLevel();
 		}	
-	
+
 		// ready for the next wave ?
 		if(subwavesOver && transitionOver && !isDone) {
 			// next wave 
-			next();
+			if(waveId < currentLevel.getWaveCount()){
+				if(waveId> 0) drop(currentLevel.reward(waveId-1));
+
+				next();
+			}
 		}
-		
+
 		// chains combo
 		chainModifierTime -= dTime;
 		if(chainModifierTime <= 0 && chainModifier > 1)
 			updateChainModifier(-1);
+		
 
 	}
 
@@ -182,7 +184,7 @@ public class WaveController extends Entity {
 			}
 		}else
 			n = false;
-		
+
 		if(Gdx.input.isKeyPressed(Keys.BACKSPACE) && Constants.cheatEnabled) {
 			for (SpawnPoint w  : spawnPoints)
 				w.killAll();
@@ -191,7 +193,7 @@ public class WaveController extends Entity {
 
 	private void checkEndOfLevel() {
 		if(endCondition.isVerified(currentLevel, this) == false) return;
-		
+
 		drop(currentLevel.levelReward());
 		mSimController.registerEntity(new Notification(Strings.victory), dropZone.x, dropZone.y);	
 		isDone = true;
@@ -204,20 +206,19 @@ public class WaveController extends Entity {
 
 	public void next() {
 		// nothing to spawn in this case
-		if(waveId >= currentLevel.getWaveCount()) return;
-		
+
 		upgradeBackup();
-		
+
 		//playMusic();
 		updateTimeLimit();
 		clearSubWaves();
 		mSimController.registerEntity(new Notification(Strings.waves + (waveId+1) + " / " +currentLevel.getWaveCount()), dropZone.x, dropZone.y);
-		
+
 		int subWaveId = 0;
 		for (Rectangle a : areas) {
 			System.out.println("wave "+ waveId + " subwave " + subWaveId);
 			SubWaveInfos subWave = WaveFactory.create(	currentLevel.getSubWaveType(waveId, subWaveId), 
-														currentLevel.getSubWaveToSpawnCount(waveId, subWaveId));
+					currentLevel.getSubWaveToSpawnCount(waveId, subWaveId));
 			SpawnPoint w = (SpawnPoint) mSimController.createTrigger(new SpawnPoint(), 0, 1, -2);
 			w.init(this, subWave, a, currentLevel.loots(waveId));
 			addSpawnPoint(w);
@@ -276,9 +277,9 @@ public class WaveController extends Entity {
 			}
 		}
 	}
-	
+
 	public void drop(DropType d) {
-		
+
 		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
 		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;
 		DropFactory.createDrop(mSimController, d, x, y);
