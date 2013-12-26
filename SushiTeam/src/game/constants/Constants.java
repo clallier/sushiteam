@@ -29,8 +29,8 @@ public class Constants {
 				ally		((short)0x0002),
 				enemyHit	((short)0x0004),
 				enemyPath 	((short)0x0008),
-				block		((short)0x0008), 
-				bullet		((short)0x0010), 
+				block		((short)0x0008),
+				bullet		((short)0x0010),
 				collectable ((short)0x0020);
 				
 				private final short val;
