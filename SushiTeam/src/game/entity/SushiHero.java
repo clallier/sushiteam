@@ -3,6 +3,7 @@ package game.entity;
 
 
 import box2dLight.ConeLight;
+import box2dLight.Light;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -10,6 +11,8 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.Filter;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
@@ -27,11 +30,10 @@ import game.behavior.MouseOrientController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
 import game.behavior.collision.Interaction;
-import game.behavior.tags.AllyTag;
-import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
+import game.constants.Constants.CollideType;
 import game.constants.Constants.HeroIdentity;
 import game.constants.Models;
 import game.factory.HeroAnimFactory;
@@ -66,14 +68,26 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	protected void initFixture() {
-		PolygonShape s = new PolygonShape();		
+		
+		FixtureDef fixture = new FixtureDef();
+		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
-		getBody().createFixture(s,100f);
+		fixture.shape = s;
+		fixture.filter.categoryBits = CollideType.ally.v();
+		fixture.filter.maskBits 	= (short) (CollideType.enemyPath.v() | CollideType.ally.v() | CollideType.block.v() | CollideType.light.v() | CollideType.collectable.v());
+		fixture.density = 100f;
+		getBody().createFixture(fixture);
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(0.1f);
 		getBody().setType(BodyType.DynamicBody);
 		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 30f*SushiController.TILE_SIZE, 0, 0, 0,15f );
-		//light.attachToBody(getBody(), 0, 0);
+		Filter f = new Filter();
+		f.categoryBits 	= CollideType.light.v();
+		f.maskBits		= (short)(CollideType.ally.v() 
+						| CollideType.block.v()
+						| CollideType.enemyPath.v()
+						| CollideType.collectable.v());
+		Light.setContactFilter(f);
 	}
 
 	@Override
@@ -98,8 +112,8 @@ public class SushiHero extends Hero implements HeatActor{
 		if(Constants.hard)
 			dammageable.setValues(Constants.HHp, 0);
 		
-		createBehavior(new HeroTAG());
-		createBehavior(new AllyTag());
+		//createBehavior(new HeroTAG());
+		//createBehavior(new AllyTag());
 		createBehavior(new Interaction());
 
 		setBackup(new Gun());

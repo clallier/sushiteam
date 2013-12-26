@@ -10,7 +10,6 @@ import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.entity.Particle;
 import engine.message.PlaySound;
-import game.behavior.tags.AllyTag;
 import game.constants.Sounds;
 import game.entity.Bullet;
 
@@ -82,7 +81,7 @@ public class MobSuicide extends Collision{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(e != null && e.hasBehaviour(AllyTag.class))
+		if(e != null /*&& e.hasBehaviour(AllyTag.class)*/)
 			triggered = true;
 	}
 

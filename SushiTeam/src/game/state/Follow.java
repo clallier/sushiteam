@@ -3,7 +3,7 @@ package game.state;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.entity.Entity;
-import game.behavior.tags.LeaderBehavior;
+import game.entity.mobs.Leader;
 import game.entity.mobs.Mob;
 
 public class Follow extends RandomMotion{
@@ -16,7 +16,7 @@ public class Follow extends RandomMotion{
 	@Override
 	public void onEnter() {
 		super.onEnter();
-		if(mEntity.hasBehaviour(LeaderBehavior.class)) {
+		if(mEntity instanceof Leader) {
 			isLeader = true;
 		}
 	}

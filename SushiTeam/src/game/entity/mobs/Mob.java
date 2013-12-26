@@ -1,19 +1,18 @@
 package game.entity.mobs;
 
 import box2dLight.ConeLight;
-import box2dLight.PointLight;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;
-import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.fsm.FSM;
@@ -30,12 +29,11 @@ import game.behavior.InertiaMoveController;
 import game.behavior.MoveController;
 import game.behavior.OrientController;
 import game.behavior.collision.Bash;
-import game.behavior.collision.EnnemyTAG;
 import game.behavior.collision.FOV;
-import game.behavior.collision.MobCollider;
 import game.behavior.collision.PheromonFOV;
 import game.behavior.skill.Skill;
 import game.constants.Constants;
+import game.constants.Constants.CollideType;
 import game.constants.Models;
 import game.entity.WaveController;
 import game.gui.MobGUI;
@@ -58,11 +56,11 @@ public abstract class Mob extends Entity implements HeatActor{
 	protected float score = 17;
 	protected Dammageable dammage;
 	protected OrientedTextureRenderer r;
-	private MobCollider collider;
+	//private MobCollider collider;
 	protected PolygonShape box;
 	AnimSwapper swapper;
 	private Fixture circle;
-	protected Fixture body;
+	//protected Fixture body;
 	protected ConeLight l;
 	
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
@@ -85,8 +83,8 @@ public abstract class Mob extends Entity implements HeatActor{
 		r.setTexture(new OrientedAnim(Models.mob));
 		l = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0x92FF82ff), 4f*SushiController.TILE_SIZE, 0, 0, 0,10f );
 		// TAG
-		createBehavior(new EnnemyTAG());
-		collider = (MobCollider) createBehavior(new MobCollider());
+		//createBehavior(new EnnemyTAG());
+		//collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(1f, 0f);
@@ -115,13 +113,13 @@ public abstract class Mob extends Entity implements HeatActor{
 		}
 	}
 
-	public void initFsm(/*MoveGene mv,*/ Skill s/*, int waveId*/) {
+	public void initFsm(Skill s) {
 
 		// seeking
 		MoveState move = (MoveState) fsm.createState(new HeatmapMotion(this));
 		ms = move;
 		ms.setFov(fov);
-		ms.setColliders(collider);
+		//ms.setColliders(collider);
 
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
@@ -159,17 +157,28 @@ public abstract class Mob extends Entity implements HeatActor{
 
 
 		getBody().setFixedRotation(true);
-		PolygonShape p = new PolygonShape();
-		p.setAsBox(0.1f,0.1f);
-		Fixture f = getBody().createFixture(p,1f);
-		f.setSensor(true);
-		box = (PolygonShape) f.getShape();
-
+		
+		// 2 fixtures : 
+		//   - first is used by bullets collision
+		FixtureDef fixBullet = new FixtureDef();
+		box = new PolygonShape();
+		box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
+		fixBullet.shape = box;
+		fixBullet.filter.categoryBits = CollideType.enemyHit.v();
+		fixBullet.filter.maskBits 	= (short)CollideType.bullet.v();
+		fixBullet.density = 10;
+		getBody().createFixture(fixBullet);
+		
+		//   - second is used by pathfinding
+		FixtureDef fixPath = new FixtureDef();
 		CircleShape c = new CircleShape();
 		c.setRadius(SushiController.TILE_SIZE/2);
-		c.setPosition(new Vector2(0,-Constants.mushSize.y));
-		body = getBody().createFixture(c,1f);
-		body.setRestitution(0.5f);
+		c.setPosition(new Vector2(0,-Constants.mobSize.y));
+		fixPath.shape = c;
+		fixPath.filter.categoryBits = CollideType.enemyPath.v();
+		fixPath.filter.maskBits 	= (short)(CollideType.block.v() | CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() );
+		fixPath.restitution 		= 0.5f;
+		getBody().createFixture(fixPath);
 		getBody().setFixedRotation(true);
 	}
 
@@ -200,6 +209,7 @@ public abstract class Mob extends Entity implements HeatActor{
 
 	public void setFovRadius(float radius) {
 		if(circle == null){
+			
 			CircleShape circles = new CircleShape();
 			circle = getBody().createFixture(circles, 0);	
 			circle.setSensor(true);

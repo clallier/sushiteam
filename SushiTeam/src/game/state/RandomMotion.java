@@ -1,14 +1,12 @@
 package game.state;
 
 import engine.entity.Entity;
-import game.behavior.collision.WaypointListener;
 
 import com.badlogic.gdx.math.Vector2;
 
 public class RandomMotion extends MoveState {
 	Vector2 mDirection;
 	float mDelayMax = 400, mDelay = 0;
-	WaypointListener mWaypointListener = null;
 	
 	public RandomMotion(Entity e){
 		super(e);
@@ -35,12 +33,7 @@ public class RandomMotion extends MoveState {
 	public void onUpdate(float dTime) {		
 
 		if((mDelay -= dTime) <= 0) {
-			if(mWaypointListener != null && mWaypointListener.isColliding()) {	
-				mDirection = mWaypointListener.getDir();
-				mWaypointListener.setColliding(false);
-				mDelay = mDelayMax;
-			}
-			else if(mCollider != null && mCollider.isColliding()){
+			if(mCollider != null && mCollider.isColliding()){
 				//System.out.println("Mob "+ mEntity.getId() + " collide a friend");
 				mDirection = mCollider.getDir();
 				//changeDirection();

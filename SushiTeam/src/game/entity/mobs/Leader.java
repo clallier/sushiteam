@@ -2,7 +2,6 @@ package game.entity.mobs;
 
 import engine.render.OrientedAnim;
 import game.behavior.AnimSwapper;
-import game.behavior.tags.LeaderBehavior;
 import game.constants.Constants;
 import game.constants.Models;
 
@@ -14,7 +13,8 @@ public class Leader extends Mob{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		createBehavior(new LeaderBehavior());
+		//createBehavior(new LeaderBehavior());
+		getDammage().setValues(Constants.leaderHP, 0);
 		initFsm(null);
 	}
 
@@ -27,7 +27,6 @@ public class Leader extends Mob{
 		anims.put("running", Models.leader);
 		anims.put("bash", Models.leaderBash);
 		box.setAsBox(Constants.mobSize.x, Constants.mobSize.y);
-		body.setDensity(10);
 		setSize(Constants.mobSize.x, Constants.mobSize.y);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		swapper.setMod("shadow", Models.shadow);

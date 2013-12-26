@@ -7,7 +7,6 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
-import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Weapon;
 import game.constants.Sounds;
 import game.entity.SushiHero;
@@ -57,7 +56,7 @@ public class WeaponContainer extends Collectable{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(e.hasBehaviour(HeroTAG.class)){
+		if(e instanceof SushiHero) {
 			SushiHero h = (SushiHero)e;
 			heroes.add(h);
 			if(isPrimary() && h.getPrimary() == null){
@@ -73,7 +72,7 @@ public class WeaponContainer extends Collectable{
 	@Override
 	protected void onCollisionEnd(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(e.hasBehaviour(HeroTAG.class)){
+		if(e instanceof SushiHero){
 			heroes.removeValue((SushiHero) e, true);
 		}
 	}

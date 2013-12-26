@@ -3,6 +3,7 @@ package game.entity.boxes;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.SimulationRenderer.Layer;
@@ -10,8 +11,8 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
 import game.behavior.AnimSwapper;
-import game.behavior.tags.CollectableTag;
 import game.constants.Constants;
+import game.constants.Constants.CollideType;
 
 public class Box extends Entity {
 
@@ -21,9 +22,14 @@ public class Box extends Entity {
 
 	@Override
 	protected void initFixture() {
+		FixtureDef fixture = new FixtureDef();
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.boxSize.x, Constants.boxSize.y);
-		getBody().createFixture(s,1);
+		fixture.shape = s;
+		fixture.filter.categoryBits = CollideType.collectable.v();
+		fixture.filter.maskBits 	= (short)(CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.block.v());
+		getBody().createFixture(fixture);
+		
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(100f);
 		getBody().setType(BodyType.DynamicBody);
@@ -34,7 +40,6 @@ public class Box extends Entity {
 		super.initActions();
 		timer = (Temporary) createBehavior(new Temporary());
 		timer.setTimer(40000);
-		createBehavior(new CollectableTag());
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setLayer(Layer.ActorFG);
 	}

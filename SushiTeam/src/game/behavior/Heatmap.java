@@ -88,6 +88,9 @@ public class Heatmap extends Behavior{
 	@Override
 	public void update(float dTime) {
 		time -= dTime;
+		if(target == null)
+			return;
+		
 		if(time < 0){
 			time = timer;
 			heatmap.resetData();
