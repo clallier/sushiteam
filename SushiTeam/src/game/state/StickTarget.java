@@ -2,7 +2,7 @@ package game.state;
 
 import engine.entity.Entity;
 import game.behavior.collision.FOV;
-import game.behavior.tags.HeroTAG;
+import game.entity.SushiHero;
 import game.message.ScoreMessage;
 
 import com.badlogic.gdx.math.Vector2;
@@ -26,7 +26,7 @@ public class StickTarget extends EntityState{
 	public void onEnter() {
 		target = fov.getFirstTarget();
 		t = getSimulation().getEntity(target);
-		if(target != -1 && getSimulation().getEntity(target).hasBehaviour(HeroTAG.class)){
+		if(target != -1 && t != null && t instanceof SushiHero){
 			getSimulation().sendMessage(new ScoreMessage(1));
 		}
 	}
@@ -73,7 +73,7 @@ public class StickTarget extends EntityState{
 
 	public boolean targetHero() {
 		Entity e = getSimulation().getEntity(target);
-		return e != null && e.hasBehaviour(HeroTAG.class);
+		return e != null && e instanceof SushiHero;
 	}
 
 }

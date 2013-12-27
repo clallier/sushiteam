@@ -66,7 +66,7 @@ public class WeaponFactory {
 	
 	public static WeaponBox createWeaponBox(Weapon w) {
 		WeaponBox box = new WeaponBox();
-		box.setWeapon((Weapon) box.createBehavior(w));
+		box.setWeapon(w);
 		return box;
 	}
 

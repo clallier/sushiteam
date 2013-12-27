@@ -5,7 +5,6 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.message.PlaySound;
 import game.Ammo;
-import game.behavior.tags.HeroTAG;
 import game.constants.Sounds;
 import game.entity.SushiHero;
 
@@ -25,7 +24,7 @@ public class AmmoContainer extends Collectable{
 
 	@Override
 	public boolean interact(Entity from) {
-		if(from != null && from.hasBehaviour(HeroTAG.class)){
+		if(from != null && from instanceof SushiHero){
 			SushiHero h = (SushiHero) from;
 			if(h.getPrimary() != null){
 				Ammo a = h.getPrimary().getAmmo();

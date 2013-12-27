@@ -14,7 +14,6 @@ import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
-import engine.trigger.ConditionTrigger;
 import engine.trigger.PositionTrigger.Target;
 import game.SubWaveInfos;
 import game.SushiController;
@@ -49,7 +48,6 @@ public class WaveController extends Entity {
 	Array<SpawnPoint> spawnPoints = new Array<SpawnPoint>();
 	Array<Rectangle> areas = new Array<Rectangle>(); 
 	Array<Rectangle> wallToDestroy = new Array<Rectangle>();
-	//Array<ConditionTrigger> triggers = new Array<ConditionTrigger>();
 	Rectangle dropZone;
 	WaveCondition endCondition;
 	int waveId = 0;
@@ -136,10 +134,6 @@ public class WaveController extends Entity {
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		
-		// update conditionTriggers
-		//for(ConditionTrigger t : triggers)
-			//t.update();
 		
 		// chains combo
 		chainModifierTime -= dTime;
@@ -236,7 +230,8 @@ public class WaveController extends Entity {
 		//playMusic();
 		updateTimeLimit();
 		clearSubWaves();
-		mSimController.registerEntity(new Notification(Strings.waves + (waveId+1) + " / " +currentLevel.getWaveCount()), dropZone.x, dropZone.y);
+		if(currentLevel != null)
+			mSimController.registerEntity(new Notification(Strings.waves + (waveId+1) + " / " +currentLevel.getWaveCount()), mSimController.WORLD_W/2, mSimController.WORLD_H/2);
 		
 		int subWaveId = 0;
 		for (Rectangle a : areas) {
@@ -303,6 +298,7 @@ public class WaveController extends Entity {
 	}
 	
 	public void drop(DropType d) {
+		if(dropZone == null) return;
 		
 		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
 		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;

@@ -90,6 +90,9 @@ public class Heatmap extends Behavior{
 		if(target == null)
 			return;
 		time -= dTime;
+		if(target == null)
+			return;
+		
 		if(time < 0){
 			time = timer;
 			heatmap.resetData();

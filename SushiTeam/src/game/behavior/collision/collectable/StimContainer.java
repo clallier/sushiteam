@@ -4,8 +4,8 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.message.PlaySound;
 import game.behavior.stim.Stim;
-import game.behavior.tags.HeroTAG;
 import game.constants.Sounds;
+import game.entity.SushiHero;
 
 public class StimContainer extends Collectable{
 	Stim stim;
@@ -13,7 +13,7 @@ public class StimContainer extends Collectable{
 	int id = -1;
 	@Override
 	public boolean interact(Entity from) {
-		if(from != null && from.hasBehaviour(HeroTAG.class)){
+		if(from != null && from instanceof SushiHero){
 			from.createBehavior(stim);
 			mEntity.destroy();
 			mSimController.sendMessage(new PlaySound(Sounds.take));

@@ -8,8 +8,8 @@ import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.MessageType;
-import game.behavior.tags.AllyTag;
-import game.behavior.tags.LeaderBehavior;
+import game.entity.mobs.Leader;
+import game.entity.mobs.Mob;
 import game.message.RallyingMessage;
 import game.message.SushiMessageType;
 
@@ -63,24 +63,23 @@ public class FOV extends Collision{
 		if(otherId != mEntity.getId() && mSimController != null)
 		{
 			Entity e = mSimController.getEntity(otherId);
-			if(e.hasBehaviour(AllyTag.class)){
+			if(e instanceof Mob){
 				if(ennemy){
-					ennemies.insert(ennemies.size, otherId);
-				}else{
-					if(e.hasBehaviour(LeaderBehavior.class)){
+					if(e instanceof Leader){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);
+				}else{
+					ennemies.insert(ennemies.size, otherId);
 				}
-			}
-			if(e.hasBehaviour(EnnemyTAG.class)){
+			} else {
 				if(ennemy){
-					if(e.hasBehaviour(LeaderBehavior.class)){
+					ennemies.insert(ennemies.size, otherId);
+				}else{
+					if(e instanceof Leader){
 						leaders.insert(leaders.size, otherId);
 					}else
 						allied.insert(allied.size, otherId);
-				}else{
-					ennemies.insert(ennemies.size, otherId);
 				}
 			}
 		}		

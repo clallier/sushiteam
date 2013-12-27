@@ -5,7 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import engine.entity.Entity;
 import engine.entity.Particle;
 import game.behavior.collision.Dammage;
-import game.behavior.tags.AllyTag;
+import game.entity.mobs.Mob;
 
 public abstract class Projectile extends Particle{
 
@@ -17,11 +17,11 @@ public abstract class Projectile extends Particle{
 	public Projectile(float ttl,Entity src) {
 		super(ttl);
 		friendlyFire = false;
-		if(src.hasBehaviour(AllyTag.class)){
+		if(src instanceof Mob) {
+			ennemy = true;
+		} else {
 			ennemy = false;
 			srcId = src.getId();
-		}else{
-			ennemy = true;
 		}
 	}
 

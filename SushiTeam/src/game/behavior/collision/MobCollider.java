@@ -5,10 +5,10 @@ import com.badlogic.gdx.math.Vector2;
 import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
-import game.behavior.tags.WallTAG;
 import game.message.MobCollideMessage;
 import game.message.SushiMessageType;
 
+@SuppressWarnings("unused")
 public class MobCollider extends Collision {
 
 	Vector2 mDir;
@@ -21,6 +21,7 @@ public class MobCollider extends Collision {
 	
 	@Override
 	protected void onCollisionBegin(int otherId) {
+		/*
 		Entity other = mSimController.getEntity(otherId);
 
 		// walls and other mobs
@@ -33,7 +34,7 @@ public class MobCollider extends Collision {
 			other.sendMessage(new MobCollideMessage(otherId, o));
 		} else if (other.hasBehaviour(WallTAG.class)) {
 			isWallColliding = true;
-		}
+		}*/
 	}
 
 	@Override

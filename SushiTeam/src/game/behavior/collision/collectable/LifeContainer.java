@@ -3,7 +3,6 @@ package game.behavior.collision.collectable;
 import engine.entity.BouncingNotification;
 import engine.entity.Entity;
 import engine.entity.Notification;
-import game.behavior.tags.HeroTAG;
 import game.constants.Constants;
 import game.entity.SushiHero;
 import game.message.DammageMessage;
@@ -25,7 +24,7 @@ public class LifeContainer extends Collectable{
 	
 	@Override
 	public boolean interact(Entity from) {
-		if(from != null && from.hasBehaviour(HeroTAG.class)){
+		if(from != null && from instanceof SushiHero){
 			SushiHero h = (SushiHero) from;
 			if(h.dammageable.getPV() < h.dammageable.getmPVMax()){
 				mEntity.destroy();

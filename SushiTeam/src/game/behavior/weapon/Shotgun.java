@@ -19,7 +19,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 public class Shotgun extends Weapon{
-	public float angle = MathUtils.PI/4;
+	public float angle = MathUtils.PI/8;
 	public int nbFrag = 10;
 	public float maxDist = 2;
 	public float range = 3000;

@@ -21,6 +21,28 @@ public class Constants {
 	public enum MobType{leader, leek, leekHaste, tomato, potatoe, mushroom, boss}
 	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
+	/**
+	 * 
+	 */
+	public enum CollideType {
+				light		((short)0x0001), 
+				ally		((short)0x0002),
+				enemyHit	((short)0x0004),
+				enemyPath 	((short)0x0008),
+				block		((short)0x0008),
+				bullet		((short)0x0010),
+				collectable ((short)0x0020);
+				
+				private final short val;
+				
+				CollideType(short i) {
+					this.val = i;
+				}
+				public short v() {
+					return this.val;
+				}
+			};
+	
 	public enum lang{en,fr};
 	public static lang language = lang.en;
 
@@ -78,7 +100,7 @@ public class Constants {
 	public static final float HSMGRange = 14000;
 	public static final float HSMGPower = 80;
 	//shotgun
-	public static final float HShotgRange = 6000;
+	public static final float HShotgRange = 10000;
 	public static final float HShotgPower = 60;
 	//FT
 	public static final float HFthrowerRange = 5000;
@@ -121,7 +143,7 @@ public class Constants {
 
 	public static float dammageKick = 2.5f;
 	public static float dammageSlowFactor = 0.0f;
-	public static float mobAcc = 3000;
+	public static float mobAcc = 6000;
 
 
 

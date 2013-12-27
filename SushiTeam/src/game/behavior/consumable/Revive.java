@@ -2,7 +2,6 @@ package game.behavior.consumable;
 
 import engine.entity.Entity;
 import game.behavior.Dammageable;
-import game.behavior.tags.KO;
 import game.constants.Constants;
 import game.constants.Textures;
 import game.entity.SushiHero;
@@ -17,11 +16,11 @@ public class Revive extends Consumable{
 	@Override
 	protected boolean use() {
 		for (Entity e : mSimController.getPlayers()) {
-			if(e.hasBehaviour(KO.class)){
-				e.removeBehavior(KO.class);
+			//if(e.hasBehaviour(KO.class)){
+				//e.removeBehavior(KO.class);
 				mSimController.sendMessage(new DammageMessage(e.getId(), -50,-1));
 				return true;
-			}
+			//}
 		}
 
 		if (mEntity.hasBehaviour(Dammageable.class)) {
@@ -39,7 +38,7 @@ public class Revive extends Consumable{
 		if(!super.canFire())
 			return false;
 		for (Entity e : mSimController.getPlayers()) {
-			if(e.hasBehaviour(KO.class)){
+			if(e.getBody().isActive() == false){
 				return true;
 			}
 		}
@@ -55,7 +54,7 @@ public class Revive extends Consumable{
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		if(mEntity.hasBehaviour(KO.class))
+		if(mEntity.getBody().isActive() == false)
 			fire();
 	}
 

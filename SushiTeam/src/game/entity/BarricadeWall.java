@@ -1,13 +1,14 @@
 package game.entity;
 
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
-import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import game.SushiController;
 import game.behavior.Dammageable;
+import game.constants.Constants.CollideType;
 import game.constants.Textures;
 
 public class BarricadeWall extends Entity {
@@ -29,12 +30,19 @@ public class BarricadeWall extends Entity {
 
 	@Override
 	protected void initFixture() {
+
+		FixtureDef fixture = new FixtureDef();
 		PolygonShape s = new PolygonShape();
 		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
+		fixture.shape = s;
+		fixture.filter.categoryBits = CollideType.block.v();
+		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v());
+		fixture.density 			= 1000f;
+		fixture.restitution 		= 1f;
+		getBody().createFixture(fixture);
 		getBody().setType(BodyType.KinematicBody);
-		 Fixture fixture = getBody().createFixture(s ,1000);
-		 fixture.setRestitution(1f);
-		 wall = (PolygonShape) fixture.getShape();
+		
+		wall = (PolygonShape) fixture.shape;
 		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 	}
 

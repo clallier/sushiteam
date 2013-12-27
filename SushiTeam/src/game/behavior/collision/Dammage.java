@@ -5,7 +5,9 @@ import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import engine.message.PlaySound;
 import game.behavior.Dammageable;
-import game.behavior.tags.AllyTag;
+import game.entity.BarricadeWall;
+import game.entity.SushiHero;
+import game.entity.mobs.Mob;
 import game.constants.Constants;
 import game.message.DammageMessage;
 
@@ -31,7 +33,7 @@ public class Dammage extends Collision{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e.hasBehaviour(AllyTag.class)) || (!ennemy && e.hasBehaviour(EnnemyTAG.class)))){
+		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e instanceof SushiHero || e instanceof BarricadeWall) || (!ennemy && e instanceof Mob))){
 			if(hasSound)
 				mSimController.sendMessage(new PlaySound(sound));
 			e.getBody().setLinearVelocity(e.getBody().getLinearVelocity().scl(Constants.dammageSlowFactor));

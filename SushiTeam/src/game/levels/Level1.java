@@ -18,9 +18,9 @@ public class Level1 extends GameLevel {
 				                {1, 0, 0, 0, 0, 0, 0, 2, 3, 3, 0, 0, 0, 0, 0, 3, 3, 2, 0, 0, 0, 0, 0, 0, 1},	// 7
 				                {1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1},	// 8
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 9
-				                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6},	// 10
-				                {0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6},	// 11
-				                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6},	// 12
+				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6},	// 10
+				                {1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6},	// 11
+				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6},	// 12
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 13
 				                {1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1},	// 14
 				                {1, 0, 0, 0, 0, 0, 0, 2, 3, 3, 0, 0, 0, 0, 0, 3, 3, 2, 0, 0, 0, 0, 0, 0, 1},	// 15
@@ -35,20 +35,21 @@ public class Level1 extends GameLevel {
 		
 		// 3 waves, 2 subwaves each
 		beginWave();
-		addSubWave(3, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
+		addSubWave(1, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
+		addSubWave(0, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
 		// second subwave should be null
 		endWave();
-//		
-//		beginWave();
-//		addSubWave(3, WaveType.HordeWave, DropType.TurretKit, new DropType[]{DropType.life});
-//		addSubWave(3, WaveType.HordeWave, DropType.overdrive, new DropType[]{DropType.life});
-//		endWave();
-//		
-//		beginWave();
-//		addSubWave(15, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
-//		addSubWave(5, WaveType.BomberWave, DropType.none, new DropType[]{DropType.life, DropType.stim});
-//		endWave();
-	
+		/*
+		beginWave();
+		addSubWave(3, WaveType.HordeWave, DropType.TurretKit, new DropType[]{DropType.life});
+		addSubWave(3, WaveType.HordeWave, DropType.overdrive, new DropType[]{DropType.life});
+		endWave();
+		
+		beginWave();
+		addSubWave(15, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
+		addSubWave(5, WaveType.BomberWave, DropType.none, new DropType[]{DropType.life, DropType.stim});
+		endWave();
+		*/
 		// victory condition
 		setVictoryCondition(new CleanWavesCondition(), DropType.DualGun);
 	}

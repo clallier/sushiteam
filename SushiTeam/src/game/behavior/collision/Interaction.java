@@ -3,12 +3,10 @@ package game.behavior.collision;
 import com.badlogic.gdx.utils.Array;
 
 import engine.behavior.tools.Collision;
-import engine.entity.Entity;
 import engine.message.BaseMessage;
 import engine.message.DeletedMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
-import game.behavior.tags.CollectableTag;
 import game.message.InteractionMessage;
 
 public class Interaction extends Collision{
@@ -40,9 +38,9 @@ public class Interaction extends Collision{
 	protected void onCollisionBegin(int otherId) {
 		if(otherId != mEntity.getId())
 		{
-			Entity e = mSimController.getEntity(otherId);
-			if(e.hasBehaviour(CollectableTag.class))
-				contacts.add(otherId);
+			//Entity e = mSimController.getEntity(otherId);
+			//if(e.hasBehaviour(CollectableTag.class))
+			contacts.add(otherId);
 		}	
 	}
 

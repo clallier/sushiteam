@@ -17,7 +17,6 @@ import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
 import game.PlayerScore;
-import game.behavior.tags.KO;
 import game.constants.Constants;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
@@ -129,10 +128,9 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onUpdate(float dt) {
-		//exit.update(); //TODO Deplacer dans simc
 
 		for (Entity e : getSim().getPlayers()) { 
-			if(!e.hasBehaviour(KO.class)){
+			if(e.getBody().isActive()){
 				return;
 			}
 		}

@@ -3,6 +3,7 @@ package game.entity;
 
 
 import box2dLight.ConeLight;
+import box2dLight.Light;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -10,6 +11,8 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.Filter;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
@@ -27,11 +30,10 @@ import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
 import game.behavior.OrientController;
 import game.behavior.collision.Interaction;
-import game.behavior.tags.AllyTag;
-import game.behavior.tags.HeroTAG;
 import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
+import game.constants.Constants.CollideType;
 import game.constants.Constants.HeroIdentity;
 import game.constants.Models;
 import game.factory.HeroAnimFactory;
@@ -53,7 +55,7 @@ public class SushiHero extends Hero implements HeatActor{
 	private HeroIdentity heroId;
 	private boolean mouse = true;
 	private boolean lock;
-	
+
 	public float gridScale = 1f; 
 	public int nbKill = 0;
 	private OrientController orientController;
@@ -66,14 +68,28 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	protected void initFixture() {
-		PolygonShape s = new PolygonShape();		
+
+		FixtureDef fixture = new FixtureDef();
+		PolygonShape s = new PolygonShape();
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
-		getBody().createFixture(s,100f);
+		fixture.shape = s;
+		fixture.filter.categoryBits = CollideType.ally.v();
+		fixture.filter.maskBits 	= (short) (CollideType.enemyPath.v() | CollideType.ally.v() | CollideType.block.v() | CollideType.light.v() | CollideType.collectable.v());
+		fixture.density = 100f;
+		getBody().createFixture(fixture);
 		getBody().setFixedRotation(true);
 		getBody().setLinearDamping(10f);
 		getBody().setType(BodyType.DynamicBody);
-		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 0f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+
+		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 10f*SushiController.TILE_SIZE, 0, 0, 0,15f );
 		//light.attachToBody(getBody(), 0, 0);
+		Filter f = new Filter();
+		f.categoryBits 	= CollideType.light.v();
+		f.maskBits		= (short)(CollideType.ally.v() 
+				| CollideType.block.v()
+				| CollideType.enemyPath.v()
+				| CollideType.collectable.v());
+		Light.setContactFilter(f);
 	}
 
 	@Override
@@ -84,7 +100,7 @@ public class SushiHero extends Hero implements HeatActor{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		
+
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		InertiaMoveController mv = (InertiaMoveController)createBehavior(new InertiaMoveController());
 		mv.setSpeed(20);
@@ -98,13 +114,12 @@ public class SushiHero extends Hero implements HeatActor{
 		dammageable.setValues(Constants.heroHp, 0f);
 		if(Constants.hard)
 			dammageable.setValues(Constants.HHp, 0);
-		
-		createBehavior(new HeroTAG());
-		createBehavior(new AllyTag());
+
+		//createBehavior(new HeroTAG());
+		//createBehavior(new AllyTag());
 		createBehavior(new Interaction());
 
 		setBackup(new Gun());
-
 
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
@@ -119,7 +134,6 @@ public class SushiHero extends Hero implements HeatActor{
 	public void setPrimaryWeapon(Weapon w){
 		if(primary != null){
 			removeBehavior(primary);
-			primary.dispose();
 		}
 		primary = w;
 		createBehavior(primary);
@@ -132,16 +146,29 @@ public class SushiHero extends Hero implements HeatActor{
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
-	
 	float a = 0;
+
+	float max = 25;
+	float distance = max;
+	float var = 5;
+	int sgn = -1;
+	float flickerSpeed = 0.003f;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
 		light.setDirection(getAngle()*MathUtils.radiansToDegrees);
 		light.setPosition(getAbsolutePosition());
-		
-		//large.setDirection(getAngle()*MathUtils.radiansToDegrees);
-		//large.setPosition(getAbsolutePosition());
+		if(distance < max-var){
+			distance = max-var;
+			sgn = 1;
+		}
+		if(distance > max){
+			distance = max;
+			sgn = -1;
+		}
+		distance += sgn*flickerSpeed*dTime;
+		System.out.println(distance);
+		light.setDistance(distance);
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)
 			checkCheat();
@@ -149,6 +176,7 @@ public class SushiHero extends Hero implements HeatActor{
 		if(secondary != null && secondary.isDestroyed())
 			secondary = null;
 	}
+
 
 	private void checkCheat() {
 		if(Gdx.input.isKeyPressed(Keys.N)){
@@ -162,7 +190,7 @@ public class SushiHero extends Hero implements HeatActor{
 				setPrimaryWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
 				cw ++;
 			}
-			
+
 		}else{
 			cwp = false;
 		}
@@ -225,7 +253,6 @@ public class SushiHero extends Hero implements HeatActor{
 	public void setSecondaryWeapon(Weapon w){
 		if(secondary != null){
 			removeBehavior(secondary);
-			secondary.dispose();  
 		}
 		secondary = w; 
 		createBehavior(secondary);
@@ -234,7 +261,7 @@ public class SushiHero extends Hero implements HeatActor{
 
 	public Weapon getPrimary() {
 		return primary;
-	}
+	} 
 
 	public Weapon getSecondary() {
 		return secondary;

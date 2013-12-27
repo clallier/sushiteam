@@ -104,13 +104,12 @@ public abstract class Weapon extends Behavior{
 		height = mEntity.getSize().y;
 		firePoint = initFirePoint();
 		ammo = initAmmo();
-
 	}
 
 	protected  HotPoint initFirePoint(){
-		Vector2 e = new Vector2(width+weaponW,0);
+		Vector2 e = new Vector2(width+weaponW,weaponH/2);
 		Vector2 w = e.cpy().scl(-1,1);
-		Vector2 n = new Vector2(0,height+weaponH);
+		Vector2 n = new Vector2(weaponH/2,height+weaponW);
 		Vector2 s = n.cpy().scl(0,-1);
 		return new HotPoint(n,s,e,w);
 	}
@@ -167,6 +166,7 @@ public abstract class Weapon extends Behavior{
 
 	@Override
 	public void update(float dTime) {
+		
 		if(disabled)
 			return;
 

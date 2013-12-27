@@ -80,8 +80,8 @@ public class SpawnPoint extends Trigger {
 
 
 	protected void generateNewMob() {
-		int x = (int) (MathUtils.random.nextInt((int) area.width)+area.x);
-		int y = (int) (MathUtils.random.nextInt((int) area.height)+area.y);
+		float x = (MathUtils.random.nextFloat()*area.width)+area.x;
+		float y =  (MathUtils.random.nextFloat()*area.height)+area.y;
 		
 		Mob mob = (MobFactory.create(toSpawn.pop()));
 		mSimController.registerEntity(mob, x, y);

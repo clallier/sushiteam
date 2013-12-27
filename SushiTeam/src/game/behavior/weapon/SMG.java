@@ -79,7 +79,7 @@ public class SMG extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 6.5f;
+		return 13f;
 	}	
 	
 	@Override
