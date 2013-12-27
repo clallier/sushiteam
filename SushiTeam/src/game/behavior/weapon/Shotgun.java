@@ -29,6 +29,7 @@ public class Shotgun extends Weapon{
 	private float basePower;
 	public Shotgun() {
 		super();
+		recoil = 500;
 		weaponTexture = Textures.GUIshotgun;
 		oriented = Models.shotgun;
 		if(Constants.hard){

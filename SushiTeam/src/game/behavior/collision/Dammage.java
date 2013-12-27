@@ -6,6 +6,7 @@ import engine.entity.Entity;
 import engine.message.PlaySound;
 import game.behavior.Dammageable;
 import game.behavior.tags.AllyTag;
+import game.constants.Constants;
 import game.message.DammageMessage;
 
 public class Dammage extends Collision{
@@ -32,7 +33,9 @@ public class Dammage extends Collision{
 		Entity e = mSimController.getEntity(otherId);
 		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e.hasBehaviour(AllyTag.class)) || (!ennemy && e.hasBehaviour(EnnemyTAG.class)))){
 			if(hasSound)
-				mSimController.sendMessage( new PlaySound(sound));
+				mSimController.sendMessage(new PlaySound(sound));
+			e.getBody().setLinearVelocity(e.getBody().getLinearVelocity().scl(Constants.dammageSlowFactor));
+			e.getBody().applyLinearImpulse(mEntity.getBody().getLinearVelocity().cpy().scl(Constants.dammageKick),e.getBody().getLocalCenter(), true);
 			e.sendMessage(new DammageMessage(e.getId(),dammage,src));
 			if(destroyedOnCollision)
 				mEntity.destroy();

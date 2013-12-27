@@ -9,7 +9,7 @@ public class Gun extends BaseGun {
 
 	public float basepower;
 	private float baserange;
-
+	
 	public Gun(){
 		if(Constants.hard){
 			range = Constants.HGunRange*Constants.rangeScale;
@@ -28,7 +28,7 @@ public class Gun extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 2;
+		return 3;
 	}
 	
 	@Override

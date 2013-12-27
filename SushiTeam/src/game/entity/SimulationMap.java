@@ -3,6 +3,7 @@ package game.entity;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
+import engine.SimulationController;
 import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.defines.EngineValues;
@@ -19,7 +20,8 @@ import game.factory.BlockFactory;
 public class SimulationMap extends Entity {
 
 	ArrayGrid<Integer> currentMap;
-	int w, h ;
+	public int w ;
+	public int h;
 	private Heatmap heatmap;
 	private LightMap lightmap;
 
@@ -35,6 +37,7 @@ public class SimulationMap extends Entity {
 		this.currentMap = map;
 		this.w = map.getWidth();
 		this.h = map.getHeight();
+
 	}
 
 	@Override
@@ -43,7 +46,6 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected Vector2 initSize() {
-		mSimController.setWorldSize(this,w, h);
 		return new Vector2(mSimController.WORLD_W, mSimController.WORLD_H); //in pix
 	}
 
@@ -51,17 +53,22 @@ public class SimulationMap extends Entity {
 	public void addTarget(HeatActor a){
 		heatmap.setTarget(a);
 	}
+	
+	@Override
+	public void init(int id, SimulationController simController, Vector2 pos) {
+		// TODO Auto-generated method stub
+		super.init(id, simController, pos);
+
+	}
 
 	@Override
 	protected void initActions() {
-
 		int lightScale = 16;
-
-		heatmap = (Heatmap) createBehavior(new Heatmap(null, mSimController.TILE_W, mSimController.TILE_H, SushiController.TILE_SIZE));
+		heatmap = (Heatmap) createBehavior(new Heatmap(null, w, h, SushiController.TILE_SIZE));
+		mSimController.setWorld(this);
 		if(EngineValues.awesomeLight)
 			lightmap = (LightMap) createBehavior(new LightMap(null, mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
-
-
+		setSize(w*SushiController.TILE_SIZE, h*SushiController.TILE_SIZE);
 		float w = getSize().x;
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
@@ -81,14 +88,14 @@ public class SimulationMap extends Entity {
 		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setPosition(new Vector2(w/2,-2));
 		wall.setSize(w*10, 2);
-
-		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
-		wall.setSize(2, h*10);
-		wall.setPosition(new Vector2(-2,h/2));
-
-		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
-		wall.setSize(2, h*10);
-		wall.setPosition(new Vector2(w+2,h/2));
+//
+//		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
+//		wall.setSize(2, h*10);
+//		wall.setPosition(new Vector2(-2,h/2));
+//
+//		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
+//		wall.setSize(2, h*10);
+//		wall.setPosition(new Vector2(w+2,h/2));
 
 		/*
 		float bh = 3.6f;
@@ -138,5 +145,9 @@ public class SimulationMap extends Entity {
 			lightmap.removeActor(entity);
 	}
 
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+	}
 
 }

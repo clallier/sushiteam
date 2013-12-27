@@ -11,6 +11,7 @@ import engine.ContactListenerImpl;
 import engine.ILeaderboard;
 import engine.SimulationController;
 import engine.ad.IActivityRequestHandler;
+import engine.behavior.FollowCam;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import game.behavior.HeatActor;
@@ -25,7 +26,9 @@ import game.scene.Splash;
 
 public class SushiController extends SimulationController {
 	public boolean p = false;
-
+	private GameScene scene;
+	
+	
 	public SushiController(ILeaderboard l, IActivityRequestHandler requestHandler){
 		super(requestHandler);
 		this.board = l;
@@ -49,7 +52,8 @@ public class SushiController extends SimulationController {
 
 		addScene("Splash", new Splash(this));
 		addScene("Config", new Options(this));
-		addScene("Scenario", new GameScene(this));
+		scene = new GameScene(this);
+		addScene("Scenario", scene);
 		addScene("Score", new Score(this));
 
 		if(Constants.ScoreDebug){
@@ -121,6 +125,9 @@ public class SushiController extends SimulationController {
 		pos.y = (float) Math.floor(pos.y/TILE_SIZE)*TILE_SIZE;
 		return pos;
 	}
-
+	
+	public FollowCam getCam() {
+		return scene.getCam(); 
+	}
 
 }

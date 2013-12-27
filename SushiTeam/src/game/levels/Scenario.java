@@ -7,7 +7,7 @@ public class Scenario {
 		if(i == 0)
 			return new Level1();
 		else
-		return new Empty();
+		return new Level1();
 	}
 
 	public static GameLevel getNext() {

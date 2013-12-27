@@ -23,8 +23,8 @@ import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.HeatActor;
+import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
-import game.behavior.MoveController;
 import game.behavior.OrientController;
 import game.behavior.collision.Interaction;
 import game.behavior.tags.AllyTag;
@@ -70,9 +70,9 @@ public class SushiHero extends Hero implements HeatActor{
 		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
 		getBody().createFixture(s,100f);
 		getBody().setFixedRotation(true);
-		getBody().setLinearDamping(0.1f);
+		getBody().setLinearDamping(10f);
 		getBody().setType(BodyType.DynamicBody);
-		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 30f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 0f*SushiController.TILE_SIZE, 0, 0, 0,15f );
 		//light.attachToBody(getBody(), 0, 0);
 	}
 
@@ -86,8 +86,9 @@ public class SushiHero extends Hero implements HeatActor{
 		super.initActions();
 		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
-		MoveController mv = (MoveController)createBehavior(new MoveController());
-		mv.setSpeed(30);
+		InertiaMoveController mv = (InertiaMoveController)createBehavior(new InertiaMoveController());
+		mv.setSpeed(20);
+		mv.acc = (100000);
 		if(mouse){
 			orientController = (OrientController) createBehavior(new MouseOrientController());
 		}else{
@@ -155,12 +156,13 @@ public class SushiHero extends Hero implements HeatActor{
 		}
 		if(Gdx.input.isKeyPressed(Keys.H)){
 			if(!cwp){
-				cw ++;
 				cwp = true;
 				if(cw >= Constants.weapons.size)
 					cw = 0;
 				setPrimaryWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
+				cw ++;
 			}
+			
 		}else{
 			cwp = false;
 		}

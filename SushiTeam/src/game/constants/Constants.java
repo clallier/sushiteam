@@ -69,14 +69,14 @@ public class Constants {
 	public static boolean hard = true;
 	public static final float HHp = 150;
 	//Gunac
-	public static final float HGunRange = 7000;
-	public static final float HGunPower = 40;
+	public static final float HGunRange = 14000;
+	public static final float HGunPower = 80;
 	//Dual
-	public static final float HDGunRange = 8000;
-	public static final float HDGunPower = 40;
+	public static final float HDGunRange = 14000;
+	public static final float HDGunPower = 80;
 	//Smg
-	public static final float HSMGRange = 10000;
-	public static final float HSMGPower = 40;
+	public static final float HSMGRange = 14000;
+	public static final float HSMGPower = 80;
 	//shotgun
 	public static final float HShotgRange = 6000;
 	public static final float HShotgPower = 60;
@@ -102,7 +102,7 @@ public class Constants {
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
 	public static final float leaderHP = 4;
-	public static final float mobHP = 1;
+	public static final float mobHP = 100;
 	public static final float spitterHP = 2;
 	public static final float bombersHP = 3f;
 	public static final float masherHP = 2;
@@ -117,6 +117,13 @@ public class Constants {
 	public static Array<Array<DropType>> weaponsTiers = new Array<Array<DropType>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
+
+
+	public static float dammageKick = 2.5f;
+	public static float dammageSlowFactor = 0.0f;
+	public static float mobAcc = 3000;
+
+
 
 
 	public static final float screenTTL = 10000; //in ms

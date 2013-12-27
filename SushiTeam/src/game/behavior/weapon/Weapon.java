@@ -16,6 +16,7 @@ import engine.message.PlaySound;
 import engine.render.HotPoint;
 import engine.render.OrientedAnim;
 import game.Ammo;
+import game.SushiController;
 import game.constants.Constants;
 import game.constants.Models;
 import game.constants.Sounds;
@@ -31,6 +32,8 @@ public abstract class Weapon extends Behavior{
 	private float fireTimer;
 	private float fireTime;
 	private float reloadTimer = 2000;
+	public float recoil = 100;
+
 	protected float reloadTime = 0;
 	public HotPoint firePoint;
 	private boolean toggled;
@@ -58,6 +61,7 @@ public abstract class Weapon extends Behavior{
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
+		recoil(vel.cpy().nor().scl(-1),recoil);
 		return bullet;
 	}
 
@@ -226,7 +230,14 @@ public abstract class Weapon extends Behavior{
 	protected abstract int getAmmoConsumed(float dt);
 
 	protected abstract boolean fire();
-
+	
+	protected void recoil(Vector2 kick,float intensity){
+		SushiController c = (SushiController) mSimController;
+		c.getCam().kick(kick);
+		kick = kick.scl(intensity);
+		mEntity.getBody().applyLinearImpulse(kick,mEntity.getBody().getLocalCenter(),true);
+	}
+	
 	public void specialOn(){
 		special = true;
 	}

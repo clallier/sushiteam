@@ -6,7 +6,7 @@ import engine.message.ShowAnimation;
 
 public class InertiaMoveController extends MoveController{
 
-	private float acc = 1000;
+	public float acc = 10000f;
 
 	@Override
 	public void update(float dTime) {
@@ -16,10 +16,15 @@ public class InertiaMoveController extends MoveController{
 		else{
 			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "default",-1));
 		}
-		mEntity.getBody().applyForceToCenter(dir.scl(acc),true);
+		Vector2 f = dir.cpy().scl(acc);
+		mEntity.getBody().applyForceToCenter(f,true);
 		Vector2 v = mEntity.getBody().getLinearVelocity();
 		v.limit(speed);
 		mEntity.getBody().setLinearVelocity(v);
 	}
 	
+	
+	public void setAcc(float acc) {
+		this.acc = acc;
+	}
 }

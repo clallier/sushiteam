@@ -35,7 +35,6 @@ public class HeatmapMotion extends MoveState{
 	private void updateDirection() {
 		Heatmap m = getSimulation().getMap().getHeatMap();
 		Vector2 v = m.getVector(((HeatActor)mEntity).getCenterOfHeat());
-		System.out.println("dir " + v);
 		if(v != null)
 			sendMessage(v, false, false);
 	}

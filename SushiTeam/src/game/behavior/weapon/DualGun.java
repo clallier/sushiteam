@@ -18,7 +18,6 @@ public class DualGun extends BaseGun{
 	float baseRange = range;
 	public DualGun(){
 		super();
-		range*=1.5;
 		maxDeviation = 0.0f;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
@@ -38,15 +37,15 @@ public class DualGun extends BaseGun{
 	}
 
 	float gun = 1;
-	float doubleShotRate = 0.2f;
-	float space = 0.15f;
+	float doubleShotRate = 0.3f;
+	float space = 0.2f;
 	private float basePower;
 
 	@Override
 	public Array<Vector2> getFirePosition() {
 		Array<Vector2> poss = new Array<Vector2>();
-		Vector2 pos = getGunPos();
-		poss.add(pos);
+		poss.add(getGunPos());
+
 		gun*=-1;
 		if(MathUtils.random.nextDouble() > 1-doubleShotRate){
 			poss.add(getGunPos());
@@ -72,7 +71,7 @@ public class DualGun extends BaseGun{
 	}
 
 	private Vector2 getGunPos() {
-		Vector2 pos = mEntity.getRelativePosition();
+		Vector2 pos = mEntity.getRelativePosition().cpy();
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		float oscilation = (float) (MathUtils.random.nextDouble()*oscil);
@@ -83,6 +82,7 @@ public class DualGun extends BaseGun{
 		pos.y += (oscilation+space*gun)*cos;
 		return pos;
 	}
+	
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Bullet,Constants.dualgunAmmo, 3);
@@ -91,7 +91,7 @@ public class DualGun extends BaseGun{
 
 	@Override
 	public float getShotPerSec() {
-		return 4;
+		return 6;
 	}
 
 	@Override

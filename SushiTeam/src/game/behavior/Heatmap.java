@@ -21,7 +21,7 @@ import game.constants.Textures;
 
 public class Heatmap extends Behavior{
 
-	public  boolean debugdisplay = false;
+	public boolean debugdisplay = false;
 
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
@@ -87,6 +87,8 @@ public class Heatmap extends Behavior{
 	
 	@Override
 	public void update(float dTime) {
+		if(target == null)
+			return;
 		time -= dTime;
 		if(time < 0){
 			time = timer;
@@ -97,9 +99,9 @@ public class Heatmap extends Behavior{
 				applyHeat(actor);
 			}
 			computeVectorField();
+			//heatmap.print();
 			if(debugdisplay){
 				debugDisplay();
-			
 			}
 		}
 	}

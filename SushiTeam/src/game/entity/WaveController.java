@@ -220,7 +220,7 @@ public class WaveController extends Entity {
 		}
 		
 		mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
-			0, 0, 1);
+			0, 0.2f, -2);
 	}
 
 	private void addScore(float f) {

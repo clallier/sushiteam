@@ -143,7 +143,10 @@ public class GameScene extends Scene{
 		score.maxComboTime = (int) waves.timeAtMax;
 		GlobalVariables.score = score;
 		getSim().switchScene("Score", true);
-		
 	}
-
+	
+	public FollowCam getCam() {
+		return cam;
+	}
+	
 }

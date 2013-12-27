@@ -2,8 +2,8 @@ package game.entity;
 
 import box2dLight.PointLight;
 
-import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.entity.Entity;
 import game.constants.Sounds;
@@ -17,8 +17,8 @@ public class Bullet extends Projectile{
 	
 	@Override
 	protected void initFixture() {
-		CircleShape c = new CircleShape();
-		c.setRadius(.2f);
+		PolygonShape c = new PolygonShape();
+		c.setAsBox(0.5f,0.15f);
 		
 		Fixture f = getBody().createFixture(c,1f);
 		f.setSensor(true);
@@ -30,6 +30,7 @@ public class Bullet extends Projectile{
 		dammage.setDestroyedOnCollision(true);
 		dammage.setSound(Sounds.bulletHit);
 		renderer.setTexture(Textures.bullet);
+		renderer.setSize(1.5f, 0.25f);
 	}
 
 	@Override

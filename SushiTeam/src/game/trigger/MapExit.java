@@ -13,17 +13,17 @@ public class MapExit extends PositionTrigger{
 	private GameScene scene;
 
 	public MapExit(GameScene scene, Vector2 pos, Target tar) {
-		super(new RectArea(SushiController.TILE_SIZE*3f,SushiController.TILE_SIZE*2), pos, tar);
+		super(new RectArea(SushiController.TILE_SIZE*2f,SushiController.TILE_SIZE*1), pos, tar);
 		this.scene = scene;
 	}
 	
-	@Override 
+	@Override    
 	public void init(SimulationController sim) {
 		super.init(sim);
 	}
 
 	@Override
-	public void run() {
+	public void exec() {
 		this.scene.nextLvl();
 	}
 
