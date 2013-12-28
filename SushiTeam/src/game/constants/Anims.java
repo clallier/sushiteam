@@ -449,22 +449,32 @@ public class Anims {
 		bossRStop  = new Anim(a,Textures.bossR0);
 		bossLStop  = new Anim(a,Textures.bossL0);
 
-		NickySutterRStop = new Anim(a,Textures.NickySutterR3);    
-		NickySutterLStop = new Anim(a,Textures.NickySutterL3);    
-		NickySutterFStop = new Anim(a,Textures.NickySutterF3);    
-		NickySutterBStop = new Anim(a,Textures.NickySutterB3);    
-		                     
-		JackFisherRStop = new Anim(a,Textures.JackFisherR3);     
+		array.add(Textures.NickySutterRStop0); array.add(Textures.NickySutterRStop1);
+		NickySutterRStop = new Anim(a,	array, 800);  
+		array.clear();
+		
+		NickySutterLStop = new Anim(a,Textures.NickySutterL3);
+		NickySutterFStop = new Anim(a,Textures.NickySutterF3);
+		NickySutterBStop = new Anim(a,Textures.NickySutterB3);
+		
+		array.add(Textures.JackFisherRStop0); array.add(Textures.JackFisherRStop1);
+		JackFisherRStop = new Anim(a,	array, 800);  
+		array.clear();
 		JackFisherLStop = new Anim(a,Textures.JackFisherL3);     
 		JackFisherFStop = new Anim(a,Textures.JackFisherF3);     
 		JackFisherBStop = new Anim(a,Textures.JackFisherB3);     
 		                     
-		SamFurryRStop = new Anim(a,Textures.SamFurryR3);       
-		SamFurryLStop = new Anim(a,Textures.SamFurryL3);       
-		SamFurryFStop = new Anim(a,Textures.SamFurryF3);       
-		SamFurryBStop = new Anim(a,Textures.SamFurryB3);       
+		array.add(Textures.SamFurryRStop0); array.add(Textures.SamFurryRStop1);
+		SamFurryRStop = new Anim(a,	array, 800);  
+		array.clear();
+		
+		SamFurryLStop = SamFurryRStop;       
+		SamFurryFStop = SamFurryRStop;       
+		SamFurryBStop = SamFurryRStop;       
 		                     
-		NatachaPowersRStop = new Anim(a,Textures.NatachaPowersR3);  
+		array.add(Textures.NatachaPowersRStop0); array.add(Textures.NatachaPowersRStop1);
+		NatachaPowersRStop = new Anim(a,	array, 800);  
+		array.clear();
 		NatachaPowersLStop = new Anim(a,Textures.NatachaPowersL3);  
 		NatachaPowersFStop = new Anim(a,Textures.NatachaPowersF3);  
 		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);

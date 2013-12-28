@@ -32,7 +32,7 @@ public abstract class Weapon extends Behavior{
 	private float fireTimer;
 	private float fireTime;
 	private float reloadTimer = 2000;
-	public float recoil = 100;
+	public float recoil = 200;
 
 	protected float reloadTime = 0;
 	public HotPoint firePoint;
