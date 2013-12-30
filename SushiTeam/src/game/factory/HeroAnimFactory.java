@@ -1,10 +1,8 @@
 package game.factory;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.render.OrientedAnim;
-import game.constants.Constants;
 import game.constants.Constants.HeroIdentity;
 import game.constants.Models;
 import game.constants.Textures;
@@ -48,14 +46,5 @@ public class HeroAnimFactory {
 		}
 		return "";
 	}
-	
-	public static ObjectMap<String, OrientedAnim> createFromInt(int i) {
-		int r = i % Constants.HeroIdentity.values().length;
-		return create(Constants.HeroIdentity.values()[r]);
-	}
-	
-	public static ObjectMap<String, OrientedAnim> createRandom() {
-		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
-		return createFromInt(r);
-	}
+
 }

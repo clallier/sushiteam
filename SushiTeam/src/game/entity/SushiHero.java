@@ -116,8 +116,6 @@ public class SushiHero extends Hero implements HeatActor{
 		if(Constants.hard)
 			dammageable.setValues(Constants.HHp, 0);
 
-		//createBehavior(new HeroTAG());
-		//createBehavior(new AllyTag());
 		createBehavior(new Interaction());
 
 		setBackup(new Gun());
@@ -125,7 +123,7 @@ public class SushiHero extends Hero implements HeatActor{
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
-		heroId = Constants.HeroIdentity.values()[r];
+		heroId = HeroIdentity.JackFisher;// Constants.HeroIdentity.values()[r];
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 		swapper.setMod("shadow", Models.shadow);

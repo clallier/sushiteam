@@ -131,6 +131,9 @@ public class Textures {
 	public static String NickySutterR6 	= "NickySutter_right6";
 	public static String NickySutterR7 	= "NickySutter_right7";
 	
+	public static String NickySutterRStop0 	= "NickySutter_right_stand0";
+	public static String NickySutterRStop1 	= "NickySutter_right_stand1";
+	
 	public static String NickySutterL0 	= "NickySutter_left0";
 	public static String NickySutterL1 	= "NickySutter_left1";
 	public static String NickySutterL2 	= "NickySutter_left2";
@@ -166,6 +169,9 @@ public class Textures {
 	public static String JackFisherR5 	= "JackFisher_right5";
 	public static String JackFisherR6 	= "JackFisher_right6";
 	public static String JackFisherR7 	= "JackFisher_right7";
+	
+	public static String JackFisherRStop0 	= "JackFisher_right_stand0";
+	public static String JackFisherRStop1 	= "JackFisher_right_stand1";
 	
 	public static String JackFisherL0 	= "JackFisher_left0";
 	public static String JackFisherL1 	= "JackFisher_left1";
@@ -212,6 +218,9 @@ public class Textures {
 	public static String NatachaPowersR6 	= "NatachaPowers_right6";
 	public static String NatachaPowersR7 	= "NatachaPowers_right7";
 	
+	public static String NatachaPowersRStop0 	= "NatachaPowers_right_stand0";
+	public static String NatachaPowersRStop1 	= "NatachaPowers_right_stand1";
+	
 	public static String NatachaPowersL0 	= "NatachaPowers_left0";
 	public static String NatachaPowersL1 	= "NatachaPowers_left1";
 	public static String NatachaPowersL2 	= "NatachaPowers_left2";
@@ -247,6 +256,9 @@ public class Textures {
 	public static String SamFurryR5 	= "SamFurry_right5";
 	public static String SamFurryR6 	= "SamFurry_right6";
 	public static String SamFurryR7 	= "SamFurry_right7";
+	
+	public static String SamFurryRStop0 	= "SamFurry_right_stand0";
+	public static String SamFurryRStop1 	= "SamFurry_right_stand1";
 	
 	public static String SamFurryL0 	= "SamFurry_left0";
 	public static String SamFurryL1 	= "SamFurry_left1";
