@@ -143,6 +143,9 @@ public class Textures {
 	public static String NickySutterL6 	= "NickySutter_left6";
 	public static String NickySutterL7 	= "NickySutter_left7";
 	
+	public static String NickySutterLStop0 	= "NickySutter_left_stand0";
+	public static String NickySutterLStop1 	= "NickySutter_left_stand1";
+	
 	public static String NickySutterF0 	= "NickySutter_front0";
 	public static String NickySutterF1 	= "NickySutter_front1";
 	public static String NickySutterF2 	= "NickySutter_front2";
@@ -152,6 +155,9 @@ public class Textures {
 	public static String NickySutterF6 	= "NickySutter_front6";
 	public static String NickySutterF7 	= "NickySutter_front7";
 	
+	public static String NickySutterFStop0 	= "NickySutter_front_stand0";
+	public static String NickySutterFStop1 	= "NickySutter_front_stand1";
+	
 	public static String NickySutterB0 	= "NickySutter_back0";
 	public static String NickySutterB1 	= "NickySutter_back1";
 	public static String NickySutterB2 	= "NickySutter_back2";
@@ -160,6 +166,11 @@ public class Textures {
 	public static String NickySutterB5 	= "NickySutter_back5";
 	public static String NickySutterB6 	= "NickySutter_back6";
 	public static String NickySutterB7 	= "NickySutter_back7";
+	
+	public static String NickySutterBStop0 	= "NickySutter_back_stand0";
+	public static String NickySutterBStop1 	= "NickySutter_back_stand1";
+	
+	
 	//JackFisher
 	public static String JackFisherR0 	= "JackFisher_right0";
 	public static String JackFisherR1 	= "JackFisher_right1";
@@ -182,6 +193,9 @@ public class Textures {
 	public static String JackFisherL6 	= "JackFisher_left6";
 	public static String JackFisherL7 	= "JackFisher_left7";
 	
+	public static String JackFisherLStop0 	= "JackFisher_left_stand0";
+	public static String JackFisherLStop1 	= "JackFisher_left_stand1";
+	
 	public static String JackFisherF0 	= "JackFisher_front0";
 	public static String JackFisherF1 	= "JackFisher_front1";
 	public static String JackFisherF2 	= "JackFisher_front2";
@@ -190,6 +204,9 @@ public class Textures {
 	public static String JackFisherF5 	= "JackFisher_front5";
 	public static String JackFisherF6 	= "JackFisher_front6";
 	public static String JackFisherF7 	= "JackFisher_front7";
+	
+	public static String JackFisherFStop0 	= "JackFisher_front_stand0";
+	public static String JackFisherFStop1 	= "JackFisher_front_stand1";
 	
 	public static String JackFisherB0 	= "JackFisher_back0";
 	public static String JackFisherB1 	= "JackFisher_back1";
@@ -200,6 +217,8 @@ public class Textures {
 	public static String JackFisherB6 	= "JackFisher_back6";
 	public static String JackFisherB7 	= "JackFisher_back7";
 	
+	public static String JackFisherBStop0 	= "JackFisher_back_stand0";
+	public static String JackFisherBStop1 	= "JackFisher_back_stand1";
 	//portrait
 	public static final String SamFurryPortrait = "SamFurryP";
 	public static final String JackFisherPortrait = "JackFisherP";
@@ -229,6 +248,9 @@ public class Textures {
 	public static String NatachaPowersL5 	= "NatachaPowers_left5";
 	public static String NatachaPowersL6 	= "NatachaPowers_left6";
 	public static String NatachaPowersL7 	= "NatachaPowers_left7";
+
+	public static String NatachaPowersLStop0 	= "NatachaPowers_left_stand0";
+	public static String NatachaPowersLStop1 	= "NatachaPowers_left_stand1";
 	
 	public static String NatachaPowersF0 	= "NatachaPowers_front0";
 	public static String NatachaPowersF1 	= "NatachaPowers_front1";
@@ -239,6 +261,9 @@ public class Textures {
 	public static String NatachaPowersF6 	= "NatachaPowers_front6";
 	public static String NatachaPowersF7 	= "NatachaPowers_front7";
 	
+	public static String NatachaPowersFStop0 	= "NatachaPowers_front_stand0";
+	public static String NatachaPowersFStop1 	= "NatachaPowers_front_stand1";
+	
 	public static String NatachaPowersB0 	= "NatachaPowers_back0";
 	public static String NatachaPowersB1 	= "NatachaPowers_back1";
 	public static String NatachaPowersB2 	= "NatachaPowers_back2";
@@ -247,6 +272,10 @@ public class Textures {
 	public static String NatachaPowersB5 	= "NatachaPowers_back5";
 	public static String NatachaPowersB6 	= "NatachaPowers_back6";
 	public static String NatachaPowersB7 	= "NatachaPowers_back7";
+
+	public static String NatachaPowersBStop0 	= "NatachaPowers_back_stand0";
+	public static String NatachaPowersBStop1 	= "NatachaPowers_back_stand1";
+
 	//SamFurry
 	public static String SamFurryR0 	= "SamFurry_right0";
 	public static String SamFurryR1 	= "SamFurry_right1";
@@ -269,6 +298,9 @@ public class Textures {
 	public static String SamFurryL6 	= "SamFurry_left6";
 	public static String SamFurryL7 	= "SamFurry_left7";
 	
+	public static String SamFurryLStop0 	= "SamFurry_left_stand0";
+	public static String SamFurryLStop1 	= "SamFurry_left_stand1";
+	
 	public static String SamFurryF0 	= "SamFurry_front0";
 	public static String SamFurryF1 	= "SamFurry_front1";
 	public static String SamFurryF2 	= "SamFurry_front2";
@@ -277,6 +309,9 @@ public class Textures {
 	public static String SamFurryF5 	= "SamFurry_front5";
 	public static String SamFurryF6 	= "SamFurry_front6";
 	public static String SamFurryF7 	= "SamFurry_front7";
+	
+	public static String SamFurryFStop0 	= "SamFurry_front_stand0";
+	public static String SamFurryFStop1 	= "SamFurry_front_stand1";
 	
 	public static String SamFurryB0 	= "SamFurry_back0";
 	public static String SamFurryB1 	= "SamFurry_back1";
@@ -287,6 +322,8 @@ public class Textures {
 	public static String SamFurryB6 	= "SamFurry_back6";
 	public static String SamFurryB7 	= "SamFurry_back7";
 	
+	public static String SamFurryBStop0 	= "SamFurry_back_stand0";
+	public static String SamFurryBStop1 	= "SamFurry_back_stand1";
 	// Mech'Arot
 	public static String bossL0 = "carot_left0";
 	public static String bossL1 = "carot_left1";

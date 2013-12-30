@@ -123,7 +123,7 @@ public class SushiHero extends Hero implements HeatActor{
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
-		heroId = HeroIdentity.JackFisher;// Constants.HeroIdentity.values()[r];
+		heroId = Constants.HeroIdentity.values()[r];
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 		swapper.setMod("shadow", Models.shadow);
