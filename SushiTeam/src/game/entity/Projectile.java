@@ -10,8 +10,8 @@ import game.entity.mobs.Mob;
 public abstract class Projectile extends Particle{
 
 
-	private boolean ennemy;
-	private boolean friendlyFire;
+	protected boolean ennemy;
+	protected boolean friendlyFire;
 	int srcId = -1;
 
 	public Projectile(float ttl,Entity src) {

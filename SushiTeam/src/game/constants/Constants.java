@@ -91,23 +91,23 @@ public class Constants {
 	public static boolean hard = true;
 	public static final float HHp = 150;
 	//Gunac
-	public static final float HGunRange = 14000;
+	public static final float HGunRange = 20000;
 	public static final float HGunPower = 80;
 	//Dual
-	public static final float HDGunRange = 14000;
+	public static final float HDGunRange = 20000;
 	public static final float HDGunPower = 80;
 	//Smg
 	public static final float HSMGRange = 14000;
 	public static final float HSMGPower = 80;
-	//shotgun
-	public static final float HShotgRange = 10000;
+	//gun
+	public static final float HShotgRange = 14000;
 	public static final float HShotgPower = 60;
 	//FT
-	public static final float HFthrowerRange = 5000;
-	public static final float HFthrowerPower = 15;
+	public static final float HFthrowerRange = 7500;
+	public static final float HFthrowerPower = 35;
 	//minigun
-	public static final float HMinigunRange = 10000;
-	public static final float HMinigunPower = 20;
+	public static final float HMinigunRange = 20000;
+	public static final float HMinigunPower = 65;
 	public static final float FireSlowFactor = 0.8f;
 	public static final float rangeScale = 1.5f;
 	public static final float powerScale = 1.4f;
@@ -124,7 +124,7 @@ public class Constants {
 	public static final float HasteAuraSpeed = 1.5f;
 	public static final float acidDammage = 0.5f;
 	public static final float leaderHP = 4;
-	public static final float mobHP = 100;
+	public static final float mobHP = 1;
 	public static final float spitterHP = 2;
 	public static final float bombersHP = 3f;
 	public static final float masherHP = 2;

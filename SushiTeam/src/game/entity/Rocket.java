@@ -41,7 +41,7 @@ public class Rocket extends Entity{
 		d = (Dammage) createBehavior(new Dammage());
 		d.setDammage(getDammage());
 		d.setSound(Sounds.rocketHit);
-
+		r.setSize(getSize().x, getSize().y);
 	}
 
 	protected float getDammage() {

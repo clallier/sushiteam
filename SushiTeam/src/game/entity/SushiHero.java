@@ -82,6 +82,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setType(BodyType.DynamicBody);
 
 		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 10f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+		light.setActive(true);
 		//light.attachToBody(getBody(), 0, 0);
 		Filter f = new Filter();
 		f.categoryBits 	= CollideType.light.v();
@@ -146,7 +147,7 @@ public class SushiHero extends Hero implements HeatActor{
 	boolean ccp = false;
 	float a = 0;
 
-	float max = 25;
+	float max = 40;
 	float distance = max;
 	float var = 5;
 	int sgn = -1;
@@ -165,7 +166,6 @@ public class SushiHero extends Hero implements HeatActor{
 			sgn = -1;
 		}
 		distance += sgn*flickerSpeed*dTime;
-		System.out.println(distance);
 		light.setDistance(distance);
 		checkForBackupWeapon();
 		if(Constants.cheatEnabled)

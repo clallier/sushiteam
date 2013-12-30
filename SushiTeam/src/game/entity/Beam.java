@@ -44,7 +44,6 @@ public class Beam extends Projectile{
 		super.initActions();
 		renderer.setTexture(Textures.laser);
 		renderer.setmScale(new Vector2(w,0.5f));
-
 	};
 	
 }

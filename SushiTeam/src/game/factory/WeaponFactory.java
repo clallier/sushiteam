@@ -7,11 +7,11 @@ import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.Gun;
+import game.behavior.weapon.LaserRifle;
 import game.behavior.weapon.MiniGun;
 import game.behavior.weapon.RocketLauncher;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
-import game.behavior.weapon.TheLaser;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants.DropType;
 import game.entity.boxes.ConsoBox;
@@ -27,7 +27,7 @@ public class WeaponFactory {
 		else if(w == DropType.FlameThrower)
 			return new FlameThrower();
 		else if(w == DropType.Laser)
-			return new TheLaser();
+			return new LaserRifle();
 		else if(w == DropType.MiniGun)
 			return new MiniGun();
 		else if(w == DropType.RocketLauncher)

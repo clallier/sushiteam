@@ -213,8 +213,8 @@ public class WaveController extends Entity {
 			mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
 		}
 		
-		mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
-			0, 0.2f, -2);
+		//mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
+		//	0, 0.2f, -2);
 	}
 
 	private void addScore(float f) {
