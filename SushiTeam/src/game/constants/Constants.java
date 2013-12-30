@@ -92,10 +92,10 @@ public class Constants {
 	public static final float HHp = 150;
 	//Gunac
 	public static final float HGunRange = 20000;
-	public static final float HGunPower = 80;
+	public static final float HGunPower = 40;
 	//Dual
 	public static final float HDGunRange = 20000;
-	public static final float HDGunPower = 80;
+	public static final float HDGunPower = 60;
 	//Smg
 	public static final float HSMGRange = 14000;
 	public static final float HSMGPower = 80;

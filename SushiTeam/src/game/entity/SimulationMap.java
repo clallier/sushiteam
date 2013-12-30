@@ -73,7 +73,7 @@ public class SimulationMap extends Entity {
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
 		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.ground);
+		//hr.setTexture(Textures.ground);
 		r.setLayer(Layer.Background);
 		generateBlocs();
 		generateLimits(w, h);

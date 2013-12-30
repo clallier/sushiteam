@@ -15,7 +15,7 @@ public class Bullet extends Projectile{
 	
 	@Override
 	protected void initFixture() {
-		setSize(15, 0.12f);
+		setSize(1, 0.12f);
 
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
@@ -44,5 +44,18 @@ public class Bullet extends Projectile{
 	@Override
 	public void dispose() {
 		super.dispose();
+	}
+	
+	public float maxT = 5;
+	public float timer = 0;
+	
+	@Override
+	public void update(float dTime) {
+		super.update(dTime);
+		timer += dTime;
+		if(timer > maxT){
+			timer = 0;
+			mSimController.createParticle(new BulletTrail(100, getSize()), getRelativePosition());
+		}
 	}
 }
