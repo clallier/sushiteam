@@ -32,7 +32,7 @@ public abstract class Weapon extends Behavior{
 	private float fireTimer;
 	private float fireTime;
 	private float reloadTimer = 2000;
-	public float recoil = 100;
+	public float recoil = 200;
 
 	protected float reloadTime = 0;
 	public HotPoint firePoint;
@@ -55,9 +55,10 @@ public abstract class Weapon extends Behavior{
 
 	public Particle createProjectile(Vector2 pos,Particle type,float power,float range,float deviation) {
 		Particle bullet = mSimController.createParticle(type, new Vector2());
-		bullet.setLocalTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(mEntity.getAngle()+deviation);
 		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
+		pos.add(bullet.getSize().x/2*cos,bullet.getSize().x/2*sin);
+		bullet.setLocalTransform(pos, mEntity.getAngle()+deviation);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
 		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
@@ -109,8 +110,8 @@ public abstract class Weapon extends Behavior{
 	protected  HotPoint initFirePoint(){
 		Vector2 e = new Vector2(width+weaponW,weaponH/2);
 		Vector2 w = e.cpy().scl(-1,1);
-		Vector2 n = new Vector2(weaponH/2,height+weaponW);
-		Vector2 s = n.cpy().scl(0,-1);
+		Vector2 n = new Vector2(0,height);
+		Vector2 s = new Vector2(0,-height);
 		return new HotPoint(n,s,e,w);
 	}
 
@@ -163,10 +164,9 @@ public abstract class Weapon extends Behavior{
 		return fireTimer;
 	}
 
-
 	@Override
 	public void update(float dTime) {
-		
+
 		if(disabled)
 			return;
 

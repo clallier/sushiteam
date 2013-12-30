@@ -23,8 +23,7 @@ public class SMG extends BaseGun {
 		super();
 		weaponTexture = Textures.GUIsmg;
 		oriented = Models.smg;
-		range*=1.2f;
-		oscil = 0.3f;
+		range *= 1.2f;
 		maxDeviation = 0.3f;
 		if(Constants.hard){
 			range = Constants.HSMGRange*Constants.rangeScale;
@@ -79,13 +78,13 @@ public class SMG extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 13f;
+		return 9f;
 	}	
 	
 	@Override
 	protected HotPoint initFirePoint() {
-		 weaponW = 1.6f;
-		 weaponH = 0.5f;
+		 weaponW = 1.4f;
+		 weaponH = 0.4f;
 		return super.initFirePoint();
 	}
 

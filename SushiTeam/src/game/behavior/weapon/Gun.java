@@ -28,7 +28,7 @@ public class Gun extends BaseGun {
 	
 	@Override
 	public float getShotPerSec() {
-		return 3;
+		return 2.5f;
 	}
 	
 	@Override

@@ -1,28 +1,36 @@
 package game.behavior.weapon;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+
+import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
 import game.constants.Constants;
 import game.constants.Models;
+import game.constants.Sounds;
 import game.constants.Textures;
+import game.entity.MinigunBullet;
 
 public class MiniGun extends BaseGun{
 	private float baseRange;
 	private float basePower;
-
+	
 	@Override
 	protected HotPoint initFirePoint() {
 		weaponW = 2.1f;
-		weaponH = 0.5f;
+		weaponH = -0.6f;
 		return super.initFirePoint();
 	}
 	
 	public MiniGun(){
 		super();
-		range*=1.5;
-		oscil=0.4f;
-		maxDeviation = 1.5f;
+		range *= 1.5;
+		maxDeviation = 0.01f;
+		maxOscil = .5f;
+		recoil = 2000;
+		oscilationSpeed = .004f;
 		power*=2;
 		weaponTexture = Textures.GUIminigun;
 		oriented = Models.minigun;
@@ -33,6 +41,24 @@ public class MiniGun extends BaseGun{
 		baseRange = range;
 		basePower = power;
 	}
+	
+	@Override
+	protected boolean fire() {
+		fireLight.setActive(true);
+		fireTiming = 0;
+		for (Vector2 p : getFirePosition()) {
+			float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
+			createProjectile(p, new MinigunBullet(-1,mEntity), power, range,d);
+			mSimController.sendMessage(new PlaySound(Sounds.bullet));
+		}
+		incrementDev();
+		return true;
+	}
+	
+	@Override
+	public void onUpdateWhileToggled(float dt) {
+		super.onUpdateWhileToggled(dt);
+	}
 
 	@Override
 	protected Ammo initAmmo() {
@@ -41,7 +67,7 @@ public class MiniGun extends BaseGun{
 
 	@Override
 	public float getShotPerSec() {
-		return 15;
+		return 20;
 	}
 
 	@Override
