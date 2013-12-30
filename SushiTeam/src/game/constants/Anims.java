@@ -452,32 +452,56 @@ public class Anims {
 		array.add(Textures.NickySutterRStop0); array.add(Textures.NickySutterRStop1);
 		NickySutterRStop = new Anim(a,	array, 800);  
 		array.clear();
-		
-		NickySutterLStop = new Anim(a,Textures.NickySutterL3);
-		NickySutterFStop = new Anim(a,Textures.NickySutterF3);
-		NickySutterBStop = new Anim(a,Textures.NickySutterB3);
+		array.add(Textures.NickySutterLStop0); array.add(Textures.NickySutterLStop1);
+		NickySutterLStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.NickySutterFStop0); array.add(Textures.NickySutterFStop1);
+		NickySutterFStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.NickySutterBStop0); array.add(Textures.NickySutterBStop1);
+		NickySutterBStop = new Anim(a,	array, 800);  
+		array.clear();
+
 		
 		array.add(Textures.JackFisherRStop0); array.add(Textures.JackFisherRStop1);
 		JackFisherRStop = new Anim(a,	array, 800);  
 		array.clear();
-		JackFisherLStop = new Anim(a,Textures.JackFisherL3);     
-		JackFisherFStop = new Anim(a,Textures.JackFisherF3);     
-		JackFisherBStop = new Anim(a,Textures.JackFisherB3);     
-		                     
+		array.add(Textures.JackFisherLStop0); array.add(Textures.JackFisherLStop1);
+		JackFisherLStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.JackFisherFStop0); array.add(Textures.JackFisherFStop1);
+		JackFisherFStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.JackFisherBStop0); array.add(Textures.JackFisherBStop1);
+		JackFisherBStop = new Anim(a,	array, 800);  
+		array.clear();
+		
+		
 		array.add(Textures.SamFurryRStop0); array.add(Textures.SamFurryRStop1);
 		SamFurryRStop = new Anim(a,	array, 800);  
 		array.clear();
+		array.add(Textures.SamFurryLStop0); array.add(Textures.SamFurryLStop1);
+		SamFurryLStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.SamFurryFStop0); array.add(Textures.SamFurryFStop1);
+		SamFurryFStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.SamFurryBStop0); array.add(Textures.SamFurryBStop1);
+		SamFurryBStop = new Anim(a,	array, 800);  
+		array.clear();      
+		    
 		
-		SamFurryLStop = SamFurryRStop;       
-		SamFurryFStop = SamFurryRStop;       
-		SamFurryBStop = SamFurryRStop;       
-		                     
 		array.add(Textures.NatachaPowersRStop0); array.add(Textures.NatachaPowersRStop1);
 		NatachaPowersRStop = new Anim(a,	array, 800);  
 		array.clear();
-		NatachaPowersLStop = new Anim(a,Textures.NatachaPowersL3);  
-		NatachaPowersFStop = new Anim(a,Textures.NatachaPowersF3);  
-		NatachaPowersBStop = new Anim(a,Textures.NatachaPowersB3);
+		array.add(Textures.NatachaPowersLStop0); array.add(Textures.NatachaPowersLStop1);
+		NatachaPowersLStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.NatachaPowersFStop0); array.add(Textures.NatachaPowersFStop1);
+		NatachaPowersFStop = new Anim(a,	array, 800);  
+		array.clear();
+		array.add(Textures.NatachaPowersBStop0); array.add(Textures.NatachaPowersBStop1);
+		NatachaPowersBStop = new Anim(a,	array, 800);  
 		array.clear();
 		
 		array.add(Textures.mine0);
