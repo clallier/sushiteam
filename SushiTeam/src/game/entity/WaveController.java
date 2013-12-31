@@ -14,7 +14,6 @@ import engine.entity.Notification;
 import engine.message.BaseMessage;
 import engine.message.PlaySound;
 import engine.message.PlaySound.Order;
-import engine.trigger.PositionTrigger.Target;
 import game.SubWaveInfos;
 import game.SushiController;
 import game.behavior.SpawnPoint;
@@ -37,7 +36,6 @@ import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
-import game.trigger.MapExit;
 
 /**
  * Use the current level data to produce waves

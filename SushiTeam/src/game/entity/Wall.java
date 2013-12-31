@@ -53,7 +53,7 @@ public class Wall extends Entity {
 				new Vector2(0, -SushiController.TILE_SIZE/2), 0);
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.block.v();
-		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v());
+		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() | CollideType.bullet.v());
 		fixture.density 			= 1f;
 		fixture.restitution 		= 1f;
 		getBody().createFixture(fixture);

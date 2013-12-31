@@ -59,7 +59,7 @@ public abstract class Weapon extends Behavior{
 		float sin = MathUtils.sin(mEntity.getAngle()+deviation);
 		pos.add(bullet.getSize().x/2*cos,bullet.getSize().x/2*sin);
 		bullet.setLocalTransform(pos, mEntity.getAngle()+deviation);
-		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));
+		Vector2 vel = new Vector2((float)(10*power*cos),(float)(10*power*sin));
 		bullet.getBody().setLinearVelocity(vel);
 		bullet.setTTL(range/power);
 		recoil(vel.cpy().nor().scl(-1),recoil);
