@@ -81,7 +81,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setLinearDamping(10f);
 		getBody().setType(BodyType.DynamicBody);
 
-		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 10f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE52688), 10f*SushiController.TILE_SIZE, 0, 0, 0,15f );
 		light.setActive(true);
 		//light.attachToBody(getBody(), 0, 0);
 		Filter f = new Filter();
@@ -147,7 +147,7 @@ public class SushiHero extends Hero implements HeatActor{
 	boolean ccp = false;
 	float a = 0;
 
-	float max = 40;
+	float max = 0;
 	float distance = max;
 	float var = 5;
 	int sgn = -1;

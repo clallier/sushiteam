@@ -1,21 +1,35 @@
 package game.entity;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
+import engine.SimulationController;
 import engine.entity.Entity;
 import game.constants.Constants.CollideType;
 import game.constants.Sounds;
 import game.constants.Textures;
 
 public class Bullet extends Projectile{
+	public Vector2 lastPos;
+	public float trailSize = 20;
+
 	public Bullet(float ttl,Entity src) {
 		super(ttl,src);
 	}
-	
+
+	public void setTrailSize(float size){
+		trailSize = size;
+	}
+
+	@Override
+	public void init(int id, SimulationController simController, Vector2 pos) {
+		super.init(id, simController, pos);
+	}
 	@Override
 	protected void initFixture() {
-		setSize(1, 0.12f);
+		setSize(1, 0.24f);
 
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
@@ -26,7 +40,7 @@ public class Bullet extends Projectile{
 		fixBullet.isSensor 			= true;
 		getBody().createFixture(fixBullet);
 	}
-	
+
 	@Override
 	protected void initActions() {
 		super.initActions();
@@ -40,22 +54,40 @@ public class Bullet extends Projectile{
 	protected float getDammage() {
 		return 1;
 	}
-	
+
 	@Override
 	public void dispose() {
 		super.dispose();
 	}
-	
-	public float maxT = 5;
-	public float timer = 0;
-	
+
+	public float dx = .5f;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
-		timer += dTime;
-		if(timer > maxT){
-			timer = 0;
-			mSimController.createParticle(new BulletTrail(100, getSize()), getRelativePosition());
+		if(trailSize > 0){
+			updateTrail(dTime);
 		}
 	}
+
+	private void updateTrail(float dTime) {
+		if(lastPos == null)
+			lastPos = getRelativePosition().cpy();
+		Vector2 pos = getRelativePosition();
+
+		float time = trailSize/getBody().getLinearVelocity().len()*1000;
+		double d = Math.sqrt(Math.pow(pos.x-lastPos.x, 2)+Math.pow(pos.y-lastPos.y, 2));
+		if(d > dx){
+			float a = MathUtils.atan2(pos.y-lastPos.y, pos.x-lastPos.x);
+			float cos = MathUtils.cos(a);
+			float sin = MathUtils.sin(a);
+			int n = (int) (d/dx);
+			for(int i = 0;i < n;i++){
+				lastPos.x += dx*cos;
+				lastPos.y += dx*sin;
+				mSimController.createParticle(new BulletTrail(time, getSize()), lastPos);
+			}
+		}		
+	}
+
+
 }

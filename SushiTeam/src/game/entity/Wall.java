@@ -56,8 +56,8 @@ public class Wall extends Entity {
 		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v());
 		fixture.density 			= 1f;
 		fixture.restitution 		= 1f;
-		getBody().createFixture(fixture);
-		getBody().setType(BodyType.KinematicBody);
+//		getBody().createFixture(fixture);
+//		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 	}
 	

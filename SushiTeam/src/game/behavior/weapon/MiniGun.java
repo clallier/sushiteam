@@ -27,7 +27,7 @@ public class MiniGun extends BaseGun{
 	public MiniGun(){
 		super();
 		range *= 1.5;
-		maxDeviation = 0.01f;
+		maxDeviation = 0.00f;
 		maxOscil = .5f;
 		recoil = 2000;
 		oscilationSpeed = .004f;

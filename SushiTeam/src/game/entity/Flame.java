@@ -41,6 +41,8 @@ public class Flame extends Bullet{
 	@Override
 	protected void initActions() {
 		super.initActions();
+		//Disable bullet trail
+		setTrailSize(0);
 		l = new PointLight(SimulationRenderer.rayHandler, 256,Color.RED, size*4*SushiController.TILE_SIZE, 0, 0);
 		l.attachToBody(getBody(), 0, 0);
 		dammage.setSound(null);
