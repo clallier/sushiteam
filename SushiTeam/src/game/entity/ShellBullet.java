@@ -35,8 +35,7 @@ public class ShellBullet extends Bullet {
 		c.setAsBox(getSize().x/2, getSize().y/2);		
 		fixBullet.shape = c;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
-		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v());
-		fixBullet.isSensor 			= true;
+		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v());
 		getBody().createFixture(fixBullet);	
 		light = new PointLight(SimulationRenderer.rayHandler, 256, Color.GREEN, getSize().x*2*SushiController.TILE_SIZE, 0, 0);
 		light.attachToBody(getBody(), 0, 0);

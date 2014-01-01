@@ -1207,6 +1207,13 @@ acid_throw
   orig: 12, 8
   offset: 0, 0
   index: -1
+blood
+  rotate: false
+  xy: 980, 910
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
 building0
   rotate: false
   xy: 432, 83
@@ -1969,7 +1976,7 @@ obstacle
   index: -1
 puddle
   rotate: false
-  xy: 980, 910
+  xy: 810, 491
   size: 8, 8
   orig: 8, 8
   offset: 0, 0

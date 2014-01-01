@@ -16,15 +16,14 @@ public class ShellFragment extends Bullet {
 	@Override
 	protected void initFixture() {
 		float size = .15f;
-		setSize(size*10,size);
+		setSize(size*2,size*2);
 		setTrailSize(3);
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(getSize().x/2, getSize().y/2);		
 		fixBullet.shape = c;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
-		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v());
-		fixBullet.isSensor 			= true;
+		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v());
 		getBody().createFixture(fixBullet);	
 	}
 	

@@ -34,7 +34,7 @@ public abstract class BaseGun extends Weapon {
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		fireLight = new PointLight(SimulationRenderer.rayHandler, 256,Color.RED, 3f*SushiController.TILE_SIZE, 0, 0);
+		fireLight = new PointLight(SimulationRenderer.rayHandler, 256,Color.PINK, 10f*SushiController.TILE_SIZE, 0, 0);
 		fireLight.setActive(false);
 	}
 

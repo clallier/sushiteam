@@ -4,8 +4,6 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import engine.SimulationController;
-import engine.SimulationRenderer.Layer;
-import engine.behavior.TextureRenderer;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.tileMap.ArrayGrid;
@@ -71,9 +69,9 @@ public class SimulationMap extends Entity {
 		float w = getSize().x;
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
-		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
-		//hr.setTexture(Textures.ground);
-		r.setLayer(Layer.Background);
+		//TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		//r.setTexture(Textures.ground);
+		//r.setLayer(Layer.Background);
 		generateBlocs();
 		generateLimits(w, h);
 	}
