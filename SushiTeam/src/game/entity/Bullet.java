@@ -49,19 +49,19 @@ public class Bullet extends Projectile{
 		dammage.setSound(Sounds.bulletHit);
 		renderer.setTexture(Textures.bullet);
 		renderer.setSize(getSize().x, getSize().y);
-		
+
 		createBehavior(new Collision() {
-			
+
 			@Override
 			public void update(float dTime) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 			@Override
 			protected void onCollisionEnd(int otherId) {
 			}
-			
+
 			@Override
 			protected void onCollisionBegin(int otherId) {
 				SimulationRenderer.particleEffect.findEmitter("hit").setPosition(getRelativePosition().x*10, getRelativePosition().y*10);
@@ -93,20 +93,25 @@ public class Bullet extends Projectile{
 		if(lastPos == null)
 			lastPos = getRelativePosition().cpy();
 		Vector2 pos = getRelativePosition();
-
-		float time = trailSize/getBody().getLinearVelocity().len()*1000;
-		double d = Math.sqrt(Math.pow(pos.x-lastPos.x, 2)+Math.pow(pos.y-lastPos.y, 2));
-		if(d > dx){
-			float a = MathUtils.atan2(pos.y-lastPos.y, pos.x-lastPos.x);
-			float cos = MathUtils.cos(a);
-			float sin = MathUtils.sin(a);
-			int n = (int) (d/dx);
-			for(int i = 0;i < n;i++){
-				lastPos.x += dx*cos;
-				lastPos.y += dx*sin;
-				mSimController.createParticle(new BulletTrail(time, getSize()), lastPos);
+		float vel = getBody().getLinearVelocity().len();
+		if(vel > .01){
+			float time = trailSize/vel*1000;
+			if(time > 400)
+				time = 400; //TEST max time
+			double d = Math.sqrt(Math.pow(pos.x-lastPos.x, 2)+Math.pow(pos.y-lastPos.y, 2));
+			if(d > dx){
+				float a = MathUtils.atan2(pos.y-lastPos.y, pos.x-lastPos.x);
+				float cos = MathUtils.cos(a);
+				float sin = MathUtils.sin(a);
+				int n = (int) (d/dx);
+				for(int i = 0;i < n;i++){
+					lastPos.x += dx*cos;
+					lastPos.y += dx*sin;
+					Entity trail = mSimController.createParticle(new BulletTrail(time, getSize()), lastPos);
+					trail.getBody().setTransform(lastPos, getBody().getAngle());
+				}
 			}
-		}		
+		}
 	}
 
 
