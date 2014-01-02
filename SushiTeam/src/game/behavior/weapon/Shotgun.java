@@ -1,5 +1,6 @@
 package game.behavior.weapon;
 
+import engine.entity.Entity;
 import engine.entity.Particle;
 import engine.message.PlaySound;
 import engine.render.HotPoint;
@@ -9,11 +10,8 @@ import game.constants.Constants;
 import game.constants.Models;
 import game.constants.Sounds;
 import game.constants.Textures;
-import game.entity.Beam;
 import game.entity.Bullet;
-import game.entity.Projectile;
 import game.entity.ShellBullet;
-import game.entity.ShellFragment;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -21,7 +19,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Shotgun extends Weapon{
 	public float angle = MathUtils.PI/4;
-	public int nbFrag = 20;
+	public int nbFrag = 10;
 	public float maxDist = 1f;
 	public float range = 3000;
 	public float power = 30;
@@ -62,31 +60,45 @@ public class Shotgun extends Weapon{
 		float sin = MathUtils.sin(ma+a);
 
 		//Fragments
-		int n = MathUtils.random(nbFrag-nbFrag/4)+nbFrag/4;
-		for (int i = 0;i < n;i++) {
-			a = MathUtils.random(angle)-angle/2;
-			d = MathUtils.random(maxDist); //Distance from origin
+		int n = MathUtils.random(nbFrag-nbFrag/2)+nbFrag/2;
+//		for (int i = 0;i < n;i++) {
+//			a = MathUtils.random(angle)-angle/2;
+//			d = MathUtils.random(maxDist); //Distance from origin
+//			p = new Vector2();
+//			cos = MathUtils.cos(ma+a);
+//			sin = MathUtils.sin(ma+a);
+//			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x + (d)*cos;
+//			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y + (d)*sin;
+//			if(special){
+//				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
+//				e.setLocalTransform(e.getRelativePosition(), mEntity.getAngle()+a);
+//			}else{
+//				float var = (float) (MathUtils.random.nextDouble()*speedVar);
+//				createProjectile(p, new ShellFragment(-1,mEntity), (float) (power*(1-var)), (range*(1-var))/1.5f, a);
+//			}
+//		}
+
+		Entity root = null;
+		for(int i = 0;i < n;i++){
 			p = new Vector2();
-			cos = MathUtils.cos(ma+a);
-			sin = MathUtils.sin(ma+a);
+			if(i == 0)
+				a = 0;
+			else
+				a = MathUtils.random(angle)-angle/2;
+
+			d = MathUtils.random()*2f;
+
+			cos = MathUtils.cos(a);
+			sin = MathUtils.sin(a);
+
+			ShellBullet b =  new ShellBullet(-1,root,mEntity);
+			if(root == null)
+				root = b;
 			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x + (d)*cos;
 			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y + (d)*sin;
-			if(special){
-				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
-				e.setLocalTransform(e.getRelativePosition(), mEntity.getAngle()+a);
-			}else{
-				float var = (float) (MathUtils.random.nextDouble()*speedVar);
-				createProjectile(p, new ShellFragment(-1,mEntity), (float) (power*(1-var)), (range*(1-var))/1.5f, a);
-			}
+			Particle e = createProjectile(p, b, power, range,a);
+			e.setLocalTransform(e.getRelativePosition(), mEntity.getAngle()+a);
 		}
-		p = new Vector2();
-		cos = MathUtils.cos(ma);
-		sin = MathUtils.sin(ma);
-		ShellBullet b =  new ShellBullet(-1,mEntity);
-		p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x + (d)*cos;
-		p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y + (d)*sin;
-		p.add(-b.getSize().x/2*cos,-b.getSize().x/2*sin);
-		createProjectile(p, b, power, range,0);
 
 		mSimController.sendMessage( new PlaySound(Sounds.shotgun));
 		return bullets;

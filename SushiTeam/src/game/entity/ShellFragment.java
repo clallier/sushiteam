@@ -17,6 +17,7 @@ public class ShellFragment extends Bullet {
 	protected void initFixture() {
 		float size = .15f;
 		setSize(size*2,size*2);
+		setTrailSize(3);
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(getSize().x/2, getSize().y/2);		

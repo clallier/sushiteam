@@ -14,15 +14,17 @@ import game.constants.Constants.CollideType;
 import game.constants.Sounds;
 import game.constants.Textures;
 
-public class MinigunBullet extends Projectile{
+public class MinigunBullet extends Bullet{
+	PointLight l;
 
 	public MinigunBullet(float ttl,Entity src) {
 		super(ttl,src);
 	}
-	PointLight l;
+	
 	@Override
 	protected void initFixture() {
-		setSize(1.6f, 0.18f);
+		setTrailSize(5);
+		setSize(.8f, 0.18f);
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(getSize().x/2, getSize().y/2);		
