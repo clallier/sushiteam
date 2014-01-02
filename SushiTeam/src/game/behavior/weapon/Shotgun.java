@@ -61,22 +61,6 @@ public class Shotgun extends Weapon{
 
 		//Fragments
 		int n = MathUtils.random(nbFrag-nbFrag/2)+nbFrag/2;
-//		for (int i = 0;i < n;i++) {
-//			a = MathUtils.random(angle)-angle/2;
-//			d = MathUtils.random(maxDist); //Distance from origin
-//			p = new Vector2();
-//			cos = MathUtils.cos(ma+a);
-//			sin = MathUtils.sin(ma+a);
-//			p.x = ent.x +firePoint.getPoint(mEntity.getOrient()).x + (d)*cos;
-//			p.y = ent.y +firePoint.getPoint(mEntity.getOrient()).y + (d)*sin;
-//			if(special){
-//				Particle e = (Projectile) createProjectile(p, new Beam(-1,4,mEntity), (float) (power*(1-MathUtils.random.nextDouble()*speedVar)), range, a);
-//				e.setLocalTransform(e.getRelativePosition(), mEntity.getAngle()+a);
-//			}else{
-//				float var = (float) (MathUtils.random.nextDouble()*speedVar);
-//				createProjectile(p, new ShellFragment(-1,mEntity), (float) (power*(1-var)), (range*(1-var))/1.5f, a);
-//			}
-//		}
 
 		Entity root = null;
 		for(int i = 0;i < n;i++){
@@ -85,11 +69,10 @@ public class Shotgun extends Weapon{
 				a = 0;
 			else
 				a = MathUtils.random(angle)-angle/2;
-
 			d = MathUtils.random()*2f;
 
-			cos = MathUtils.cos(a);
-			sin = MathUtils.sin(a);
+			cos = MathUtils.cos(a+mEntity.getAngle());
+			sin = MathUtils.sin(a+mEntity.getAngle());
 
 			ShellBullet b =  new ShellBullet(-1,root,mEntity);
 			if(root == null)

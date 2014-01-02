@@ -23,7 +23,7 @@ public class MinigunBullet extends Bullet{
 	@Override
 	protected void initFixture() {
 		setTrailSize(5);
-		setSize(.8f, 0.18f);
+		setSize(.7f, 0.7f);
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(getSize().x/2, getSize().y/2);		

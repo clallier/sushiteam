@@ -35,8 +35,8 @@ public class Level1 extends GameLevel {
 		
 		// 3 waves, 2 subwaves each
 		beginWave();
-		addSubWave(100, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
-		addSubWave(100, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
+		addSubWave(1, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
+//		addSubWave(100, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life});
 		// second subwave should be null
 		endWave();
 		/*

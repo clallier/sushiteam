@@ -60,10 +60,10 @@ public class Flame extends Bullet{
 	public void update(float dTime) {
 		super.update(dTime);
 		if(MathUtils.random() < 0.5f){
-			size+=speed*dTime;
-			alpha -= speed*dTime;
-			renderer.setSize(size*8, size);
-			renderer.getColor().a = alpha;
+//			size+=speed*dTime;
+//			alpha -= speed*dTime;
+//			renderer.setSize(size*8, size);
+//			renderer.getColor().a = alpha;
 		}
 	}
 
