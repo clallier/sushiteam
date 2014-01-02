@@ -59,15 +59,8 @@ public class DualGun extends BaseGun{
 		if(!special){
 			return super.fire();
 		}
-		else{
-			for (Vector2 p : getFirePosition()) {
-				float d = (float) (MathUtils.random.nextDouble()*deviation)-deviation/2;
-				createProjectile(p, new Beam(-1,4,mEntity), power, range,d);
-				mSimController.sendMessage(new PlaySound(Sounds.shortLaser));
-			}
-			incrementDev();
-			return true;
-		}
+		incrementDev();
+		return true;
 	}
 
 	private Vector2 getGunPos() {
@@ -81,7 +74,7 @@ public class DualGun extends BaseGun{
 		pos.y += (space*gun)*cos;
 		return pos;
 	}
-	
+
 	@Override
 	protected Ammo initAmmo() {
 		Ammo a = new Ammo(AmmoType.Bullet,Constants.dualgunAmmo, 3);

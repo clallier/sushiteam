@@ -84,10 +84,14 @@ public class GameScene extends Scene{
 	private void initPlayers() {
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
-			getSim().createPlayer(new SushiHero(false,true), new Vector2(
+			InputData in = new InputData(0, InputType.Keyboard);
+			in.mouseRot = true;
+			in.lockRot = false;
+			getSim().createPlayer(new SushiHero(true,true), new Vector2(
+					
 					getSim().WORLD_W / 2, 
 					getSim().WORLD_H / 2),
-					new InputData(0, InputType.Keyboard));
+					in);
 		}else{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();

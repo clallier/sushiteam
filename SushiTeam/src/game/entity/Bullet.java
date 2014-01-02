@@ -38,7 +38,7 @@ public class Bullet extends Projectile{
 		c.setAsBox(getSize().x/2, getSize().y/2);		
 		fixBullet.shape = c;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
-		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v());
+		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v()|CollideType.explosives.v());
 		getBody().createFixture(fixBullet);
 	}
 

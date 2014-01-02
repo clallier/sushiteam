@@ -5,38 +5,41 @@ import box2dLight.PointLight;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.SimulationController;
 import engine.SimulationRenderer;
 import engine.behavior.TextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
+import engine.message.BaseMessage;
+import engine.message.CollisionMessage;
 import game.SushiController;
-import game.behavior.collision.Dammage;
+import game.constants.Constants.CollideType;
 import game.constants.Textures;
 
-public class EnergySphere extends Projectile{
+public class EnergySphere extends Entity{
 
 
 	private PointLight l;
-	public EnergySphere(float ttl,Entity src) {
-		super(ttl,src);
+	private boolean released;
+	private TextureRenderer renderer;
+	private Temporary tmp;
+	private Entity src;
+	
+	public EnergySphere(Entity src) {
+		super();
+		this.src = src;
 	}
 
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
 		super.init(id, simController, pos);
-		createBehavior(new Dammage());
 	}
 
 	@Override
 	protected void initFixture() {
-
-	}
-
-	@Override
-	protected float getDammage() {
-		return 1;
 	}
 
 	protected void initActions() {
@@ -44,29 +47,30 @@ public class EnergySphere extends Projectile{
 		l.attachToBody(getBody(), 0,0);
 		renderer = (TextureRenderer) setRenderer(new TextureRenderer());
 		renderer.setTexture(Textures.laser);
+		renderer.setColor(new Color(0xffffff33));
 	};
 
 
 	public void release(float ttl, Vector2 velocity){
+		System.out.println("release sphere " + getId() + " " + mSimController.getEntity(getId()));
+		FixtureDef fixBullet = new FixtureDef();
+		PolygonShape c = new PolygonShape();
+		c.setAsBox(getSize().x/2, getSize().y/2);		
+		fixBullet.shape = c;
+		fixBullet.filter.categoryBits = CollideType.explosives.v();
+		fixBullet.filter.maskBits = (short) (CollideType.enemyHit.v() | CollideType.bullet.v());
+		getBody().createFixture(fixBullet);
+
 		if(ttl > 0)
 			tmp = (Temporary)createBehavior(new Temporary(ttl));
-
-		dammage = (Dammage) createBehavior(new Dammage());
-		dammage.ennemy = ennemy;
-		dammage.src = srcId;
-		dammage.friendlyFire = friendlyFire;
-		dammage.setDammage(getDammage());
+		released = true;
 		getBody().setLinearVelocity(velocity);
 	}
 
-	float max = 2;
+	float max = 1;
 	float maxAng = 10*MathUtils.PI;
 	float maxLight = 4;
 	Color lightc = Color.WHITE;
-	public float oscil = 0;
-	public float oscilSpeed = 0.0005f;
-	public float oscilAcc = 1;
-	public float oscilMax = 0.2f;
 	
 	boolean full = false;
 	public void setCharge(float p) {
@@ -81,22 +85,54 @@ public class EnergySphere extends Projectile{
 		}
 	}
 
+	float spawnRate = .05f;
+	float explodeTimer = 1500;
+	
 	public void update(float dTime) {
-		if(full){
-			oscil+=oscilAcc*oscilSpeed*dTime;
-			if(oscil > oscilMax)
-			{
-				oscilAcc = -1;
-				oscil = oscilMax;
-			}
-			if(oscil < 0){
-				oscilAcc = 1;
-				oscil = 0;
-			}
-			lightc.a = 1-oscil;   
-			l.setColor(lightc);
-			l.setDistance(maxLight*(1-oscil));
-			renderer.setSize(max*(1-oscil), max*(1-oscil));
+		super.update(dTime);
+
+		if(released && MathUtils.random() < spawnRate){
+
+			//Emit particle
+			float alpha = getBody().getAngle();
+			float cos = MathUtils.cos(alpha);
+			float sin = MathUtils.sin(alpha);
+			int s = 1;
+			Vector2 offset = new Vector2(cos*s,sin*s);
+			Vector2 pos = getRelativePosition().add(offset);
+			ShellBullet c = (ShellBullet) mSimController.createParticle(new ShellBullet(1500, this,src), pos);
+			float va = alpha + MathUtils.PI/4;
+			cos = MathUtils.cos(va);
+			sin = MathUtils.sin(va);
+			c.getBody().setLinearVelocity(new Vector2(cos*60,sin*60));
+			c.acc = 25;
 		}
+	}
+	
+	@Override
+	public boolean sendMessage(BaseMessage msg) {
+		if(msg instanceof CollisionMessage){
+			System.out.println("collision on sphere");
+			CollisionMessage m = (CollisionMessage) msg;
+			Entity other = mSimController.getEntity(m.getOtherEntityId());
+			if(other instanceof Beam){
+				explode();
+			}
+		}
+		return super.sendMessage(msg);
+	}
+	
+	public void explode(){
+		System.out.println("explode");
+		spawnRate = 1;
+		getBody().setLinearVelocity(new Vector2());
+		renderer.setSize(.3f, .3f);
+		tmp.setTimer(explodeTimer);
+	}
+	
+	@Override
+	public void dispose() {
+		super.dispose();
+		l.remove();
 	}
 }

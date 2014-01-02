@@ -31,8 +31,9 @@ public class Constants {
 				enemyPath 	((short)0x0008),
 				block		((short)0x0008),
 				bullet		((short)0x0010),
-				collectable ((short)0x0020);
-				
+				collectable ((short)0x0020),
+				explosives ((short)0x0040);
+
 				private final short val;
 				
 				CollideType(short i) {

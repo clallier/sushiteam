@@ -14,8 +14,10 @@ import com.badlogic.gdx.math.Vector2;
 
 public class LaserRifle extends Weapon{
 
-	float power = 200;
-	float range = 20000;
+	float power = 60;
+	float spherePower = 6;
+	float laserPower;
+	float range = 30000;
 	float basePow = power;
 	float baseRange = range;
 
@@ -50,19 +52,19 @@ public class LaserRifle extends Weapon{
 	public boolean loading = false;
 	public float loadingTime = 0;
 	public float loadingMin = 300;
-	public float loadingMax = 1500;
+	public float loadingMax = 500;
 	EnergySphere loadingSphere;
 
 	@Override
 	protected boolean fire() {
 		if(loadingTime < loadingMin){
 			loadingSphere.destroy();
-			createProjectile(getFirePosition(), new Beam(-1, 100, mEntity), power, baseRange, 0);
+			createProjectile(getFirePosition(), new Beam(-1, mEntity), power, baseRange, 0);
 		}else{
-			float ttl = range/power;
+			float ttl = range/spherePower;
 			float cos = MathUtils.cos(mEntity.getAngle());
 			float sin = MathUtils.sin(mEntity.getAngle());
-			Vector2 vel = new Vector2((float)(power/4*cos),(float)(power/4*sin));
+			Vector2 vel = new Vector2((float)(spherePower*cos),(float)(spherePower*sin));
 			loadingSphere.release(ttl,vel);
 		}
 		return true;
@@ -71,7 +73,7 @@ public class LaserRifle extends Weapon{
 	@Override
 	protected void onToggledOn() {
 		loading = true;
-		loadingSphere = new EnergySphere(-1,mEntity);
+		loadingSphere = new EnergySphere(mEntity);
 		mSimController.registerEntity(loadingSphere, getFirePosition());
 	}
 

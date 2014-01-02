@@ -1,49 +1,33 @@
 package game.entity;
 
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
-import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
-
-import engine.SimulationController;
 import engine.entity.Entity;
-import game.behavior.collision.Dammage;
+import game.constants.Constants.CollideType;
 import game.constants.Textures;
 
-public class Beam extends Projectile{
+public class Beam extends Bullet{
 
-	private int w;
-
-	public Beam(float ttl,int w,Entity src) {
-		super(ttl,src);
-		this.w = w;
-	}
-
-	
-	@Override
-	public void init(int id, SimulationController simController, Vector2 pos) {
-		super.init(id, simController, pos);
-		createBehavior(new Dammage());
+	public Beam(float ttl, Entity src) {
+		super(ttl, src);
 	}
 	
 	@Override
 	protected void initFixture() {
-		PolygonShape s = new PolygonShape();
-		s.setAsBox(w/8f, 0.1f);
-		Fixture beam = getBody().createFixture(s,1.0f);
-		beam.setSensor(true);
-		getBody().setType(BodyType.DynamicBody);
+		setSize(3.2f, 0.4f);
+		FixtureDef fixBullet = new FixtureDef();
+		PolygonShape c = new PolygonShape();
+		c.setAsBox(getSize().x/2, getSize().y/2);		
+		fixBullet.shape = c;
+		fixBullet.filter.categoryBits = CollideType.bullet.v();
+		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.explosives.v());
+		getBody().createFixture(fixBullet);
 	}
-
-	@Override
-	protected float getDammage() {
-		return 1;
-	}
-
+	
 	protected void initActions() {
 		super.initActions();
 		renderer.setTexture(Textures.laser);
-		renderer.setmScale(new Vector2(w,0.5f));
+		renderer.setSize(getSize().x, getSize().y);
 	};
-	
+
 }
