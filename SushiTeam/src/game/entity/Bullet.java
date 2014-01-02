@@ -3,14 +3,15 @@ package game.entity;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.SimulationRenderer;
-import engine.behavior.tools.Collision;
 import engine.entity.Entity;
+import game.behavior.collision.BulletHitEffect;
 import game.constants.Constants.CollideType;
 import game.constants.Sounds;
 import game.constants.Textures;
 
-public class Bullet extends Projectile{
+public class Bullet extends Projectile {
+	//PointLight l;
+	
 	public Bullet(float ttl,Entity src) {
 		super(ttl,src);
 	}
@@ -35,25 +36,9 @@ public class Bullet extends Projectile{
 		dammage.setSound(Sounds.bulletHit);
 		renderer.setTexture(Textures.bullet);
 		renderer.setSize(getSize().x, getSize().y);
-		
-		createBehavior(new Collision() {
-			
-			@Override
-			public void update(float dTime) {
-				// TODO Auto-generated method stub
-				
-			}
-			
-			@Override
-			protected void onCollisionEnd(int otherId) {
-			}
-			
-			@Override
-			protected void onCollisionBegin(int otherId) {
-				SimulationRenderer.particleEffect.findEmitter("hit").setPosition(getRelativePosition().x*10, getRelativePosition().y*10);
-				SimulationRenderer.particleEffect.findEmitter("hit").start();
-			}
-		});
+		//l = new PointLight(SimulationRenderer.rayHandler, 256,Color.PINK, .5f*SushiController.TILE_SIZE, 0, 0);	
+		//l.attachToBody(getBody(), getSize().x/2,0);
+		createBehavior(new BulletHitEffect());
 	}
 
 	@Override
@@ -63,6 +48,7 @@ public class Bullet extends Projectile{
 	
 	@Override
 	public void dispose() {
+		//l.remove();
 		super.dispose();
 	}
 }

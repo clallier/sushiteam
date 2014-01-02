@@ -14,7 +14,7 @@ public class BlockFactory {
 	public static Entity createBlock(Block c, SimulationController sim, int tileX, int tileY) {
 		Entity e = null;
 		float s = SushiController.TILE_SIZE;
-
+		
 		// external walls 16*32
 		if(c == Block.Wall) {
 			e = sim.registerEntity(new Wall(), 
