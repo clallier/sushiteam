@@ -1235,13 +1235,6 @@ building10
   orig: 16, 32
   offset: 0, 0
   index: -1
-building5
-  rotate: false
-  xy: 545, 323
-  size: 16, 32
-  orig: 16, 32
-  offset: 0, 0
-  index: -1
 building11
   rotate: false
   xy: 797, 813
@@ -1305,30 +1298,37 @@ building4
   orig: 16, 32
   offset: 0, 0
   index: -1
-building6
+building5
   rotate: false
   xy: 755, 572
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
-building7
+building6
   rotate: false
   xy: 755, 538
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
-building8
+building7
   rotate: false
   xy: 773, 641
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
-building9
+building8
   rotate: false
   xy: 773, 607
+  size: 16, 32
+  orig: 16, 32
+  offset: 0, 0
+  index: -1
+building9
+  rotate: false
+  xy: 791, 641
   size: 16, 32
   orig: 16, 32
   offset: 0, 0

@@ -6,8 +6,6 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.SimulationController;
-import engine.SimulationRenderer;
-import engine.behavior.tools.Collision;
 import engine.entity.Entity;
 import game.behavior.collision.BulletHitEffect;
 import game.constants.Constants.CollideType;
@@ -34,7 +32,7 @@ public class Bullet extends Projectile {
 	}
 	@Override
 	protected void initFixture() {
-		setSize(1, 0.24f);
+		setSize(0.8f, 0.4f);
 
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();

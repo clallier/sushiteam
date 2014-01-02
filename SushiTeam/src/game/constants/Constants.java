@@ -43,10 +43,6 @@ public class Constants {
 				}
 			};
 	
-	public enum lang{en,fr};
-	public static lang language = lang.en;
-
-
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 masherSize = new Vector2(1.1f,2.3f);

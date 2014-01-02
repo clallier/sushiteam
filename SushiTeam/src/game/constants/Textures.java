@@ -443,7 +443,7 @@ public class Textures {
 	public static String moblife  	= "moblife";
 	
 	public static String building 	= "building";
-	public static int building_max 	= 15;
+	public static int building_max 	= 10;
 	public static String obstacle 	= "obstacle";
 	public static String ground0	= "ground0";
 	public static String ground1	= "ground1";
