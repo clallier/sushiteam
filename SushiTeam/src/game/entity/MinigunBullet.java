@@ -9,6 +9,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import engine.SimulationRenderer;
 import engine.entity.Entity;
 import game.SushiController;
+import game.behavior.collision.BulletHitEffect;
 import game.constants.Constants.CollideType;
 import game.constants.Sounds;
 import game.constants.Textures;
@@ -29,8 +30,7 @@ public class MinigunBullet extends Bullet{
 		c.setAsBox(getSize().x/2, getSize().y/2);		
 		fixBullet.shape = c;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
-		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v());
-		fixBullet.isSensor 			= true;
+		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v());
 		getBody().createFixture(fixBullet);
 	}
 
@@ -43,6 +43,7 @@ public class MinigunBullet extends Bullet{
 		renderer.setSize(getSize().x, getSize().y);
 		l = new PointLight(SimulationRenderer.rayHandler, 256,Color.BLUE, .5f*SushiController.TILE_SIZE, 0, 0);	
 		l.attachToBody(getBody(), getSize().x/2,0);
+		createBehavior(new BulletHitEffect());
 	}
 
 	@Override

@@ -33,7 +33,6 @@ public class Dammage extends Collision{
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
-		System.out.println( " " + e);
 		if(e.hasBehaviour(Dammageable.class) && friendlyFire || ((ennemy && e instanceof SushiHero || e instanceof BarricadeWall) || (!ennemy && e instanceof Mob))){
 			if(hasSound)
 				mSimController.sendMessage(new PlaySound(sound));

@@ -14,12 +14,14 @@ import com.badlogic.gdx.math.Vector2;
 
 public class LaserRifle extends Weapon{
 
-	float power = 60;
-	float spherePower = 6;
+	float power = 40;
+	float spherePower = 60;
 	float laserPower;
-	float range = 30000;
+	float range = 200000;
 	float basePow = power;
 	float baseRange = range;
+	float loadCD = 5000;
+	float CDTimer = loadCD;
 
 	public LaserRifle(){
 		super();
@@ -29,14 +31,14 @@ public class LaserRifle extends Weapon{
 
 	@Override
 	public HotPoint initFirePoint() {
-		weaponW = 2.0f;
+		weaponW = 1.0f;
 		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
 
 	@Override
 	public float getShotPerSec() {
-		return 10;
+		return 3;
 	}
 
 	@Override
@@ -51,21 +53,26 @@ public class LaserRifle extends Weapon{
 
 	public boolean loading = false;
 	public float loadingTime = 0;
-	public float loadingMin = 300;
 	public float loadingMax = 500;
 	EnergySphere loadingSphere;
 
 	@Override
 	protected boolean fire() {
-		if(loadingTime < loadingMin){
-			loadingSphere.destroy();
+		if(loadingTime < loadingMax || CDTimer < loadCD){
+			loadingTime = 0;
+			if(loadingSphere != null){
+				loadingSphere.destroy();
+				loadingSphere = null;
+			}
 			createProjectile(getFirePosition(), new Beam(-1, mEntity), power, baseRange, 0);
 		}else{
+			CDTimer = 0;
 			float ttl = range/spherePower;
 			float cos = MathUtils.cos(mEntity.getAngle());
 			float sin = MathUtils.sin(mEntity.getAngle());
 			Vector2 vel = new Vector2((float)(spherePower*cos),(float)(spherePower*sin));
 			loadingSphere.release(ttl,vel);
+			loadingSphere = null;
 		}
 		return true;
 	}
@@ -73,8 +80,7 @@ public class LaserRifle extends Weapon{
 	@Override
 	protected void onToggledOn() {
 		loading = true;
-		loadingSphere = new EnergySphere(mEntity);
-		mSimController.registerEntity(loadingSphere, getFirePosition());
+
 	}
 
 	public Vector2 getFirePosition(){
@@ -87,19 +93,35 @@ public class LaserRifle extends Weapon{
 	protected void onToggledOff() {
 		fire();
 		loadingTime = 0;
-
 	}
 
 	@Override
+	public void update(float dTime) {
+		CDTimer += dTime;
+		super.update(dTime);
+	}
+	
+	@Override
 	public void onUpdateWhileToggled(float dt) {
+		if(loadingSphere == null){
+			loadingSphere = new EnergySphere(mEntity);
+			mSimController.registerEntity(loadingSphere, getFirePosition());
+		}
 		loadingSphere.setPosition(getFirePosition());
 		if(loadingTime < loadingMax){
 			loadingTime += dt;
 		}else{
+			Vector2 v = new Vector2(MathUtils.random(),MathUtils.random());
+			recoil(v, recoil);
 			loadingTime = loadingMax;
 		}
 		float p = loadingTime/loadingMax;
 		loadingSphere.setCharge(p);
+		if(canFire() && CDTimer < loadCD){
+			fire();
+			consumeAmmo(getAmmoConsumed(0));
+			cooldown();
+		}
 	}
 
 

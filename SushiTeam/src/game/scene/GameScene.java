@@ -11,6 +11,7 @@ import engine.behavior.ButtonsGUI;
 import engine.behavior.FollowCam;
 import engine.behavior.TouchpadGUI;
 import engine.defines.EngineValues;
+import engine.defines.EngineValues.lang;
 import engine.entity.Entity;
 import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
@@ -84,11 +85,18 @@ public class GameScene extends Scene{
 	private void initPlayers() {
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
-			InputData in = new InputData(0, InputType.Keyboard);
-			in.mouseRot = true;
-			in.lockRot = false;
-			getSim().createPlayer(new SushiHero(true,true), new Vector2(
-					
+			InputData in;
+			
+			if (EngineValues.controlDebug) {
+				EngineValues.language = lang.fr;
+				in = new InputData(0, InputType.Keyboard);
+				in.mouseRot = true;
+				in.lockRot = false;
+			} else {
+				in = new InputData(0, InputType.Keyboard);
+			}
+			
+			getSim().createPlayer(new SushiHero(false,true), new Vector2(
 					getSim().WORLD_W / 2, 
 					getSim().WORLD_H / 2),
 					in);

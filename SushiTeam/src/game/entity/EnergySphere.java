@@ -13,8 +13,6 @@ import engine.SimulationRenderer;
 import engine.behavior.TextureRenderer;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
-import engine.message.BaseMessage;
-import engine.message.CollisionMessage;
 import game.SushiController;
 import game.constants.Constants.CollideType;
 import game.constants.Textures;
@@ -27,7 +25,7 @@ public class EnergySphere extends Entity{
 	private TextureRenderer renderer;
 	private Temporary tmp;
 	private Entity src;
-	
+
 	public EnergySphere(Entity src) {
 		super();
 		this.src = src;
@@ -52,18 +50,17 @@ public class EnergySphere extends Entity{
 
 
 	public void release(float ttl, Vector2 velocity){
-		System.out.println("release sphere " + getId() + " " + mSimController.getEntity(getId()));
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
-		c.setAsBox(getSize().x/2, getSize().y/2);		
+		c.setAsBox(getSize().x/2, getSize().y/2);
+		getBody().setLinearDamping(4);
 		fixBullet.shape = c;
 		fixBullet.filter.categoryBits = CollideType.explosives.v();
 		fixBullet.filter.maskBits = (short) (CollideType.enemyHit.v() | CollideType.bullet.v());
-		getBody().createFixture(fixBullet);
-
 		if(ttl > 0)
 			tmp = (Temporary)createBehavior(new Temporary(ttl));
 		released = true;
+		getBody().createFixture(fixBullet);
 		getBody().setLinearVelocity(velocity);
 	}
 
@@ -71,9 +68,10 @@ public class EnergySphere extends Entity{
 	float maxAng = 10*MathUtils.PI;
 	float maxLight = 4;
 	Color lightc = Color.WHITE;
-	
+
 	boolean full = false;
 	public void setCharge(float p) {
+		setSize(p*max,p*max);
 		renderer.setSize(p*max, p*max);
 		getBody().setAngularVelocity(maxAng*p);
 		if(p >= 1){
@@ -86,13 +84,23 @@ public class EnergySphere extends Entity{
 	}
 
 	float spawnRate = .05f;
-	float explodeTimer = 1500;
+	float explodeTimer = 3000;
+	float speed = 20;
+	
+	private boolean exploding = false;
 	
 	public void update(float dTime) {
 		super.update(dTime);
-
+		if(released && exploding){
+			float d = l.getDistance();
+			if(d > maxLight*2){
+				d -= .5*dTime;
+				l.setDistance(d);
+			}
+			spawnRate+=0.0008*dTime;
+			speed += 0.009*dTime;
+		}
 		if(released && MathUtils.random() < spawnRate){
-
 			//Emit particle
 			float alpha = getBody().getAngle();
 			float cos = MathUtils.cos(alpha);
@@ -104,32 +112,23 @@ public class EnergySphere extends Entity{
 			float va = alpha + MathUtils.PI/4;
 			cos = MathUtils.cos(va);
 			sin = MathUtils.sin(va);
-			c.getBody().setLinearVelocity(new Vector2(cos*60,sin*60));
+			c.getBody().setLinearVelocity(new Vector2(cos*speed,sin*speed));
 			c.acc = 25;
 		}
 	}
-	
-	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		if(msg instanceof CollisionMessage){
-			System.out.println("collision on sphere");
-			CollisionMessage m = (CollisionMessage) msg;
-			Entity other = mSimController.getEntity(m.getOtherEntityId());
-			if(other instanceof Beam){
-				explode();
-			}
-		}
-		return super.sendMessage(msg);
-	}
-	
+
 	public void explode(){
-		System.out.println("explode");
-		spawnRate = 1;
-		getBody().setLinearVelocity(new Vector2());
-		renderer.setSize(.3f, .3f);
-		tmp.setTimer(explodeTimer);
+		if(!exploding){
+			exploding  = true;
+			spawnRate = .0f;
+			tmp.setTimer(explodeTimer);
+			renderer.setColor(Color.BLACK);
+			l.setDistance(maxLight*100);
+			getBody().setLinearVelocity(new Vector2());
+			getBody().setLinearDamping(100);
+		}
 	}
-	
+
 	@Override
 	public void dispose() {
 		super.dispose();

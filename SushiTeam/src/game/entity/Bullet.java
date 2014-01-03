@@ -35,8 +35,9 @@ public class Bullet extends Projectile{
 
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();
-		c.setAsBox(getSize().x/2, getSize().y/2);		
+		c.setAsBox(getSize().x/2, getSize().y/2);
 		fixBullet.shape = c;
+		fixBullet.restitution = 0.2f;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
 		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v()|CollideType.explosives.v());
 		getBody().createFixture(fixBullet);
@@ -49,13 +50,10 @@ public class Bullet extends Projectile{
 		dammage.setSound(Sounds.bulletHit);
 		renderer.setTexture(Textures.bullet);
 		renderer.setSize(getSize().x, getSize().y);
-
 		createBehavior(new Collision() {
-
 			@Override
 			public void update(float dTime) {
 				// TODO Auto-generated method stub
-
 			}
 
 			@Override
@@ -89,7 +87,7 @@ public class Bullet extends Projectile{
 		}
 	}
 
-	private void updateTrail(float dTime) {
+	protected void updateTrail(float dTime) {
 		if(lastPos == null)
 			lastPos = getRelativePosition().cpy();
 		Vector2 pos = getRelativePosition();

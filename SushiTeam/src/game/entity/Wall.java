@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
@@ -55,9 +56,9 @@ public class Wall extends Entity {
 		fixture.filter.categoryBits = CollideType.block.v();
 		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() | CollideType.bullet.v());
 		fixture.density 			= 1f;
-		fixture.restitution 		= 1f;
-//		getBody().createFixture(fixture);
-//		getBody().setType(BodyType.KinematicBody);
+		fixture.restitution 		= .2f;
+		getBody().createFixture(fixture);
+		getBody().setType(BodyType.KinematicBody);
 		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 	}
 	
@@ -69,6 +70,7 @@ public class Wall extends Entity {
 		String textureName = Textures.building;
 		textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);
+		r.setLayer(Layer.Actors1);
 	}
 
 	@Override

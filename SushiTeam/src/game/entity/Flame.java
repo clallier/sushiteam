@@ -16,7 +16,7 @@ import game.constants.Constants.CollideType;
 import game.constants.Textures;
 
 public class Flame extends Bullet{
-	float size = 0.4f;
+	float size = 0.2f;
 
 
 	public Flame(float ttl,Entity src) {
