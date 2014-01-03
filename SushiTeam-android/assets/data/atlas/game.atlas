@@ -1995,9 +1995,23 @@ none
   orig: 1, 1
   offset: 0, 0
   index: -1
-obstacle
+obstacle0
   rotate: false
   xy: 755, 520
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+obstacle1
+  rotate: false
+  xy: 773, 589
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+obstacle2
+  rotate: false
+  xy: 791, 623
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
