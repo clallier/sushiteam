@@ -59,13 +59,12 @@ public class Wall extends Entity {
 		fixture.restitution 		= 1f;
 		getBody().createFixture(fixture);
 		getBody().setType(BodyType.KinematicBody);
-		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
+		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE);
 	}
 	
 	@Override
 	protected void initActions() {
 		super.initActions();
-		//createBehavior(new WallTAG());
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		String textureName = Textures.building;
 		textureName += Integer.toString(MathUtils.random(Textures.building_max));

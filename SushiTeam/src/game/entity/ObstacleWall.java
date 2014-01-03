@@ -1,9 +1,11 @@
 package game.entity;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
+import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import game.SushiController;
@@ -34,9 +36,10 @@ public class ObstacleWall extends Entity {
 	@Override
 	protected void initActions() {
 		super.initActions();
-		//createBehavior(new WallTAG());
-		
-		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
-		r.setTexture(Textures.obstacle);
+		TextureRenderer r = (TextureRenderer) setRenderer(new TextureRenderer());
+		String textureName = Textures.obstacle;
+		textureName += Integer.toString(MathUtils.random(Textures.obstacle_max));
+		r.setTexture(textureName);
+		r.setLayer(Layer.Actors1);
 	}
 }
