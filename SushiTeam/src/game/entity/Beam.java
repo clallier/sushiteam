@@ -66,7 +66,9 @@ public class Beam extends Bullet{
 				for(int i = 0;i < n;i++){
 					lastPos.x += dx*cos;
 					lastPos.y += dx*sin;
-					Entity trail = mSimController.createParticle(new OscilatingTrail(time, size,dx/2*MathUtils.random()*yvar,i%2==0,(float) (MathUtils.random()*100f)), lastPos);
+					float an = getBody().getAngle();
+					Entity trail = mSimController.createParticle(new OscilatingTrail(time, size,dx/2*MathUtils.random()*yvar,
+							an == MathUtils.PI/2 || an == MathUtils.PI/2*3,(float) (MathUtils.random()*100f)), lastPos);
 					trail.getBody().setTransform(lastPos, getBody().getAngle());
 				}
 			}

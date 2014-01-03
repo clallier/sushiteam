@@ -20,7 +20,7 @@ public class LaserRifle extends Weapon{
 	float range = 200000;
 	float basePow = power;
 	float baseRange = range;
-	float loadCD = 5000;
+	float loadCD = 8000;
 	float CDTimer = loadCD;
 
 	public LaserRifle(){

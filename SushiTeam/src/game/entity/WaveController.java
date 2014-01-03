@@ -168,9 +168,6 @@ public class WaveController extends Entity {
 		// check for a drop and end of level
 		if(subwavesOver && transitionOver && !isDone) {
 			transitionTime = 0;
-				
-			// end of wave drop 
-			if(waveId> 0) drop(currentLevel.reward(waveId-1));
 			
 			// checkEndOfLevel
 			checkEndOfLevel();
@@ -222,7 +219,9 @@ public class WaveController extends Entity {
 	public void next() {
 		// nothing to spawn in this case
 		if(waveId >= currentLevel.getWaveCount()) return;
-		
+		// end of wave drop 
+		if(waveId> 0) drop(currentLevel.reward(waveId-1));
+
 		upgradeBackup();
 		
 		//playMusic();
