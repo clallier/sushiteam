@@ -37,6 +37,6 @@ public class SushiHeroesGUI extends HeroesGUI {
 		layout.setSize(EngineValues.menuH, EngineValues.screenh);
 		layout.setBackground(skin.getDrawable(Textures.heroBg));
 		layout.setColor(Color.BLACK);
-		layout.setPosition(-EngineValues.screenw/2, -EngineValues.screenh/2);
+		layout.setPosition(-EngineValues.viewportW/2, -EngineValues.viewportH/2);
 	}
 }
