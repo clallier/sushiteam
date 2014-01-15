@@ -72,7 +72,6 @@ public class SimulationMap extends Entity {
 		setPosition(new Vector2(w/2,h/2));
 		BackgroundRenderer r = (BackgroundRenderer)setRenderer(new BackgroundRenderer());
 		r.setMap(currentMap);
-		//r.setLayer(Layer.Background);
 		generateBlocs();
 		generateLimits(w, h);
 	}

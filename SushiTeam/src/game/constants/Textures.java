@@ -4,118 +4,118 @@ package game.constants;
 public class Textures {
 	
 	//Weapons gui
-	public static String GUIgun 			= "weapon/gun_ico";
-	public static String GUIflameThrower 	= "weapon/flamethrower_ico";
-	public static String GUIlauncher		= "weapon/launcher_ico";
-	public static String GUIlaserRifle 		= "weapon/laserRifle_ico";
-	public static String GUIsmg 			= "weapon/smg_ico";
-	public static String GUIminigun 		= "weapon/minigun_ico";
-	public static String GUIshotgun 		= "weapon/shotgun_ico";
-	public static String GUIdualgun 		= "weapon/dualgun_ico";
-	public static String GUIpheromon 		= "weapon/pheromon_ico";
-	public static String GUIrevive 			= "weapon/defib_ico";
-	public static String GUIbarricade		= "weapon/barricade_ico";
-	public static String GUImine			= "weapon/mine_ico";
-	public static String GUILife100			= "weapon/life100_ico";
-	public static String GUILife75			= "weapon/life75_ico";
-	public static String GUILife50			= "weapon/life50_ico";
-	public static String GUILife25			= "weapon/life25_ico";
-	public static String GUILife5			= "weapon/life5_ico";
+	public static String GUIgun 			= "gun_ico";
+	public static String GUIflameThrower 	= "flamethrower_ico";
+	public static String GUIlauncher		= "launcher_ico";
+	public static String GUIlaserRifle 		= "laserRifle_ico";
+	public static String GUIsmg 			= "smg_ico";
+	public static String GUIminigun 		= "minigun_ico";
+	public static String GUIshotgun 		= "shotgun_ico";
+	public static String GUIdualgun 		= "dualgun_ico";
+	public static String GUIpheromon 		= "pheromon_ico";
+	public static String GUIrevive 			= "defib_ico";
+	public static String GUIbarricade		= "barricade_ico";
+	public static String GUImine			= "mine_ico";
+	public static String GUILife100			= "life100_ico";
+	public static String GUILife75			= "life75_ico";
+	public static String GUILife50			= "life50_ico";
+	public static String GUILife25			= "life25_ico";
+	public static String GUILife5			= "life5_ico";
 	
 	
 	
 	//Weapons igs
 	public static String none = "none";
 	
-	public static String gun 			= "weapon/gun";
-	public static String gunL 			= "weapon/gunL";
-	public static String gunF 			= "weapon/gunF";
+	public static String gun 			= "gun";
+	public static String gunL 			= "gunL";
+	public static String gunF 			= "gunF";
 
-	public static String flameThrower 	= "weapon/flameThrower";
-	public static String flameThrowerL 	= "weapon/flameThrowerL";
-	public static String flameThrowerF 	= "weapon/flameThrowerF";
-	public static String flameThrowerB 	= "weapon/flameThrowerB";
+	public static String flameThrower 	= "flameThrower";
+	public static String flameThrowerL 	= "flameThrowerL";
+	public static String flameThrowerF 	= "flameThrowerF";
+	public static String flameThrowerB 	= "flameThrowerB";
 
-	public static String launcher 		= "weapon/launcher";
-	public static String launcherL 		= "weapon/launcherL";
-	public static String launcherF 		= "weapon/launcherF";
+	public static String launcher 		= "launcher";
+	public static String launcherL 		= "launcherL";
+	public static String launcherF 		= "launcherF";
 	
-	public static String laserRifle 	= "weapon/laserRifle";
-	public static String laserRifleL 	= "weapon/laserRifleL";
-	public static String laserRifleF 	= "weapon/laserRifleF";
+	public static String laserRifle 	= "laserRifle";
+	public static String laserRifleL 	= "laserRifleL";
+	public static String laserRifleF 	= "laserRifleF";
 
-	public static String smg 			= "weapon/smg";
-	public static String smgL 			= "weapon/smgL";
-	public static String smgF 			= "weapon/smgF";
+	public static String smg 			= "smg";
+	public static String smgL 			= "smgL";
+	public static String smgF 			= "smgF";
 
-	public static String minigun 		= "weapon/minigun";
-	public static String minigunL 		= "weapon/minigunL";
-	public static String minigunF 		= "weapon/minigunF";
+	public static String minigun 		= "minigun";
+	public static String minigunL 		= "minigunL";
+	public static String minigunF 		= "minigunF";
 
-	public static String shotgun		= "weapon/shotgun";
-	public static String shotgunL		= "weapon/shotgunL";
-	public static String shotgunF		= "weapon/shotgunF";
+	public static String shotgun		= "shotgun";
+	public static String shotgunL		= "shotgunL";
+	public static String shotgunF		= "shotgunF";
 
-	public static String dualgun 		= "weapon/dualgun";
-	public static String dualgunL 		= "weapon/dualgunL";
-	public static String dualgunF 		= "weapon/dualgunF";
+	public static String dualgun 		= "dualgun";
+	public static String dualgunL 		= "dualgunL";
+	public static String dualgunF 		= "dualgunF";
 	
-	public static String turretR			= "weapon/turret";
-	public static String turretB 		= "weapon/turretB";
-	public static String turretL 		= "weapon/turretL";
-	public static String turretF 		= "weapon/turretF";
+	public static String turretR		= "turret";
+	public static String turretB 		= "turretB";
+	public static String turretL 		= "turretL";
+	public static String turretF 		= "turretF";
 	
 	
-	public static String pheromon 		= "weapon/pheromon";
-	public static String barricade 		= "weapon/barricade";
-	public static String mine0 			= "weapon/mine0";
-	public static String mine1 			= "weapon/mine1";
+	public static String pheromon 		= "pheromon";
+	public static String barricade 		= "barricade";
+	public static String mine0 			= "mine0";
+	public static String mine1 			= "mine1";
 	
-	public static String particle = "ammo/particle";
+	public static String particle = "particle";
 	
 	//Ammo guid
-	public static String bullet = "ammo/bullet";
-	public static String oil 	= "ammo/oil";
-	public static String rocket = "ammo/rockets";
-	public static String laser 	= "ammo/laser";
-	public static String shell 	= "ammo/shell";
+	public static String bullet = "bullet";
+	public static String oil 	= "oil";
+	public static String rocket = "rockets";
+	public static String laser 	= "laser";
+	public static String shell 	= "shell";
 	
 	//Loader gui
-	public static String bullet_gui 	= "ammo/bullet_one_ico";
-	public static String oil_gui 		= "ammo/oil_one_ico";
-	public static String rocket_gui 	= "ammo/rocket_one_ico";
-	public static String laser_gui 		= "ammo/energy_one_ico";
-	public static String shell_gui 		= "ammo/shell_one_ico";
+	public static String bullet_gui 	= "bullet_one_ico";
+	public static String oil_gui 		= "oil_one_ico";
+	public static String rocket_gui 	= "rocket_one_ico";
+	public static String laser_gui 		= "energy_one_ico";
+	public static String shell_gui 		= "shell_one_ico";
 	
 	//ammo gui
-	public static String bulletLoader 	= "ammo/bullet_ico";
-	public static String oilLoader 		= "ammo/oil_ico";
-	public static String rocketLoader 	= "ammo/rocket_ico";
-	public static String laserLoader 	= "ammo/energy_ico";
-	public static String shellLoader 	= "ammo/shell_ico";
+	public static String bulletLoader 	= "bullet_ico";
+	public static String oilLoader 		= "oil_ico";
+	public static String rocketLoader 	= "rocket_ico";
+	public static String laserLoader 	= "energy_ico";
+	public static String shellLoader 	= "shell_ico";
 	
 	//Crates
-	public static String bulletCrate 		= "crates/crate_ammo";
-	public static String oilCrate 			= "crates/crate_oil";
-	public static String rocketCrate 		= "crates/crate_rocket";
-	public static String laserCrate 		= "crates/crate_cell";
-	public static String shellCrate 		= "crates/crate_shell";
-	public static String gunCrate 			= "crates/crate_gun";
-	public static String flameThrowerCrate 	= "crates/crate_flamethrower";
-	public static String launcherCrate 		= "crates/crate_launcher";
-	public static String laserRifleCrate 	= "crates/crate_riffle";
-	public static String smgCrate 			= "crates/crate_smg";
-	public static String minigunCrate 		= "crates/crate_gatling";
-	public static String shotgunCrate 		= "crates/crate_shotgun";
-	public static String dualgunCrate 		= "crates/crate_gun";
-	public static String barricadeCrate		= "crates/crate_barricade";
-	public static String mineCrate			= "crates/crate_minelauncher";
-	public static String pheromonCrate		= "crates/crate_pheromon";
-	public static String defibCrate			= "crates/crate_defib";									
-	public static String turretkitCrate		= "crates/crate_turretkit";
-	public static String lifeCrate			= "crates/crate_life";
-	public static String speedCrate			= "crates/crate_stim_speed";
-	public static String quadCrate			= "crates/crate_quad";
+	//public static String bulletCrate 		= "crate_ammo";
+	//public static String oilCrate 			= "crate_oil";
+	//public static String rocketCrate 		= "crate_rocket";
+	//public static String laserCrate 		= "crate_cell";
+	//public static String shellCrate 		= "crate_shell";
+	public static String gunCrate 			= "crate_gun";
+	public static String flameThrowerCrate 	= "crate_flamethrower";
+	public static String launcherCrate 		= "crate_launcher";
+	public static String laserRifleCrate 	= "crate_riffle";
+	public static String smgCrate 			= "crate_smg";
+	public static String minigunCrate 		= "crate_gatling";
+	public static String shotgunCrate 		= "crate_shotgun";
+	public static String dualgunCrate 		= "crate_gun";
+	public static String barricadeCrate		= "crate_barricade";
+	public static String mineCrate			= "crate_minelauncher";
+	public static String pheromonCrate		= "crate_pheromon";
+	public static String defibCrate			= "crate_defib";									
+	public static String turretkitCrate		= "crate_turretkit";
+	public static String lifeCrate			= "crate_life";
+	public static String speedCrate			= "crate_stim_speed";
+	public static String quadCrate			= "crate_quad";
 
 	//puddle
 	public static String puddle	= "puddle"; 
@@ -454,7 +454,7 @@ public class Textures {
 	public static String shadowbig	= "shadow_big";
 	
 	//UI
-	public static String def = "ammo/bullet";
+	public static String def = "bullet";
 
 	public static final String intro = "intro";
 	public static final String team = "qilinteam";

@@ -513,11 +513,11 @@ public class Anims {
 		shadowbig = new Anim(a, Textures.shadowbig);
 		karmaRed = new Anim(a, Textures.karmaRed);
 		karmaBlue = new Anim(a, Textures.karmaBlue);
-		bulletCrate = new Anim(a, Textures.bulletCrate);
+		/*bulletCrate = new Anim(a, Textures.bulletCrate);
 		laserCrate = new Anim(a, Textures.laserCrate); 
 		oilCrate = new Anim(a, Textures.oilCrate); 
 		rocketCrate = new Anim(a, Textures.rocketCrate); 
-		shellCrate = new Anim(a, Textures.shellCrate);
+		shellCrate = new Anim(a, Textures.shellCrate);*/
 		lifeCrate = new Anim(a, Textures.lifeCrate);
 		quadCrate = new Anim(a, Textures.quadCrate); 
 		speedCrate  = new Anim(a, Textures.speedCrate);
