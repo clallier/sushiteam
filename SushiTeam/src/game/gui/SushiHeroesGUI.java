@@ -7,7 +7,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.gui.HeroesGUI;
-import game.constants.Textures;
 import game.entity.SushiHero;
 
 public class SushiHeroesGUI extends HeroesGUI {
@@ -35,7 +34,6 @@ public class SushiHeroesGUI extends HeroesGUI {
 		layout.add(table2).width(EngineValues.menuH).bottom();
 
 		layout.setSize(EngineValues.menuH, EngineValues.screenh);
-		layout.setBackground(skin.getDrawable(Textures.heroBg));
 		layout.setColor(Color.BLACK);
 		layout.setPosition(-EngineValues.viewportW/2, -EngineValues.viewportH/2);
 	}

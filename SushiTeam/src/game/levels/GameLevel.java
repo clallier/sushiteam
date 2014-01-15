@@ -143,7 +143,8 @@ public abstract class GameLevel {
 		
 		for(int i=0; i<w; ++i) {
 			for(int j=0; j<h; ++j) {
-				blocks.add(map[j][i], j, i);
+				int k = h-1-j; 
+				blocks.add(map[k][i], j, i);
 			}
 		}
 	}

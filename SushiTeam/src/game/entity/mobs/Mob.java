@@ -6,9 +6,12 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
 
+import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
+import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.fsm.FSM;
@@ -19,6 +22,8 @@ import engine.render.OrientedAnim;
 import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
+import game.behavior.DropBodyOnDeath;
+import game.behavior.DropOnDeath;
 import game.behavior.FSMBehaviour;
 import game.behavior.HeatActor;
 import game.behavior.InertiaMoveController;
@@ -30,6 +35,7 @@ import game.behavior.skill.Skill;
 import game.constants.Constants;
 import game.constants.Constants.CollideType;
 import game.constants.Models;
+import game.constants.Textures;
 import game.entity.WaveController;
 import game.gui.MobGUI;
 import game.message.GameScoreMsg;
@@ -43,6 +49,7 @@ import game.transition.TargetFound;
 import game.transition.TargetLost;
 
 public abstract class Mob extends Entity implements HeatActor{
+	
 	protected InertiaMoveController move;
 	protected WaveController wave;
 	public MoveState ms;
@@ -75,9 +82,6 @@ public abstract class Mob extends Entity implements HeatActor{
 		super.initActions();
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setTexture(new OrientedAnim(Models.mob));
-		// TAG
-		//createBehavior(new EnnemyTAG());
-		//collider = (MobCollider) createBehavior(new MobCollider());
 		// Damages
 		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(Constants.mobHP, 0f);
@@ -94,6 +98,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		FSMBehaviour fsmb =(FSMBehaviour) createBehavior(new FSMBehaviour());		
 		fsm = fsmb.getFsm();
 		createBehavior(new MobGUI());
+		createBehavior(new DropBodyOnDeath(Textures.leaderDead));
 	}
 
 	@Override

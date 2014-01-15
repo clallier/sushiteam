@@ -1,5 +1,7 @@
 package game.constants;
 
+import com.badlogic.gdx.graphics.g2d.NinePatch;
+
 
 public class Textures {
 	
@@ -24,7 +26,7 @@ public class Textures {
 	
 	
 	
-	//Weapons igs
+	//Weapons imgs
 	public static String none = "none";
 	
 	public static String gun 			= "gun";
@@ -356,6 +358,7 @@ public class Textures {
 	public static String mobRAttack4	= "mob_right_attack4";
 
 	// leader
+	public static String leaderDead 	= "leader_dead";
 	public static String leaderL0 		= "leader_left0";
 	public static String leaderL1		= "leader_left1";
 	public static String leaderL2 		= "leader_left2";
@@ -436,8 +439,8 @@ public class Textures {
 	public static String acidPuddle3 	= "acid_puddle3";
 	public static String acidPuddle4 	= "acid_puddle4";
 
-	public static String karmaBlue		= "karma_blue";
-	public static String karmaRed 		= "karma_red";
+	public static String karmaBlue		= "transparent/karma_blue";
+	public static String karmaRed 		= "transparent/karma_red";
 
 	
 	public static String moblife  	= "moblife";
@@ -446,17 +449,21 @@ public class Textures {
 	public static int building_max 	= 10;
 	public static String obstacle 	= "obstacle";
 	public static int obstacle_max 	= 2;
+	/*
 	public static String ground0	= "ground0";
 	public static String ground1	= "ground1";
 	public static String ground2	= "ground2";
-	public static String ground3	= "ground3";
-	public static String shadow		= "shadow";
-	public static String shadowbig	= "shadow_big";
+	public static String ground3	= "ground3";*/
+	public static String ground0	= "ground_desert0";
+	public static String ground1	= "ground_desert1";
+	public static String ground2	= "ground_desert2";
+	public static String ground3	= "ground_desert3";
+	public static String shadow		= "transparent/shadow";
+	public static String shadowbig	= "transparent/shadow_big";
 	
 	//UI
 	public static String def = "bullet";
 
-	public static final String intro = "intro";
-	public static final String team = "qilinteam";
-	public static final String heroBg = "heroBG";
+	public static final String intro = "transparent/intro";
+	public static final String team = "transparent/qilinteam";
 }
