@@ -31,7 +31,7 @@ public class LaserRifle extends Weapon{
 
 	@Override
 	public HotPoint initFirePoint() {
-		weaponW = 1.0f;
+		weaponW = 0f;
 		weaponH = 0.5f;
 		return super.initFirePoint();
 	}
@@ -124,5 +124,11 @@ public class LaserRifle extends Weapon{
 		}
 	}
 
+	@Override
+	public void dispose() {
+		super.dispose();
+		if(loadingSphere != null)
+			loadingSphere.destroy();
+	}
 
 }

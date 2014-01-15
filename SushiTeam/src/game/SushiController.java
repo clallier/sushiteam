@@ -81,7 +81,17 @@ public class SushiController extends SimulationController {
 		}else
 			p = false;
 	}
+	@Override
+	public void removeObstacle(Entity e){
+		Rectangle r = new Rectangle();
+		r.x = e.getRelativePosition().x-e.getSize().x;
+		r.y = e.getRelativePosition().y-e.getSize().y;
+		r.width = 2*e.getSize().x;
+		r.height = 2*e.getSize().y;
+		getMap().getHeatMap().removeObstacle(r);
 
+	}
+	
 	public void addObstacle(Entity e){
 		Rectangle r = new Rectangle();
 		r.x = e.getRelativePosition().x-e.getSize().x;

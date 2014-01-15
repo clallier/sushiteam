@@ -67,7 +67,7 @@ public class EnergySphere extends Entity{
 	float max = 1;
 	float maxAng = 10*MathUtils.PI;
 	float maxLight = 4;
-	Color lightc = Color.WHITE;
+	Color lightc = Color.WHITE.cpy();
 
 	boolean full = false;
 	public void setCharge(float p) {
@@ -97,8 +97,7 @@ public class EnergySphere extends Entity{
 				d -= .5*dTime;
 				l.setDistance(d);
 			}
-			spawnRate+=0.0008*dTime;
-			speed += 0.009*dTime;
+			speed += 0.015*dTime;
 		}
 		if(released && MathUtils.random() < spawnRate){
 			//Emit particle
@@ -120,7 +119,7 @@ public class EnergySphere extends Entity{
 	public void explode(){
 		if(!exploding){
 			exploding  = true;
-			spawnRate = .0f;
+			spawnRate = .2f;
 			tmp.setTimer(explodeTimer);
 			renderer.setColor(Color.BLACK);
 			l.setDistance(maxLight*100);

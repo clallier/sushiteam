@@ -35,38 +35,38 @@ public class Level1 extends GameLevel {
 		
 		// 3 waves, 2 subwaves each
 		beginWave();
-		addSubWave(1, WaveType.HordeWave, DropType.none, new DropType[]{	DropType.life,
+		addSubWave(4, WaveType.HordeWave, DropType.none, new DropType[]{	DropType.life,
 																			DropType.life,
 																			DropType.Barricade, 
 																			DropType.Barricade,
 																			DropType.Barricade});
-//		addSubWave(10, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life,
-//																			DropType.life,
-//																			DropType.Barricade, 
-//																			DropType.Barricade,
-//																			DropType.TurretKit,
-//																			DropType.TurretKit});
-//		endWave();
-//		
-//		beginWave();
-//		addSubWave(20, WaveType.HordeWave, DropType.stim, new DropType[]{	DropType.life,
-//																			DropType.life,
-//																			DropType.Barricade, 
-//																			DropType.TurretKit,
-//																			DropType.Barricade});
-//		addSubWave(10, WaveType.HasteWave, DropType.none, new DropType[]{DropType.life,
-//																		DropType.life,
-//																		DropType.Barricade, 
-//																		DropType.Barricade,
-//																		DropType.TurretKit,
-//																		DropType.TurretKit});
-//		
-//		endWave();
-//		beginWave();
-//		addSubWave(100, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
-//		addSubWave(100, WaveType.HordeWave, DropType.life, new DropType[]{DropType.life, DropType.stim});
-//		endWave();
-//		
+		addSubWave(10, WaveType.HordeWave, DropType.DualGun, new DropType[]{DropType.life,
+																			DropType.life,
+																			DropType.Barricade, 
+																			DropType.Barricade,
+																			DropType.TurretKit,
+																			DropType.TurretKit});
+		endWave();
+		
+		beginWave();
+		addSubWave(20, WaveType.HordeWave, DropType.stim, new DropType[]{	DropType.life,
+																			DropType.life,
+																			DropType.Barricade, 
+																			DropType.TurretKit,
+																			DropType.Barricade});
+		addSubWave(10, WaveType.HasteWave, DropType.none, new DropType[]{DropType.life,
+																		DropType.life,
+																		DropType.Barricade, 
+																		DropType.Barricade,
+																		DropType.TurretKit,
+																		DropType.TurretKit});
+		
+		endWave();
+		beginWave();
+		addSubWave(100, WaveType.HordeWave, DropType.none, new DropType[]{DropType.life});
+		addSubWave(100, WaveType.HordeWave, DropType.life, new DropType[]{DropType.life, DropType.stim});
+		endWave();
+		
 		// victory condition
 		setVictoryCondition(new CleanWavesCondition(), DropType.SMG);
 	}

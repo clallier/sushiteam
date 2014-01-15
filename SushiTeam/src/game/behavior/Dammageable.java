@@ -11,11 +11,11 @@ import game.message.KillCount;
 import game.message.SushiMessageType;
 
 public class Dammageable extends Behavior {
-
 	protected float mPVMax;
 	protected float mPV;
 	protected float mRegenFactor;
 	protected float mHitTimerMax = 100, mHitTimer=0; 
+	Color color = new Color(0xffffffff);
 	protected boolean hit = false;
 	public void setValues(float PVMax, float regenFactor) {
 		mPVMax = mPV = PVMax;
@@ -36,13 +36,13 @@ public class Dammageable extends Behavior {
 			mPV += dTime * mRegenFactor;
 		if(mPV > mPVMax)
 			mPV = mPVMax;
-		
+		Color c = Color.WHITE;
 		if(hit)
 			mHitTimer -= dTime;
 		
 		if(hit && mHitTimer < 0) {
 			hit = false;
-			mEntity.getRenderer().setColor(Color.WHITE);
+			mEntity.getRenderer().setColor(color);
 		}
 	}
 

@@ -74,7 +74,7 @@ public abstract class Weapon extends Behavior{
 	public Entity createEntityProj(Vector2 pos, Entity type, float power,
 			float range, float dev, float angle) {
 		Entity bullet = mSimController.registerEntity(type, new Vector2());
-		bullet.setPosition(pos);
+		bullet.setLocalTransform(pos, mEntity.getAngle());
 		float cos = MathUtils.cos(mEntity.getAngle()+dev);
 		float sin = MathUtils.sin(mEntity.getAngle()+dev);
 		Vector2 vel = new Vector2((float)(power*cos),(float)(power*sin));

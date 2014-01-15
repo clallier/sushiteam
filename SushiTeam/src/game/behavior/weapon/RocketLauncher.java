@@ -1,7 +1,5 @@
 package game.behavior.weapon;
 
-import com.badlogic.gdx.math.Vector2;
-
 import engine.message.PlaySound;
 import engine.render.HotPoint;
 import game.Ammo;
@@ -10,13 +8,17 @@ import game.constants.Constants;
 import game.constants.Models;
 import game.constants.Sounds;
 import game.constants.Textures;
+import game.entity.LaserSensor;
 import game.entity.Rocket;
-import game.entity.SpecialRocket;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 
 public class RocketLauncher extends Weapon{
 
 	private float power;
 	private float range;
+	private LaserSensor sensor;
 
 	@Override
 	protected HotPoint initFirePoint() {
@@ -29,8 +31,8 @@ public class RocketLauncher extends Weapon{
 		super();
 		weaponTexture = Textures.GUIlauncher;
 		oriented = Models.rocketLauncher;
-		power = 20*Constants.powerScale;
-		range = 100000*Constants.rangeScale;
+		power = 0*Constants.powerScale;
+		range = 20000*Constants.rangeScale;
 	}
 
 	@Override
@@ -50,16 +52,37 @@ public class RocketLauncher extends Weapon{
 	}
 
 	@Override
+	protected void onToggledOff() {
+		super.onToggledOff();
+		//sensor.destroy();
+	}
+
+	@Override
+	protected void onToggledOn() {
+		//sensor = (LaserSensor) mSimController.registerEntity(new LaserSensor(mEntity), mEntity.getRelativePosition());
+		super.onToggledOn();
+	}
+
+	@Override
 	protected boolean fire() {
 		Vector2 pos = new Vector2(mEntity.getRelativePosition());
 		pos.x += firePoint.getPoint(mEntity.getOrient()).x;
 		pos.y += firePoint.getPoint(mEntity.getOrient()).y;
-		if(special)
-			createEntityProj(pos, new SpecialRocket(mEntity), power, range, 0);
-		else
-			createEntityProj(pos, new Rocket(mEntity), power, range, 0);
+		float cos = MathUtils.cos(mEntity.getAngle());
+		float sin = MathUtils.sin(mEntity.getAngle());
+		Rocket r = (Rocket) createEntityProj(pos, new Rocket(mEntity), power, range, 0);
+		pos.x += r.getSize().x/2*cos;
+		pos.y += r.getSize().x/2*sin;
+		r.setPosition(pos);
 		mSimController.sendMessage(new PlaySound(Sounds.bullet));
 		return true;
+	}
+
+	@Override
+	public void dispose() {
+		super.dispose();
+		if(sensor != null)
+			sensor.destroy();
 	}
 
 }
