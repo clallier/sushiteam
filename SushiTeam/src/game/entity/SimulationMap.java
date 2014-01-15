@@ -77,7 +77,6 @@ public class SimulationMap extends Entity {
 	}
 
 	protected void generateLimits(float w, float h) {
-
 		ExtWall wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setSize(w*10, 2);
 		wall.setPosition(new Vector2(w/2,h+2));
@@ -85,41 +84,12 @@ public class SimulationMap extends Entity {
 		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
 		wall.setPosition(new Vector2(w/2,-2));
 		wall.setSize(w*10, 2);
-//
-//		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
-//		wall.setSize(2, h*10);
-//		wall.setPosition(new Vector2(-2,h/2));
-//
-//		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
-//		wall.setSize(2, h*10);
-//		wall.setPosition(new Vector2(w+2,h/2));
-
-		/*
-		float bh = 3.6f;
-		int n = (int) ((h-2*4)/bh);
-		for(int i = 0;i < n;i++){
-			BarricadeWall b = (BarricadeWall) mSimController.createEntity(new BarricadeWall(), 0,0);
-			b.removeBehavior(AllyTag.class);
-			b.removeBehavior(EnnemyTAG.class);
-			b.dammage.setValues(1000000, 1000);
-			b.getBody().setTransform(new Vector2(-1.1f,(i)*2*bh+2.1f),MathUtils.PI/2);
-			b.setSize(2.6f, 1);
-
-			Entity e = mSimController.createEntity(new Mine(this),-3,(i)*2*bh+0.5f+6);
-			e.getBody().setActive(false);
-			e = mSimController.createEntity(new Mine(this),-3,(i)*2*bh-0.5f+5);
-			e.getBody().setActive(false);
-			e = mSimController.createEntity(new Turret(),-5.5f,(i)*2*bh-0.5f+6);
-			e.getBody().setActive(false);
-		}
-		 */
 	}
 
 	protected void generateBlocs() {
 		for(int i=0 ; i<currentMap.getWidth(); ++i ) {
 			for(int j=0 ; j<currentMap.getHeight(); ++j ) {
-				int k = currentMap.getHeight()-1-j;
-				BlockFactory.createBlock(Block.values()[currentMap.get(k, i)], mSimController, i, k);
+				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j);
 			}
 		}
 	}
