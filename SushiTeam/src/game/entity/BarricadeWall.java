@@ -17,8 +17,8 @@ public class BarricadeWall extends Entity {
 	private float height=1;
 	private float width=1;
 	private float speed = 10;
-	private float w = 0.5f;
-	private float h = 0.5f;
+	private float w = 0.8f;
+	private float h = 0.9f;
 	public  Dammageable dammage;
 	
 	public void setSize(float w,float h){
@@ -54,7 +54,7 @@ public class BarricadeWall extends Entity {
 		dammage.setValues(15, 0);
 		TextureRenderer r =  (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setTexture(Textures.barricade);
-		getRenderer().setmScale(w/width,h/height);
+		r.setmScale(w/width,h/height);
 	}
 	
 	@Override

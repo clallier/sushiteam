@@ -14,9 +14,9 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Filter;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
@@ -77,8 +77,8 @@ public class SushiHero extends Hero implements HeatActor{
 	protected void initFixture() {
 
 		FixtureDef fixture = new FixtureDef();
-		PolygonShape s = new PolygonShape();
-		s.setAsBox(Constants.heroSize.x,Constants.heroSize.y);
+		CircleShape s = new CircleShape();
+		s.setRadius(Constants.heroSize.y);
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.ally.v();
 		fixture.filter.maskBits 	= (short) (CollideType.enemyPath.v() | CollideType.ally.v() | CollideType.block.v() | CollideType.light.v() | CollideType.collectable.v());

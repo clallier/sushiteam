@@ -10,7 +10,7 @@ public class ExtWall extends Wall{
 	PolygonShape wall;
 	private TextureRenderer r;
 
-	public ExtWall(){
+	public ExtWall() {
 		setObstacle(true);
 	}
 	
