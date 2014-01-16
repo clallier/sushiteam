@@ -5,7 +5,6 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
 import engine.entity.Entity;
-import game.Ammo.AmmoType;
 import game.behavior.consumable.Revive;
 import game.behavior.stim.SpecialModeStim;
 import game.behavior.stim.SpeedStim;
@@ -30,10 +29,12 @@ public class DropFactory {
 			AmmoBox a = (AmmoBox) sim.registerEntity(new AmmoBox(), x, y);
 			Array<Entity> players = sim.getPlayers();
 			SushiHero h = (SushiHero) players.get(MathUtils.random(players.size-1));
-			if(h.getPrimary() != null)
-				a.setAmmo(h.getPrimary().getAmmo().getType());
-			else
-				a.setAmmo(AmmoType.Bullet);
+			int r = MathUtils.random(h.weapons.values().size());
+			int i = 0;
+			for (Weapon w : h.getWeapons()) {
+				if(i == r)
+					a.setAmmo(w.getAmmo().getType());
+			}
 		}
 		
 		// conso

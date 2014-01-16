@@ -36,8 +36,6 @@ public class HeatmapMotion extends MoveState{
 		Heatmap m = getSimulation().getMap().getHeatMap();
 		Vector2 pos = ((HeatActor) mEntity).getCenterOfHeat();
 		Vector2 v = m.getVector(pos);
-		m.printArea(pos);
-
 		if(v != null)
 			sendMessage(v, false, false);
 	}

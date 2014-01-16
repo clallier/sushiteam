@@ -22,6 +22,8 @@ import com.badlogic.gdx.math.MathUtils;
 public class WeaponFactory {
 
 	public static Weapon createWeapon(DropType w) {
+		if(w == DropType.Gun)
+			return new Gun();
 		if(w == DropType.DualGun)
 			return new DualGun();
 		else if(w == DropType.FlameThrower)

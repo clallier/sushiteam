@@ -8,9 +8,9 @@ public class SpecialModeStim extends Stim{
 	@Override
 	protected void apply() {
 		SushiHero h = (SushiHero) mEntity;
-		if(h.getPrimary() != null){
-			h.getPrimary().setUseAmmo(false);
-			h.getPrimary().specialOn();
+		if(h.getCurrentWeapon() != null){
+			h.getCurrentWeapon().setUseAmmo(false);
+			h.getCurrentWeapon().specialOn();
 		} 	
 		h.backup.specialOn();
 
@@ -19,9 +19,9 @@ public class SpecialModeStim extends Stim{
 	@Override
 	protected void remove() {
 		SushiHero h = (SushiHero) mEntity;
-		if(h.getPrimary() != null){
-			h.getPrimary().setUseAmmo(true);
-			h.getPrimary().specialOff();
+		if(h.getCurrentWeapon() != null){
+			h.getCurrentWeapon().setUseAmmo(true);
+			h.getCurrentWeapon().specialOff();
 		}
 		h.backup.specialOff();
 

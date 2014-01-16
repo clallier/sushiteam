@@ -76,7 +76,6 @@ public class ConsoBox extends Box{
 	}
 	
 	public void setWeapon(Weapon w){
-		//System.out.println("create conso " + w.getClass());
 		container.setWeapon(w);
 		container.setPrimary(false);
 		if(r != null)

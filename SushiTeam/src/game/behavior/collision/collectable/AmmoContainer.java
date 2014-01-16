@@ -26,8 +26,8 @@ public class AmmoContainer extends Collectable{
 	public boolean interact(Entity from) {
 		if(from != null && from instanceof SushiHero){
 			SushiHero h = (SushiHero) from;
-			if(h.getPrimary() != null){
-				Ammo a = h.getPrimary().getAmmo();
+			if(h.getCurrentWeapon() != null){
+				Ammo a = h.getCurrentWeapon().getAmmo();
 				if(type == a.getType()){
 					if(!a.isFull()){
 						a.addCharger();

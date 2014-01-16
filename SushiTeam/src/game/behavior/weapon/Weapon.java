@@ -334,7 +334,7 @@ public abstract class Weapon extends Behavior{
 	}
 
 	public String getName() {
-		return "weapon";
+		return getClass().getSimpleName();
 	}
 
 

@@ -1,6 +1,5 @@
 package game.constants;
 
-import com.badlogic.gdx.graphics.g2d.NinePatch;
 
 
 public class Textures {
@@ -24,8 +23,14 @@ public class Textures {
 	public static String GUILife25			= "life25_ico";
 	public static String GUILife5			= "life5_ico";
 	
-	
-	
+	//GUI 
+	public static String BG_L= "UI_left";
+	public static String BG_TL= "UI_angleTL";
+	public static String BG_S_T= "UI_top_select";
+	public static final String BG_T = "UI_top";
+	public static final String BG_TBAR = "UI_topBar";
+	public static final String BG_T_SMALL = "UI_topSmall";
+
 	//Weapons imgs
 	public static String none = "none";
 	
