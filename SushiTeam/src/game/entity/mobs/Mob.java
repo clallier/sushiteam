@@ -6,12 +6,9 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
 
-import engine.SimulationRenderer.Layer;
 import engine.behavior.OrientedTextureRenderer;
-import engine.defines.EngineValues;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.fsm.FSM;
@@ -23,7 +20,6 @@ import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
 import game.behavior.DropBodyOnDeath;
-import game.behavior.DropOnDeath;
 import game.behavior.FSMBehaviour;
 import game.behavior.HeatActor;
 import game.behavior.InertiaMoveController;
@@ -58,11 +54,9 @@ public abstract class Mob extends Entity implements HeatActor{
 	protected float score = 17;
 	protected Dammageable dammage;
 	protected OrientedTextureRenderer r;
-	//private MobCollider collider;
 	protected PolygonShape box;
 	AnimSwapper swapper;
 	private Fixture circle;
-	//protected Fixture body;
 	
 	public void setValues( WaveController waveController, float speed,float dirX,float dirY ) {
 		wave = waveController;
@@ -116,7 +110,6 @@ public abstract class Mob extends Entity implements HeatActor{
 		MoveState move = (MoveState) fsm.createState(new HeatmapMotion(this));
 		ms = move;
 		ms.setFov(fov);
-		//ms.setColliders(collider);
 
 		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)

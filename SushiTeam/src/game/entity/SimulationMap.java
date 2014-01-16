@@ -89,7 +89,27 @@ public class SimulationMap extends Entity {
 	protected void generateBlocs() {
 		for(int i=0 ; i<currentMap.getWidth(); ++i ) {
 			for(int j=0 ; j<currentMap.getHeight(); ++j ) {
-				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j);
+				
+				String neighbors = "";
+				Vector2[] v = new Vector2[]{new Vector2(0,1),
+											new Vector2(1,0),
+											new Vector2(0,-1),
+											new Vector2(-1,0)};
+				
+				for(int k=0 ; k<4; ++k ) {
+					
+					int n = Block.None.ordinal();
+					int line = (int) (j+v[k].y);
+					int col = (int) (i+v[k].x);
+					
+					if(currentMap.isIn(line, col))
+						n = currentMap.get(line, col);
+					if(n == Block.Wall.ordinal())
+						neighbors += "1";
+					else neighbors += "0";
+				}
+				
+				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors);
 			}
 		}
 	}

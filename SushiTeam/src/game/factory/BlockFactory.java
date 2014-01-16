@@ -11,13 +11,13 @@ import game.entity.Wall;
 public class BlockFactory {
 	
 	/*None, Wall, Barricade, SpawnPoint, DropPoint, NextMap*/
-	public static Entity createBlock(Block c, SimulationController sim, int tileX, int tileY) {
+	public static Entity createBlock(Block c, SimulationController sim, int tileX, int tileY, String neighbors) {
 		Entity e = null;
 		float s = SushiController.TILE_SIZE;
 		
 		// external walls 16*32
 		if(c == Block.Wall) {
-			e = sim.registerEntity(new Wall(), 
+			e = sim.registerEntity(new Wall(neighbors), 
 					tileX*s + s/2, 
 					tileY*s + s/2);
 			sim.addObstacle((Wall)e);

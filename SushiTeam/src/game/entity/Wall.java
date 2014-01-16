@@ -14,16 +14,70 @@ import engine.entity.Entity;
 import engine.message.BaseMessage;
 import game.SushiController;
 import game.constants.Constants;
-import game.constants.Textures;
 import game.constants.Constants.CollideType;
+import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
+/**
+ * 
+ * @author Godjam
+ * 
+ *  -------------
+ *  | 1 | 2 | 3 |
+ *  -------------
+ *  | 4 | 5 | 6 |
+ *  -------------
+ *  | 7 | 8 | 9 |
+ *  -------------
+ *  
+ *      -----
+ *   10 | 2 | 11
+ *  -------------
+ *  | 4 | 5 | 6 |
+ *  -------------
+ *   12 | 8 | 13
+ *      -----
+ *     
+ *    neighbors
+ *      -----
+ *      | 0 |
+ *  -------------
+ *  | 3 | X | 1 |
+ *  -------------
+ *      | 2 |
+ *      -----
+ */ 
 public class Wall extends Entity {
 	TextureRenderer r;
+	int wallType = 8;
 	
 	public Wall() {
 		setObstacle(true);
+	}
+	
+	public Wall(String neighbors) {
+		setObstacle(true);
+		if(neighbors.matches("(01(0|1)0)"))
+			this.wallType = 1;
+		if(neighbors.matches("(01(0|1)1)"))
+			this.wallType = 2;
+		if(neighbors.matches("(00(0|1)1)"))
+			this.wallType = 3;
+		if(neighbors.matches("(11(0|1)0)"))
+			this.wallType = 4;
+		if(neighbors.matches("(1111)"))
+			this.wallType = 5;
+		if(neighbors.matches("(10(0|1)1)"))
+			this.wallType = 6;
+		if(neighbors.matches("(10(0|1)0)"))
+			this.wallType = 7;
+		if(neighbors.matches("(1101)"))
+			this.wallType = 8;
+		if(neighbors.matches("(00(0|1)0)"))
+			this.wallType = 9;
+		
+		//System.out.println(neighbors + "=> "+wallType);
 	}
 	
 	@Override
@@ -50,8 +104,7 @@ public class Wall extends Entity {
 		
 		FixtureDef fixture = new FixtureDef();
 		PolygonShape s = new PolygonShape();
-		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2, 
-				new Vector2(0, -SushiController.TILE_SIZE/2), 0);
+		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.block.v();
 		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() | CollideType.bullet.v());
@@ -66,8 +119,10 @@ public class Wall extends Entity {
 	protected void initActions() {
 		super.initActions();
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
-		String textureName = Textures.building;
-		textureName += Integer.toString(MathUtils.random(Textures.building_max));
+		r.setOffset(0, SushiController.TILE_SIZE/2);
+		String textureName = Textures.building + wallType; 
+		if(wallType == 8)
+			textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);
 		r.setLayer(Layer.Actors1);
 	}

@@ -24,9 +24,9 @@ public class BulletTrail extends  Particle{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		renderer.setTexture(Textures.laser);
+		renderer.setTexture(Textures.particle);
 		renderer.setSize(getSize().x,getSize().y);
-		renderer.setColor(Color.DARK_GRAY);
+		//renderer.setColor(Color.LIGHT_GRAY);
 	}
 	@Override
 	public void update(float dTime) {
