@@ -40,6 +40,5 @@ public class ObstacleWall extends Entity {
 		String textureName = Textures.obstacle;
 		textureName += Integer.toString(MathUtils.random(Textures.obstacle_max));
 		r.setTexture(textureName);
-		r.setLayer(Layer.Actors1);
 	}
 }

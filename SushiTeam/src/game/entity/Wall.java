@@ -124,7 +124,6 @@ public class Wall extends Entity {
 		if(wallType == 8)
 			textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);
-		r.setLayer(Layer.Actors1);
 	}
 
 	@Override

@@ -41,7 +41,7 @@ public class Box extends Entity {
 		timer = (Temporary) createBehavior(new Temporary());
 		timer.setTimer(40000);
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
-		r.setLayer(Layer.ActorFG);
+		r.setLayer(Layer.Actors);
 	}
 
 	@Override
