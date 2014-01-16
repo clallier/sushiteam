@@ -22,7 +22,15 @@ public class WeaponContainer extends Collectable{
 	public boolean interact(Entity from) {
 		SushiHero h = (SushiHero) from; 
 		if(primary){
-			h.setPrimaryWeapon(weapon);
+			Weapon w = h.weapons.get(weapon.getName());
+			if(w == null)
+				h.addWeapon(weapon);
+			else
+				if(w.getAmmo().isFull()){
+					mSimController.registerEntity(new BouncingNotification("Full",2000),mEntity.getRelativePosition());
+				}else{
+					w.getAmmo().addCharger();
+				}
 		}
 		else
 			h.setSecondaryWeapon(weapon);
@@ -31,7 +39,7 @@ public class WeaponContainer extends Collectable{
 		removePressNotif();
 		heroes.clear();
 		return true;
-		
+
 	}
 
 	public Weapon getWeapon() {
@@ -49,22 +57,18 @@ public class WeaponContainer extends Collectable{
 	public void setPrimary(boolean primary) {
 		this.primary = primary;
 	}
-	
+
 	Array<SushiHero> heroes = new Array<SushiHero>();
 	private InputType bind;
-	
+
 	@Override
 	protected void onCollisionBegin(int otherId) {
 		Entity e = mSimController.getEntity(otherId);
 		if(e instanceof SushiHero) {
 			SushiHero h = (SushiHero)e;
 			heroes.add(h);
-			if(isPrimary() && h.getPrimary() == null){
-				interact(h);
-			}
-			if(!isPrimary() && h.getSecondary() == null){
-				interact(h);
-			}
+			interact(h);
+			interact(h);
 		}
 	}
 
@@ -86,7 +90,7 @@ public class WeaponContainer extends Collectable{
 			removePressNotif();
 		}
 	}
-	
+
 	protected void addPressNotif() {
 		SushiHero h = heroes.get(0);
 		bind = mSimController.getInputs().getInputType(h.getId());

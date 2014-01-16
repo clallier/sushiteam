@@ -48,15 +48,7 @@ public class Turret extends Entity{
 		return new Vector2(0.5f,0.5f);
 	}
 
-	private PolygonShape createFov(float d,float a) {
-		PolygonShape s = new PolygonShape();
-		Vector2 o = new Vector2(0,0);
-		Vector2 v1 = new Vector2(d*MathUtils.cos(a),d*MathUtils.sin(a));
-		Vector2 v2 = new Vector2(v1.x,-v1.y);
-		Vector2 array[] = {o,v2,v1};
-		s.set(array);
-		return s;
-	}
+
 
 	@Override
 	protected void initActions() {

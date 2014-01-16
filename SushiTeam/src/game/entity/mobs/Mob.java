@@ -111,23 +111,23 @@ public abstract class Mob extends Entity implements HeatActor{
 		ms = move;
 		ms.setFov(fov);
 
-		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
+//		ExecSkill skill = (ExecSkill) fsm.createState(new ExecSkill(this, s));
 		// following (run & dodge)
-		StickTarget f = (StickTarget) fsm.createState(new StickTarget(this,-1,fov));
-		f.setEntity(this);
-		f.setFov(fov);
-		TargetFound sf = (TargetFound) fsm.createTransition(new TargetFound(), move.getId(), f.getId());
-		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
-		sf.setFov(fov);
-
-		TargetLost fs = (TargetLost) fsm.createTransition(new TargetLost(), f.getId(), move.getId());
-		fs.setFov(fov);	
-		CooldownReady cd = new CooldownReady(skill.getSkill());
-		HeroTargeted t = new HeroTargeted(f);
-		Array<Transition> ts = new Array<Transition>();
-		ts.add(cd);
-		ts.add(t);
-		fsm.createTransition(new ComposedTransition(ts), f.getId(), skill.getId());
+		//StickTarget f = (StickTarget) fsm.createState(new StickTarget(this,-1,fov));
+//		f.setEntity(this);
+//		f.setFov(fov);
+//		TargetFound sf = (TargetFound) fsm.createTransition(new TargetFound(), move.getId(), f.getId());
+//		fsm.createTransition(new AlwaysTrue(), skill.getId(),f.getId());
+//		sf.setFov(fov);
+//
+//		TargetLost fs = (TargetLost) fsm.createTransition(new TargetLost(), f.getId(), move.getId());
+//		fs.setFov(fov);	
+//		CooldownReady cd = new CooldownReady(skill.getSkill());
+//		HeroTargeted t = new HeroTargeted(f);
+//		Array<Transition> ts = new Array<Transition>();
+//		ts.add(cd);
+//		ts.add(t);
+//		fsm.createTransition(new ComposedTransition(ts), f.getId(), skill.getId());
 		initTexture();
 
 	}
@@ -144,8 +144,6 @@ public abstract class Mob extends Entity implements HeatActor{
 
 	@Override
 	protected void initFixture() {
-
-
 		getBody().setFixedRotation(true);
 		
 		// 2 fixtures : 
@@ -163,7 +161,7 @@ public abstract class Mob extends Entity implements HeatActor{
 		FixtureDef fixPath = new FixtureDef();
 		CircleShape c = new CircleShape();
 		c.setRadius(SushiController.TILE_SIZE/2);
-		c.setPosition(new Vector2(0,-Constants.mobSize.y));
+		c.setPosition(new Vector2(0,-Constants.mobSize.y+c.getRadius()));
 		fixPath.shape = c;
 		fixPath.filter.categoryBits = CollideType.enemyPath.v();
 		fixPath.filter.maskBits 	= (short)(CollideType.block.v() | CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() );

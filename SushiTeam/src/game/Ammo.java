@@ -56,11 +56,8 @@ public class Ammo {
 	}
 
 	public boolean addCharger(){
-		if(loaders.size < maxLoader){
-			loaders.add(capacity);
-			return true;
-		}
-		return false;
+		current+=capacity/4;
+		return true;
 	}
 
 	@Override

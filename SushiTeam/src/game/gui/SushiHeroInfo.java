@@ -1,74 +1,120 @@
 package game.gui;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.scenes.scene2d.Actor;
+import java.util.Collection;
+import java.util.HashMap;
+
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
-import com.badlogic.gdx.utils.Scaling;
 
 import engine.SimulationController;
 import engine.defines.EngineValues;
 import engine.gui.HeroInfo;
 import game.behavior.weapon.Weapon;
+import game.constants.Constants;
+import game.constants.Constants.DropType;
 import game.constants.Textures;
 import game.entity.SushiHero;
+import game.factory.WeaponFactory;
 
 public class SushiHeroInfo extends Table implements HeroInfo{
 
-	public SushiHero h;
-	public Image life;
-	public Label lifeCnt;
-
-	public Actor primary;
-	public Actor secondary;
-	private Label ammo;
-	private Label loaders;
-	private SimulationController sim;
-	private Image ammoImg;
-	private Image weapon;
-	private Image portrait;
-	private Image loader;
-	private Image secWeapon;
-	private Label secLabel;
-	private Label killCount;
-
+	public SushiHero hero;
+	public SimulationController sim;
+	private Image life;
+	private Table weaponTable;
+	private LabelledImage currentWeapon;
+	private EnergyBar bar;
+	private HashMap<String,SushiButton> weapons = new HashMap<String,SushiButton>();
+	public float tileSize = 32;
+	
 	public SushiHeroInfo(SushiHero h,SimulationController sim){
 		this.sim = sim;
-		this.h = h;
-		portrait = new Image(h.getPortrait());
-
-		Table lifeT = new Table();
-		life = new Image(getLifeIcon());
-		
+		this.hero = h;
 		Skin skin = sim.getSimulationRenderer().getSkin();
-		lifeCnt = new Label("", skin, EngineValues.labelStyle);
-		lifeCnt.setFontScale(0.5f);
-		killCount = new Label("",skin, EngineValues.labelStyle);
-		killCount.setFontScale(0.5f);
-		lifeT.add(portrait).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
-		lifeT.add(life).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).right();
-		lifeT.row();
-		lifeT.add(lifeCnt).left();
-		lifeT.add(killCount).left();
-		
-		add(lifeT);
+		Drawable bg = sim.getAssets().getSkin().getDrawable(Textures.BG_TL);
+		Drawable bgT = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
+		Drawable bgL = sim.getAssets().getSkin().getDrawable(Textures.BG_L);
+		Drawable bgBar = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
+		Drawable bgSmall = sim.getAssets().getSkin().getDrawable(Textures.BG_T_SMALL);
+
+		Drawable select = sim.getAssets().getSkin().getDrawable(Textures.BG_S_T);
+		Drawable energy = sim.getAssets().getSkin().getDrawable(Textures.laser);
+		Drawable full = sim.getAssets().getSkin().getDrawable(Textures.bullet);
+		life = new Image(sim.getAssets().getSkin().getDrawable(Textures.GUILife100));
+		currentWeapon = new LabelledImage(sim.getAssets().getSkin().getDrawable(Textures.gun),new Label("0",skin, EngineValues.labelStyle),tileSize*2,tileSize*2);
+		BGActor lifeBG = new BGActor(bg, life,tileSize,tileSize);
+		BGActor currentWeaponBG = new BGActor(bgL, currentWeapon,2*tileSize,2*tileSize);
+
+		weaponTable = new Table();
+		int size = Constants.weapons.size;
+		bar = new EnergyBar(bgBar,tileSize*size*0.98f,tileSize*0.95f,energy,full);
+		for (DropType w : Constants.weapons) {
+			final Weapon we = WeaponFactory.createWeapon(w);
+			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize,tileSize);
+			SushiButton wb = new SushiButton(bgSmall,img,select,tileSize,tileSize,new Runnable() {
+				public void run() {
+					hero.switchWeapon(we.getName());
+				}
+			});
+			weapons.put(we.getName(), wb);
+			weaponTable.add(wb).width(tileSize).height(tileSize);
+		}
+		add(lifeBG).height(2*tileSize).width(2*tileSize);
+		Table t = new Table();
+		t.add(bar).width(tileSize*size).height(tileSize);
+		t.row();
+		t.add(weaponTable);
+		add(t);
 		row();
-		primary = createPrimary(); 
-		add(primary).colspan(1);
-		
-		setColor(Color.BLACK);
+		add(currentWeaponBG).height(2*tileSize).width(2*tileSize);
+	}
+	
+	public float test = 0;
+	@Override
+	public void update(float dt) {
+		Collection<Weapon> weaponList = hero.getWeapons();
+		float superCharge = hero.getSuperCharge();
+		bar.setLoad(superCharge);
+ 		Weapon w = hero.getCurrentWeapon();
+		updateWeapons(weaponList,w);
+		updateLife();
+	}
+	
+	private void updateLife() {
+		life.setDrawable(getLifeIcon());
+	}
 
-
+	private void updateWeapons(Collection<Weapon> weaponList, Weapon current) {
+		for (SushiButton weapon : weapons.values()) {
+			weapon.setVisible(false);
+			weapon.setSelected(false);
+		}
+		for (Weapon weapon : weaponList) {
+			SushiButton b = weapons.get(weapon.getName());
+			b.setVisible(true);
+			LabelledImage img = (LabelledImage) b.fg;
+			if(weapon.usesAmmo())
+				img.label.setText(""+weapon.getAmmo().getAmmo());
+			else
+				img.label.setText("--");
+		}
+		SushiButton b = weapons.get(current.getName());
+		b.setSelected(true);
+		LabelledImage img = currentWeapon;
+		img.image.setDrawable(sim.getAssets().getSkin().getDrawable(current.getTexture()));
+		if(current.usesAmmo())
+			img.label.setText(""+current.getAmmo().getAmmo());
+		else
+			img.label.setText("--");
 	}
 
 	private Drawable getLifeIcon() {
 		String texture = Textures.GUILife100;
-		float r = h.dammageable.getPV()/h.dammageable.getmPVMax();
+		float r = hero.dammageable.getPV()/hero.dammageable.getmPVMax();
 
 		if(r<=0.75 && r>0.50)
 			texture = Textures.GUILife75;
@@ -80,186 +126,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 			texture = Textures.GUILife5;
 
 		Skin skin = sim.getSimulationRenderer().getSkin();
-		TextureRegionDrawable t = (TextureRegionDrawable) skin.getDrawable(texture);
-		return t;
-	}
-
-	private Actor createSecondary() {
-		Skin skin = sim.getSimulationRenderer().getSkin();
-
-		Table t = new Table();
-		t.setTransform(true);
-		secWeapon = new Image(skin.getDrawable(Textures.def));
-		secLabel = new Label("secondary", skin, EngineValues.font, Color.WHITE);
-		t.add(secWeapon).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
-		//t.add(secLabel);
-		return t;
-	}
-
-	private Actor createPrimary() {
-		Skin skin = sim.getSimulationRenderer().getSkin();
-		
-		Table t = new Table();
-		t.align(Align.left);
-		
-		weapon = new Image(skin.getDrawable(Textures.def));
-		ammo = new Label(" ", skin, EngineValues.font, Color.WHITE);
-		ammoImg = new Image(skin.getDrawable(Textures.def));
-		loaders = new Label(" ", skin, EngineValues.font, Color.WHITE);
-		loader = new Image(skin.getDrawable(Textures.def));
-		weapon.setScaling(Scaling.stretch);
-		loader.setScaling(Scaling.stretch);
-		ammoImg.setScaling(Scaling.stretch);
-		t.add(weapon).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize).pad(5);
-		secondary =  createSecondary();
-		t.add(secondary).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);	
-
-		t.row();
-
-		t.add(ammo);
-		t.add(ammoImg).width(EngineValues.GUIIconSize).height(EngineValues.GUIIconSize);
-
-//		t.row();
-//		t.add(loaders);
-//		t.add(loader).width(Constants.GUIIconSize).height(Constants.GUIIconSize);
-		t.row();
-		return t;
-	}
-
-	private void  refreshPrimary(){
-		Skin skin = sim.getSimulationRenderer().getSkin();
-		weapon.setDrawable(skin.getDrawable(h.primary.getWeaponTexture()));
-		ammoImg.setDrawable(skin.getDrawable(h.primary.getAmmoTexture()));
-		loader.setDrawable(skin.getDrawable(h.primary.getLoaderTexture()));
-	}
-
-	private void  refreshSecondary(){
-		Skin skin = sim.getSimulationRenderer().getSkin();
-		secWeapon.setDrawable(skin.getDrawable(h.secondary.getWeaponTexture()));
-		secLabel.setText(h.getSecondary().getName());
-	}
-
-	void refreshWeapons(){
-		if(h.primary != null)
-			refreshPrimary();
-		if(h.secondary != null)
-			refreshSecondary();
-	}
-	
-	int blinkt = 500;
-	int time = blinkt;
-	private boolean newPrim;
-	private boolean lowLife;
-	private boolean reload;
-	private boolean overload;
-	
-	public void update(float dt){
-		time -= dt;
-		life.setDrawable(getLifeIcon());
-		killCount.setText(h.nbKill + "KS ");
-		lifeCnt.setText(""+(int)(h.dammageable.getPV())+"hp");
-		refreshWeapons();
-		if(h.primary != null){
-			if(h.getPrimary().usesAmmo()){
-				ammo.setText(""+h.primary.getAmmo().getAmmo());
-			}else{
-				ammo.setText("--");
-			}
-			loaders.setText(""+h.primary.getAmmo().getLoaders());
-
-			showPrimary(true);
-		}else{
-			showPrimary(false);
-		}
-		if(h.secondary == null)
-			showSecondary(false);
-		else{
-			showSecondary(true);
-		}
-		if(h.getPrimary()!= null){
-			Weapon p = h.getPrimary();
-			reload = p.getAmmo().getAmmoRatio() < 0.2f;
-			overload = p.special;	
-		}else{
-			reload = false;
-			overload = false;
-		}
-
-		lowLife = h.dammageable.getRatio() < 0.5f;
-
-		blink(dt);
-	}
-
-	private void blink(float dt) {
-//		if(newSec){
-//			if(time < 250){
-//				secWeapon.setColor(Color.CYAN);
-//			}else{
-//				secWeapon.setColor(Color.WHITE);
-//			}
-//		}else{
-//			secWeapon.setColor(Color.WHITE);
-//		}
-		if(newPrim){
-			if(time < 250){
-				weapon.setColor(Color.RED);
-			}else{
-				weapon.setColor(Color.WHITE);
-			}
-		}else{
-			weapon.setColor(Color.WHITE);
-		}
-		if(lowLife){
-			if(time < 250){
-				lifeCnt.setColor(Color.RED);
-				life.setColor(Color.RED);
-				portrait.setColor(Color.RED);
-			}else{
-				lifeCnt.setColor(Color.WHITE);
-				life.setColor(Color.WHITE);
-				portrait.setColor(Color.WHITE);
-			}
-		}else{
-			lifeCnt.setColor(Color.WHITE);
-			life.setColor(Color.WHITE);
-			portrait.setColor(Color.WHITE);
-		}
-
-		if(reload){
-			if(time < 250){
-				ammo.setColor(Color.RED);
-			}else{
-				ammo.setColor(Color.WHITE);
-			}
-		}else{
-			ammo.setColor(Color.WHITE);
-		}
-
-		if(overload){
-			if(time < 250){
-				ammo.setColor(Color.GREEN);
-			}else{
-				ammo.setColor(Color.WHITE);
-			}
-		}else{
-			ammo.setColor(Color.WHITE);
-		}
-
-		time -= dt;
-		if(time < 0)
-			time = blinkt;
-	}
-
-	private void showSecondary(boolean b) {
-		secondary.setVisible(b);
-	}
-
-	private void showPrimary(boolean b) {
-		weapon.setVisible(b);
-		ammo.setVisible(b);
-		ammoImg.setVisible(b);
-		loaders.setVisible(b);
-		loader.setVisible(b);
+		return skin.getDrawable(texture);
 	}
 } 
 

@@ -12,7 +12,7 @@ public class Constants {
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
 		DualGun, SMG, MiniGun, FlameThrower, Laser, RocketLauncher, Shotgun, 
-		TurretKit, Pheromon, Barricade, MineLauncher;
+		TurretKit, Pheromon, Barricade, MineLauncher, Gun;
 		
 		public static EnumSet<DropType> WeaponDrop = EnumSet.range(DropType.DualGun, DropType.Shotgun);
 		public static EnumSet<DropType> ConsoDrop = EnumSet.range(DropType.TurretKit, DropType.MineLauncher);
@@ -155,6 +155,7 @@ public class Constants {
 		weaponsTiers.add(t1);
 		weaponsTiers.add(t2);
 		weaponsTiers.add(t3);
+		t1.add(DropType.Gun);
 		t1.add(DropType.DualGun);
 		t1.add(DropType.SMG);
 		

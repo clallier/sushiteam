@@ -2,8 +2,11 @@
 package game.entity;
 
 
-import box2dLight.ConeLight;
+import java.util.Collection;
+import java.util.HashMap;
+
 import box2dLight.Light;
+import box2dLight.PointLight;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -30,10 +33,10 @@ import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
 import game.behavior.OrientController;
 import game.behavior.collision.Interaction;
-import game.behavior.weapon.Gun;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
 import game.constants.Constants.CollideType;
+import game.constants.Constants.DropType;
 import game.constants.Constants.HeroIdentity;
 import game.constants.Models;
 import game.factory.HeroAnimFactory;
@@ -46,20 +49,24 @@ public class SushiHero extends Hero implements HeatActor{
 	private boolean B;
 	private Vector2 dir = new Vector2();
 	private Vector2 aim = new Vector2();
-
-	public Weapon primary;
+	private boolean mouse = true;
+	private boolean lock;
+	public float chargePerKill = .07f;
+	public float superCharge = .33f;
+	
+	
+	public HashMap<String,Weapon> weapons = new HashMap<String,Weapon>();
+	public Weapon current;
 	public Weapon secondary;
 	public Weapon backup; 
 	public Dammageable dammageable;
 	private AnimSwapper swapper;
 	private HeroIdentity heroId;
-	private boolean mouse = true;
-	private boolean lock;
-
 	public float gridScale = 1f; 
+	
 	public int nbKill = 0;
 	private OrientController orientController;
-	private ConeLight light;
+	private PointLight light;
 
 	public SushiHero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
@@ -81,7 +88,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setLinearDamping(10f);
 		getBody().setType(BodyType.DynamicBody);
 
-		light = new ConeLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526ff), 20f*SushiController.TILE_SIZE, 0, 0, 0,15f );
+		light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526aa), 4f*SushiController.TILE_SIZE, 0, 0);
 		light.setActive(true);
 		//light.attachToBody(getBody(), 0, 0);
 		Filter f = new Filter();
@@ -117,9 +124,8 @@ public class SushiHero extends Hero implements HeatActor{
 			dammageable.setValues(Constants.HHp, 0);
 
 		createBehavior(new Interaction());
-
-		setBackup(new Gun());
-
+		setBackup(WeaponFactory.createWeapon(DropType.Gun));
+		current = backup;
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
@@ -130,31 +136,49 @@ public class SushiHero extends Hero implements HeatActor{
 	}
 
 
-	public void setPrimaryWeapon(Weapon w){
-		if(primary != null){
-			removeBehavior(primary);
-		}
-		primary = w;
-		createBehavior(primary);
-		primary.setPrimary(true);
-		swapper.setMod("weapon", primary.getOrientedTexture());
-	}
-
-
 	int cw = 0;
 	int cc = 0;
 	boolean cwp = false;
 	boolean ccp = false;
 	float a = 0;
 
-	float max = 20f*SushiController.TILE_SIZE;
+	float max = 10f*SushiController.TILE_SIZE;
 	float distance = max;
-	float var = 5;
+	float var = 1f;
 	int sgn = -1;
-	float flickerSpeed = 0.003f;
+	float flickerSpeed = 0.0003f;
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
+		
+		updateLight(dTime);
+		
+		if(Constants.cheatEnabled)
+			checkCheat();
+		if(current.usesAmmo() && current.getAmmo().getAmmo() <=0){
+			//No more ammo switch to backup
+			switchWeapon(backup);
+		}
+		if(secondary != null && secondary.isDestroyed())
+			secondary = null;
+	}
+
+	public void switchWeapon(String newWeapon) {
+		if(weapons.containsKey(newWeapon))
+			switchWeapon(weapons.get(newWeapon));
+	}
+
+
+	public void switchWeapon(Weapon newWeapon) {
+		Weapon last = current;
+		current = newWeapon;
+		swapper.setMod("weapon", current.getOrientedTexture());
+		last.disabled = true;
+		current.disabled = false;
+	}
+
+	private void updateLight(float dt) {
 		light.setDirection(getAngle()*MathUtils.radiansToDegrees);
 		light.setPosition(getAbsolutePosition());
 		if(distance < max-var){
@@ -165,16 +189,9 @@ public class SushiHero extends Hero implements HeatActor{
 			distance = max;
 			sgn = -1;
 		}
-		distance += sgn*flickerSpeed*dTime;
-		light.setDistance(distance);
-		checkForBackupWeapon();
-		if(Constants.cheatEnabled)
-			checkCheat();
-
-		if(secondary != null && secondary.isDestroyed())
-			secondary = null;
+		distance += sgn*flickerSpeed*dt;
+		light.setDistance(distance);		
 	}
-
 
 	private void checkCheat() {
 		if(Gdx.input.isKeyPressed(Keys.N)){
@@ -185,7 +202,8 @@ public class SushiHero extends Hero implements HeatActor{
 				cwp = true;
 				if(cw >= Constants.weapons.size)
 					cw = 0;
-				setPrimaryWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
+				//setPrimaryWeapon();
+				addWeapon(WeaponFactory.createWeapon(Constants.weapons.get(cw)));
 				cw ++;
 			}
 
@@ -193,17 +211,17 @@ public class SushiHero extends Hero implements HeatActor{
 			cwp = false;
 		}
 		if(Gdx.input.isKeyPressed(Keys.F)){
-			if(primary != null)
-				getPrimary().getAmmo().addCharger();
+			if(current.usesAmmo())
+				getCurrentWeapon().getAmmo().addCharger();
 		}
 
 		if(Gdx.input.isKeyPressed(Keys.B)){
 			if(!ccp){
 				ccp = true;
 				dammageable.setValues(100000, 100000);
-				if(getPrimary() != null){
-					getPrimary().setUseAmmo(false);
-					getPrimary().specialOn();
+				if(getCurrentWeapon() != null){
+					getCurrentWeapon().setUseAmmo(false);
+					getCurrentWeapon().specialOn();
 				}
 			}
 		}
@@ -214,38 +232,19 @@ public class SushiHero extends Hero implements HeatActor{
 				cc ++;
 				if(cc >= Constants.DropType.values().length)
 					cc = 0;
-
 				setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
 			}
 		}else
 			ccp = false;
 	}
 
-	private void checkForBackupWeapon() {
-		if(backup.disabled){
-			if(primary == null){
-				useBackup(true);
-			}else{
-				if(primary.getAmmo().isEmpty() && primary.usesAmmo()){
-					removeBehavior(primary);
-					primary = null;
-					useBackup(true);	
-				}
-			}
-		}else{
-			if(primary != null && (!primary.getAmmo().isEmpty() || !primary.usesAmmo())){
-				useBackup(false);
-			}
-		}
-	}
 
-	private void useBackup(boolean b) {
-		if(b){
-			swapper.setMod("weapon", backup.getOrientedTexture());
-		}else{
-			swapper.setMod("weapon", primary.getOrientedTexture());
+	public void addWeapon(Weapon weapon) {
+		if(!weapons.containsKey(weapon.getName())){
+			createBehavior(weapon);
+			weapons.put(weapon.getName(), weapon);
+			switchWeapon(weapon);
 		}
-		backup.disabled = !b;
 	}
 
 	public void setSecondaryWeapon(Weapon w){
@@ -256,10 +255,6 @@ public class SushiHero extends Hero implements HeatActor{
 		createBehavior(secondary);
 		secondary.setPrimary(false);
 	}
-
-	public Weapon getPrimary() {
-		return primary;
-	} 
 
 	public Weapon getSecondary() {
 		return secondary;
@@ -285,6 +280,9 @@ public class SushiHero extends Hero implements HeatActor{
 	public boolean sendMessage(BaseMessage msg) {
 		if(msg instanceof KillCount){
 			nbKill += ((KillCount) msg).count;
+			superCharge+= ((KillCount) msg).count*chargePerKill;
+			if(superCharge == 1)
+				superCharge = 1;
 		}
 
 		return super.sendMessage(msg);
@@ -364,5 +362,18 @@ public class SushiHero extends Hero implements HeatActor{
 	public float getHeatAngle() {
 		return (float) (Math.PI);
 	}
+
+	public Collection<Weapon> getWeapons() {
+		return weapons.values();
+	}
+
+	public float getSuperCharge() {
+		return superCharge;
+	}
+
+	public Weapon getCurrentWeapon() {
+		return current;
+	}
+
 
 }

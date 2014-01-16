@@ -69,7 +69,6 @@ public class Explode extends Collision{
 		} 
 		for (Projectile bullet : bullets) {
 			bullet.getBody().setActive(true);
-			System.out.println(bullet.getRelativePosition());
 			Vector2 pos = mEntity.getRelativePosition();
 			pos.add(bullet.getRelativePosition());
 			bullet.setPosition(pos);

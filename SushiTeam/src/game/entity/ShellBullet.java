@@ -56,7 +56,7 @@ public class ShellBullet extends Bullet {
 		return 0.8f;
 	}
 	
-	public float acc = 35;
+	public float acc = 70;
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);
