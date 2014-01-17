@@ -3,6 +3,7 @@ package game.factory;
 import game.behavior.consumable.Barricade;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
+import game.behavior.consumable.Revive;
 import game.behavior.consumable.TurretKit;
 import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
@@ -43,6 +44,8 @@ public class WeaponFactory {
 	}
 	
 	public static Weapon createConso (DropType c) {
+		if(c == DropType.revive)
+			return new Revive();
 		if(c == DropType.Barricade)
 			return new Barricade();
 		else if(c == DropType.MineLauncher)

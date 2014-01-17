@@ -12,7 +12,7 @@ public class LabelledImage extends Table{
 	LabelledImage(Drawable img,Label label, float w, float h){
 		this.image = new Image(img);
 		this.label = label;
-		add(image).width(w).height(3*h/4);
+		add(image).width(w).height(h/2);
 		row();
 		add(label).width(w).height(h/2);
 	}

@@ -133,6 +133,7 @@ public class Constants {
 	public static final String leaderBoardNameMobile = "lonestars-mobile";
 	
 	public static Array<DropType> weapons = new Array<DropType>();
+	public static Array<DropType> consumables = new Array<DropType>();
 	public static Array<Array<DropType>> weaponsTiers = new Array<Array<DropType>>();
 	public static Array<String> texts = new Array<String>();
 	public static Array<String> bossTexts = new Array<String>();
@@ -168,6 +169,12 @@ public class Constants {
 		weapons.addAll(t1);
 		weapons.addAll(t2);
 		weapons.addAll(t3);
+		
+		consumables.add(DropType.revive);
+		consumables.add(DropType.TurretKit);
+		consumables.add(DropType.Pheromon);
+		consumables.add(DropType.Barricade);
+		consumables.add(DropType.MineLauncher);
 		
 		texts.add("Arrrgh!");
 		texts.add("Meow");

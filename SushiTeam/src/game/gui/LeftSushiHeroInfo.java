@@ -8,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 import engine.SimulationController;
 import engine.defines.EngineValues;
@@ -20,7 +19,7 @@ import game.constants.Textures;
 import game.entity.SushiHero;
 import game.factory.WeaponFactory;
 
-public class SushiHeroInfo extends Table implements HeroInfo{
+public class LeftSushiHeroInfo extends Table implements HeroInfo{
 
 	public SushiHero hero;
 	public SimulationController sim;
@@ -31,21 +30,25 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 	private HashMap<String,SushiButton> weapons = new HashMap<String,SushiButton>();
 	public float tileSize = 32;
 	
-	public SushiHeroInfo(SushiHero h,SimulationController sim){
+	public LeftSushiHeroInfo(SushiHero h,SimulationController sim){
 		this.sim = sim;
 		this.hero = h;
+		initLeftGUI();
+	}
+
+
+	private void initLeftGUI() {
 		Skin skin = sim.getSimulationRenderer().getSkin();
 		Drawable bg = sim.getAssets().getSkin().getDrawable(Textures.BG_TL);
-		Drawable bgT = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
 		Drawable bgL = sim.getAssets().getSkin().getDrawable(Textures.BG_L);
-		Drawable bgBar = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
+		Drawable bgBar = sim.getAssets().getSkin().getDrawable(Textures.BG_TBAR);
 		Drawable bgSmall = sim.getAssets().getSkin().getDrawable(Textures.BG_T_SMALL);
 
 		Drawable select = sim.getAssets().getSkin().getDrawable(Textures.BG_S_T);
 		Drawable energy = sim.getAssets().getSkin().getDrawable(Textures.laser);
 		Drawable full = sim.getAssets().getSkin().getDrawable(Textures.bullet);
 		life = new Image(sim.getAssets().getSkin().getDrawable(Textures.GUILife100));
-		currentWeapon = new LabelledImage(sim.getAssets().getSkin().getDrawable(Textures.gun),new Label("0",skin, EngineValues.labelStyle),tileSize*2,tileSize*2);
+		currentWeapon = new LabelledImage(sim.getAssets().getSkin().getDrawable(Textures.gun),new Label("0",skin, EngineValues.labelStyle),tileSize,tileSize*2);
 		BGActor lifeBG = new BGActor(bg, life,tileSize,tileSize);
 		BGActor currentWeaponBG = new BGActor(bgL, currentWeapon,2*tileSize,2*tileSize);
 
@@ -54,7 +57,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		bar = new EnergyBar(bgBar,tileSize*size*0.98f,tileSize*0.95f,energy,full);
 		for (DropType w : Constants.weapons) {
 			final Weapon we = WeaponFactory.createWeapon(w);
-			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize,tileSize);
+			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize	,tileSize);
 			SushiButton wb = new SushiButton(bgSmall,img,select,tileSize,tileSize,new Runnable() {
 				public void run() {
 					hero.switchWeapon(we.getName());
@@ -70,9 +73,9 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		t.add(weaponTable);
 		add(t);
 		row();
-		add(currentWeaponBG).height(2*tileSize).width(2*tileSize);
+		add(currentWeaponBG).height(2*tileSize).width(2*tileSize);		
 	}
-	
+
 	public float test = 0;
 	@Override
 	public void update(float dt) {

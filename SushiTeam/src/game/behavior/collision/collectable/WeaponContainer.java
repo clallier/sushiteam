@@ -7,6 +7,7 @@ import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.input.KeyInputProcessor.Action;
 import engine.message.PlaySound;
+import game.behavior.consumable.Consumable;
 import game.behavior.weapon.Weapon;
 import game.constants.Sounds;
 import game.entity.SushiHero;
@@ -33,7 +34,7 @@ public class WeaponContainer extends Collectable{
 				}
 		}
 		else
-			h.setSecondaryWeapon(weapon);
+			h.addObject((Consumable) weapon);
 		mSimController.sendMessage(new PlaySound(Sounds.take));
 		mEntity.destroy();
 		removePressNotif();

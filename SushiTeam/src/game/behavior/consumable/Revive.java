@@ -10,6 +10,7 @@ import game.message.DammageMessage;
 public class Revive extends Consumable{
 
 	public Revive() {
+		super();
 		weaponTexture = Textures.GUIrevive;
 	}
 
