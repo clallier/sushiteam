@@ -455,6 +455,7 @@ public class Textures {
 	public static int building_max 	= 9;
 	public static String obstacle 	= "obstacle";
 	public static int obstacle_max 	= 2;
+	public static String door 		= "door";
 	/*
 	public static String ground0	= "ground0";
 	public static String ground1	= "ground1";

@@ -5,6 +5,7 @@ import engine.entity.Entity;
 import game.SushiController;
 import game.constants.Constants.Block;
 import game.entity.BarricadeWall;
+import game.entity.Door;
 import game.entity.ObstacleWall;
 import game.entity.Wall;
 
@@ -42,10 +43,10 @@ public class BlockFactory {
 		
 		// NextMap 16*32
 		else if(c == Block.NextLevel) {
-			e = sim.registerEntity(new Wall(), 
+			e = sim.registerEntity(new Door(), 
 					tileX*s + s/2, 
 					tileY*s + s/2);
-			sim.addObstacle((Wall)e);
+			sim.addObstacle((Door)e);
 		}
 		
 		return e;
