@@ -24,12 +24,13 @@ public class Textures {
 	public static String GUILife5			= "life5_ico";
 	
 	//GUI 
-	public static String BG_L= "UI_left";
-	public static String BG_TL= "UI_angleTL";
-	public static String BG_S_T= "UI_top_select";
-	public static final String BG_T = "UI_top";
-	public static final String BG_TBAR = "UI_topBar";
-	public static final String BG_T_SMALL = "UI_topSmall";
+	public static String BG_L= 				"transparent/UI_left";
+	public static String BG_TL= 			"transparent/UI_angleTL";
+	public static String BG_S_T= 			"transparent/UI_top_select";
+	public static final String BG_T = 		"transparent/UI_top";
+	public static final String BG_TBAR = 	"transparent/UI_topBar";
+	public static final String BG_T_SMALL = "transparent/UI_topSmall";
+	public static final String SUPER = 		"super";
 
 	//Weapons imgs
 	public static String none = "none";
