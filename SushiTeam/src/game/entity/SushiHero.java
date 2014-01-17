@@ -33,6 +33,7 @@ import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
 import game.behavior.OrientController;
 import game.behavior.collision.Interaction;
+import game.behavior.consumable.Consumable;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
 import game.constants.Constants.CollideType;
@@ -56,9 +57,11 @@ public class SushiHero extends Hero implements HeatActor{
 	
 	
 	public HashMap<String,Weapon> weapons = new HashMap<String,Weapon>();
+	public HashMap<String, Consumable> inventory = new HashMap<String, Consumable>();
+	
 	public Weapon current;
-	public Weapon secondary;
 	public Weapon backup; 
+	
 	public Dammageable dammageable;
 	private AnimSwapper swapper;
 	private HeroIdentity heroId;
@@ -109,6 +112,11 @@ public class SushiHero extends Hero implements HeatActor{
 	protected void initActions() {
 		super.initActions();
 
+		for (DropType t : Constants.consumables) {
+			Weapon w = WeaponFactory.createConso(t);
+			inventory.put(w.getName(), (Consumable) w);
+		}
+		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
 		InertiaMoveController mv = (InertiaMoveController)createBehavior(new InertiaMoveController());
 		mv.setSpeed(20);
@@ -124,8 +132,6 @@ public class SushiHero extends Hero implements HeatActor{
 			dammageable.setValues(Constants.HHp, 0);
 
 		createBehavior(new Interaction());
-		setBackup(WeaponFactory.createWeapon(DropType.Gun));
-		current = backup;
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
 		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
@@ -133,6 +139,11 @@ public class SushiHero extends Hero implements HeatActor{
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 		swapper.setMod("shadow", Models.shadow);
+		
+		current = WeaponFactory.createWeapon(DropType.Gun);
+		addWeapon(current);
+		setBackup(current);
+
 	}
 
 
@@ -160,8 +171,6 @@ public class SushiHero extends Hero implements HeatActor{
 			//No more ammo switch to backup
 			switchWeapon(backup);
 		}
-		if(secondary != null && secondary.isDestroyed())
-			secondary = null;
 	}
 
 	public void switchWeapon(String newWeapon) {
@@ -232,7 +241,7 @@ public class SushiHero extends Hero implements HeatActor{
 				cc ++;
 				if(cc >= Constants.DropType.values().length)
 					cc = 0;
-				setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
+				//setSecondaryWeapon((Weapon) createBehavior(WeaponFactory.createConso(cc)));
 			}
 		}else
 			ccp = false;
@@ -247,17 +256,8 @@ public class SushiHero extends Hero implements HeatActor{
 		}
 	}
 
-	public void setSecondaryWeapon(Weapon w){
-		if(secondary != null){
-			removeBehavior(secondary);
-		}
-		secondary = w; 
-		createBehavior(secondary);
-		secondary.setPrimary(false);
-	}
-
-	public Weapon getSecondary() {
-		return secondary;
+	public void addObject(Consumable weapon) {
+		inventory.get(weapon.getName()).add(weapon.getNumber());
 	}
 
 	public void setA(boolean a){
@@ -269,7 +269,6 @@ public class SushiHero extends Hero implements HeatActor{
 	}
 
 	/*Method for touchpad*/
-
 	public void sendMessage(){
 		if(mSimController.getPlayers().size > 0){
 			mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,aim, A, B));
@@ -322,9 +321,6 @@ public class SushiHero extends Hero implements HeatActor{
 	}
 
 	public void setBackup(Weapon w) {
-		createBehavior(w);
-		if(backup != null)
-			removeBehavior(backup);
 		backup = w;
 		backup.setUseAmmo(false);
 		backup.setPrimary(true);
@@ -350,7 +346,7 @@ public class SushiHero extends Hero implements HeatActor{
 
 	@Override
 	public float getRange() {
-		return 16 *SushiController.TILE_SIZE;
+		return 16*SushiController.TILE_SIZE;
 	}
 
 	@Override
@@ -374,6 +370,5 @@ public class SushiHero extends Hero implements HeatActor{
 	public Weapon getCurrentWeapon() {
 		return current;
 	}
-
 
 }

@@ -4,6 +4,7 @@ import engine.render.OrientedAnim;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
+import game.behavior.consumable.Consumable;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.Revive;
@@ -37,12 +38,18 @@ public class ConsoBox extends Box{
 	protected void initActions() {
 		super.initActions();
 		container = (WeaponContainer) createBehavior(container);
-		if(container.getWeapon() != null)
-			createTexture(container.getWeapon());
+		if(container.getWeapon() != null){
+			OrientedAnim animName = createTexture(container.getWeapon());
+			r.setTexture(animName);
+			ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
+			anims.put("default",animName);
+			swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
+			swapper.setMod("shadow", Models.shadow);
+		}
 
 	}
 
-	protected void createTexture(Weapon w){
+	protected static OrientedAnim createTexture(Weapon w){
 		OrientedAnim animName = Models.gunCrate;
 
 		if(w instanceof FlameThrower)
@@ -68,14 +75,12 @@ public class ConsoBox extends Box{
 		else if(w instanceof TurretKit)
 			animName = Models.turretkitCrate;
 
-		r.setTexture(animName);
-		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
-		anims.put("default",animName);
-		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-		swapper.setMod("shadow", Models.shadow);
+		return animName;
 	}
 	
 	public void setWeapon(Weapon w){
+		Consumable c = (Consumable) w ;
+		c.add(1);
 		container.setWeapon(w);
 		container.setPrimary(false);
 		if(r != null)

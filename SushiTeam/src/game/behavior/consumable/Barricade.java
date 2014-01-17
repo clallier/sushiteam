@@ -18,6 +18,7 @@ public class Barricade extends Placable{
 	}
 	
 	public Barricade() {
+		super();
 		weaponTexture = Textures.GUIbarricade;
 	}
 

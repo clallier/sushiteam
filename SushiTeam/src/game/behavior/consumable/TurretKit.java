@@ -8,6 +8,7 @@ import game.entity.Turret;
 public class TurretKit extends Placable{
 	
 	public TurretKit() {
+		super();
 		weaponTexture = Textures.turretR;
 	}
 
