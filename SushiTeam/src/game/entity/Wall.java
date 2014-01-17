@@ -8,7 +8,6 @@ import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 
-import engine.SimulationRenderer.Layer;
 import engine.behavior.TextureRenderer;
 import engine.entity.Entity;
 import engine.message.BaseMessage;
