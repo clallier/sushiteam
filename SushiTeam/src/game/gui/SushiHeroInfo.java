@@ -38,11 +38,11 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 		Drawable bg = sim.getAssets().getSkin().getDrawable(Textures.BG_TL);
 		Drawable bgT = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
 		Drawable bgL = sim.getAssets().getSkin().getDrawable(Textures.BG_L);
-		Drawable bgBar = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
+		Drawable bgBar = sim.getAssets().getSkin().getDrawable(Textures.BG_TBAR);
 		Drawable bgSmall = sim.getAssets().getSkin().getDrawable(Textures.BG_T_SMALL);
 
 		Drawable select = sim.getAssets().getSkin().getDrawable(Textures.BG_S_T);
-		Drawable energy = sim.getAssets().getSkin().getDrawable(Textures.laser);
+		Drawable energy = sim.getAssets().getSkin().getDrawable(Textures.SUPER);
 		Drawable full = sim.getAssets().getSkin().getDrawable(Textures.bullet);
 		life = new Image(sim.getAssets().getSkin().getDrawable(Textures.GUILife100));
 		currentWeapon = new LabelledImage(sim.getAssets().getSkin().getDrawable(Textures.gun),new Label("0",skin, EngineValues.labelStyle),tileSize*2,tileSize*2);
@@ -51,7 +51,7 @@ public class SushiHeroInfo extends Table implements HeroInfo{
 
 		weaponTable = new Table();
 		int size = Constants.weapons.size;
-		bar = new EnergyBar(bgBar,tileSize*size*0.98f,tileSize*0.95f,energy,full);
+		bar = new EnergyBar(bgBar,tileSize*size*0.96f,tileSize*0.6f,energy,full);
 		for (DropType w : Constants.weapons) {
 			final Weapon we = WeaponFactory.createWeapon(w);
 			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize,tileSize);
