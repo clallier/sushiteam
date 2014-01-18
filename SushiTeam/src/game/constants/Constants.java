@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
-	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, NextLevel, TriggerPoint};
+	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, TriggerPoint};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 

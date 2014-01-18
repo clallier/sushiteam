@@ -4,7 +4,6 @@ import engine.render.OrientedAnim;
 import game.behavior.AnimSwapper;
 import game.behavior.collision.collectable.WeaponContainer;
 import game.behavior.consumable.Barricade;
-import game.behavior.consumable.Consumable;
 import game.behavior.consumable.MineLauncher;
 import game.behavior.consumable.Pheromon;
 import game.behavior.consumable.Revive;

@@ -1,7 +1,7 @@
 package game.entity;
 
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
+import java.util.ArrayList;
+
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -9,13 +9,15 @@ import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
+import engine.message.AnimInfo;
 import engine.message.BaseMessage;
+import engine.message.ShowAnimation;
+import engine.message.ShowTransition;
 import engine.render.OrientedAnim;
 import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.constants.Constants.CollideType;
 import game.constants.Models;
-import game.message.DestroyWall;
 import game.message.SushiMessageType;
 
 
@@ -23,9 +25,6 @@ public class Door extends Entity {
 	boolean outDoor;
 	OrientedTextureRenderer r;
 	AnimSwapper swapper;
-	enum State {closed, opened, closing, opening};
-	State currentState = State.closed;
-	State oldState;
 	
 	public Door(boolean outDoor) {
 		super();
@@ -61,36 +60,43 @@ public class Door extends Entity {
 		anims.put("closing", Models.doorClosing);
 		anims.put("opening", Models.doorOpening);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-
 		r.setTexture(Models.doorClosed);
-		swapper.switchAnim("closed", 1);
-	}
-	@Override
-	public boolean sendMessage(BaseMessage msg) {
-		super.sendMessage(msg);
-		if(msg.messageType == SushiMessageType.DestroyWall){
-			DestroyWall w = (DestroyWall) msg;
-			Rectangle a = w.area;
-			Vector2 v = getRelativePosition();
-			System.out.println(v + " " + a);
-			if(a.x <= v.x && a.width+a.x >= v.x){
-				if(a.y <= v.y && a.height + a.y >= v.y){
-					oldState = currentState;
-					currentState = State.opening;
-				}
-			}
-			return true;
-		}
-		return false;
+		
+		if(outDoor)
+			swapper.handleMessage(new ShowAnimation(getId(),"closed", 1));
+		else 
+			swapper.handleMessage(new ShowAnimation(getId(),"opened", 1));
 	}
 	
 	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-		
-		if(currentState == State.opening && currentState != oldState) {
-			swapper.switchAnim("opening", 1);
-			oldState = currentState;
+	public boolean sendMessage(BaseMessage msg) {
+		super.sendMessage(msg);
+		if(msg.messageType == SushiMessageType.EndOfLevel){
+			if(outDoor)	openDoor();
+			return true;
 		}
+		
+		if(msg.messageType == SushiMessageType.StartOfLevel){
+			if(!outDoor)closeDoor();
+			return true;
+		}
+		
+		return false;
+	}
+	
+	public void openDoor() {
+		ArrayList<AnimInfo> a = new ArrayList<AnimInfo>();
+		a.add(new AnimInfo("opening", 1));
+		a.add(new AnimInfo("opened", -1));
+		swapper.handleMessage(new ShowTransition(getId(), a));
+		getBody().setActive(false);
+	}
+	
+	public void closeDoor() {
+		ArrayList<AnimInfo> a = new ArrayList<AnimInfo>();
+		a.add(new AnimInfo("closing", 1));
+		a.add(new AnimInfo("closed", -1));
+		swapper.handleMessage(new ShowTransition(getId(), a));
+		getBody().setActive(true);
 	}
 }

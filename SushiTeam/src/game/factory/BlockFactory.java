@@ -42,8 +42,15 @@ public class BlockFactory {
 		}
 		
 		// NextMap 16*32
-		else if(c == Block.NextLevel) {
+		else if(c == Block.OutDoor) {
 			e = sim.registerEntity(new Door(true), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+			sim.addObstacle((Door)e);
+		}
+		
+		else if(c == Block.InDoor) {
+			e = sim.registerEntity(new Door(false), 
 					tileX*s + s/2, 
 					tileY*s + s/2);
 			sim.addObstacle((Door)e);

@@ -31,9 +31,10 @@ import game.factory.DropFactory;
 import game.factory.WaveFactory;
 import game.gui.WaveGUI;
 import game.levels.GameLevel;
-import game.message.DestroyWall;
+import game.message.EndOfLevel;
 import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
+import game.message.StartOfLevel;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
 
@@ -50,7 +51,8 @@ public class WaveController extends Entity {
 	WaveCondition endCondition;
 	int waveId = 0;
 	int score = 0;
-	Boolean isDone = false; 
+	Boolean isStarted = false;
+	Boolean isDone = false;
 	
 	protected float chainModifierTime = Constants.chainReleaseTime;
 	protected float chainModifier = 0;
@@ -89,7 +91,7 @@ public class WaveController extends Entity {
 				}
 				
 				// next level zone
-				else if (currentLevel.getMap().get(j, i) == Block.NextLevel.ordinal()) {
+				else if (currentLevel.getMap().get(j, i) == Block.OutDoor.ordinal()) {
 					wallToDestroy.add(new Rectangle(i*s, j*s, s, s));
 				}
 			}
@@ -203,10 +205,8 @@ public class WaveController extends Entity {
 		isDone = true;
 		System.out.println("EOLvl");
 		
-		for(Rectangle area : wallToDestroy) {
-			mSimController.sendMessage(new DestroyWall(area));
-			mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
-		}
+		mSimController.sendMessage(new EndOfLevel());
+		mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
 		
 		//mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
 		//	0, 0.2f, -2);
@@ -217,6 +217,9 @@ public class WaveController extends Entity {
 	}
 
 	public void next() {
+		if(isStarted == false)
+			mSimController.sendMessage(new StartOfLevel());
+		
 		// nothing to spawn in this case
 		if(waveId >= currentLevel.getWaveCount()) return;
 		// end of wave drop 
@@ -299,7 +302,7 @@ public class WaveController extends Entity {
 		
 		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
 		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;
-		//DropFactory.createDrop(mSimController, d, x, y);
+		DropFactory.createDrop(mSimController, d, x, y);
 		mSimController.sendMessage(new PlaySound(Sounds.drop));
 	}
 

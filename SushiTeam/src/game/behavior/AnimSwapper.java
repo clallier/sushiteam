@@ -10,7 +10,6 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.message.AnimInfo;
 import engine.message.BaseMessage;
-import engine.message.MessageType;
 import engine.message.ShowAnimation;
 import engine.message.ShowTransition;
 import engine.render.OrientedAnim;
