@@ -7,8 +7,12 @@ import game.Ammo;
 import game.behavior.weapon.Weapon;
 
 public abstract class Consumable extends Weapon{
-	int number = 0;
+	int number = 1;
 
+	public void select(){
+		fire();
+	}
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);

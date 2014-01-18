@@ -79,8 +79,6 @@ public class ConsoBox extends Box{
 	}
 	
 	public void setWeapon(Weapon w){
-		Consumable c = (Consumable) w ;
-		c.add(1);
 		container.setWeapon(w);
 		container.setPrimary(false);
 		if(r != null)

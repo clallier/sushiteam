@@ -1,14 +1,18 @@
 package game.behavior;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.utils.ObjectMap;
 
 import engine.SimulationController;
 import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
+import engine.message.AnimInfo;
 import engine.message.BaseMessage;
 import engine.message.MessageType;
 import engine.message.ShowAnimation;
+import engine.message.ShowTransition;
 import engine.render.OrientedAnim;
 
 public class AnimSwapper extends Behavior{
@@ -16,6 +20,8 @@ public class AnimSwapper extends Behavior{
 	ObjectMap<String, OrientedAnim> animations = new ObjectMap<String, OrientedAnim>();
 	ObjectMap<String,OrientedAnim> mods = new ObjectMap<String, OrientedAnim>();
 	
+	ArrayList<AnimInfo> transition = new ArrayList<AnimInfo>();
+
 	String current = null;
 	public int count;
 	
@@ -41,17 +47,27 @@ public class AnimSwapper extends Behavior{
 
 	@Override
 	public boolean handleMessage(BaseMessage msg) {
-		if(msg.messageType == MessageType.switchAnim){
+		if(msg instanceof ShowAnimation){
 			ShowAnimation s = (ShowAnimation) msg;
 			switchAnim(s.state,s.count);
+		}
+		if(msg instanceof ShowTransition){
+			ShowTransition s = (ShowTransition) msg;
+			setTransition(s.transition);
 		}
 		return false;
 	}
 
-	public void switchAnim(String state, int count) {
+	private void setTransition(ArrayList<AnimInfo> transition) {
+		this.transition.clear(); //Override current anim
+		this.transition=transition;
+		next();
+	}
+
+	private void switchAnim(String state, int count) {
 		if(this.count > 0)
 			return;
-		if(count > 0)
+		
 			this.count = count;
 		if(state != current){
 			current = state;
@@ -82,9 +98,27 @@ public class AnimSwapper extends Behavior{
 	public void update(float dTime) {
 		OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
 		if(count > 0 && b.animCounter >= count){
-			count = -1;
-			switchAnim("default", -1);
+			next();
 		}
 	}
 
+	private void next() {
+		AnimInfo i = getNextAnim();
+		System.out.println(transition + "next anim" + i);
+		count = -1;
+		switchAnim(i.state, i.count);		
+}
+
+	private AnimInfo getNextAnim() {
+		if(transition.isEmpty())
+			return new AnimInfo("default", -1);
+		else{
+			AnimInfo i = transition.remove(0);
+			if(i.count < 0){
+				//Infinite loop in transition => clear transition?
+				transition.clear();
+			}
+			return i;
+		}
+	}
 }

@@ -114,6 +114,7 @@ public class SushiHero extends Hero implements HeatActor{
 
 		for (DropType t : Constants.consumables) {
 			Weapon w = WeaponFactory.createConso(t);
+			createBehavior(w);
 			inventory.put(w.getName(), (Consumable) w);
 		}
 		
@@ -169,6 +170,9 @@ public class SushiHero extends Hero implements HeatActor{
 			checkCheat();
 		if(current.usesAmmo() && current.getAmmo().getAmmo() <=0){
 			//No more ammo switch to backup
+			switchWeapon(backup);
+		}
+		if(current instanceof Consumable && ((Consumable) current).getNumber() <= 0){ //TODO AMMO!
 			switchWeapon(backup);
 		}
 	}
@@ -246,7 +250,14 @@ public class SushiHero extends Hero implements HeatActor{
 		}else
 			ccp = false;
 	}
+	
 
+	public void useConso(String name) {
+		Consumable c = inventory.get(name);
+		if(c.getNumber() > 0)
+			switchWeapon(c);
+		c.select();
+	}
 
 	public void addWeapon(Weapon weapon) {
 		if(!weapons.containsKey(weapon.getName())){
