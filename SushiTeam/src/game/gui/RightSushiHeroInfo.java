@@ -31,7 +31,6 @@ public class RightSushiHeroInfo extends Table implements HeroInfo{
 		initRightGUI();
 	}
 
-
 	private void initRightGUI() {
 		Skin skin = sim.getSimulationRenderer().getSkin();
 		Drawable bg = sim.getAssets().getSkin().getDrawable(Textures.BG_T);
@@ -41,15 +40,15 @@ public class RightSushiHeroInfo extends Table implements HeroInfo{
 			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize,tileSize*2);
 			SushiButton wb = new SushiButton(bg,img,select,tileSize,tileSize,new Runnable() {
 				public void run() {
-					
+					hero.useConso(we.getName());
 				}
 			});
 			weapons.put(we.getName(), img);
 			add(wb).width(tileSize*2).height(tileSize*2);
 		}
 	}
+	
 	public float test = 0;
-
 	@Override
 	public void update(float dt) {
 		for (Consumable w : hero.inventory.values()) {

@@ -1,5 +1,7 @@
 package game.behavior;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.math.Vector2;
 
 import engine.behavior.Behavior;
@@ -7,6 +9,7 @@ import engine.message.BaseMessage;
 import engine.message.InputMessage;
 import engine.message.MessageType;
 import engine.message.ShowAnimation;
+import engine.message.ShowTransition;
 import game.message.SpeedStimMsg;
 import game.message.SushiMessageType;
 

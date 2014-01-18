@@ -16,26 +16,35 @@ public abstract class Placable extends Consumable{
 	protected float pad = 2*SushiController.TILE_SIZE;
 	public float angleOffset = 0;
 
-	@Override
-	protected boolean fire() {
-		if(selected){
-			if(use()){
-				mEntity.removeBehavior(this);
-				model.destroy();
-				return true;
-			}
-		}else{
+	public void select(){
+		if(getNumber() > 0){
 			selected = true;
 			model = getModel();
 			mSimController.registerEntity(model, new Vector2());
 			model.getRenderer().setColor(grey);
 			model.getBody().setActive(false);
 			preview();
-			return false;
+		}
+	}
+
+	@Override
+	protected boolean fire() {
+		if(selected){
+			if(use()){
+				if(getNumber() <= 0){
+					deselect();
+				}
+				return true;
+			}
 		}
 		return false;
 	}
 
+
+	private void deselect() {
+		selected = false;
+		model.destroy();
+	}
 
 	@Override
 	protected boolean use() {
@@ -45,7 +54,6 @@ public abstract class Placable extends Consumable{
 		model.setLocalTransform(pos, mEntity.getAngle()+angleOffset);
 		if(e.isObstacle())
 			mSimController.addObstacle(e);
-
 		return true;
 	}
 
@@ -53,7 +61,6 @@ public abstract class Placable extends Consumable{
 
 	public Vector2 getPosition(){
 		Vector2 grid = mEntity.getRelativePosition();
-	
 		double cos = MathUtils.cos(mEntity.getAngle());
 		double sin = MathUtils.sin(mEntity.getAngle());
 		grid.x += (pad)*cos;
@@ -65,6 +72,7 @@ public abstract class Placable extends Consumable{
 	}
 
 	private void preview() {
+		System.out.println("test preview");
 		model.updateOrient(mEntity.getAngle());
 		model.setLocalTransform((getPosition()), mEntity.getAngle()+angleOffset);
 	}

@@ -106,7 +106,8 @@ public class LeftSushiHeroInfo extends Table implements HeroInfo{
 				img.label.setText("--");
 		}
 		SushiButton b = weapons.get(current.getName());
-		b.setSelected(true);
+		if(b != null)
+			b.setSelected(true);
 		LabelledImage img = currentWeapon;
 		img.image.setDrawable(sim.getAssets().getSkin().getDrawable(current.getTexture()));
 		if(current.usesAmmo())
