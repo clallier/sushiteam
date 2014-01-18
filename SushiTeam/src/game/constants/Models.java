@@ -57,6 +57,7 @@ public class Models {
 	public static OrientedAnim acidPuddle;
 	
 	public static OrientedAnim turret;
+	public static OrientedAnim doorOpened, doorClosed, doorOpening, doorClosing;
 
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
@@ -264,6 +265,13 @@ public class Models {
 		E = S = N = W = new Vector2(-5,-4);
 		turret = new OrientedAnim(Anims.turretB, Anims.turretF, Anims.turretR, Anims.turretL);
 		turret.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
+		//doors
+		E = S = N = W = new Vector2(0, 0);
+		doorOpened = new OrientedAnim(Anims.doorOpened);
+		doorClosed = new OrientedAnim(Anims.doorClosed);
+		doorOpening = new OrientedAnim(Anims.doorOpening);
+		doorClosing = new OrientedAnim(Anims.doorClosing);
 	}
 
 }

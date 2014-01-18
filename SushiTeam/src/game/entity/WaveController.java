@@ -299,7 +299,7 @@ public class WaveController extends Entity {
 		
 		float x = MathUtils.random.nextFloat()*dropZone.width+dropZone.x;
 		float y = MathUtils.random.nextFloat()*dropZone.height+dropZone.y;
-		DropFactory.createDrop(mSimController, d, x, y);
+		//DropFactory.createDrop(mSimController, d, x, y);
 		mSimController.sendMessage(new PlaySound(Sounds.drop));
 	}
 

@@ -75,7 +75,11 @@ public class Anims {
 	minigunCrate, launcherCrate, shotgunCrate, smgCrate, barricadeCrate, 
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
+	public static Anim doorOpened = null, doorClosed = null, doorOpening = null, doorClosing = null;
+	
 	public static int speed = 125;
+	
+	
 	public static void load(Assets a){
 		Array<String> array = new Array<String>();
 		
@@ -539,6 +543,29 @@ public class Anims {
 		turretL = new Anim(a, Textures.turretL);
 		turretR = new Anim(a, Textures.turretR);
 		turretF = new Anim(a, Textures.turretF);
-		turretB = new Anim(a, Textures.turretB);;
+		turretB = new Anim(a, Textures.turretB);
+	
+		// Doors
+		doorOpened = new Anim(a, Textures.door5);
+		doorClosed = new Anim(a, Textures.door0);
+		array.add(Textures.door0); 
+		array.add(Textures.door1);
+		array.add(Textures.door2);
+		array.add(Textures.door3);
+		array.add(Textures.door4);
+		array.add(Textures.door5);
+		doorOpening = new Anim(a,	array, 300);  
+		array.clear();
+		
+		array.add(Textures.door5); 
+		array.add(Textures.door4);
+		array.add(Textures.door3);
+		array.add(Textures.door2);
+		array.add(Textures.door1);
+		array.add(Textures.door0);
+		doorClosing = new Anim(a,	array, 300);  
+		array.clear();
+		
+		
 	}
 }
