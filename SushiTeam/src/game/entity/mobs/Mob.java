@@ -6,15 +6,10 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
-import com.badlogic.gdx.utils.Array;
-
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.entity.Notification;
 import engine.fsm.FSM;
-import engine.fsm.transition.AlwaysTrue;
-import engine.fsm.transition.ComposedTransition;
-import engine.fsm.transition.Transition;
 import engine.render.OrientedAnim;
 import game.SushiController;
 import game.behavior.AnimSwapper;
@@ -35,14 +30,8 @@ import game.constants.Textures;
 import game.entity.WaveController;
 import game.gui.MobGUI;
 import game.message.GameScoreMsg;
-import game.state.ExecSkill;
 import game.state.HeatmapMotion;
 import game.state.MoveState;
-import game.state.StickTarget;
-import game.transition.CooldownReady;
-import game.transition.HeroTargeted;
-import game.transition.TargetFound;
-import game.transition.TargetLost;
 
 public abstract class Mob extends Entity implements HeatActor{
 	

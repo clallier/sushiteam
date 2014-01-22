@@ -7,5 +7,6 @@ public enum SushiMessageType implements IMessageType {
     Pheromone, 
     Interact,
     DestroyWall,
-    Damage, RallyPoint, Score, speedStim, GameScore, WeaponSpecial, MobCollide, killCount
+    Damage, RallyPoint, Score, speedStim, GameScore, WeaponSpecial, MobCollide, killCount,
+    StartOfLevel, EndOfLevel
 }

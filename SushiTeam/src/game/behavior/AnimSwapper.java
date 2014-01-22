@@ -10,7 +10,6 @@ import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.message.AnimInfo;
 import engine.message.BaseMessage;
-import engine.message.MessageType;
 import engine.message.ShowAnimation;
 import engine.message.ShowTransition;
 import engine.render.OrientedAnim;
@@ -19,18 +18,18 @@ public class AnimSwapper extends Behavior{
 
 	ObjectMap<String, OrientedAnim> animations = new ObjectMap<String, OrientedAnim>();
 	ObjectMap<String,OrientedAnim> mods = new ObjectMap<String, OrientedAnim>();
-
+	
 	ArrayList<AnimInfo> transition = new ArrayList<AnimInfo>();
 
 	String current = null;
 	public int count;
-
+	
 	public AnimSwapper(ObjectMap<String, OrientedAnim> anims){
 		for (String k : anims.keys()) {
 			animations.put(k, new OrientedAnim(anims.get(k)));
 		}
 	}
-
+	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -68,7 +67,7 @@ public class AnimSwapper extends Behavior{
 		if(this.count > 0)
 			return;
 		
-		this.count = count;
+			this.count = count;
 		if(state != current){
 			current = state;
 			OrientedTextureRenderer b = (OrientedTextureRenderer) mEntity.getRenderer();
@@ -84,10 +83,10 @@ public class AnimSwapper extends Behavior{
 	public void setMod(String m,OrientedAnim a){
 		mods.put(m, a);
 		if(current != null)
-			animations.get(current).setTextureMod(m, a);
+		animations.get(current).setTextureMod(m, a);
 		switchToDefault();
 	}
-
+	
 	private void switchMods(OrientedAnim to) {
 		for (String k : mods.keys()) {
 			to.setTextureMod(k, mods.get(k));
@@ -107,7 +106,7 @@ public class AnimSwapper extends Behavior{
 		System.out.println(transition + "next anim" + i);
 		count = -1;
 		switchAnim(i.state, i.count);		
-	}
+}
 
 	private AnimInfo getNextAnim() {
 		if(transition.isEmpty())
