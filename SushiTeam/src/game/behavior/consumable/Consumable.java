@@ -16,7 +16,6 @@ public abstract class Consumable extends Weapon{
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		setUseAmmo(false);
 	}
 
 	@Override
@@ -26,7 +25,7 @@ public abstract class Consumable extends Weapon{
 
 	@Override
 	public float getShotPerSec() {
-		return 1;
+		return 5;
 	}
 
 	@Override
