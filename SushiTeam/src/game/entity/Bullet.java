@@ -31,7 +31,7 @@ public class Bullet extends Projectile{
 	}
 	@Override
 	protected void initFixture() {
-		setSize(.8f, 0.4f);
+		setSize(.8f, 0.3f);
 
 		FixtureDef fixBullet = new FixtureDef();
 		PolygonShape c = new PolygonShape();

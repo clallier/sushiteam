@@ -32,7 +32,7 @@ public class GameScene extends Scene{
 	private WaveController waves;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl;
-	
+
 	public GameScene(SimulationController c) {
 		super(c);
 	}
@@ -52,8 +52,8 @@ public class GameScene extends Scene{
 
 	private void initLvl() {
 		mCurrentLevel = Scenario.getNext();
-		// use the Game level to init the SimulationMap 
-		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
+		// use the Game level to init the SimulationMap
+		SimulationMap m = (SimulationMap) getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
 
 		// use the Game level to generate waves 
 		if(Constants.wavesActive){
@@ -65,28 +65,29 @@ public class GameScene extends Scene{
 	private void initTriggers() {
 		//exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
 	}
-	
-	public void nextLvl(){
-		pos.add(new Vector2(getSim().WORLD_W,0));
-		lastLvl = registered;
-		registered = new ArrayList<Entity>();
-		initLvl();
-		cam.startTransition(pos, new Runnable() {
-			
-			@Override
-			public void run() {
-				for (Entity e : lastLvl) {
-					e.destroy();
+
+	public void nextLvl(GameLevel current){
+		if(current == mCurrentLevel){
+			pos.add(new Vector2(getSim().WORLD_W,0));
+			lastLvl = registered;
+			registered = new ArrayList<Entity>();
+			initLvl();
+			cam.startTransition(pos, new Runnable() {
+				@Override
+				public void run() {
+					for (Entity e : lastLvl) {
+						e.destroy();
+					}
 				}
-			}
-		});
+			});
+		}
 	}
-	
+
 	private void initPlayers() {
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
 			InputData in;
-			
+
 			if (EngineValues.controlDebug) {
 				EngineValues.language = lang.fr;
 				in = new InputData(0, InputType.Keyboard);
@@ -95,7 +96,7 @@ public class GameScene extends Scene{
 			} else {
 				in = new InputData(0, InputType.Keyboard);
 			}
-			
+
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
 					getSim().WORLD_W / 2, 
 					getSim().WORLD_H / 2),
@@ -154,9 +155,13 @@ public class GameScene extends Scene{
 		GlobalVariables.score = score;
 		getSim().switchScene("Score", true);
 	}
-	
+
 	public FollowCam getCam() {
 		return cam;
 	}
-	
+
+	public GameLevel getCurrentLevel() {
+		return mCurrentLevel;
+	}
+
 }

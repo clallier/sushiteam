@@ -8,7 +8,7 @@ public class Ammo {
 		return type;
 	}
 
-	public enum AmmoType {Bullet,Energy,Oil,Shell,Rocket};
+	public enum AmmoType {Bullet,Energy,Oil,Shell,Rocket, Consumable};
 
 
 	AmmoType type;
@@ -55,8 +55,8 @@ public class Ammo {
 		}
 	}
 
-	public boolean addCharger(){
-		current+=capacity/4;
+	public boolean addCharger(int n){
+		current+=1;
 		return true;
 	}
 
@@ -79,5 +79,9 @@ public class Ammo {
 			return 1;
 		float c = current;
 		return c/capacity;
+	}
+
+	public int getCapacity() {
+		return capacity;
 	}
 }

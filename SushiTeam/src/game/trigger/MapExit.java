@@ -6,15 +6,17 @@ import engine.SimulationController;
 import engine.entity.RectArea;
 import engine.trigger.PositionTrigger;
 import game.SushiController;
+import game.levels.GameLevel;
 import game.scene.GameScene;
 
 
 public class MapExit extends PositionTrigger{
 	private GameScene scene;
-
+	public GameLevel current = null;
 	public MapExit(GameScene scene, Vector2 pos, Target tar) {
-		super(new RectArea(SushiController.TILE_SIZE*2f,SushiController.TILE_SIZE*1), pos, tar);
+		super(new RectArea(SushiController.TILE_SIZE,SushiController.TILE_SIZE), pos, tar);
 		this.scene = scene;
+		current = scene.getCurrentLevel();
 	}
 	
 	@Override    
@@ -24,7 +26,12 @@ public class MapExit extends PositionTrigger{
 
 	@Override
 	public void exec() {
-		this.scene.nextLvl();
+		this.scene.nextLvl(current);
 	}
 
+	@Override
+	public void run() {
+		super.run();
+	}
+	
 }

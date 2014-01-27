@@ -14,7 +14,7 @@ public class SushiHeroesGUI extends HeroesGUI {
 		Linfo = new LeftSushiHeroInfo((SushiHero) mSimController.getPlayers().get(0), mSimController);
 		Rinfo = new RightSushiHeroInfo((SushiHero) mSimController.getPlayers().get(0), mSimController);
 		layout.add(Linfo);
-		layout.add(Rinfo);
+		layout.add(Rinfo).padLeft(64).padBottom(64);
 		layout.setPosition(0, EngineValues.screenh/2-64);
 
 	}

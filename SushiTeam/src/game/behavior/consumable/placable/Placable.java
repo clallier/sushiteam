@@ -17,7 +17,7 @@ public abstract class Placable extends Consumable{
 	public float angleOffset = 0;
 
 	public void select(){
-		if(getNumber() > 0){
+		if(canFire()){
 			selected = true;
 			model = getModel();
 			mSimController.registerEntity(model, new Vector2());
@@ -31,7 +31,7 @@ public abstract class Placable extends Consumable{
 	protected boolean fire() {
 		if(selected){
 			if(use()){
-				if(getNumber() <= 0){
+				if(getAmmo().isEmpty()){
 					deselect();
 				}
 				return true;
@@ -44,6 +44,7 @@ public abstract class Placable extends Consumable{
 	private void deselect() {
 		selected = false;
 		model.destroy();
+		model = null;
 	}
 
 	@Override
@@ -77,6 +78,16 @@ public abstract class Placable extends Consumable{
 		model.setLocalTransform((getPosition()), mEntity.getAngle()+angleOffset);
 	}
 
+	@Override
+	public void onDisabled() {
+		super.onDisabled();
+		if(model != null){
+			model.destroy();
+			model = null;
+			selected = false;
+		}
+	}
+	
 	@Override
 	public void update(float dTime) {
 		super.update(dTime);

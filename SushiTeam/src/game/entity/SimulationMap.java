@@ -54,9 +54,7 @@ public class SimulationMap extends Entity {
 	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
-		// TODO Auto-generated method stub
 		super.init(id, simController, pos);
-
 	}
 
 	@Override

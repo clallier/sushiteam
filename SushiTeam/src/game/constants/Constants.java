@@ -115,7 +115,7 @@ public class Constants {
 	public static final int shellAmmo = 40;
 	public static final int oilAmmo = 250;
 	public static final int rocketAmmo = 20;
-	public static final int laserAmmo = 600;
+	public static final int laserAmmo = 400;
 	
 	public static final float rate = 1f;
 	public static final float HasteAuraSpeed = 1.5f;

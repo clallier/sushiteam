@@ -1,4 +1,3 @@
-
 package game.state;
 
 import engine.entity.Entity;

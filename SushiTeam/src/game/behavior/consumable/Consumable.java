@@ -4,15 +4,15 @@ import engine.SimulationController;
 import engine.entity.Entity;
 import engine.render.HotPoint;
 import game.Ammo;
+import game.Ammo.AmmoType;
 import game.behavior.weapon.Weapon;
 
 public abstract class Consumable extends Weapon{
-	int number = 1;
 
 	public void select(){
 		fire();
 	}
-	
+
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
@@ -30,24 +30,23 @@ public abstract class Consumable extends Weapon{
 
 	@Override
 	protected Ammo initAmmo() {
-		return null;
+		return new Ammo(AmmoType.Consumable, 10, 1);
 	}
 
 	@Override
 	protected int getAmmoConsumed(float dt) {
-		return 0;
+		return 1;
 	}
 
 	@Override
 	protected boolean fire() {
-		if(number > 0){
-			if(use()){
-				number--;
-				return true;
-			}
+		if(use()){
+			return true;
 		}
 		return false;
 	}
+
+
 
 	@Override
 	public void specialOff() {
@@ -60,13 +59,6 @@ public abstract class Consumable extends Weapon{
 
 	protected abstract boolean use();
 
-	public int getNumber() {
-		// TODO Auto-generated method stub
-		return number;
-	}
 
-	public void add(int n) {
-		number +=n;	
-	}
 
 }

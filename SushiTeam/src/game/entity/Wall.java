@@ -81,10 +81,8 @@ public class Wall extends Entity {
 			DestroyWall w = (DestroyWall) msg;
 			Rectangle a = w.area;
 			Vector2 v = getRelativePosition();
-			System.out.println(v + " " + a);
 			if(a.x <= v.x && a.width+a.x >= v.x){
 				if(a.y <= v.y && a.height + a.y >= v.y){
-					System.out.println("destroy");
 					destroy();
 				}
 			}
@@ -106,7 +104,7 @@ public class Wall extends Entity {
 		fixture.restitution 		= .2f;
 		getBody().createFixture(fixture);
 		getBody().setType(BodyType.KinematicBody);
-		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE);
+		setSize(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 	}
 	
 	@Override

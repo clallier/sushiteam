@@ -3,6 +3,7 @@ package game.gui;
 import java.util.Collection;
 import java.util.HashMap;
 
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -57,7 +58,7 @@ public class LeftSushiHeroInfo extends Table implements HeroInfo{
 		bar = new EnergyBar(bgBar,tileSize*size*0.96f,tileSize*0.6f,energy,full);
 		for (DropType w : Constants.weapons) {
 			final Weapon we = WeaponFactory.createWeapon(w);
-			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize	,tileSize);
+			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize/2	,tileSize);
 			SushiButton wb = new SushiButton(bgSmall,img,select,tileSize,tileSize,new Runnable() {
 				public void run() {
 					hero.switchWeapon(we.getName());
@@ -96,15 +97,24 @@ public class LeftSushiHeroInfo extends Table implements HeroInfo{
 			weapon.setVisible(false);
 			weapon.setSelected(false);
 		}
+		
 		for (Weapon weapon : weaponList) {
 			SushiButton b = weapons.get(weapon.getName());
 			b.setVisible(true);
 			LabelledImage img = (LabelledImage) b.fg;
-			if(weapon.usesAmmo())
+			if(weapon.usesAmmo()){
+				if(weapon.getAmmo().isEmpty()){
+					b.setSelected(false);
+					b.setTouchable(Touchable.disabled);
+				}else{
+					b.setTouchable(Touchable.enabled);
+				}
 				img.label.setText(""+weapon.getAmmo().getAmmo());
+			}
 			else
 				img.label.setText("--");
 		}
+		
 		SushiButton b = weapons.get(current.getName());
 		if(b != null)
 			b.setSelected(true);

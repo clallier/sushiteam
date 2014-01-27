@@ -30,7 +30,7 @@ public class WeaponContainer extends Collectable{
 				if(w.getAmmo().isFull()){
 					mSimController.registerEntity(new BouncingNotification("Full",2000),mEntity.getRelativePosition());
 				}else{
-					w.getAmmo().addCharger();
+					w.getAmmo().addCharger(w.getAmmo().getCapacity()/4);
 				}
 		}
 		else
@@ -40,7 +40,6 @@ public class WeaponContainer extends Collectable{
 		removePressNotif();
 		heroes.clear();
 		return true;
-
 	}
 
 	public Weapon getWeapon() {

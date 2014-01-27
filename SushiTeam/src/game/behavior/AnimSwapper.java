@@ -103,7 +103,6 @@ public class AnimSwapper extends Behavior{
 
 	private void next() {
 		AnimInfo i = getNextAnim();
-		System.out.println(transition + "next anim" + i);
 		count = -1;
 		switchAnim(i.state, i.count);		
 }

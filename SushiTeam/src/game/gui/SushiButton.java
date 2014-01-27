@@ -28,16 +28,13 @@ public class SushiButton extends BGActor{
 	}
 	
 	public class ButtonListener extends ClickListener{
-		@Override
-		public void clicked(InputEvent event, float x, float y) {
-			super.clicked(event, x, y);
-			onClick.run();
-		}
+	
 		
 		@Override
 		public boolean touchDown(InputEvent event, float x, float y,
 				int pointer, int button) {
 			toggle(true);
+			onClick.run();
 			return super.touchDown(event, x, y, pointer, button);
 			
 		}
@@ -45,7 +42,6 @@ public class SushiButton extends BGActor{
 		public void touchUp(InputEvent arg0, float arg1, float arg2, int arg3,
 				int arg4) {
 			toggle(false);
-			super.touchUp(arg0, arg1, arg2, arg3, arg4);
 		}
 		
 		

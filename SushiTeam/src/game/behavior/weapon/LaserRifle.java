@@ -55,6 +55,7 @@ public class LaserRifle extends Weapon{
 	public float loadingTime = 0;
 	public float loadingMax = 500;
 	EnergySphere loadingSphere;
+	private int sphereAmmo = 50;
 
 	@Override
 	protected boolean fire() {
@@ -72,6 +73,7 @@ public class LaserRifle extends Weapon{
 			float sin = MathUtils.sin(mEntity.getAngle());
 			Vector2 vel = new Vector2((float)(spherePower*cos),(float)(spherePower*sin));
 			loadingSphere.release(ttl,vel);
+			getAmmo().rmAmmo(sphereAmmo );
 			loadingSphere = null;
 		}
 		return true;

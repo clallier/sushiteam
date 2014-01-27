@@ -115,6 +115,7 @@ public class SushiHero extends Hero implements HeatActor{
 		for (DropType t : Constants.consumables) {
 			Weapon w = WeaponFactory.createConso(t);
 			createBehavior(w);
+			w.disable(true);
 			inventory.put(w.getName(), (Consumable) w);
 		}
 		
@@ -168,11 +169,8 @@ public class SushiHero extends Hero implements HeatActor{
 		
 		if(Constants.cheatEnabled)
 			checkCheat();
-		if(current.usesAmmo() && current.getAmmo().getAmmo() <=0){
+		if(current.usesAmmo() && current.getAmmo().isEmpty()){
 			//No more ammo switch to backup
-			switchWeapon(backup);
-		}
-		if(current instanceof Consumable && ((Consumable) current).getNumber() <= 0){ //TODO AMMO!
 			switchWeapon(backup);
 		}
 	}
@@ -182,13 +180,12 @@ public class SushiHero extends Hero implements HeatActor{
 			switchWeapon(weapons.get(newWeapon));
 	}
 
-
 	public void switchWeapon(Weapon newWeapon) {
 		Weapon last = current;
 		current = newWeapon;
 		swapper.setMod("weapon", current.getOrientedTexture());
-		last.disabled = true;
-		current.disabled = false;
+		last.disable(true);
+		current.disable(false);
 	}
 
 	private void updateLight(float dt) {
@@ -225,7 +222,7 @@ public class SushiHero extends Hero implements HeatActor{
 		}
 		if(Gdx.input.isKeyPressed(Keys.F)){
 			if(current.usesAmmo())
-				getCurrentWeapon().getAmmo().addCharger();
+				getCurrentWeapon().getAmmo().addCharger(getCurrentWeapon().getAmmo().getCapacity());
 		}
 
 		if(Gdx.input.isKeyPressed(Keys.B)){
@@ -254,7 +251,7 @@ public class SushiHero extends Hero implements HeatActor{
 
 	public void useConso(String name) {
 		Consumable c = inventory.get(name);
-		if(c.getNumber() > 0)
+		if(!c.getAmmo().isEmpty())
 			switchWeapon(c);
 		c.select();
 	}
@@ -268,7 +265,7 @@ public class SushiHero extends Hero implements HeatActor{
 	}
 
 	public void addObject(Consumable weapon) {
-		inventory.get(weapon.getName()).add(weapon.getNumber());
+		inventory.get(weapon.getName()).getAmmo().addCharger(1);
 	}
 
 	public void setA(boolean a){

@@ -38,7 +38,7 @@ public abstract class Weapon extends Behavior{
 	public HotPoint firePoint;
 	private boolean toggled;
 	private Ammo ammo;
-	public boolean disabled = false;
+	private boolean disabled = false;
 	private boolean useAmmo = true;
 	private boolean primary = true;
 	public boolean special = false;
@@ -206,6 +206,10 @@ public abstract class Weapon extends Behavior{
 
 	}
 
+	public void onDisabled(){
+		
+	}
+	
 	public void	onUpdateWhileToggled(float dt){
 		if(mEntity == null || mSimController == null)
 			return;
@@ -337,6 +341,9 @@ public abstract class Weapon extends Behavior{
 		return getClass().getSimpleName();
 	}
 
-
+	public void disable(boolean disabled){
+		this.disabled = disabled;
+		onDisabled();
+	}
 
 }

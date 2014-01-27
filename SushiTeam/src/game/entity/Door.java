@@ -14,11 +14,14 @@ import engine.message.BaseMessage;
 import engine.message.ShowAnimation;
 import engine.message.ShowTransition;
 import engine.render.OrientedAnim;
+import engine.trigger.PositionTrigger.Target;
 import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.constants.Constants.CollideType;
 import game.constants.Models;
 import game.message.SushiMessageType;
+import game.scene.GameScene;
+import game.trigger.MapExit;
 
 
 public class Door extends Entity {
@@ -62,10 +65,12 @@ public class Door extends Entity {
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		r.setTexture(Models.doorClosed);
 		
-		if(outDoor)
+		if(outDoor){
 			swapper.handleMessage(new ShowAnimation(getId(),"closed", 1));
+		}
 		else 
 			swapper.handleMessage(new ShowAnimation(getId(),"opened", 1));
+		
 	}
 	
 	@Override
@@ -85,6 +90,8 @@ public class Door extends Entity {
 	}
 	
 	public void openDoor() {
+		GameScene scene = (GameScene) mSimController.getActiveScene();
+		mSimController.createTrigger(new MapExit(scene, getRelativePosition(), Target.ALLY), 0, 0, -2);
 		ArrayList<AnimInfo> a = new ArrayList<AnimInfo>();
 		a.add(new AnimInfo("opening", 1));
 		a.add(new AnimInfo("opened", -1));
