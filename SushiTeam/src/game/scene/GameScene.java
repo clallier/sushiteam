@@ -53,7 +53,7 @@ public class GameScene extends Scene{
 	private void initLvl() {
 		mCurrentLevel = Scenario.getNext();
 		// use the Game level to init the SimulationMap
-		SimulationMap m = (SimulationMap) getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
+		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
 
 		// use the Game level to generate waves 
 		if(Constants.wavesActive){

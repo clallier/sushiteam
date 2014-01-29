@@ -92,7 +92,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setType(BodyType.DynamicBody);
 
 		light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526aa), 4f*SushiController.TILE_SIZE, 0, 0);
-		light.setActive(true);
+		light.setActive(false);
 		//light.attachToBody(getBody(), 0, 0);
 		Filter f = new Filter();
 		f.categoryBits 	= CollideType.light.v();

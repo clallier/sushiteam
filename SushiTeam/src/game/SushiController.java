@@ -9,9 +9,11 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.ContactListenerImpl;
 import engine.ILeaderboard;
+import engine.PackerBoy;
 import engine.SimulationController;
 import engine.ad.IActivityRequestHandler;
 import engine.behavior.FollowCam;
+import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import game.behavior.HeatActor;
@@ -21,10 +23,12 @@ import game.constants.Models;
 import game.scene.GameScene;
 import game.scene.Options;
 import game.scene.Score;
+import game.scene.PersoSelectorScene;
 import game.scene.Splash;
 
 
 public class SushiController extends SimulationController {
+	
 	public boolean p = false;
 	private GameScene scene;
 	
@@ -52,9 +56,11 @@ public class SushiController extends SimulationController {
 
 		addScene("Splash", new Splash(this));
 		addScene("Config", new Options(this));
+		addScene("Select", new PersoSelectorScene(this));
 		scene = new GameScene(this);
 		addScene("Scenario", scene);
 		addScene("Score", new Score(this));
+		
 
 		if(Constants.ScoreDebug){
 			switchScene("Score", true);
@@ -62,11 +68,11 @@ public class SushiController extends SimulationController {
 			if(Constants.showGUIScreen){
 				switchScene("Splash", true);
 			}else{
+				//switchScene("Select", true,new Vector2(0,0));//TEST OFFSET
 				switchScene("Scenario", true,new Vector2(0,0));//TEST OFFSET
 			}
 		}
-		getSimulationRenderer().setCamPos(WORLD_W * 10/2,
-				WORLD_H * 10/2);
+		getSimulationRenderer().setCamPos(WORLD_W * 10/2, WORLD_H * 10/2);
 	}
 
 	@Override

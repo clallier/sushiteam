@@ -4,7 +4,7 @@
 	<classpathentry excluding="data/texture/*" kind="src" path="assets"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="lib" path="libs/gdx-controllers.jar"/>
-	<classpathentry kind="lib" path="libs/gdx-tools.jar"/>
+	<classpathentry kind="lib" path="libs/gdx-tools.jar" sourcepath="libs/gdx-tools-sources.jar"/>
 	<classpathentry kind="lib" path="libs/gdx.jar" sourcepath="C:/Users/Godjam/workspace/sushiteam/SushiTeam-html/war/WEB-INF/lib/gdx-sources.jar"/>
 	<classpathentry kind="lib" path="libs/box2dlights-sources.jar"/>
 	<classpathentry kind="lib" path="libs/box2dlights.jar" sourcepath="libs/box2dlights-sources.jar"/>

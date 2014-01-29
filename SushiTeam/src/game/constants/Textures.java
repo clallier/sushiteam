@@ -451,7 +451,7 @@ public class Textures {
 	
 	public static String moblife  	= "moblife";
 	
-	public static String building 	= "building";
+	public static String building 	= "building_snow";
 	public static int building_max 	= 9;
 	public static String obstacle 	= "obstacle";
 	public static int obstacle_max 	= 2;
@@ -461,10 +461,17 @@ public class Textures {
 	public static String ground1	= "ground1";
 	public static String ground2	= "ground2";
 	public static String ground3	= "ground3";*/
+	/*
 	public static String ground0	= "ground_desert0";
 	public static String ground1	= "ground_desert1";
 	public static String ground2	= "ground_desert2";
 	public static String ground3	= "ground_desert3";
+	*/
+	public static String ground0	= "ground_snow0";
+	public static String ground1	= "ground_snow1";
+	public static String ground2	= "ground_snow2";
+	public static String ground3	= "ground_snow3";
+	
 	public static String shadow		= "transparent/shadow";
 	public static String shadowbig	= "transparent/shadow_big";
 	
@@ -475,6 +482,9 @@ public class Textures {
 	public static String door3	= "door3";
 	public static String door4	= "door4";
 	public static String door5	= "door5";
+	
+	// vehicles
+	public static final String jeep = "jeep";
 	
 	//UI
 	public static String def = "bullet";

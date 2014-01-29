@@ -5,6 +5,7 @@ import engine.entity.Entity;
 import engine.message.PlaySound;
 import engine.message.ShowAnimation;
 import game.constants.Sounds;
+import game.entity.mobs.Mob;
 import game.message.DammageMessage;
 import game.message.ScoreMessage;
 
@@ -19,9 +20,8 @@ public class Bash extends Collision {
 
 	@Override
 	protected void onCollisionBegin(int otherId) {
-		if(wait <= 0) {
+		if(wait <= 0 )
 			sendDamages(otherId);
-		}
 	}
 
 	@Override
@@ -42,11 +42,11 @@ public class Bash extends Collision {
 	
 	protected void sendDamages(int otherId) {
 		Entity other = mSimController.getEntity(otherId);
-		//if(other.hasBehaviour(AllyTag.class)) {
+		if((other instanceof Mob) == false ) {
 			mSimController.sendMessage(new ShowAnimation(mEntity.getId(), "bash", 1));
 			mTarget = other;
 			sendDamages();
-		//}
+		}
 	}
 
 	protected void sendDamages() {
