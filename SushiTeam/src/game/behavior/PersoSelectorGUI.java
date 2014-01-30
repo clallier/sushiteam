@@ -31,14 +31,16 @@ public class PersoSelectorGUI extends LayoutBehavior {
 		layout.add(jeep);
 		
 		for(int i=0; i<HeroIdentity.values().length; ++i) {
-			ObjectMap<String, OrientedAnim> hero = HeroAnimFactory.create(HeroIdentity.values()[i]);
+			final HeroIdentity id = HeroIdentity.values()[i];
+			ObjectMap<String, OrientedAnim> hero = HeroAnimFactory.create(id);
 			Drawable up = hero.get("default").east().getTexture(0);
 			Button b = new Button(up);
 			b.addListener(new ClickListener() {
 				@Override
 				public void clicked (InputEvent event, float f1, float f2) {
 					mEntity.destroy();
-					//TODO : select current perso
+					HeroAnimFactory.heroIdentity = id;
+					mSimController.switchScene("Scenario", true);
 				}
 			});
 			

@@ -8,6 +8,12 @@ import game.constants.Models;
 import game.constants.Textures;
 
 public class HeroAnimFactory {
+	public static HeroIdentity heroIdentity = HeroIdentity.SamFurry;
+	
+	public static void setHeroIdentity(HeroIdentity hero) {
+		HeroAnimFactory.heroIdentity = hero;
+	}
+	
 	public static ObjectMap<String, OrientedAnim> create(HeroIdentity hero) {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		

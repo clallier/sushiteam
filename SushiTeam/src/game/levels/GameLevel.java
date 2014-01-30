@@ -3,6 +3,8 @@ import engine.tileMap.ArrayGrid;
 import game.conditions.CleanWavesCondition;
 import game.conditions.WaveCondition;
 import game.constants.Constants.DropType;
+import game.constants.Constants.Environment;
+import game.constants.Constants.LightColor;
 import game.constants.Constants.WaveType;
 
 import com.badlogic.gdx.utils.Array;
@@ -43,10 +45,15 @@ public abstract class GameLevel {
 	protected WaveCondition victoryCondition;			// victory condition 
 	protected ArrayGrid<Integer> blocks;			// the actual 2d level
 	protected SubWaveArray buffer;					// internal subwave array buffer 
+	protected Environment environment;				// environment (textures set)
+	protected LightColor light;						// the global "sun" color 
+	protected boolean hasPlayerTorchlight; 			// true if the player should have a torchlight
 	
-	
-	public GameLevel(String intro, int[][] map) {
+	public GameLevel(String intro, Environment environment, LightColor globalLight, boolean hasPlayerTorchlight, int[][] map) {
 		this.intro = intro;
+		this.environment = environment;
+		this.light = globalLight;
+		this.hasPlayerTorchlight = hasPlayerTorchlight;
 		setMap(map);
 		this.waveCount = 0;
 		this.waves = new Array<SubWaveArray>();
@@ -168,5 +175,17 @@ public abstract class GameLevel {
 
 	public DropType levelReward() {
 		return levelReward;
+	}
+
+	public Environment getEnvironment() {
+		return environment;
+	}
+	
+	public LightColor getLightColor() {
+		return light;
+	}
+
+	public boolean hasPlayerTorchlight() {
+		return hasPlayerTorchlight;
 	}
 }

@@ -13,7 +13,7 @@ import game.message.SushiMessageType;
 public class MoveController extends Behavior{
 
 	protected Vector2 dir = new Vector2();
-	protected float speed = 5f;
+	protected float speed = 8f;
 	protected float factor = 1;
 
 	public float getSpeed() {

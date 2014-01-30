@@ -9,11 +9,9 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 
 import engine.ContactListenerImpl;
 import engine.ILeaderboard;
-import engine.PackerBoy;
 import engine.SimulationController;
 import engine.ad.IActivityRequestHandler;
 import engine.behavior.FollowCam;
-import engine.defines.EngineTextures;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
 import game.behavior.HeatActor;
@@ -22,8 +20,8 @@ import game.constants.Constants;
 import game.constants.Models;
 import game.scene.GameScene;
 import game.scene.Options;
-import game.scene.Score;
 import game.scene.PersoSelectorScene;
+import game.scene.Score;
 import game.scene.Splash;
 
 
@@ -68,8 +66,8 @@ public class SushiController extends SimulationController {
 			if(Constants.showGUIScreen){
 				switchScene("Splash", true);
 			}else{
-				//switchScene("Select", true,new Vector2(0,0));//TEST OFFSET
-				switchScene("Scenario", true,new Vector2(0,0));//TEST OFFSET
+				switchScene("Select", true,new Vector2(0,0));
+				//switchScene("Scenario", true,new Vector2(0,0));//TEST OFFSET
 			}
 		}
 		getSimulationRenderer().setCamPos(WORLD_W * 10/2, WORLD_H * 10/2);

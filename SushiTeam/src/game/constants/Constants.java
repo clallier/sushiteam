@@ -3,10 +3,36 @@ package game.constants;
 import java.util.EnumSet;
 
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 
 public class Constants {
 
+	public enum LightColor {
+		medium 		(new Vector3(.35f, .3f, .3f), .5f),
+		fortress 	(new Vector3(.1f, .0f, .2f), .7f),
+		desert  	(new Vector3(.7f, .6f, .5f), 1.f),
+		snow 		(new Vector3(.5f, .5f, .6f), .6f),
+		moon 		(new Vector3(.4f, .0f, .4f), .1f);
+		
+		private final Vector3 color;
+		private final Float intensity;
+		
+		LightColor (Vector3 i, Float intensity) {
+			this.color = i;
+			this.intensity = intensity;
+		}
+		
+		public Vector3 getColor() {
+			return this.color;
+		}
+		
+		public Float getIntensity() {
+			return this.intensity;
+		}
+	}
+	
+	public enum Environment {desert, fortress, snow, moon};
 	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, TriggerPoint};
 	
 	public enum DropType {
@@ -32,7 +58,7 @@ public class Constants {
 				block		((short)0x0008),
 				bullet		((short)0x0010),
 				collectable ((short)0x0020),
-				explosives ((short)0x0040);
+				explosives  ((short)0x0040);
 
 				private final short val;
 				

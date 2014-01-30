@@ -14,6 +14,7 @@ import engine.message.BaseMessage;
 import game.SushiController;
 import game.constants.Constants;
 import game.constants.Constants.CollideType;
+import game.constants.Constants.Environment;
 import game.constants.Textures;
 import game.message.DestroyWall;
 import game.message.SushiMessageType;
@@ -22,15 +23,15 @@ import game.message.SushiMessageType;
  * 
  * @author Godjam
  *      -----
- *      | 7 |
+ *      | 9 |
  *  -------------
  *  | 1 | 2 | 3 |
  *  -------------
  *  | 4 | 5 | 6 |
  *  -------------
- *  |   | 8 |   |
+ *  | 4 | 8 | 6 |
  *  -------------
- *      | 9 |
+ *      | 7 |
  *      -----
  *     
  *    neighbors
@@ -45,13 +46,15 @@ import game.message.SushiMessageType;
 public class Wall extends Entity {
 	TextureRenderer r;
 	int wallType = 8;
+	private Environment environment;
 	
 	public Wall() {
 		setObstacle(true);
 	}
 	
-	public Wall(String neighbors) {
+	public Wall(String neighbors, Environment environment) {
 		setObstacle(true);
+		this.environment = environment;
 		if(neighbors.matches("(01(0|1)0)"))
 			this.wallType = 1;
 		if(neighbors.matches("(01(0|1)1)"))
@@ -112,7 +115,7 @@ public class Wall extends Entity {
 		super.initActions();
 		r = (TextureRenderer) setRenderer(new TextureRenderer());
 		r.setOffset(0, SushiController.TILE_SIZE/2);
-		String textureName = Textures.building + wallType; 
+		String textureName = Textures.buildingPrefix + environment + wallType; 
 		if(wallType == 8)
 			textureName += Integer.toString(MathUtils.random(Textures.building_max));
 		r.setTexture(textureName);

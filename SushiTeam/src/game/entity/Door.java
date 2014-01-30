@@ -63,14 +63,16 @@ public class Door extends Entity {
 		anims.put("closing", Models.doorClosing);
 		anims.put("opening", Models.doorOpening);
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
-		r.setTexture(Models.doorClosed);
 		
 		if(outDoor){
+			r.setTexture(Models.doorClosed);
 			swapper.handleMessage(new ShowAnimation(getId(),"closed", 1));
 		}
-		else 
+		else  {
+			r.setTexture(Models.doorOpened);
 			swapper.handleMessage(new ShowAnimation(getId(),"opened", 1));
-		
+			getBody().setActive(false);
+		}
 	}
 	
 	@Override

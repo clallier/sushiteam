@@ -2,14 +2,18 @@ package game.levels;
 
 import game.conditions.CleanWavesCondition;
 import game.constants.Constants.DropType;
+import game.constants.Constants.Environment;
+import game.constants.Constants.LightColor;
 import game.constants.Constants.WaveType;
+
 
 
 public class Empty extends GameLevel {
 	
 	public Empty() {
+		super("", Environment.fortress, LightColor.fortress, true, 
 		// 25 x 22               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
-		super("", new int[][]{	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},	// 1
+				new int[][]{	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},	// 1
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 2
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 3 
 				                {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},	// 4

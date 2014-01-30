@@ -52,8 +52,12 @@ public class GameScene extends Scene{
 
 	private void initLvl() {
 		mCurrentLevel = Scenario.getNext();
+		
+		//set global light 
+		getSim().getSimulationRenderer().setGlobalLight(mCurrentLevel.getLightColor());
+		
 		// use the Game level to init the SimulationMap
-		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap()), new Vector2());
+		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap(), mCurrentLevel.getEnvironment()), new Vector2());
 
 		// use the Game level to generate waves 
 		if(Constants.wavesActive){
@@ -110,7 +114,15 @@ public class GameScene extends Scene{
 									getSim().WORLD_W / 2, 
 									getSim().WORLD_H / 2), d);
 			}
-		}			
+		}
+		
+
+		// setTorchLights
+		for(Entity e: getSim().getPlayers()) {
+			SushiHero hero = (SushiHero)e;
+			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
+		}
+			
 	}
 
 	private void initGUI() {

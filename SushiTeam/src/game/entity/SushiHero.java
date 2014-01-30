@@ -136,8 +136,7 @@ public class SushiHero extends Hero implements HeatActor{
 		createBehavior(new Interaction());
 		// rendering
 		setRenderer(new OrientedTextureRenderer());
-		int r = MathUtils.random.nextInt(Constants.HeroIdentity.values().length);
-		heroId = Constants.HeroIdentity.values()[r];
+		heroId = HeroAnimFactory.heroIdentity;
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(HeroAnimFactory.create(heroId)));
 		swapper.setMod("weapon", Models.gun);
 		swapper.setMod("shadow", Models.shadow);
@@ -379,4 +378,7 @@ public class SushiHero extends Hero implements HeatActor{
 		return current;
 	}
 
+	public void setTorchLight(boolean hasTorchlight) {
+		light.setActive(hasTorchlight);
+	}
 }

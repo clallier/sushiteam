@@ -13,6 +13,7 @@ import game.behavior.HeatActor;
 import game.behavior.Heatmap;
 import game.behavior.LightMap;
 import game.constants.Constants.Block;
+import game.constants.Constants.Environment;
 import game.factory.BlockFactory;
 
 public class SimulationMap extends Entity {
@@ -22,6 +23,7 @@ public class SimulationMap extends Entity {
 	public int h;
 	private Heatmap heatmap;
 	private LightMap lightmap;
+	private Environment environment;
 
 	public Heatmap getHeatMap() {
 		return heatmap;
@@ -31,10 +33,11 @@ public class SimulationMap extends Entity {
 		return lightmap;
 	}
 
-	public SimulationMap(ArrayGrid<Integer> map) {
+	public SimulationMap(ArrayGrid<Integer> map, Environment environment) {
 		this.currentMap = map;
 		this.w = map.getWidth();
 		this.h = map.getHeight();
+		this.environment = environment;
 
 	}
 
@@ -69,7 +72,7 @@ public class SimulationMap extends Entity {
 		float h = getSize().y;
 		setPosition(new Vector2(w/2,h/2));
 		BackgroundRenderer r = (BackgroundRenderer)setRenderer(new BackgroundRenderer());
-		r.setMap(currentMap);
+		r.setMap(currentMap, environment);
 		generateBlocs();
 		generateLimits(w, h);
 	}
@@ -107,7 +110,7 @@ public class SimulationMap extends Entity {
 					else neighbors += "0";
 				}
 				
-				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors);
+				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors, environment);
 			}
 		}
 	}
