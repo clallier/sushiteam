@@ -25,7 +25,7 @@ public class BulletTrail extends  Particle{
 	@Override
 	protected void initActions() {
 		super.initActions();
-		renderer.setTexture(Textures.laser);
+		renderer.setTexture(Textures.particle);
 		renderer.setSize(getSize().x,getSize().y);
 		Color c = Color.WHITE.cpy();
 		c.a =(alphaI);

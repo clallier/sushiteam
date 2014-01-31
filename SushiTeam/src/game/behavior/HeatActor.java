@@ -9,4 +9,5 @@ public interface HeatActor {
 	public float getRange();
 	public float getHeatAngle();
 	public float getHeatOrientation();
+	public boolean isTarget();
 }

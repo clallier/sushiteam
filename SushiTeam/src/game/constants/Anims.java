@@ -76,6 +76,7 @@ public class Anims {
 	mineCrate, pheromonCrate, defibCrate, turretkitCrate, lifeCrate, quadCrate, speedCrate;
 	
 	public static Anim doorOpened = null, doorClosed = null, doorOpening = null, doorClosing = null;
+	public static Anim cryoTube = null;
 	
 	public static int speed = 125;
 	
@@ -566,6 +567,11 @@ public class Anims {
 		doorClosing = new Anim(a,	array, 300);  
 		array.clear();
 		
-		
+		array.add(Textures.cryotube0); 
+		array.add(Textures.cryotube1);
+		array.add(Textures.cryotube2);
+		array.add(Textures.cryotube3);
+		cryoTube = new Anim(a,	array, 1000);  
+		array.clear();
 	}
 }

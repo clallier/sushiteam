@@ -458,6 +458,12 @@ public class Textures {
 	public static int obstacle_max 	= 2;
 
 	public static String groundPrefix = "ground_";
+
+	// crystals
+	public static String cryotube0 = "cryotube0";
+	public static String cryotube1 = "cryotube1";
+	public static String cryotube2 = "cryotube2";
+	public static String cryotube3 = "cryotube3";
 	
 	public static String shadow		= "transparent/shadow";
 	public static String shadowbig	= "transparent/shadow_big";

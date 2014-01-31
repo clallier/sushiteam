@@ -365,7 +365,12 @@ public class SushiHero extends Hero implements HeatActor{
 	public float getHeatAngle() {
 		return (float) (Math.PI);
 	}
-
+	
+	@Override
+	public boolean isTarget() {
+		return true;
+	}
+	
 	public Collection<Weapon> getWeapons() {
 		return weapons.values();
 	}
@@ -381,4 +386,6 @@ public class SushiHero extends Hero implements HeatActor{
 	public void setTorchLight(boolean hasTorchlight) {
 		light.setActive(hasTorchlight);
 	}
+
+
 }

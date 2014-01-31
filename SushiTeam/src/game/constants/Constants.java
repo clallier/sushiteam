@@ -10,7 +10,7 @@ public class Constants {
 
 	public enum LightColor {
 		medium 		(new Vector3(.35f, .3f, .3f), .5f),
-		fortress 	(new Vector3(.1f, .0f, .2f), .7f),
+		fortress 	(new Vector3(.1f, .0f, .2f), .8f),
 		desert  	(new Vector3(.7f, .6f, .5f), 1.f),
 		snow 		(new Vector3(.5f, .5f, .6f), .6f),
 		moon 		(new Vector3(.4f, .0f, .4f), .1f);
@@ -33,7 +33,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, TriggerPoint};
+	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, TriggerPoint};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
@@ -96,6 +96,7 @@ public class Constants {
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 4;
 	public static final float heroHp = 15;
+	public static float cryoTubeHP = 80;
 	
 	public static int nbPlayer = 1;
 	//Should be false	

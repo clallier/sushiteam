@@ -6,6 +6,7 @@ import game.SushiController;
 import game.constants.Constants.Block;
 import game.constants.Constants.Environment;
 import game.entity.BarricadeWall;
+import game.entity.Cryotube;
 import game.entity.Door;
 import game.entity.ObstacleWall;
 import game.entity.Wall;
@@ -55,6 +56,12 @@ public class BlockFactory {
 					tileX*s + s/2, 
 					tileY*s + s/2);
 			sim.addObstacle((Door)e);
+		} 
+		
+		else if(c == Block.Cryotube) {
+			e = sim.registerEntity(new Cryotube(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
 		}
 		
 		return e;

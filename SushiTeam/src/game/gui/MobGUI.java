@@ -5,25 +5,26 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 
 import engine.SimulationController;
 import engine.behavior.LayoutBehavior;
 import engine.defines.EngineValues;
 import engine.entity.Entity;
+import game.behavior.Dammageable;
 import game.constants.Textures;
-import game.entity.mobs.Mob;
 
 public class MobGUI extends LayoutBehavior{
 	
 	private Image lifebar;
 	private Label lifedebug;
-	private Mob m;
+	private Entity m;
 	
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		m = (Mob) mEntity;
+		m = mEntity;
 	}
 	
 	@Override
@@ -39,10 +40,14 @@ public class MobGUI extends LayoutBehavior{
 	
 	@Override
 	protected void updateGUI(float dt) {
+		Array<Dammageable> d = m.getBehaviours(Dammageable.class);
+		
+		if(d.size != 1) return;
+		
 		float size = m.getSize().y;
 		float scale = m.getScaleFactor();
-		float w = size*scale*m.getDammage().getRatio();
-		lifedebug.setText(""+(int)m.getDammage().getPV());
+		float w = size*scale*d.get(0).getRatio();
+		lifedebug.setText(""+(int)d.get(0).getPV());
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
 		Vector2 v = m.getAbsolutePosition();

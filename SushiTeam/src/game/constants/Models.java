@@ -58,7 +58,8 @@ public class Models {
 	
 	public static OrientedAnim turret;
 	public static OrientedAnim doorOpened, doorClosed, doorOpening, doorClosing;
-
+	public static OrientedAnim cryoTube;
+	
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
 		
@@ -272,6 +273,11 @@ public class Models {
 		doorClosed = new OrientedAnim(Anims.doorClosed);
 		doorOpening = new OrientedAnim(Anims.doorOpening);
 		doorClosing = new OrientedAnim(Anims.doorClosing);
+		
+		//cryoTube
+		E = S = N = W = new Vector2(-5,-5);
+		cryoTube = new OrientedAnim(Anims.cryoTube);
+		cryoTube.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
 	}
 
 }

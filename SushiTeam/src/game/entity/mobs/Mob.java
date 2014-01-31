@@ -229,4 +229,9 @@ public abstract class Mob extends Entity implements HeatActor{
 		// TODO Auto-generated method stub
 		return 0;
 	}
+	
+	@Override
+	public boolean isTarget() {
+		return false;
+	}
 }

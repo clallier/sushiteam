@@ -9,8 +9,8 @@ public class LightMap extends Heatmap{
 
 	private int max = 1;
 
-	public LightMap(HeatActor a,int w, int h, float tilesize) {
-		super(a, w, h, tilesize);
+	public LightMap(int w, int h, float tilesize) {
+		super(w, h, tilesize);
 		debugdisplay = false;
 		timer = 0;
 	}

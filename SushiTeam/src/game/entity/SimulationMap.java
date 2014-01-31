@@ -50,10 +50,10 @@ public class SimulationMap extends Entity {
 		return new Vector2(mSimController.WORLD_W, mSimController.WORLD_H); //in pix
 	}
 
-
+	/*
 	public void addTarget(HeatActor a){
 		heatmap.setTarget(a);
-	}
+	}*/
 	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
@@ -63,10 +63,10 @@ public class SimulationMap extends Entity {
 	@Override
 	protected void initActions() {
 		int lightScale = 16;
-		heatmap = (Heatmap) createBehavior(new Heatmap(null, w, h, SushiController.TILE_SIZE));
+		heatmap = (Heatmap) createBehavior(new Heatmap(w, h, SushiController.TILE_SIZE));
 		mSimController.setWorld(this);
 		if(EngineValues.awesomeLight)
-			lightmap = (LightMap) createBehavior(new LightMap(null, mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
+			lightmap = (LightMap) createBehavior(new LightMap(mSimController.TILE_W*lightScale, mSimController.TILE_H*lightScale, SushiController.TILE_SIZE/lightScale));
 		setSize(w*SushiController.TILE_SIZE, h*SushiController.TILE_SIZE);
 		float w = getSize().x;
 		float h = getSize().y;

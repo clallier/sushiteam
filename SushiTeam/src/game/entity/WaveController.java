@@ -67,11 +67,8 @@ public class WaveController extends Entity {
 	boolean n = false;
 	boolean p;
 	private GameLevel currentLevel;
-	private GameScene currentScene;
-
 	public WaveController(GameLevel currentLevel, GameScene currentScene) {
 		this.currentLevel = currentLevel;
-		this.currentScene = currentScene;
 		this.endCondition = currentLevel.getVictoryCondition();
 	}
 
@@ -227,7 +224,7 @@ public class WaveController extends Entity {
 
 		upgradeBackup();
 		
-		//playMusic();
+		playMusic();
 		updateTimeLimit();
 		clearSubWaves();
 		if(currentLevel != null)

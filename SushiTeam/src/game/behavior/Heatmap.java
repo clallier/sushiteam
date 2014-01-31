@@ -26,19 +26,18 @@ public class Heatmap extends Behavior{
 	ArrayGrid<Integer> heatmap;
 	ArrayGrid<Vector2> vectorField;
 	ArrayGrid<Integer> obstacles;
-
+	
 	ArrayList<HeatActor> actors = new ArrayList<HeatActor>();
-	HeatActor target;
+	ArrayList<HeatActor> targets = new ArrayList<HeatActor>();
 	ArrayGrid<GridDebugTile> debug;
 	protected int w,h;
 	protected float tilesize;
 
-	public Heatmap(HeatActor target,int w, int h,float tilesize) {
+	public Heatmap(int w, int h,float tilesize) {
 		this.w = w; 
 		this.h = h;
 		this.tilesize = tilesize;
 
-		this.target = target;
 		heatmap = new ArrayGrid<Integer>(w, h);
 		vectorField = new ArrayGrid<Vector2>(w, h);
 		obstacles = new ArrayGrid<Integer>(w,h);
@@ -63,7 +62,8 @@ public class Heatmap extends Behavior{
 
 	public void addActor(HeatActor a){
 		actors.add(a);
-		
+		if(a.isTarget())
+			targets.add(a);
 	}
 
 	public void addObstacle(Rectangle r) {
@@ -87,22 +87,26 @@ public class Heatmap extends Behavior{
 	
 	@Override
 	public void update(float dTime) {
-		if(target == null)
+		if(targets == null)
 			return;
 		time -= dTime;
-		if(target == null)
+		if(targets == null)
 			return;
 		
 		if(time < 0){
 			time = timer;
 			heatmap.resetData();
 			vectorField.resetData();
-			initHeat(target.getCenterOfHeat());
+			for (HeatActor target: targets) {
+				initHeat(target.getCenterOfHeat());
+			}
 			for (HeatActor actor: actors) {
 				applyHeat(actor);
 			}
+			
 			computeVectorField();
 			//heatmap.print();
+			
 			if(debugdisplay){
 				debugDisplay();
 			}
@@ -210,7 +214,7 @@ public class Heatmap extends Behavior{
 					if(isFree(n.line,n.col)){
 						distances.put(n, depth);
 						nextNeighbors.addAll(getNeighbors(n.line,n.col));
-						heatmap.add(depth, n.line, n.col);
+						setMin(depth, n.line, n.col);
 					}
 				}
 			}
@@ -226,6 +230,16 @@ public class Heatmap extends Behavior{
 	}
 
 
+
+	private void setMin(int depth, int line, int col) {
+		Integer v = heatmap.get(line, col);
+		// v == null => set depth
+		// v != null && v <= depth => alright
+		// v != null && v > depth => set depth
+		if((v==null)  || (v != null && v > depth))
+			heatmap.add(depth, line, col);
+		
+	}
 
 	protected boolean isFree(int l,int c) {
 		return obstacles.get(l, c) == null;
@@ -324,9 +338,10 @@ public class Heatmap extends Behavior{
 		actors.remove(entity);
 	}
 
+	/*
 	public void setTarget(HeatActor a) {
-		this.target = a;		
-	}
+		this.targets = a;		
+	}*/
 	
 	public ArrayGrid<Integer> getHeatmap() {
 		return heatmap;
