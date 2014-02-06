@@ -44,7 +44,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Obstacle, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, TriggerPoint};
+	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, TriggerPoint};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 

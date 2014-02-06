@@ -8,7 +8,6 @@ import game.constants.Constants.Environment;
 import game.entity.BarricadeWall;
 import game.entity.Cryotube;
 import game.entity.Door;
-import game.entity.ObstacleWall;
 import game.entity.Wall;
 
 public class BlockFactory {
@@ -28,12 +27,12 @@ public class BlockFactory {
 		
 
 		// Obstacles 16*16
-		else if(c == Block.Obstacle) {
+		/*else if(c == Block.Obstacle) {
 			e = sim.registerEntity(new ObstacleWall(), 
 					tileX*s + s/2, 
 					tileY*s + s/2);
 			sim.addObstacle((ObstacleWall)e); 
-		}
+		}*/
 		
 		// barricades 16*16
 		else if(c == Block.Barricade) {

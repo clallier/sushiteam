@@ -37,7 +37,6 @@ import game.message.ScoreMessage;
 import game.message.StartOfLevel;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
-import game.trigger.MapExit;
 
 /**
  * Use the current level data to produce waves
