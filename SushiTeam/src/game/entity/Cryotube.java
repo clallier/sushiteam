@@ -1,11 +1,14 @@
 package game.entity;
 
+import box2dLight.PointLight;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.utils.ObjectMap;
 
+import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.render.OrientedAnim;
@@ -15,6 +18,7 @@ import game.behavior.Dammageable;
 import game.behavior.HeatActor;
 import game.constants.Constants;
 import game.constants.Constants.CollideType;
+import game.constants.Constants.LightColor;
 import game.constants.Models;
 import game.gui.MobGUI;
 
@@ -43,18 +47,19 @@ public class Cryotube extends Entity implements HeatActor{
 	protected void initFixture() {
 		getBody().setFixedRotation(true);
 		
-		// 2 fixtures : 
-		//   - first is used by bullets collision
-		FixtureDef fixBullet = new FixtureDef();
+		FixtureDef fix = new FixtureDef();
 		CircleShape box = new CircleShape();
 		box.setRadius(Constants.boxSize.x);
-		fixBullet.shape = box;
-		fixBullet.filter.categoryBits = CollideType.ally.v();
-		fixBullet.filter.maskBits 	= (short)(CollideType.enemyPath.v() | CollideType.ally.v() | CollideType.light.v());
-		fixBullet.density = 10;
-		fixBullet.restitution 		= 0.5f;
-		getBody().createFixture(fixBullet);
+		fix.shape = box;
+		fix.filter.categoryBits = CollideType.ally.v();
+		fix.filter.maskBits 	= (short)(CollideType.enemyPath.v() | CollideType.ally.v() | CollideType.light.v());
+		fix.density = 10;
+		fix.restitution 		= 0.5f;
+		getBody().createFixture(fix);
 		getBody().setType(BodyType.KinematicBody);
+		
+		PointLight light = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, LightColor.cryotube.color(), 2f*SushiController.TILE_SIZE, 0, 0);
+		light.attachToBody(getBody(), 0, 0);
 	}
 
 	

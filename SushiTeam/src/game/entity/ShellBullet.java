@@ -11,6 +11,7 @@ import engine.SimulationRenderer;
 import engine.entity.Entity;
 import game.SushiController;
 import game.constants.Constants.CollideType;
+import game.constants.Constants;
 import game.constants.Textures;
 
 public class ShellBullet extends Bullet {
@@ -37,7 +38,7 @@ public class ShellBullet extends Bullet {
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
 		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v());
 		getBody().createFixture(fixBullet);	
-		light = new PointLight(SimulationRenderer.rayHandler, 256, Color.GREEN, getSize().x*4*SushiController.TILE_SIZE, 0, 0);
+		light = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, Color.GREEN, getSize().x*4*SushiController.TILE_SIZE, 0, 0);
 		light.attachToBody(getBody(), 0, 0);
 	}
 

@@ -58,6 +58,7 @@ public class Models {
 	
 	public static OrientedAnim turret;
 	public static OrientedAnim doorOpened, doorClosed, doorOpening, doorClosing;
+	public static OrientedAnim jeep;
 	public static OrientedAnim cryoTube;
 	
 	public static void load(Assets a){
@@ -273,6 +274,9 @@ public class Models {
 		doorClosed = new OrientedAnim(Anims.doorClosed);
 		doorOpening = new OrientedAnim(Anims.doorOpening);
 		doorClosing = new OrientedAnim(Anims.doorClosing);
+		
+		// jeep
+		jeep = new OrientedAnim(Anims.jeep);
 		
 		//cryoTube
 		E = S = N = W = new Vector2(-5,-5);

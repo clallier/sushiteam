@@ -1,4 +1,4 @@
-package game.sushi;
+package qilin.lonestars;
 
 import engine.defines.EngineValues;
 import game.constants.Constants;

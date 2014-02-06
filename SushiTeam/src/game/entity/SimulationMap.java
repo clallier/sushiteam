@@ -132,10 +132,4 @@ public class SimulationMap extends Entity {
 		if(EngineValues.awesomeLight)
 			lightmap.removeActor(entity);
 	}
-
-	@Override
-	public void update(float dTime) {
-		super.update(dTime);
-	}
-
 }

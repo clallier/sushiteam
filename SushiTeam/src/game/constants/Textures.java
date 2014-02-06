@@ -477,7 +477,8 @@ public class Textures {
 	public static String door5	= "door5";
 	
 	// vehicles
-	public static final String jeep = "jeep";
+	public static final String jeep0 = "jeep0";
+	public static final String jeep1 = "jeep1";
 	
 	//UI
 	public static String def = "bullet";

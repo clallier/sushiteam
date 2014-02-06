@@ -11,6 +11,7 @@ import engine.entity.Entity;
 import game.SushiController;
 import game.behavior.collision.BulletHitEffect;
 import game.constants.Constants.CollideType;
+import game.constants.Constants;
 import game.constants.Sounds;
 import game.constants.Textures;
 
@@ -41,7 +42,7 @@ public class MinigunBullet extends Bullet{
 		dammage.setSound(Sounds.bulletHit);
 		renderer.setTexture(Textures.bullet);
 		renderer.setSize(getSize().x, getSize().y);
-		l = new PointLight(SimulationRenderer.rayHandler, 256,Color.BLUE, .5f*SushiController.TILE_SIZE, 0, 0);	
+		l = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, Color.BLUE, .5f*SushiController.TILE_SIZE, 0, 0);	
 		l.attachToBody(getBody(), getSize().x/2,0);
 		createBehavior(new BulletHitEffect());
 	}

@@ -1,4 +1,4 @@
-package game.sushi;
+package qilin.lonestars;
 
 import game.Leaderboard;
 import game.constants.Constants;

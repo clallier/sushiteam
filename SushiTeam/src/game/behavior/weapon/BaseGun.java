@@ -12,6 +12,7 @@ import engine.SimulationRenderer;
 import engine.entity.Entity;
 import engine.message.PlaySound;
 import game.SushiController;
+import game.constants.Constants;
 import game.constants.Sounds;
 import game.constants.Textures;
 import game.entity.Bullet;
@@ -34,7 +35,7 @@ public abstract class BaseGun extends Weapon {
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);
-		fireLight = new PointLight(SimulationRenderer.rayHandler, 256,Color.PINK, 10f*SushiController.TILE_SIZE, 0, 0);
+		fireLight = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, Color.PINK, 10f*SushiController.TILE_SIZE, 0, 0);
 		fireLight.setActive(false);
 	}
 

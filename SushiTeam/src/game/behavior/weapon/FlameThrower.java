@@ -3,7 +3,6 @@ package game.behavior.weapon;
 import engine.behavior.tools.Temporary;
 import engine.entity.Particle;
 import engine.message.PlaySound;
-import engine.message.PlaySound.Order;
 import engine.render.HotPoint;
 import game.Ammo;
 import game.Ammo.AmmoType;
@@ -31,6 +30,7 @@ public class FlameThrower extends Weapon{
 	public float speed = 0.5f;
 	public float sgn = 1;
 	private int burstTime;
+	private float playTimeout;
 
 
 	public FlameThrower(){
@@ -42,6 +42,7 @@ public class FlameThrower extends Weapon{
 			power = Constants.HFthrowerPower*Constants.powerScale;
 		}
 		currenRange = range;
+		playTimeout = 1;
 	}
 
 	@Override
@@ -95,7 +96,8 @@ public class FlameThrower extends Weapon{
 	protected void onToggledOn() {
 		if(isUp() && canFire()){
 			currentAngle = angle/2;
-			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), true));
+			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), false));
+			playTimeout = 1;
 		}
 		super.onToggledOn();
 	}
@@ -103,7 +105,7 @@ public class FlameThrower extends Weapon{
 	@Override
 	protected void onToggledOff() {
 		super.onToggledOff();
-		mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		playTimeout = 0;
 	}
 
 	public float rangeAcc = 1;
@@ -132,8 +134,12 @@ public class FlameThrower extends Weapon{
 			cooldown();
 			consumeAmmo(getAmmoConsumed(dt));
 		}
-		if(getAmmo().isEmpty())
-			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
+		
+		playTimeout -= dt;
+		if(getAmmo().isEmpty() == false && playTimeout < 0) {
+			playTimeout = 1;
+			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), false));
+		}
 	}
 
 	private void updateFlameAngle() {
@@ -161,9 +167,6 @@ public class FlameThrower extends Weapon{
 
 	@Override
 	public void dispose() {
-
-		if(mSimController != null)
-			mSimController.sendMessage(new PlaySound(Sounds.flameThrower, mEntity.getId(), Order.stop));
 		super.dispose();
 	}
 

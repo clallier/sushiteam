@@ -1,12 +1,12 @@
-package game.sushi;
+package qilin.lonestars;
 
+import qilin.lonestars.AdView.adType;
 import android.annotation.SuppressLint;
 import android.os.Handler;
 import android.os.Message;
 import android.view.View;
 import engine.ad.AdsVisibility;
 import engine.ad.IActivityRequestHandler;
-import game.sushi.AdView.adType;
 
 @SuppressLint("HandlerLeak")
 public class AndroidRequestHandler implements IActivityRequestHandler {

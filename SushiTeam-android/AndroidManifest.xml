@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="game.sushi"
+    package="qilin.lonestars"
     android:versionCode="2"
     android:versionName="1.0" >
 
@@ -15,7 +15,7 @@
         android:label="@string/app_name" 
         android:allowBackup="true">
         <activity
-            android:name="game.sushi.MainActivity"
+            android:name="qilin.lonestars.MainActivity"
             android:label="@string/app_name"
             android:screenOrientation="landscape"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize">

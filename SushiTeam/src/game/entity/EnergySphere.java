@@ -15,6 +15,7 @@ import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
 import game.SushiController;
 import game.constants.Constants.CollideType;
+import game.constants.Constants;
 import game.constants.Textures;
 
 public class EnergySphere extends Entity{
@@ -41,7 +42,7 @@ public class EnergySphere extends Entity{
 	}
 
 	protected void initActions() {
-		l = new PointLight(SimulationRenderer.rayHandler, 256,Color.BLUE, 0*SushiController.TILE_SIZE, 0, 0);	
+		l = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, Color.BLUE, 0*SushiController.TILE_SIZE, 0, 0);	
 		l.attachToBody(getBody(), 0,0);
 		renderer = (TextureRenderer) setRenderer(new TextureRenderer());
 		renderer.setTexture(Textures.laser);

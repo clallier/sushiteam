@@ -93,7 +93,7 @@ public class Door extends Entity {
 	
 	public void openDoor() {
 		GameScene scene = (GameScene) mSimController.getActiveScene();
-		mSimController.createTrigger(new MapExit(scene, getRelativePosition(), Target.ALLY), 0, 0, -2);
+		mSimController.createTrigger(new MapExit(scene, getRelativePosition(), Target.ALLY), 0, 200, -2);
 		ArrayList<AnimInfo> a = new ArrayList<AnimInfo>();
 		a.add(new AnimInfo("opening", 1));
 		a.add(new AnimInfo("opened", -1));

@@ -10,7 +10,6 @@ import box2dLight.PointLight;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
@@ -24,7 +23,6 @@ import engine.SimulationRenderer;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
 import engine.message.BaseMessage;
-import engine.message.InputMessage;
 import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.behavior.Dammageable;
@@ -39,6 +37,7 @@ import game.constants.Constants;
 import game.constants.Constants.CollideType;
 import game.constants.Constants.DropType;
 import game.constants.Constants.HeroIdentity;
+import game.constants.Constants.LightColor;
 import game.constants.Models;
 import game.factory.HeroAnimFactory;
 import game.factory.WeaponFactory;
@@ -91,7 +90,7 @@ public class SushiHero extends Hero implements HeatActor{
 		getBody().setLinearDamping(10f);
 		getBody().setType(BodyType.DynamicBody);
 
-		light = new PointLight(SimulationRenderer.rayHandler, 256, new Color(0xFFE526aa), 4f*SushiController.TILE_SIZE, 0, 0);
+		light = new PointLight(SimulationRenderer.rayHandler, Constants.lightRays, LightColor.hero.color(), 4f*SushiController.TILE_SIZE, 0, 0);
 		light.setActive(false);
 		//light.attachToBody(getBody(), 0, 0);
 		Filter f = new Filter();
@@ -124,7 +123,7 @@ public class SushiHero extends Hero implements HeatActor{
 		mv.setSpeed(20);
 		mv.acc = (100000);
 		if(mouse){
-			orientController = (OrientController) createBehavior(new MouseOrientController());
+			orientController = (OrientController)createBehavior(new MouseOrientController());
 		}else{
 			orientController = (OrientController)createBehavior(new OrientController(lock));
 
@@ -278,7 +277,7 @@ public class SushiHero extends Hero implements HeatActor{
 	/*Method for touchpad*/
 	public void sendMessage(){
 		if(mSimController.getPlayers().size > 0){
-			mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,aim, A, B));
+			//mSimController.sendMessage(new InputMessage(mSimController.getPlayers().get(0).getId(),dir,aim, A, B));
 		}
 	}
 

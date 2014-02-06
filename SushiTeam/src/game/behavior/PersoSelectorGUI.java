@@ -13,11 +13,13 @@ import com.badlogic.gdx.utils.ObjectMap;
 import engine.behavior.LayoutBehavior;
 import engine.render.OrientedAnim;
 import game.constants.Constants.HeroIdentity;
+import game.constants.Models;
 import game.constants.Textures;
 import game.factory.HeroAnimFactory;
 
 public class PersoSelectorGUI extends LayoutBehavior {
 
+	Image jeep;
 	Array<Button> heros;
 	float t = 0;
 	
@@ -26,7 +28,7 @@ public class PersoSelectorGUI extends LayoutBehavior {
 		heros = new Array<Button>();
 		
 		Skin skin = mSimController.getSimulationRenderer().getSkin();
-		Image jeep = new Image(skin.newDrawable(Textures.jeep));
+		jeep = new Image(skin.newDrawable(Textures.jeep0));
 		jeep.scale(4, 4);
 		layout.add(jeep);
 		
@@ -55,6 +57,7 @@ public class PersoSelectorGUI extends LayoutBehavior {
 	@Override
 	protected void updateGUI(float dt) {
 		t += dt;
+		jeep.setDrawable(Models.jeep.east().getTexture(t));
 		for(int i=0; i<heros.size; ++i) {
 			ObjectMap<String, OrientedAnim> hero = HeroAnimFactory.create(HeroIdentity.values()[i]);
 			Drawable up = hero.get("default").east().getTexture(t);

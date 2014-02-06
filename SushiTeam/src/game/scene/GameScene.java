@@ -7,9 +7,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.InputController.InputType;
 import engine.SimulationController;
-import engine.behavior.ButtonsGUI;
 import engine.behavior.FollowCam;
-import engine.behavior.TouchpadGUI;
 import engine.defines.EngineValues;
 import engine.defines.EngineValues.lang;
 import engine.entity.Entity;
@@ -91,13 +89,18 @@ public class GameScene extends Scene{
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
 			InputData in;
-
-			if (EngineValues.controlDebug) {
+			// if mobile device => set controller to onscreen touchpad
+			if (SimulationController.isMobileDevice()) {
+				in = new InputData(0, InputType.virtualPads);
+				in.mouseRot = false;
+				in.lockRot = false;
+			// control debug
+			} else if (EngineValues.controlDebug) {
 				EngineValues.language = lang.fr;
 				in = new InputData(0, InputType.Keyboard);
-				in.mouseRot = true;
-				in.lockRot = false;
-			} else {
+				in.mouseRot = false;
+				in.lockRot = true;
+			} else { 
 				in = new InputData(0, InputType.Keyboard);
 			}
 
@@ -126,11 +129,7 @@ public class GameScene extends Scene{
 	}
 
 	private void initGUI() {
-		if(SimulationController.isMobileDevice()){
-			SushiHero h = (SushiHero) getSim().getPlayers().get(0);
-			h.createBehavior(new TouchpadGUI(h));
-			h.createBehavior(new ButtonsGUI(h));
-		} else 
+		if(SimulationController.isMobileDevice() == false) 
 			getSim().registerEntity(new VolumeWidget(), new Vector2());		
 	}
 

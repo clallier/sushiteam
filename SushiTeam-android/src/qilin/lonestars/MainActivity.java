@@ -1,4 +1,4 @@
-package game.sushi;
+package qilin.lonestars;
 
 import game.SushiGame;
 import android.os.Bundle;
@@ -15,8 +15,7 @@ public class MainActivity extends AndroidApplication {
 	
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        
+                
         // Window config
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, 
@@ -33,6 +32,7 @@ public class MainActivity extends AndroidApplication {
         //adView = new AdView(this, adType.wall);
         
         // SushiGame
+        //android.os.Debug.startMethodTracing("lonestars");
         sushiGame = new SushiGame(new AndroidLeaderboard(), new AndroidRequestHandler(null));
         
         // Game view

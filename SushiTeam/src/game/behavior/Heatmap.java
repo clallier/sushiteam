@@ -82,11 +82,12 @@ public class Heatmap extends Behavior{
 
 	}
 
-	float timer = 200;
+	float timer = 800;
 	float time = timer;
 	
 	@Override
 	public void update(float dTime) {
+        		
 		if(targets == null)
 			return;
 		time -= dTime;

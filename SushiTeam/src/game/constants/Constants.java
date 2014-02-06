@@ -2,6 +2,7 @@ package game.constants;
 
 import java.util.EnumSet;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
@@ -9,27 +10,37 @@ import com.badlogic.gdx.utils.Array;
 public class Constants {
 
 	public enum LightColor {
-		medium 		(new Vector3(.35f, .3f, .3f), .5f),
-		fortress 	(new Vector3(.1f, .0f, .2f), .8f),
-		desert  	(new Vector3(.7f, .6f, .5f), 1.f),
-		snow 		(new Vector3(.5f, .5f, .6f), .6f),
-		moon 		(new Vector3(.4f, .0f, .4f), .1f);
+		medium 		(.1f, .0f, .2f, .8f),
+		fortress 	(.4f, .0f, .4f, .2f),
+		fortressDark(.1f, .0f, .1f, 1.f),
+		desert  	(.7f, .6f, .5f, 1.f),
+		snow 		(.5f, .5f, .6f, .6f),
+		moon 		(.1f, .0f, .4f, .1f),
+		// object emitted color
+		hero		(1.f, .9f, .15f, .7f),
+		cryotube	(1.f, .9f, .15f, .7f);
 		
-		private final Vector3 color;
-		private final Float intensity;
+		private final Color color;
 		
-		LightColor (Vector3 i, Float intensity) {
-			this.color = i;
-			this.intensity = intensity;
+		LightColor (Float  r, Float g, Float b, Float intensity) {
+			this.color = new Color(r, g, b, intensity);
 		}
 		
-		public Vector3 getColor() {
+		public Color color() {
 			return this.color;
 		}
-		
-		public Float getIntensity() {
-			return this.intensity;
+
+		// return color as Vector3
+		public Vector3 v3() {
+			return new Vector3(color.r, color.g, color.b);
 		}
+		
+		// return intensity (0 = lo-power, 1 = hi-power) 
+		public Float i() {
+			return this.color.a;
+		}
+
+	
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
@@ -70,6 +81,7 @@ public class Constants {
 				}
 			};
 	
+	public static Integer lightRays = 32; // 32 for android, 256 for desktop
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
 	public static final Vector2 masherSize = new Vector2(1.1f,2.3f);
@@ -81,7 +93,7 @@ public class Constants {
 	public static final Vector2 bossSize =  new Vector2(1.2f,3f);
 
 	// version
-	public static final String version = "1.1";
+	public static final String version = "1.2";
 
 	public static final int waveCycle = 5; 
 	public static final int chainReleaseTime = 3000; //in ms 
