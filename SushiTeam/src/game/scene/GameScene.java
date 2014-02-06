@@ -61,6 +61,12 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
+		
+		// setTorchLights
+		for(Entity e: getSim().getPlayers()) {
+			SushiHero hero = (SushiHero)e;
+			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
+		}
 		initTriggers();
 	}
 
