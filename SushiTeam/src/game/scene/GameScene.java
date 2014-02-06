@@ -89,15 +89,18 @@ public class GameScene extends Scene{
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
 			InputData in;
-			// if mobile device => set controller to onscreen touchpad
-			if (SimulationController.isMobileDevice()) {
-				in = new InputData(0, InputType.virtualPads);
-				in.mouseRot = false;
-				in.lockRot = false;
-			// control debug
-			} else if (EngineValues.controlDebug) {
+			
+			// control debug 
+			 if (EngineValues.controlDebug) {
 				EngineValues.language = lang.fr;
 				in = new InputData(0, InputType.Keyboard);
+				in.mouseRot = true;
+				in.lockRot = false;	
+			}
+			 
+			// if mobile device => set controller to onscreen touchpad
+			else if (SimulationController.isMobileDevice()) {
+				in = new InputData(0, InputType.virtualPads);
 				in.mouseRot = false;
 				in.lockRot = true;
 			} else { 

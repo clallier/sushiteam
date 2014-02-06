@@ -37,6 +37,7 @@ import game.message.ScoreMessage;
 import game.message.StartOfLevel;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
+import game.trigger.MapExit;
 
 /**
  * Use the current level data to produce waves
@@ -204,9 +205,6 @@ public class WaveController extends Entity {
 		
 		mSimController.sendMessage(new EndOfLevel());
 		mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
-		
-		//mSimController.createTrigger(new MapExit(currentScene, new Vector2(mSimController.WORLD_W,mSimController.WORLD_H/2),Target.ALLY),
-		//	0, 0.2f, -2);
 	}
 
 	private void addScore(float f) {
