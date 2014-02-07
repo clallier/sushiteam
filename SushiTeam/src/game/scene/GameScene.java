@@ -16,6 +16,7 @@ import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
 import game.PlayerScore;
+import game.behavior.HeatActor;
 import game.constants.Constants;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
@@ -62,11 +63,14 @@ public class GameScene extends Scene{
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
 		
-		// setTorchLights
+		// player setup for the new map 
 		for(Entity e: getSim().getPlayers()) {
+			// add 
+			sim.getMap().addActor((HeatActor) e);
 			SushiHero hero = (SushiHero)e;
 			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
 		}
+
 		initTriggers();
 	}
 
@@ -83,6 +87,7 @@ public class GameScene extends Scene{
 			cam.startTransition(pos, new Runnable() {
 				@Override
 				public void run() {
+					cam.updateWorldSize();
 					for (Entity e : lastLvl) {
 						e.destroy();
 					}

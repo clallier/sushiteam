@@ -36,7 +36,7 @@ public class BarricadeWall extends Entity {
 		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.block.v();
-		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v());
+		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() /*| CollideType.light.v()*/);
 		fixture.density 			= 1000f;
 		fixture.restitution 		= 1f;
 		getBody().createFixture(fixture);
