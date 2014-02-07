@@ -5,11 +5,13 @@ public class Scenario {
 
 	public static GameLevel createLevel(int i) {
 		if(i == 0)
-			return new Level1();
+			return new Level4();
 		else if (i == 1)
 			return new Level2();
-		else 
+		else if (i == 2)
 			return new Level3();
+		else 
+			return new Level1();
 	}
 
 	public static GameLevel getNext() {

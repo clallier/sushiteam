@@ -42,6 +42,10 @@ public class Models {
 	
 	public static OrientedAnim boss;
 	public static OrientedAnim bossStop;
+	public static OrientedAnim noredCore;
+	public static OrientedAnim noredTerminal;
+	public static OrientedAnim noredNode;
+	public static OrientedAnim noredLauncher;
 	
 	public static OrientedAnim mush;
 	public static OrientedAnim mushStop;
@@ -63,7 +67,7 @@ public class Models {
 	
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
-		
+			
 		mine = new OrientedAnim( Anims.mine );
 		shadow = new OrientedAnim( Anims.shadow );
 		shadowbig = new OrientedAnim( Anims.shadowbig );
@@ -114,6 +118,11 @@ public class Models {
 		boss = new OrientedAnim( Anims.bossR,  Anims.bossL, Anims.bossR,  Anims.bossL); 
 		bossStop = new OrientedAnim( Anims.bossRStop,  Anims.bossLStop, Anims.bossRStop,  Anims.bossLStop); 
 
+		noredCore = new OrientedAnim(Anims.noredCore);
+		noredTerminal = new OrientedAnim(Anims.noredTerminal);
+		noredNode = new OrientedAnim(Anims.noredNode);
+		noredLauncher = new OrientedAnim(Anims.noredLauncher);
+		
 		mob = new OrientedAnim( Anims.mobR,  Anims.mobL, Anims.mobR,  Anims.mobL);
 		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);
 		mobStop = new OrientedAnim(Anims.mobRStop, Anims.mobLStop, Anims.mobRStop, Anims.mobLStop);

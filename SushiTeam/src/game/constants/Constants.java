@@ -44,7 +44,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, TriggerPoint};
+	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
@@ -166,6 +166,10 @@ public class Constants {
 	public static final float masherHP = 2;
 	public static final float FogSlow = 0.65f;
 	public static final float mobSpeed = 8;
+	public static final float noredCoreHP = 40;
+	public static final float noredNodeHP = 8;
+	public static final float noredLaucherHP = 20;
+	public static final float noredTerminalHP = 20;
 	
 	public static final String leaderBoardServer = "http://qilinboard.appspot.com/scoreboard";
 	public static final String leaderBoardNameDesktop= "lonestars-kong";

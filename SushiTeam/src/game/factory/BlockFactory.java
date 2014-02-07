@@ -9,6 +9,10 @@ import game.entity.BarricadeWall;
 import game.entity.Cryotube;
 import game.entity.Door;
 import game.entity.Wall;
+import game.entity.mobs.NoredCore;
+import game.entity.mobs.NoredLauncher;
+import game.entity.mobs.NoredNode;
+import game.entity.mobs.NoredTerminal;
 
 public class BlockFactory {
 	
@@ -62,6 +66,32 @@ public class BlockFactory {
 					tileX*s + s/2, 
 					tileY*s + s/2);
 		}
+		
+		else if(c == Block.NoredCore) {
+			e = sim.registerEntity(new NoredCore(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+		}
+		
+		else if(c == Block.NoredLauncher) {
+			e = sim.registerEntity(new NoredLauncher(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+		}
+		
+		
+		else if(c == Block.NoredNode) {
+			e = sim.registerEntity(new NoredNode(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+		}
+		
+		else if(c == Block.NoredTerminal) {
+			e = sim.registerEntity(new NoredTerminal(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+		}
+		
 		
 		return e;
 	}

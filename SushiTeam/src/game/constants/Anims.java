@@ -79,6 +79,11 @@ public class Anims {
 	public static Anim jeep = null;
 	public static Anim cryoTube = null;
 	
+	public static Anim noredCore;
+	public static Anim noredTerminal;
+	public static Anim noredNode;
+	public static Anim noredLauncher;
+	
 	public static int speed = 125;
 	
 	
@@ -519,11 +524,7 @@ public class Anims {
 		shadowbig = new Anim(a, Textures.shadowbig);
 		karmaRed = new Anim(a, Textures.karmaRed);
 		karmaBlue = new Anim(a, Textures.karmaBlue);
-		/*bulletCrate = new Anim(a, Textures.bulletCrate);
-		laserCrate = new Anim(a, Textures.laserCrate); 
-		oilCrate = new Anim(a, Textures.oilCrate); 
-		rocketCrate = new Anim(a, Textures.rocketCrate); 
-		shellCrate = new Anim(a, Textures.shellCrate);*/
+		
 		lifeCrate = new Anim(a, Textures.lifeCrate);
 		quadCrate = new Anim(a, Textures.quadCrate); 
 		speedCrate  = new Anim(a, Textures.speedCrate);
@@ -579,5 +580,12 @@ public class Anims {
 		array.add(Textures.cryotube3);
 		cryoTube = new Anim(a,	array, 1000);  
 		array.clear();
+		
+		noredCore  		= new Anim(a, Textures.noredCore);
+		noredTerminal 	= new Anim(a, Textures.noredTerminal);
+		noredNode 		= new Anim(a, Textures.noredNode);
+		noredLauncher 	= new Anim(a, Textures.noredLauncher);
+		array.clear();
+
 	}
 }
