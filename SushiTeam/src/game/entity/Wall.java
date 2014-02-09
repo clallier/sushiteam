@@ -102,7 +102,7 @@ public class Wall extends Entity {
 		s.setAsBox(SushiController.TILE_SIZE/2, SushiController.TILE_SIZE/2);
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.block.v();
-		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() | CollideType.bullet.v());
+		fixture.filter.maskBits 	= (short) (CollideType.ally.v() | CollideType.enemyPath.v() | CollideType.light.v() | CollideType.collectable.v() | CollideType.bullet.v() | CollideType.enemyBullet.v());
 		fixture.density 			= 1f;
 		fixture.restitution 		= .2f;
 		getBody().createFixture(fixture);

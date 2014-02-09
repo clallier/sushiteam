@@ -19,9 +19,14 @@ public class DropBodyOnDeath extends DropOnDeath {
 		img = new Image(mSimController.getSimulationRenderer().getSkin().getDrawable(texture));
 		
 		if(img != null) {
-			img.setOrigin(img.getWidth()/2,img.getHeight()/2);
-			img.setPosition(mEntity.getRelativePosition().x * EngineValues.bodyScale, 
-					mEntity.getRelativePosition().y * EngineValues.bodyScale);
+			float w = img.getWidth()/2;
+			float h = img.getHeight()/2;
+			float s = EngineValues.bodyScale;
+			img.setOrigin(w,h);
+			
+			img.setPosition((mEntity.getAbsolutePosition().x) * s-w, 
+							(mEntity.getAbsolutePosition().y) * s-h);
+			
 			mSimController.addActorToCurrentScene(img, Layer.ActorBG);
 		}
 		super.drop();

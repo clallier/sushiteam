@@ -37,7 +37,6 @@ public class Bullet extends Projectile{
 		PolygonShape c = new PolygonShape();
 		c.setAsBox(getSize().x/2, getSize().y/2);
 		fixBullet.shape = c;
-		fixBullet.restitution = 0.2f;
 		fixBullet.filter.categoryBits = CollideType.bullet.v();
 		fixBullet.filter.maskBits 	= (short)(CollideType.enemyHit.v() | CollideType.ally.v() | CollideType.block.v()|CollideType.explosives.v());
 		fixBullet.restitution = 0f;

@@ -2,6 +2,7 @@ package game.entity;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 import engine.SimulationController;
 import engine.behavior.BackgroundRenderer;
@@ -14,6 +15,8 @@ import game.behavior.Heatmap;
 import game.behavior.LightMap;
 import game.constants.Constants.Block;
 import game.constants.Constants.Environment;
+import game.entity.mobs.Nored;
+import game.entity.mobs.NoredCore;
 import game.factory.BlockFactory;
 
 public class SimulationMap extends Entity {
@@ -24,6 +27,7 @@ public class SimulationMap extends Entity {
 	private Heatmap heatmap;
 	private LightMap lightmap;
 	private Environment environment;
+	private Array<Nored> noredParts;
 
 	public Heatmap getHeatMap() {
 		return heatmap;
@@ -38,6 +42,7 @@ public class SimulationMap extends Entity {
 		this.w = map.getWidth();
 		this.h = map.getHeight();
 		this.environment = environment;
+		noredParts = new Array<Nored>();
 
 	}
 
@@ -49,11 +54,6 @@ public class SimulationMap extends Entity {
 	protected Vector2 initSize() {
 		return new Vector2(mSimController.WORLD_W, mSimController.WORLD_H); //in pix
 	}
-
-	/*
-	public void addTarget(HeatActor a){
-		heatmap.setTarget(a);
-	}*/
 	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
@@ -75,6 +75,38 @@ public class SimulationMap extends Entity {
 		r.setMap(currentMap, environment);
 		generateBlocs();
 		generateLimits(w, h);
+		connectNored();
+	}
+
+	private void connectNored() {
+		
+		// find core
+		NoredCore core = null;
+		
+		for(Nored e : noredParts) {
+			if(e instanceof NoredCore) {
+				int i = noredParts.indexOf(e, true);
+				core = (NoredCore) noredParts.removeIndex(i);
+				break;
+			}
+		}
+		
+		// connect all neigbors recursivly 
+		Array<Nored> current = new Array<Nored>();
+		current.add(core);
+		
+		while (noredParts.size > 0) {
+			for(Nored c: current) {
+				for(Nored e : noredParts) {
+					if(c.isNeighbor(e)) {
+						c.setNext(e);
+						current.add(e);
+					}
+				}
+				current.removeValue(c, true);
+				noredParts.removeAll(current, true);
+			}
+		}
 	}
 
 	protected void generateLimits(float w, float h) {
@@ -110,7 +142,10 @@ public class SimulationMap extends Entity {
 					else neighbors += "0";
 				}
 				
-				BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors, environment);
+				Entity e = BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors, environment);
+				if(e instanceof Nored)
+					noredParts.add((Nored) e);
+					
 			}
 		}
 	}
