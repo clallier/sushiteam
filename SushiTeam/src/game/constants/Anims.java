@@ -581,10 +581,26 @@ public class Anims {
 		cryoTube = new Anim(a,	array, 1000);  
 		array.clear();
 		
-		noredCore  		= new Anim(a, Textures.noredCore);
-		noredTerminal 	= new Anim(a, Textures.noredTerminal);
-		noredNode 		= new Anim(a, Textures.noredNode);
-		noredLauncher 	= new Anim(a, Textures.noredLauncher);
+		array.add(Textures.noredCore0); 
+		array.add(Textures.noredCore1);
+		array.add(Textures.noredCore2);
+		array.add(Textures.noredCore3);
+		noredCore  		= new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.noredTerminal0); 
+		array.add(Textures.noredTerminal1);
+		noredTerminal 	= new Anim(a, array, 800);
+		array.clear();
+
+		array.add(Textures.noredNode0); 
+		array.add(Textures.noredNode1);
+		noredNode 		= new Anim(a, array, 500);
+		array.clear();
+
+		array.add(Textures.noredLauncher0); 
+		array.add(Textures.noredLauncher1);
+		noredLauncher 	= new Anim(a, array, 500);
 		array.clear();
 
 	}

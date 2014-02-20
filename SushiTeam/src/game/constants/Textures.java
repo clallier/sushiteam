@@ -343,11 +343,19 @@ public class Textures {
 	public static String bossR3 = "carot_right3";
 	
 	// Nored
-	public static String noredCore 		= "nored_core";
-	public static String noredNode 		= "nored_node";
-	public static String noredTerminal 	= "nored_terminal";
-	public static String noredLauncher 	= "nored_launcher";
-
+	public static String noredCore0		= "nored_core0";
+	public static String noredCore1		= "nored_core1";
+	public static String noredCore2		= "nored_core2";
+	public static String noredCore3		= "nored_core3";
+	
+	public static String noredNode0 		= "nored_node0";
+	public static String noredNode1 		= "nored_node1";
+	
+	public static String noredTerminal0 	= "nored_terminal0";
+	public static String noredTerminal1 	= "nored_terminal1";
+	
+	public static String noredLauncher0 	= "nored_launcher0";
+	public static String noredLauncher1 	= "nored_launcher1";
 	// basic mob
 	public static String mobL0 		= "mob_left0";
 	public static String mobL1		= "mob_left1";
