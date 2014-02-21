@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import engine.SimulationController;
 import engine.defines.EngineValues;
 import engine.gui.HeroInfo;
+import game.behavior.stim.SpecialModeStim;
 import game.behavior.weapon.Weapon;
 import game.constants.Constants;
 import game.constants.Constants.DropType;
@@ -55,7 +56,14 @@ public class LeftSushiHeroInfo extends Table implements HeroInfo{
 
 		weaponTable = new Table();
 		int size = Constants.weapons.size;
-		bar = new EnergyBar(bgBar,tileSize*size*0.96f,tileSize*0.6f,energy,full);
+		bar = new EnergyBar(bgBar,tileSize*size*0.96f,tileSize*0.6f,energy,full, new Runnable() {
+			public void run() {
+				if(hero.getSuperCharge() >= 1) {
+					hero.createBehavior(new SpecialModeStim());
+					hero.resetSuperCharge();
+				}
+			}
+		});
 		for (DropType w : Constants.weapons) {
 			final Weapon we = WeaponFactory.createWeapon(w);
 			LabelledImage img = new LabelledImage(sim.getAssets().getSkin().getDrawable(we.getTexture()), new Label("0",skin, EngineValues.labelStyle),tileSize/2	,tileSize);

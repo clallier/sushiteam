@@ -51,7 +51,7 @@ public class SushiHero extends Hero implements HeatActor{
 	private Vector2 aim = new Vector2();
 	private boolean mouse = true;
 	private boolean lock;
-	public float chargePerKill = .07f;
+	public float chargePerKill = .7f;
 	public float superCharge = .33f;
 	
 	
@@ -378,6 +378,10 @@ public class SushiHero extends Hero implements HeatActor{
 		return superCharge;
 	}
 
+	public float resetSuperCharge() {
+		return superCharge = 0;
+	}
+	
 	public Weapon getCurrentWeapon() {
 		return current;
 	}
