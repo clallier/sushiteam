@@ -1,5 +1,6 @@
 package game.scene;
 
+
 import java.util.ArrayList;
 
 import com.badlogic.gdx.math.Vector2;
@@ -15,20 +16,24 @@ import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
+import engine.trigger.ConditionTrigger;
 import game.PlayerScore;
 import game.behavior.HeatActor;
 import game.constants.Constants;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
 import game.entity.WaveController;
+import game.factory.WaveConditionFactory;
 import game.gui.SushiGUI;
 import game.levels.GameLevel;
 import game.levels.Scenario;
+import game.message.EndOfLevel;
 
-public class GameScene extends Scene{
+public class GameScene extends Scene {
 
 	protected GameLevel mCurrentLevel,mNextLevel;
-	private WaveController waves;
+	public WaveController waves;
+	ConditionTrigger victoryCondition;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl = new ArrayList<Entity>();
 
@@ -47,6 +52,7 @@ public class GameScene extends Scene{
 		cam.updateWorldSize();
 		getSim().createEntity(new SushiGUI(), 0, 0);
 		initGUI();
+		waves.startWaves();
 	}
 
 	private void initLvl() {
@@ -62,7 +68,11 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
-
+	
+		// victory condition
+		victoryCondition = WaveConditionFactory.create(mCurrentLevel, waves);
+		sim.createTrigger(victoryCondition, 10, 1, -2);			
+		
 		// player setup for the new map 
 		for(Entity e: getSim().getPlayers()) {
 			// add 
@@ -70,12 +80,8 @@ public class GameScene extends Scene{
 			SushiHero hero = (SushiHero)e;
 			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
 		}
-		initTriggers();
-	}
-
-	private void initNext() {
-		getSim().registerEntity(new SimulationMap(mNextLevel.getMap(), mNextLevel.getEnvironment()), new Vector2(getSim().WORLD_W,0));
 		
+		initTriggers();
 	}
 
 	private void initTriggers() {
@@ -90,9 +96,9 @@ public class GameScene extends Scene{
 			}
 			lastLvl = registered;
 			registered = new ArrayList<Entity>();
-			initLvl();
 			cam.updateWorldSize();
 		}
+		initLvl();
 	}
 
 	private void initPlayers() {
@@ -165,12 +171,13 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onUpdate(float dt) {
-
+		
 		for (Entity e : getSim().getPlayers()) { 
 			if(e.getBody().isActive()){
 				return;
 			}
 		}
+		
 		PlayerScore score = new PlayerScore();
 		score.lvl = waves.getId();
 		score.score = (int) waves.gameScore;
@@ -188,4 +195,13 @@ public class GameScene extends Scene{
 		return mCurrentLevel;
 	}
 
+	public void endOflvl() {
+		getSim().sendMessage(new EndOfLevel());
+		nextLvl(mCurrentLevel);
+	}
+	
+	public void lightTransition(float a){
+		
+	}
+	
 }

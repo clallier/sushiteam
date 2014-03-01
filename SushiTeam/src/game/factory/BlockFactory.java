@@ -8,6 +8,7 @@ import game.constants.Constants.Environment;
 import game.entity.BarricadeWall;
 import game.entity.Cryotube;
 import game.entity.Door;
+import game.entity.Tunnel;
 import game.entity.Wall;
 import game.entity.mobs.NoredCore;
 import game.entity.mobs.NoredLauncher;
@@ -91,7 +92,11 @@ public class BlockFactory {
 					tileX*s + s/2, 
 					tileY*s + s/2);
 		}
-		
+		else if(c == Block.Tunnel) {
+			e = sim.registerEntity(new Tunnel(), 
+					tileX*s + s/2, 
+					tileY*s + s/2);
+		}
 		
 		return e;
 	}

@@ -1,7 +1,6 @@
 package game.levels;
 import engine.tileMap.ArrayGrid;
-import game.conditions.CleanWavesCondition;
-import game.conditions.WaveCondition;
+import game.constants.Constants.Condition;
 import game.constants.Constants.DropType;
 import game.constants.Constants.Environment;
 import game.constants.Constants.LightColor;
@@ -42,7 +41,7 @@ public abstract class GameLevel {
 	protected Array<Array<DropType>> loots;			// randomly chosen rewards at mob's death(could be empty)
 	protected String intro;
 	protected DropType levelReward;					// reward at the end of the level (could be empty) 
-	protected WaveCondition victoryCondition;			// victory condition 
+	protected Condition victoryCondition;			// victory condition 
 	protected ArrayGrid<Integer> blocks;			// the actual 2d level
 	protected SubWaveArray buffer;					// internal subwave array buffer 
 	protected Environment environment;				// environment (textures set)
@@ -59,7 +58,7 @@ public abstract class GameLevel {
 		this.waves = new Array<SubWaveArray>();
 		this.rewards = new Array<DropType>();
 		this.loots = new Array<Array<DropType>>();
-		this.victoryCondition = new CleanWavesCondition();
+		this.victoryCondition = null;
 		this.levelReward = DropType.none;
 	}
 
@@ -156,12 +155,12 @@ public abstract class GameLevel {
 		}
 	}
 	
-	protected void setVictoryCondition(WaveCondition victoryCondition, DropType victoryReward) {
+	protected void setVictoryCondition(Condition victoryCondition, DropType victoryReward) {
 		this.victoryCondition = victoryCondition;
 		this.levelReward = victoryReward;
 	}
 
-	public WaveCondition getVictoryCondition() {
+	public Condition getVictoryCondition() {
 		return victoryCondition;
 	}
 	

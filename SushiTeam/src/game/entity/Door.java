@@ -61,9 +61,9 @@ public class Door extends Entity {
 		
 		GameScene scene = (GameScene) mSimController.getActiveScene();
 		if(outDoor)
-			mSimController.createTrigger(new MapExit(scene, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE,SimulationController.TILE_SIZE)), Target.ALLY), 0, 0.2f, -2);
+			mSimController.createTrigger(new MapExit(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.5f,0)), Target.ALLY), 0, 0.05f, -2);
 		else
-			mSimController.createTrigger(new MapEnter(scene, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE,SimulationController.TILE_SIZE)), Target.ALLY), 0, 0.2f, -2);
+			mSimController.createTrigger(new MapEnter(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.5f,0)), Target.ALLY), 0, 0.05f, -2);
 
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default", Models.doorClosed);
@@ -88,6 +88,7 @@ public class Door extends Entity {
 	public boolean sendMessage(BaseMessage msg) {
 		super.sendMessage(msg);
 		if(msg.messageType == SushiMessageType.EndOfLevel){
+			
 			if(outDoor)	openDoor();
 			return true;
 		}

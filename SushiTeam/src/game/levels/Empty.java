@@ -1,6 +1,6 @@
 package game.levels;
 
-import game.conditions.CleanWavesCondition;
+import game.constants.Constants.Condition;
 import game.constants.Constants.DropType;
 import game.constants.Constants.Environment;
 import game.constants.Constants.LightColor;
@@ -54,6 +54,6 @@ public class Empty extends GameLevel {
 		endWave();
 	
 		// victory condition
-		setVictoryCondition(new CleanWavesCondition(), DropType.overdrive);
+		setVictoryCondition(Condition.DefaultWaveCondition, DropType.overdrive);
 	}
 }

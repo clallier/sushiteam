@@ -44,7 +44,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint};
+	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint, Tunnel};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
@@ -82,6 +82,8 @@ public class Constants {
 				}
 			};
 	
+	public enum Condition{DefaultWaveCondition, NoredDeathCondition};
+			
 	public static Integer lightRays = 32; // 32 for android, 256 for desktop
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
 	public static final Vector2 mobSize = new Vector2(1.1f,2.3f);
