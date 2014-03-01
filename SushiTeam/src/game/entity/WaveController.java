@@ -21,7 +21,6 @@ import game.behavior.weapon.DualGun;
 import game.behavior.weapon.FlameThrower;
 import game.behavior.weapon.SMG;
 import game.behavior.weapon.Shotgun;
-import game.conditions.WaveCondition;
 import game.constants.Constants;
 import game.constants.Constants.Block;
 import game.constants.Constants.DropType;
@@ -31,7 +30,6 @@ import game.factory.DropFactory;
 import game.factory.WaveFactory;
 import game.gui.WaveGUI;
 import game.levels.GameLevel;
-import game.message.EndOfLevel;
 import game.message.GameScoreMsg;
 import game.message.ScoreMessage;
 import game.message.StartOfLevel;
@@ -48,7 +46,6 @@ public class WaveController extends Entity {
 	Array<Rectangle> areas = new Array<Rectangle>(); 
 	Array<Rectangle> wallToDestroy = new Array<Rectangle>();
 	Rectangle dropZone;
-	WaveCondition endCondition;
 	int waveId = 0;
 	int score = 0;
 	Boolean isStarted = false;
@@ -67,9 +64,9 @@ public class WaveController extends Entity {
 	boolean n = false;
 	boolean p;
 	private GameLevel currentLevel;
+	
 	public WaveController(GameLevel currentLevel, GameScene currentScene) {
 		this.currentLevel = currentLevel;
-		this.endCondition = currentLevel.getVictoryCondition();
 	}
 
 	private void generateZones() {
@@ -167,9 +164,6 @@ public class WaveController extends Entity {
 		// check for a drop and end of level
 		if(subwavesOver && transitionOver && !isDone) {
 			transitionTime = 0;
-			
-			// checkEndOfLevel
-			checkEndOfLevel();
 		}	
 	
 		// ready for the next wave ?
@@ -192,18 +186,6 @@ public class WaveController extends Entity {
 			for (SpawnPoint w  : spawnPoints)
 				w.killAll();
 		}
-	}
-
-	private void checkEndOfLevel() {
-		if(endCondition.isVerified(currentLevel, this) == false) return;
-		
-		drop(currentLevel.levelReward());
-		mSimController.registerEntity(new Notification(Strings.victory), dropZone.x, dropZone.y);	
-		isDone = true;
-		System.out.println("EOLvl");
-		
-		mSimController.sendMessage(new EndOfLevel());
-		mSimController.sendMessage(new PlaySound(Sounds.rocketHit));
 	}
 
 	private void addScore(float f) {
@@ -377,6 +359,14 @@ public class WaveController extends Entity {
 
 	public float getChainModifier() {
 		return chainModifier;
+	}
+
+	public void setDone(boolean b) {
+		isDone = b;
+	}
+
+	public boolean isDone() {
+		return isDone;
 	}
 
 

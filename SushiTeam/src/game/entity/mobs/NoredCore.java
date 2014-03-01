@@ -6,10 +6,10 @@ import game.SushiController;
 import game.behavior.AnimSwapper;
 import game.constants.Constants;
 import game.constants.Models;
-
 import com.badlogic.gdx.utils.ObjectMap;
 
 public class NoredCore extends Nored {
+	
 	
 	@Override
 	protected void initActions() {
@@ -28,5 +28,4 @@ public class NoredCore extends Nored {
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 		r.setOffset(0, SushiController.TILE_SIZE/2);
 	}
-
 }

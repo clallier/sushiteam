@@ -1,5 +1,6 @@
 package game.scene;
 
+
 import java.util.ArrayList;
 
 import com.badlogic.gdx.math.Vector2;
@@ -15,20 +16,23 @@ import engine.gui.PlayerControlInfo;
 import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
+import engine.trigger.ConditionTrigger;
 import game.PlayerScore;
 import game.behavior.HeatActor;
 import game.constants.Constants;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
 import game.entity.WaveController;
+import game.factory.WaveConditionFactory;
 import game.gui.SushiGUI;
 import game.levels.GameLevel;
 import game.levels.Scenario;
 
-public class GameScene extends Scene{
+public class GameScene extends Scene {
 
 	protected GameLevel mCurrentLevel;
 	private WaveController waves;
+	ConditionTrigger victoryCondition;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl;
 
@@ -62,6 +66,10 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
+	
+		// victory condition
+		victoryCondition = WaveConditionFactory.create(mCurrentLevel, waves);
+		sim.createTrigger(victoryCondition, 10, 1, -2);			
 		
 		// player setup for the new map 
 		for(Entity e: getSim().getPlayers()) {
@@ -71,6 +79,7 @@ public class GameScene extends Scene{
 			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
 		}
 
+		
 		initTriggers();
 	}
 
@@ -166,12 +175,13 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onUpdate(float dt) {
-
+		
 		for (Entity e : getSim().getPlayers()) { 
 			if(e.getBody().isActive()){
 				return;
 			}
 		}
+		
 		PlayerScore score = new PlayerScore();
 		score.lvl = waves.getId();
 		score.score = (int) waves.gameScore;
@@ -188,5 +198,4 @@ public class GameScene extends Scene{
 	public GameLevel getCurrentLevel() {
 		return mCurrentLevel;
 	}
-
 }
