@@ -89,8 +89,8 @@ public class Bullet extends Projectile{
 
 	protected void updateTrail(float dTime) {
 		if(lastPos == null)
-			lastPos = getRelativePosition().cpy();
-		Vector2 pos = getRelativePosition();
+			lastPos = getAbsolutePosition().cpy();
+		Vector2 pos = getAbsolutePosition();
 		float vel = getBody().getLinearVelocity().len();
 		if(vel > .01){
 			float time = trailSize/vel*1000;

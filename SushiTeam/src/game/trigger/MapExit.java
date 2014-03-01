@@ -27,6 +27,7 @@ public class MapExit extends PositionTrigger{
 
 	@Override
 	public void exec() {
-		this.scene.nextLvl(current);
+		scene.nextLvl(current);
+		
 	}
 }

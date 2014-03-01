@@ -27,10 +27,11 @@ import game.levels.Scenario;
 
 public class GameScene extends Scene{
 
-	protected GameLevel mCurrentLevel;
+	protected GameLevel mCurrentLevel,mNextLevel;
 	private WaveController waves;
 	private FollowCam cam;
-	private ArrayList<Entity> lastLvl;
+	private ArrayList<Entity> lastLvl = new ArrayList<Entity>();
+
 
 	public GameScene(SimulationController c) {
 		super(c);
@@ -38,23 +39,22 @@ public class GameScene extends Scene{
 
 	@Override
 	public void onStart(Vector2 pos) {
+		mNextLevel = Scenario.getNext();
 		initLvl();
 		initPlayers();
-
 		cam = (FollowCam)getSim().getPlayers().get(0).createBehavior(new FollowCam(
-				getSim().WORLD_W * EngineValues.bodyScale,
-				getSim().WORLD_H * EngineValues.bodyScale));
-
+				0,0));
+		cam.updateWorldSize();
 		getSim().createEntity(new SushiGUI(), 0, 0);
 		initGUI();
 	}
 
 	private void initLvl() {
-		mCurrentLevel = Scenario.getNext();
-		
+		mCurrentLevel = mNextLevel;
+		mNextLevel = Scenario.getNext();
 		//set global light 
 		getSim().getSimulationRenderer().setGlobalLight(mCurrentLevel.getLightColor());
-		
+
 		// use the Game level to init the SimulationMap
 		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap(), mCurrentLevel.getEnvironment()), new Vector2());
 
@@ -62,7 +62,7 @@ public class GameScene extends Scene{
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
-		
+
 		// player setup for the new map 
 		for(Entity e: getSim().getPlayers()) {
 			// add 
@@ -70,8 +70,12 @@ public class GameScene extends Scene{
 			SushiHero hero = (SushiHero)e;
 			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
 		}
-
 		initTriggers();
+	}
+
+	private void initNext() {
+		getSim().registerEntity(new SimulationMap(mNextLevel.getMap(), mNextLevel.getEnvironment()), new Vector2(getSim().WORLD_W,0));
+		
 	}
 
 	private void initTriggers() {
@@ -81,18 +85,13 @@ public class GameScene extends Scene{
 	public void nextLvl(GameLevel current){
 		if(current == mCurrentLevel){
 			pos.add(new Vector2(getSim().WORLD_W,0));
+			for (Entity e : lastLvl) {
+				e.destroy();
+			}
 			lastLvl = registered;
 			registered = new ArrayList<Entity>();
 			initLvl();
-			cam.startTransition(pos, new Runnable() {
-				@Override
-				public void run() {
-					cam.updateWorldSize();
-					for (Entity e : lastLvl) {
-						e.destroy();
-					}
-				}
-			});
+			cam.updateWorldSize();
 		}
 	}
 
@@ -100,15 +99,15 @@ public class GameScene extends Scene{
 		Array<PlayerControlInfo> infos = getSim().getInputsInfo();
 		if(infos == null){
 			InputData in;
-			
+
 			// control debug 
-			 if (EngineValues.controlDebug) {
+			if (EngineValues.controlDebug) {
 				EngineValues.language = lang.fr;
 				in = new InputData(0, InputType.Keyboard);
 				in.mouseRot = true;
 				in.lockRot = false;	
 			}
-			 
+
 			// if mobile device => set controller to onscreen touchpad
 			else if (SimulationController.isMobileDevice()) {
 				in = new InputData(0, InputType.virtualPads);
@@ -119,8 +118,8 @@ public class GameScene extends Scene{
 			}
 
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
-					5, //TODO : revert here
-					5),
+					10, //TODO : revert here
+					10),
 					in);
 		}else{
 			for (PlayerControlInfo info : infos) {
@@ -132,14 +131,14 @@ public class GameScene extends Scene{
 									getSim().WORLD_H / 2), d);
 			}
 		}
-		
+
 
 		// setTorchLights
 		for(Entity e: getSim().getPlayers()) {
 			SushiHero hero = (SushiHero)e;
 			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
 		}
-			
+
 	}
 
 	private void initGUI() {

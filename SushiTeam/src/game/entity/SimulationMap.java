@@ -111,7 +111,7 @@ public class SimulationMap extends Entity {
 
 	protected void generateLimits(float w, float h) {
 		ExtWall wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);
-		wall.setSize(w*10, 2);
+		wall.setSize(w, 2);
 		wall.setPosition(new Vector2(w/2,h+2));
 
 		wall = (ExtWall) mSimController.registerEntity(new ExtWall(), 0, 0);

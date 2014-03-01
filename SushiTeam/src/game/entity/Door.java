@@ -2,11 +2,13 @@ package game.entity;
 
 import java.util.ArrayList;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.ObjectMap;
 
+import engine.SimulationController;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Entity;
 import engine.message.AnimInfo;
@@ -21,6 +23,7 @@ import game.constants.Constants.CollideType;
 import game.constants.Models;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
+import game.trigger.MapEnter;
 import game.trigger.MapExit;
 
 
@@ -56,6 +59,12 @@ public class Door extends Entity {
 		r = (OrientedTextureRenderer) setRenderer(new OrientedTextureRenderer());
 		r.setOffset(0, SushiController.TILE_SIZE/2);
 		
+		GameScene scene = (GameScene) mSimController.getActiveScene();
+		if(outDoor)
+			mSimController.createTrigger(new MapExit(scene, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE,SimulationController.TILE_SIZE)), Target.ALLY), 0, 0.2f, -2);
+		else
+			mSimController.createTrigger(new MapEnter(scene, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE,SimulationController.TILE_SIZE)), Target.ALLY), 0, 0.2f, -2);
+
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default", Models.doorClosed);
 		anims.put("closed", Models.doorClosed);
@@ -92,8 +101,6 @@ public class Door extends Entity {
 	}
 	
 	public void openDoor() {
-		GameScene scene = (GameScene) mSimController.getActiveScene();
-		mSimController.createTrigger(new MapExit(scene, getRelativePosition(), Target.ALLY), 0, 0.2f, -2);
 		ArrayList<AnimInfo> a = new ArrayList<AnimInfo>();
 		a.add(new AnimInfo("opening", 1));
 		a.add(new AnimInfo("opened", -1));
