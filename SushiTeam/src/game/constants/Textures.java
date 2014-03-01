@@ -490,6 +490,7 @@ public class Textures {
 	public static String door3	= "door3";
 	public static String door4	= "door4";
 	public static String door5	= "door5";
+	public static String tunnel	= "tunnel";
 	
 	// vehicles
 	public static final String jeep0 = "jeep0";
