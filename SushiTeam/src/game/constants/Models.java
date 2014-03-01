@@ -46,6 +46,10 @@ public class Models {
 	public static OrientedAnim noredTerminal;
 	public static OrientedAnim noredNode;
 	public static OrientedAnim noredLauncher;
+	public static OrientedAnim noredTerminalOff;
+	public static OrientedAnim noredNodeOff;
+	public static OrientedAnim noredLauncherOff;
+	
 	
 	public static OrientedAnim mush;
 	public static OrientedAnim mushStop;
@@ -122,6 +126,10 @@ public class Models {
 		noredTerminal = new OrientedAnim(Anims.noredTerminal);
 		noredNode = new OrientedAnim(Anims.noredNode);
 		noredLauncher = new OrientedAnim(Anims.noredLauncher);
+		
+		noredTerminalOff = new OrientedAnim(Anims.noredTerminalOff);
+		noredNodeOff = new OrientedAnim(Anims.noredNodeOff);
+		noredLauncherOff = new OrientedAnim(Anims.noredLauncherOff);
 		
 		mob = new OrientedAnim( Anims.mobR,  Anims.mobL, Anims.mobR,  Anims.mobL);
 		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);

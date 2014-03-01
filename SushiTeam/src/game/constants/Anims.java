@@ -83,6 +83,10 @@ public class Anims {
 	public static Anim noredTerminal;
 	public static Anim noredNode;
 	public static Anim noredLauncher;
+	public static Anim noredTerminalOff;
+	public static Anim noredNodeOff;
+	public static Anim noredLauncherOff;
+	
 	
 	public static int speed = 125;
 	
@@ -602,6 +606,11 @@ public class Anims {
 		array.add(Textures.noredLauncher1);
 		noredLauncher 	= new Anim(a, array, 500);
 		array.clear();
+				
+		// Nored off
+		noredTerminalOff = new Anim(a, Textures.noredTerminalOff); 
+		noredNodeOff = new Anim(a, Textures.noredNodeOff); 
+		noredLauncherOff = new Anim(a, Textures.noredLauncherOff);
 
 	}
 }

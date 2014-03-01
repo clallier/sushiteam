@@ -54,4 +54,13 @@ public class MobGUI extends LayoutBehavior{
 		layout.setPosition(v.x*scale,(v.y+size/2+1f)*scale);
 
 	}
+	
+	@Override
+	public void dispose() {
+		super.dispose();
+		lifebar.remove();
+		lifebar = null;
+		lifedebug.remove();
+		lifedebug = null;
+	}
 }

@@ -356,6 +356,10 @@ public class Textures {
 	
 	public static String noredLauncher0 	= "nored_launcher0";
 	public static String noredLauncher1 	= "nored_launcher1";
+	
+	public static String noredNodeOff 		= "nored_node_off";	
+	public static String noredTerminalOff 	= "nored_terminal_off";
+	public static String noredLauncherOff 	= "nored_launcher_off";
 	// basic mob
 	public static String mobL0 		= "mob_left0";
 	public static String mobL1		= "mob_left1";
