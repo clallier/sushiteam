@@ -10,6 +10,7 @@ import game.entity.Cryotube;
 import game.entity.Door;
 import game.entity.Tunnel;
 import game.entity.Wall;
+import game.entity.Water;
 import game.entity.mobs.NoredCore;
 import game.entity.mobs.NoredLauncher;
 import game.entity.mobs.NoredNode;
@@ -31,13 +32,14 @@ public class BlockFactory {
 		}
 		
 
-		// Obstacles 16*16
-		/*else if(c == Block.Obstacle) {
-			e = sim.registerEntity(new ObstacleWall(), 
+		// Water
+		else if(c == Block.Water) {
+			System.out.println(neighbors);
+			e = sim.registerEntity(new Water(neighbors, environment), 
 					tileX*s + s/2, 
 					tileY*s + s/2);
-			sim.addObstacle((ObstacleWall)e); 
-		}*/
+			sim.addObstacle((Water)e); 
+		}
 		
 		// barricades 16*16
 		else if(c == Block.Barricade) {

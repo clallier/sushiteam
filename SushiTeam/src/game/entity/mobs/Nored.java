@@ -8,7 +8,6 @@ import game.behavior.collision.Bash;
 import game.constants.Constants.CollideType;
 import game.constants.Textures;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -60,8 +59,7 @@ public abstract class Nored extends Mob {
 		deconnect();
 	}
 
-	private void deconnect() {
-		r.setColor(Color.BLACK);
+	protected void deconnect() {
 		connected = false;
 		for(Nored n : next)
 			n.deconnect();

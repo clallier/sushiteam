@@ -83,6 +83,12 @@ public class Anims {
 	public static Anim noredTerminal;
 	public static Anim noredNode;
 	public static Anim noredLauncher;
+	public static Anim noredTerminalOff;
+	public static Anim noredNodeOff;
+	public static Anim noredLauncherOff;
+	
+	public static Anim water1, water2, water3, water4, water5, water6, water7, water8, water9;
+	
 	
 	public static int speed = 125;
 	
@@ -602,6 +608,55 @@ public class Anims {
 		array.add(Textures.noredLauncher1);
 		noredLauncher 	= new Anim(a, array, 500);
 		array.clear();
+				
+		// Nored off
+		noredTerminalOff = new Anim(a, Textures.noredTerminalOff); 
+		noredNodeOff = new Anim(a, Textures.noredNodeOff); 
+		noredLauncherOff = new Anim(a, Textures.noredLauncherOff);
 
+		array.add(Textures.water1_0); 
+		array.add(Textures.water1_1);
+		water1 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water2_0); 
+		array.add(Textures.water2_1);
+		water2 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water3_0); 
+		array.add(Textures.water3_1);
+		water3 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water4_0); 
+		array.add(Textures.water4_1);
+		water4 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water5_0); 
+		array.add(Textures.water5_1);
+		water5 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water6_0); 
+		array.add(Textures.water6_1);
+		water6 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water7_0); 
+		array.add(Textures.water7_1);
+		water7 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water8_0); 
+		array.add(Textures.water8_1);
+		water8 = new Anim(a, array, 800);
+		array.clear();
+		
+		array.add(Textures.water9_0); 
+		array.add(Textures.water9_1);
+		water9 = new Anim(a, array, 800);
+		array.clear();
 	}
 }

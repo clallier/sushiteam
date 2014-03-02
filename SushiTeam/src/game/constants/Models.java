@@ -46,6 +46,10 @@ public class Models {
 	public static OrientedAnim noredTerminal;
 	public static OrientedAnim noredNode;
 	public static OrientedAnim noredLauncher;
+	public static OrientedAnim noredTerminalOff;
+	public static OrientedAnim noredNodeOff;
+	public static OrientedAnim noredLauncherOff;
+	
 	
 	public static OrientedAnim mush;
 	public static OrientedAnim mushStop;
@@ -64,6 +68,8 @@ public class Models {
 	public static OrientedAnim doorOpened, doorClosed, doorOpening, doorClosing;
 	public static OrientedAnim jeep;
 	public static OrientedAnim cryoTube;
+	
+	public static OrientedAnim water1, water2, water3, water4, water5, water6, water7, water8, water9; 
 	
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
@@ -122,6 +128,10 @@ public class Models {
 		noredTerminal = new OrientedAnim(Anims.noredTerminal);
 		noredNode = new OrientedAnim(Anims.noredNode);
 		noredLauncher = new OrientedAnim(Anims.noredLauncher);
+		
+		noredTerminalOff = new OrientedAnim(Anims.noredTerminalOff);
+		noredNodeOff = new OrientedAnim(Anims.noredNodeOff);
+		noredLauncherOff = new OrientedAnim(Anims.noredLauncherOff);
 		
 		mob = new OrientedAnim( Anims.mobR,  Anims.mobL, Anims.mobR,  Anims.mobL);
 		mobBash = new OrientedAnim(Anims.mobRAttack,Anims.mobLAttack,Anims.mobRAttack,Anims.mobLAttack);
@@ -291,6 +301,30 @@ public class Models {
 		E = S = N = W = new Vector2(-5,-5);
 		cryoTube = new OrientedAnim(Anims.cryoTube);
 		cryoTube.addMod("shadow", new HotPoint(N,S,E,W, Layer.ActorBG));
+		
+		// wateranim
+		water1 = new OrientedAnim(Anims.water1);
+		water2 = new OrientedAnim(Anims.water2);
+		water3 = new OrientedAnim(Anims.water3);
+		water4 = new OrientedAnim(Anims.water4);
+		water5 = new OrientedAnim(Anims.water5);
+		water6 = new OrientedAnim(Anims.water6);
+		water7 = new OrientedAnim(Anims.water7);
+		water8 = new OrientedAnim(Anims.water8);
+		water9 = new OrientedAnim(Anims.water9);
+	}
+
+	public static OrientedAnim getWaterAnim(int type) {
+		if(type == 1) return water1;
+		else if(type == 2) return water2;
+		else if(type == 3) return water3;
+		else if(type == 4) return water4;
+		else if(type == 6) return water6;
+		else if(type == 7) return water7;
+		else if(type == 8) return water8;
+		else if(type == 9) return water9;
+		else return water5;
+			
 	}
 
 }

@@ -85,9 +85,10 @@ public class SushiHero extends Hero implements HeatActor{
 		FixtureDef fixture = new FixtureDef();
 		CircleShape s = new CircleShape();
 		s.setRadius(Constants.heroSize.y);
+		s.setPosition(new Vector2(0,-Constants.heroSize.y+s.getRadius()));
 		fixture.shape = s;
 		fixture.filter.categoryBits = CollideType.ally.v();
-		fixture.filter.maskBits 	= (short) (CollideType.enemyPath.v() | CollideType.enemyBullet.v() | CollideType.ally.v() | CollideType.block.v() | CollideType.light.v() | CollideType.collectable.v());
+		fixture.filter.maskBits 	= (short) (CollideType.enemyPath.v() | CollideType.enemyHit.v() | CollideType.enemyBullet.v() | CollideType.ally.v() | CollideType.block.v() | CollideType.light.v() | CollideType.collectable.v());
 		fixture.density = 100f;
 		getBody().createFixture(fixture);
 		getBody().setFixedRotation(true);

@@ -10,8 +10,10 @@ public class Scenario {
 			return new Level2();
 		else if (i == 2)
 			return new Level3();
-		else 
+		else if (i == 3)
 			return new Level4();
+		else 
+			return new Level5();
 	}
 
 	public static GameLevel getNext() {

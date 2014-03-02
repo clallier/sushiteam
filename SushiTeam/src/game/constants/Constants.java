@@ -11,15 +11,14 @@ public class Constants {
 
 	public enum LightColor {
 		medium 		(.1f, .0f, .2f, .8f),
-		fortress 	(.4f, .0f, .4f, .2f),
+		fortress 	(.4f, .0f, .4f, .4f),
 		fortressDark(.1f, .0f, .1f, 1.f),
 		desert  	(.7f, .6f, .5f, 1.f),
 		snow 		(.5f, .5f, .6f, .6f),
 		moon 		(.1f, .0f, .4f, .1f),
 		// object emitted color
 		hero		(1.f, .9f, .15f, .7f),
-		cryotube	(1.f, .9f, .15f, .7f),
-		black		(0.f, .0f, .0f, .0f);
+		cryotube	(1.f, .9f, .15f, .7f);
 		
 		private final Color color;
 		
@@ -45,7 +44,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint, Tunnel};
+	public enum Block {None, Wall, Water, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint, Tunnel};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
@@ -132,7 +131,7 @@ public class Constants {
 	public static final float HHp = 150;
 	//Gunac
 	public static final float HGunRange = 25000;
-	public static final float HGunPower = 10;
+	public static final float HGunPower = 60;
 	//Dual
 	public static final float HDGunRange = 20000;
 	public static final float HDGunPower = 60;

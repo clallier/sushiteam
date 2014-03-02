@@ -1,20 +1,21 @@
 package game.entity.mobs;
 
-import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.SimulationController;
 import engine.behavior.tools.Temporary;
 import engine.entity.Entity;
 import engine.message.PlaySound;
+import engine.message.ShowAnimation;
 import engine.render.OrientedAnim;
 import game.behavior.AnimSwapper;
 import game.constants.Constants;
 import game.constants.Models;
 import game.constants.Sounds;
-import game.entity.Rocket;
+import game.gui.MobGUI;
+
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class NoredLauncher extends Nored {
 	
@@ -37,6 +38,7 @@ public class NoredLauncher extends Nored {
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		
 		anims.put("default", Models.noredLauncher);
+		anims.put("off", Models.noredLauncherOff);
 		setSize(s, s/2);
 		
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
@@ -79,5 +81,13 @@ public class NoredLauncher extends Nored {
 		}
 		
 		return true;
+	}
+	
+	@Override
+	protected void deconnect() {
+		super.deconnect();
+		swapper.handleMessage(new ShowAnimation(mId, "off", -1));
+		removeBehavior(MobGUI.class);
+		
 	}
 }
