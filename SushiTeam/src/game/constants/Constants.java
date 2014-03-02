@@ -18,7 +18,8 @@ public class Constants {
 		moon 		(.1f, .0f, .4f, .1f),
 		// object emitted color
 		hero		(1.f, .9f, .15f, .7f),
-		cryotube	(1.f, .9f, .15f, .7f);
+		cryotube	(1.f, .9f, .15f, .7f),
+		black	(0f, 0f, .0f, .0f);
 		
 		private final Color color;
 		

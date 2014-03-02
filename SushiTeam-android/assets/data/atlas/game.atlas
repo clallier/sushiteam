@@ -1664,70 +1664,70 @@ building_snow80
   index: -1
 building_snow81
   rotate: false
-  xy: 167, 529
+  xy: 244, 578
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow82
   rotate: false
-  xy: 167, 495
+  xy: 167, 529
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow83
   rotate: false
-  xy: 167, 461
+  xy: 167, 495
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow84
   rotate: false
-  xy: 167, 427
+  xy: 167, 461
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow85
   rotate: false
-  xy: 167, 393
+  xy: 167, 427
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow86
   rotate: false
-  xy: 167, 359
+  xy: 167, 393
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow87
   rotate: false
-  xy: 167, 325
+  xy: 167, 359
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow88
   rotate: false
-  xy: 167, 291
+  xy: 167, 325
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow89
   rotate: false
-  xy: 167, 257
+  xy: 167, 291
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 building_snow9
   rotate: false
-  xy: 167, 223
+  xy: 167, 257
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
@@ -1819,133 +1819,133 @@ carot_right3
   index: -1
 crate_barricade
   rotate: false
-  xy: 221, 490
+  xy: 261, 614
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_defib
   rotate: false
-  xy: 221, 472
+  xy: 279, 620
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_flamethrower
   rotate: false
-  xy: 221, 454
+  xy: 262, 596
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_gatling
   rotate: false
-  xy: 221, 436
+  xy: 262, 578
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_gun
   rotate: false
-  xy: 221, 418
+  xy: 203, 150
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_launcher
   rotate: false
-  xy: 221, 400
+  xy: 294, 678
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_life
   rotate: false
-  xy: 221, 382
+  xy: 280, 602
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_minelauncher
   rotate: false
-  xy: 221, 364
+  xy: 280, 584
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_pheromon
   rotate: false
-  xy: 221, 346
+  xy: 790, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_quad
   rotate: false
-  xy: 221, 328
+  xy: 808, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_riffle
   rotate: false
-  xy: 221, 310
+  xy: 826, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_shotgun
   rotate: false
-  xy: 221, 292
+  xy: 844, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_smg
   rotate: false
-  xy: 221, 274
+  xy: 862, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_stim_speed
   rotate: false
-  xy: 221, 256
+  xy: 880, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 crate_turretkit
   rotate: false
-  xy: 221, 238
+  xy: 898, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 cryotube0
   rotate: false
-  xy: 167, 189
+  xy: 167, 223
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 cryotube1
   rotate: false
-  xy: 167, 155
+  xy: 167, 189
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 cryotube2
   rotate: false
-  xy: 185, 529
+  xy: 167, 155
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 cryotube3
   rotate: false
-  xy: 185, 495
+  xy: 185, 529
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
@@ -1959,49 +1959,49 @@ defib_ico
   index: -1
 door0
   rotate: false
-  xy: 185, 461
+  xy: 185, 495
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 door1
   rotate: false
-  xy: 185, 427
+  xy: 185, 461
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 door2
   rotate: false
-  xy: 185, 393
+  xy: 185, 427
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 door3
   rotate: false
-  xy: 185, 359
+  xy: 185, 393
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 door4
   rotate: false
-  xy: 185, 325
+  xy: 185, 359
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 door5
   rotate: false
-  xy: 185, 291
+  xy: 185, 325
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 dropzone
   rotate: false
-  xy: 221, 220
+  xy: 916, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
@@ -2043,7 +2043,7 @@ energy_ico
   index: -1
 energy_one_ico
   rotate: false
-  xy: 257, 502
+  xy: 229, 386
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2057,14 +2057,14 @@ flameThrower
   index: -1
 flameThrowerB
   rotate: false
-  xy: 179, 4
+  xy: 192, 4
   size: 10, 7
   orig: 10, 7
   offset: 0, 0
   index: -1
 flameThrowerF
   rotate: false
-  xy: 268, 620
+  xy: 784, 666
   size: 4, 10
   orig: 4, 10
   offset: 0, 0
@@ -2078,126 +2078,126 @@ flameThrowerL
   index: -1
 flamethrower_ico
   rotate: false
-  xy: 275, 520
+  xy: 204, 3
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 ground_desert0
   rotate: false
-  xy: 221, 202
+  xy: 934, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_desert1
   rotate: false
-  xy: 221, 184
+  xy: 952, 668
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_desert2
   rotate: false
-  xy: 221, 166
+  xy: 970, 666
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_desert3
   rotate: false
-  xy: 203, 150
+  xy: 988, 666
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_fortress0
   rotate: false
-  xy: 221, 148
+  xy: 1006, 666
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_fortress1
   rotate: false
-  xy: 294, 678
+  xy: 280, 566
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_fortress2
   rotate: false
-  xy: 995, 678
+  xy: 406, 658
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_fortress3
   rotate: false
-  xy: 244, 602
+  xy: 424, 658
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_moon0
   rotate: false
-  xy: 244, 584
+  xy: 442, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_moon1
   rotate: false
-  xy: 790, 668
+  xy: 460, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_moon2
   rotate: false
-  xy: 808, 668
+  xy: 478, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_moon3
   rotate: false
-  xy: 826, 668
+  xy: 496, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_snow0
   rotate: false
-  xy: 844, 668
+  xy: 514, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_snow1
   rotate: false
-  xy: 862, 668
+  xy: 532, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_snow2
   rotate: false
-  xy: 880, 668
+  xy: 550, 662
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 ground_snow3
   rotate: false
-  xy: 898, 668
+  xy: 568, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 gun
   rotate: false
-  xy: 239, 474
+  xy: 214, 3
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2211,14 +2211,14 @@ gunF
   index: -1
 gunL
   rotate: false
-  xy: 239, 464
+  xy: 239, 568
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 gun_ico
   rotate: false
-  xy: 239, 454
+  xy: 239, 558
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2267,7 +2267,7 @@ laserRifleL
   index: -1
 laserRifle_ico
   rotate: false
-  xy: 239, 444
+  xy: 249, 568
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2281,7 +2281,7 @@ launcher
   index: -1
 launcherF
   rotate: false
-  xy: 1013, 681
+  xy: 221, 381
   size: 6, 13
   orig: 6, 13
   offset: 0, 0
@@ -2295,7 +2295,7 @@ launcherL
   index: -1
 launcher_ico
   rotate: false
-  xy: 239, 434
+  xy: 239, 548
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2435,35 +2435,35 @@ leader_right_attack4
   index: -1
 life100_ico
   rotate: false
-  xy: 239, 424
+  xy: 249, 558
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 life25_ico
   rotate: false
-  xy: 239, 414
+  xy: 259, 568
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 life50_ico
   rotate: false
-  xy: 239, 404
+  xy: 239, 538
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 life5_ico
   rotate: false
-  xy: 239, 394
+  xy: 249, 548
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 life75_ico
   rotate: false
-  xy: 239, 384
+  xy: 259, 558
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2596,28 +2596,28 @@ masher_right_attack4
   index: -1
 mine0
   rotate: false
-  xy: 239, 374
+  xy: 269, 568
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 mine1
   rotate: false
-  xy: 239, 364
+  xy: 239, 528
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 mine_ico
   rotate: false
-  xy: 239, 354
+  xy: 249, 538
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 minigun
   rotate: false
-  xy: 243, 620
+  xy: 970, 684
   size: 23, 10
   orig: 23, 10
   offset: 0, 0
@@ -2631,14 +2631,14 @@ minigunF
   index: -1
 minigunL
   rotate: false
-  xy: 970, 684
+  xy: 995, 684
   size: 23, 10
   orig: 23, 10
   offset: 0, 0
   index: -1
 minigun_ico
   rotate: false
-  xy: 239, 344
+  xy: 259, 548
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -2911,140 +2911,140 @@ none
   index: -1
 nored_core
   rotate: false
-  xy: 185, 257
+  xy: 185, 291
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_core0
   rotate: false
-  xy: 185, 223
+  xy: 185, 257
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_core1
   rotate: false
-  xy: 185, 189
+  xy: 185, 223
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_core2
   rotate: false
-  xy: 185, 155
+  xy: 185, 189
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_core3
   rotate: false
-  xy: 203, 542
+  xy: 185, 155
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_launcher
   rotate: false
-  xy: 203, 508
+  xy: 203, 542
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_launcher0
   rotate: false
-  xy: 203, 474
+  xy: 203, 508
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_launcher1
   rotate: false
-  xy: 203, 440
+  xy: 203, 474
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_launcher_off
   rotate: false
-  xy: 203, 406
+  xy: 203, 440
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_node
   rotate: false
-  xy: 203, 372
+  xy: 203, 406
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_node0
   rotate: false
-  xy: 203, 338
+  xy: 203, 372
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_node1
   rotate: false
-  xy: 203, 304
+  xy: 203, 338
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_node_off
   rotate: false
-  xy: 203, 270
+  xy: 203, 304
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_terminal
   rotate: false
-  xy: 203, 236
+  xy: 203, 270
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_terminal0
   rotate: false
-  xy: 203, 202
+  xy: 203, 236
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_terminal1
   rotate: false
-  xy: 203, 168
+  xy: 203, 202
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 nored_terminal_off
   rotate: false
-  xy: 221, 542
+  xy: 203, 168
   size: 16, 32
   orig: 16, 32
   offset: 0, 0
   index: -1
 obstacle0
   rotate: false
-  xy: 916, 668
+  xy: 586, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 obstacle1
   rotate: false
-  xy: 934, 668
+  xy: 604, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 obstacle2
   rotate: false
-  xy: 952, 668
+  xy: 622, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
@@ -3058,14 +3058,14 @@ oil
   index: -1
 oil_ico
   rotate: false
-  xy: 239, 334
+  xy: 269, 558
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 oil_one_ico
   rotate: false
-  xy: 239, 324
+  xy: 239, 518
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3086,28 +3086,28 @@ pheromon
   index: -1
 pheromon_ico
   rotate: false
-  xy: 239, 314
+  xy: 249, 528
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 puddle
   rotate: false
-  xy: 239, 304
+  xy: 259, 538
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 rocket_ico
   rotate: false
-  xy: 239, 294
+  xy: 269, 548
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 rocket_one_ico
   rotate: false
-  xy: 239, 284
+  xy: 239, 508
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3128,14 +3128,14 @@ shell
   index: -1
 shell_ico
   rotate: false
-  xy: 239, 274
+  xy: 249, 518
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
   index: -1
 shell_one_ico
   rotate: false
-  xy: 239, 264
+  xy: 259, 528
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3149,7 +3149,7 @@ shotgun
   index: -1
 shotgunF
   rotate: false
-  xy: 988, 672
+  xy: 221, 369
   size: 4, 10
   orig: 4, 10
   offset: 0, 0
@@ -3163,7 +3163,7 @@ shotgunL
   index: -1
 shotgun_ico
   rotate: false
-  xy: 239, 254
+  xy: 269, 538
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3177,21 +3177,21 @@ smg
   index: -1
 smgF
   rotate: false
-  xy: 191, 4
+  xy: 259, 519
   size: 8, 7
   orig: 8, 7
   offset: 0, 0
   index: -1
 smgL
   rotate: false
-  xy: 239, 484
+  xy: 179, 3
   size: 11, 8
   orig: 11, 8
   offset: 0, 0
   index: -1
 smg_ico
   rotate: false
-  xy: 239, 244
+  xy: 239, 498
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3261,9 +3261,9 @@ super
   index: -1
 tunnel
   rotate: false
-  xy: 221, 508
-  size: 16, 32
-  orig: 16, 32
+  xy: 243, 612
+  size: 16, 18
+  orig: 16, 18
   offset: 0, 0
   index: -1
 turret
@@ -3296,7 +3296,7 @@ turretL
   index: -1
 turret_ico
   rotate: false
-  xy: 239, 234
+  xy: 249, 508
   size: 8, 8
   orig: 8, 8
   offset: 0, 0
@@ -3318,126 +3318,126 @@ valid
   index: -1
 water10
   rotate: false
-  xy: 970, 666
+  xy: 640, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water11
   rotate: false
-  xy: 279, 620
+  xy: 658, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water20
   rotate: false
-  xy: 262, 602
+  xy: 676, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water21
   rotate: false
-  xy: 262, 584
+  xy: 694, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water30
   rotate: false
-  xy: 280, 602
+  xy: 712, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water31
   rotate: false
-  xy: 280, 584
+  xy: 730, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water40
   rotate: false
-  xy: 244, 566
+  xy: 748, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water41
   rotate: false
-  xy: 262, 566
+  xy: 766, 660
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water50
   rotate: false
-  xy: 280, 566
+  xy: 221, 558
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water51
   rotate: false
-  xy: 239, 548
+  xy: 221, 540
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water60
   rotate: false
-  xy: 239, 530
+  xy: 221, 522
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water61
   rotate: false
-  xy: 257, 548
+  xy: 221, 504
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water70
   rotate: false
-  xy: 239, 512
+  xy: 221, 486
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water71
   rotate: false
-  xy: 257, 530
+  xy: 221, 468
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water80
   rotate: false
-  xy: 275, 548
+  xy: 221, 450
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water81
   rotate: false
-  xy: 239, 494
+  xy: 221, 432
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water90
   rotate: false
-  xy: 257, 512
+  xy: 221, 414
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 water91
   rotate: false
-  xy: 275, 530
+  xy: 221, 396
   size: 16, 16
   orig: 16, 16
   offset: 0, 0

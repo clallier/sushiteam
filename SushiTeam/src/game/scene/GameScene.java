@@ -123,11 +123,9 @@ public class GameScene extends Scene {
 			}
 
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
-					5, //TODO : revert here
 					10, //TODO : revert here
-					20),
-					10),
-					in);
+					10) //TODO : revert here
+					,in);
 		}else{
 			for (PlayerControlInfo info : infos) {
 				InputData d = info.getData();
@@ -229,6 +227,10 @@ public class GameScene extends Scene {
 
 	public void transitionToNext() {
 		cam.updateWorldSize();
+		for(Entity e: getSim().getPlayers()) {
+			SushiHero hero = (SushiHero)e;
+			if(hero != null) hero.setTorchLight(false); 
+		}
 		takePlayerControl();
 		transitionLightTo(LightColor.black,.1f);
 	}
