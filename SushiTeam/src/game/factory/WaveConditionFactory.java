@@ -11,13 +11,14 @@ public class WaveConditionFactory {
 
 	public static ConditionTrigger create(GameLevel lvl, WaveController waves) {
 		
-		if(lvl.getVictoryCondition() == Condition.DefaultWaveCondition)
-			return new WavesCondition(lvl, waves);
-		
-		else if(lvl.getVictoryCondition() == Condition.NoredDeathCondition)
+		if(lvl.getVictoryCondition() == Condition.NoredDeathCondition)
 			return new NoredCondition(lvl, waves);
 		
-		return null;
+		else if (lvl.getVictoryCondition() == Condition.DefaultWaveCondition)
+			return new WavesCondition(lvl, waves);
+		
+		// default case
+		else return new WavesCondition(lvl, waves);
 	}
 
 }

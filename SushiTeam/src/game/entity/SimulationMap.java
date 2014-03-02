@@ -123,6 +123,7 @@ public class SimulationMap extends Entity {
 		for(int i=0 ; i<currentMap.getWidth(); ++i ) {
 			for(int j=0 ; j<currentMap.getHeight(); ++j ) {
 				
+				int current = currentMap.get(j, i);
 				String neighbors = "";
 				Vector2[] v = new Vector2[]{new Vector2(0,1),
 											new Vector2(1,0),
@@ -137,12 +138,12 @@ public class SimulationMap extends Entity {
 					
 					if(currentMap.isIn(line, col))
 						n = currentMap.get(line, col);
-					if(n == Block.Wall.ordinal())
+					if(n == current)
 						neighbors += "1";
 					else neighbors += "0";
 				}
 				
-				Entity e = BlockFactory.createBlock(Block.values()[currentMap.get(j, i)], mSimController, i, j, neighbors, environment);
+				Entity e = BlockFactory.createBlock(Block.values()[current], mSimController, i, j, neighbors, environment);
 				if(e instanceof Nored)
 					noredParts.add((Nored) e);
 					

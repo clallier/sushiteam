@@ -502,6 +502,25 @@ public class Textures {
 	
 	//UI
 	public static String def = "bullet";
+	public static String water = "water";
+	public static String water1_0 = "water10";
+	public static String water1_1 = "water11";
+	public static String water2_0 = "water20";
+	public static String water2_1 = "water21";
+	public static String water3_0 = "water30";
+	public static String water3_1 = "water31";
+	public static String water4_0 = "water40";
+	public static String water4_1 = "water41";
+	public static String water5_0 = "water50";
+	public static String water5_1 = "water51";
+	public static String water6_0 = "water60";
+	public static String water6_1 = "water61";
+	public static String water7_0 = "water70";
+	public static String water7_1 = "water71";
+	public static String water8_0 = "water80";
+	public static String water8_1 = "water81";
+	public static String water9_0 = "water90";
+	public static String water9_1 = "water91";
 
 	public static final String intro = "transparent/intro";
 	public static final String team = "transparent/qilinteam";

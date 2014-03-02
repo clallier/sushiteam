@@ -11,7 +11,7 @@ public class Constants {
 
 	public enum LightColor {
 		medium 		(.1f, .0f, .2f, .8f),
-		fortress 	(.4f, .0f, .4f, .2f),
+		fortress 	(.4f, .0f, .4f, .4f),
 		fortressDark(.1f, .0f, .1f, 1.f),
 		desert  	(.7f, .6f, .5f, 1.f),
 		snow 		(.5f, .5f, .6f, .6f),
@@ -44,7 +44,7 @@ public class Constants {
 	}
 	
 	public enum Environment {desert, fortress, snow, moon};
-	public enum Block {None, Wall, Todo, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint};
+	public enum Block {None, Wall, Water, Barricade, SpawnPoint, DropZone, OutDoor, InDoor, Cryotube, NoredCore, NoredNode, NoredTerminal, NoredLauncher, TriggerPoint, Tunnel};
 	
 	public enum DropType {
 		none, ammo, conso, life, revive, stim, overdrive, weapon, 
