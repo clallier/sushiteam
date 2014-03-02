@@ -33,7 +33,7 @@ public class Shotgun extends Weapon{
 		oriented = Models.shotgun;
 		if(Constants.hard){
 			range = Constants.HShotgRange*Constants.rangeScale;
-			power = Constants.HShotgPower*Constants.powerScale;
+			power = 10;
 		}
 		baseRange = range*Constants.rangeScale;
 		basePower = power*Constants.powerScale;

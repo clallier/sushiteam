@@ -28,8 +28,8 @@ public class OscilatingTrail extends  Particle{
 	
 	@Override
 	public void init(int id, SimulationController simController, Vector2 pos) {
+		this.startPos = pos.cpy();
 		super.init(id, simController, pos);
-		this.startPos = pos;
 	}
 	
 	@Override
@@ -53,11 +53,10 @@ public class OscilatingTrail extends  Particle{
 			time = 0;
 			sgn *= -1;
 			Vector2 pos = startPos.cpy();
-			System.out.println(V);
 			if(V)
-				setPosition(pos.add(sgn*dx,0));
+				getBody().setTransform(pos.add(sgn*dx,0),getBody().getAngle());
 			else
-				setPosition(pos.add(0,sgn*dx));
+				getBody().setTransform(pos.add(0,sgn*dx),getBody().getAngle());
 
 		}else
 			time += dTime;

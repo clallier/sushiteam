@@ -46,11 +46,12 @@ public class Beam extends Bullet{
 	@Override
 	protected void updateTrail(float dTime) {
 		if(lastPos == null){
-			lastPos = getRelativePosition().cpy();
+			lastPos = getAbsolutePosition().cpy();
 		}
-		Vector2 pos = getRelativePosition();
+		Vector2 pos = getAbsolutePosition();
 		float vel = getBody().getLinearVelocity().len();
 		Vector2 size = new Vector2(dx,dx);
+		System.out.println(lastPos);
 		float yvar = 5;
 		if(vel > .01){
 			float time = trailSize/vel*1000;

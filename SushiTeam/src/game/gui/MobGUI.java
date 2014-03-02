@@ -5,7 +5,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 
 import engine.SimulationController;
@@ -40,14 +39,14 @@ public class MobGUI extends LayoutBehavior{
 	
 	@Override
 	protected void updateGUI(float dt) {
-		Array<Dammageable> d = m.getBehaviours(Dammageable.class);
+		Dammageable d = (Dammageable) m.getBehaviours(Dammageable.class);
 		
-		if(d.size != 1) return;
+		if(d == null) return;
 		
 		float size = m.getSize().y;
 		float scale = m.getScaleFactor();
-		float w = size*scale*d.get(0).getRatio();
-		lifedebug.setText(""+(int)d.get(0).getPV());
+		float w = size*scale*d.getRatio();
+		lifedebug.setText(""+(int)d.getPV());
 		layout.getCell(lifebar).width(w);
 		layout.invalidate();
 		Vector2 v = m.getAbsolutePosition();

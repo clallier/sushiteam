@@ -55,6 +55,17 @@ public abstract class BaseGun extends Weapon {
 		return poss;
 	}
 
+	public Array<Vector2> getAbsPosition(){
+		Vector2 pos = new Vector2(mEntity.getAbsolutePosition());
+		double cos = MathUtils.cos(mEntity.getAngle());
+		double sin = MathUtils.sin(mEntity.getAngle());
+		pos.x += (firePoint.getPoint(mEntity.getOrient()).x)+(oscil-maxOscil/2)*sin;
+		pos.y += (firePoint.getPoint(mEntity.getOrient()).y)+(oscil-maxOscil/2)*cos;
+		Array<Vector2> poss = new Array<Vector2>();
+		poss.add(pos);
+		return poss;
+	}
+	
 	@Override
 	protected boolean fire() {
 		fireLight.setActive(true);
@@ -85,7 +96,7 @@ public abstract class BaseGun extends Weapon {
 
 		
 		if(fireLight != null && fireLight.isActive()){
-			fireLight.setPosition(getFirePosition().get(0));
+			fireLight.setPosition(getAbsPosition().get(0));
 			if(fireTiming > 0)
 				fireLight.setActive(false);
 			fireTiming += dTime;

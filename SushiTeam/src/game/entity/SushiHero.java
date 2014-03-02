@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 import engine.SimulationRenderer;
+import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
 import engine.message.BaseMessage;
@@ -30,6 +31,8 @@ import game.behavior.HeatActor;
 import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
 import game.behavior.OrientController;
+import game.behavior.ScriptedMoveController;
+import game.behavior.ScriptedMoveController.Move;
 import game.behavior.collision.Interaction;
 import game.behavior.consumable.Consumable;
 import game.behavior.weapon.Weapon;
@@ -69,6 +72,7 @@ public class SushiHero extends Hero implements HeatActor{
 	public int nbKill = 0;
 	private OrientController orientController;
 	private PointLight light;
+	private ScriptedMoveController scripted;
 
 	public SushiHero(boolean mouseRot, boolean lockRot) {
 		this.mouse = mouseRot;
@@ -119,6 +123,7 @@ public class SushiHero extends Hero implements HeatActor{
 		}
 		
 		dammageable = (Dammageable) createBehavior(new Dammageable());
+		scripted = (ScriptedMoveController)createBehavior(new ScriptedMoveController());
 		InertiaMoveController mv = (InertiaMoveController)createBehavior(new InertiaMoveController());
 		mv.setSpeed(20);
 		mv.acc = (100000);
@@ -143,8 +148,9 @@ public class SushiHero extends Hero implements HeatActor{
 		current = WeaponFactory.createWeapon(DropType.Gun);
 		addWeapon(current);
 		setBackup(current);
-
 	}
+
+
 
 
 	int cw = 0;

@@ -23,6 +23,7 @@ import game.constants.Constants.CollideType;
 import game.constants.Models;
 import game.message.SushiMessageType;
 import game.scene.GameScene;
+import game.trigger.LightFadeIn;
 import game.trigger.MapEnter;
 import game.trigger.MapExit;
 
@@ -61,10 +62,12 @@ public class Door extends Entity {
 		
 		GameScene scene = (GameScene) mSimController.getActiveScene();
 		if(outDoor)
-			mSimController.createTrigger(new MapExit(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.5f,0)), Target.ALLY), 0, 0.05f, -2);
-		else
-			mSimController.createTrigger(new MapEnter(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.5f,0)), Target.ALLY), 0, 0.05f, -2);
+			mSimController.createTrigger(new MapExit(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.2f,0)), Target.ALLY), 0, 0.05f, -2);
+		else{
+			mSimController.createTrigger(new MapEnter(scene,this, getRelativePosition().add(new Vector2(SimulationController.TILE_SIZE*1.82f,0)), Target.ALLY), 0, 0.05f, -2);
+			mSimController.createTrigger(new LightFadeIn(scene, getRelativePosition().add(new Vector2(-SimulationController.TILE_SIZE*1.2f,0)), Target.ALLY), 0, 0.05f, -2);
 
+		}
 		ObjectMap<String, OrientedAnim> anims = new ObjectMap<String, OrientedAnim>();
 		anims.put("default", Models.doorClosed);
 		anims.put("closed", Models.doorClosed);

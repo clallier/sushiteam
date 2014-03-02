@@ -62,7 +62,7 @@ public class SimulationMap extends Entity {
 
 	@Override
 	protected void initActions() {
-		int lightScale = 16;
+		int lightScale = 8;
 		heatmap = (Heatmap) createBehavior(new Heatmap(w, h, SushiController.TILE_SIZE));
 		mSimController.setWorld(this);
 		if(EngineValues.awesomeLight)

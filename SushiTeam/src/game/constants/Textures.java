@@ -498,7 +498,6 @@ public class Textures {
 	
 	//UI
 	public static String def = "bullet";
-	public static String tunnel = "tunnel";
 
 	public static final String intro = "transparent/intro";
 	public static final String team = "transparent/qilinteam";

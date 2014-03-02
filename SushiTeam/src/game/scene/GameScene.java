@@ -3,6 +3,7 @@ package game.scene;
 
 import java.util.ArrayList;
 
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
@@ -19,7 +20,11 @@ import engine.scene.Scene;
 import engine.trigger.ConditionTrigger;
 import game.PlayerScore;
 import game.behavior.HeatActor;
+import game.behavior.InertiaMoveController;
+import game.behavior.ScriptedMoveController;
+import game.behavior.ScriptedMoveController.Move;
 import game.constants.Constants;
+import game.constants.Constants.LightColor;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
 import game.entity.WaveController;
@@ -45,6 +50,8 @@ public class GameScene extends Scene {
 	@Override
 	public void onStart(Vector2 pos) {
 		mNextLevel = Scenario.getNext();
+		currentAmbient = LightColor.black;
+		intensity = currentAmbient.i();
 		initLvl();
 		initPlayers();
 		cam = (FollowCam)getSim().getPlayers().get(0).createBehavior(new FollowCam(
@@ -53,13 +60,12 @@ public class GameScene extends Scene {
 		getSim().createEntity(new SushiGUI(), 0, 0);
 		initGUI();
 		waves.startWaves();
+		transitionLightTo(mCurrentLevel.getLightColor(),.3f);
 	}
 
 	private void initLvl() {
 		mCurrentLevel = mNextLevel;
 		mNextLevel = Scenario.getNext();
-		//set global light 
-		getSim().getSimulationRenderer().setGlobalLight(mCurrentLevel.getLightColor());
 
 		// use the Game level to init the SimulationMap
 		getSim().registerEntity(new SimulationMap(mCurrentLevel.getMap(), mCurrentLevel.getEnvironment()), new Vector2());
@@ -68,19 +74,13 @@ public class GameScene extends Scene {
 		if(Constants.wavesActive){
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
-	
+
 		// victory condition
 		victoryCondition = WaveConditionFactory.create(mCurrentLevel, waves);
 		sim.createTrigger(victoryCondition, 10, 1, -2);			
-		
-		// player setup for the new map 
-		for(Entity e: getSim().getPlayers()) {
-			// add 
-			sim.getMap().addActor((HeatActor) e);
-			SushiHero hero = (SushiHero)e;
-			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
-		}
-		
+
+	
+
 		initTriggers();
 	}
 
@@ -89,14 +89,13 @@ public class GameScene extends Scene {
 	}
 
 	public void nextLvl(GameLevel current){
+		pos.add(new Vector2(getSim().WORLD_W,0));
 		if(current == mCurrentLevel){
-			pos.add(new Vector2(getSim().WORLD_W,0));
 			for (Entity e : lastLvl) {
 				e.destroy();
 			}
 			lastLvl = registered;
 			registered = new ArrayList<Entity>();
-			cam.updateWorldSize();
 		}
 		initLvl();
 	}
@@ -171,13 +170,14 @@ public class GameScene extends Scene {
 
 	@Override
 	public void onUpdate(float dt) {
-		
+		updateLight(dt);
+
 		for (Entity e : getSim().getPlayers()) { 
 			if(e.getBody().isActive()){
 				return;
 			}
 		}
-		
+
 		PlayerScore score = new PlayerScore();
 		score.lvl = waves.getId();
 		score.score = (int) waves.gameScore;
@@ -185,6 +185,16 @@ public class GameScene extends Scene {
 		score.maxComboTime = (int) waves.timeAtMax;
 		GlobalVariables.score = score;
 		getSim().switchScene("Score", true);
+	}
+	
+	float timer = 0;
+	private void updateLight(float dt) {
+		timer += intensityChangeSpeed*dt;
+		if(srcIntensity != targetIntensity && timer < 1 && timer > 0){
+			intensity = Interpolation.exp10Out.apply(srcIntensity, targetIntensity,timer );
+			System.out.println(intensity);
+			getSim().getSimulationRenderer().setGlobalIntensity(intensity);
+		}
 	}
 
 	public FollowCam getCam() {
@@ -199,9 +209,49 @@ public class GameScene extends Scene {
 		getSim().sendMessage(new EndOfLevel());
 		nextLvl(mCurrentLevel);
 	}
-	
-	public void lightTransition(float a){
-		
+
+	public float intensityChangeSpeed = .0005f;
+	public float intensity = 1;
+	public float srcIntensity = intensity;
+	public float targetIntensity = intensity;
+	public LightColor currentAmbient;
+
+	public void transitionLightTo(LightColor c,float delayInSec){
+		timer = -delayInSec;
+		getSim().getSimulationRenderer().setGlobalLight(c);
+		getSim().getSimulationRenderer().setGlobalIntensity(intensity);
+		currentAmbient = c;
+		targetIntensity = c.i();
+		srcIntensity = intensity;
 	}
-	
+
+	public void transitionToNext() {
+		cam.updateWorldSize();
+		takePlayerControl();
+		transitionLightTo(LightColor.black,.1f);
+	}
+
+	private void takePlayerControl() {
+		Entity h = getSim().getPlayers().get(0);
+		h.getBehaviours(InertiaMoveController.class).enabled = false;
+		ScriptedMoveController m = (ScriptedMoveController) h.getBehaviours(ScriptedMoveController.class);
+		m.enabled = true;
+		m.addMove(Move.Right, 4000);
+	}
+
+	public void startLevel() {
+		waves.startWaves();
+		Entity h = getSim().getPlayers().get(0);
+		h.getBehaviours(InertiaMoveController.class).enabled = true;
+		h.getBehaviours(ScriptedMoveController.class).enabled = false;
+		// player setup for the new map 
+		for(Entity e: getSim().getPlayers()) {
+			// add 
+			sim.getMap().addActor((HeatActor) e);
+			SushiHero hero = (SushiHero)e;
+			if(hero != null) hero.setTorchLight(mCurrentLevel.hasPlayerTorchlight()); 
+		}
+
+	}
+
 }

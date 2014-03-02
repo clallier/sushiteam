@@ -30,7 +30,7 @@ public class MapEnter extends PositionTrigger{
 
 	@Override
 	public void exec() {
-		scene.waves.startWaves();
+		scene.startLevel();
 		door.closeDoor();
 	}
 }

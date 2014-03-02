@@ -29,5 +29,6 @@ public class MapExit extends PositionTrigger{
 	@Override
 	public void exec() {
 		door.closeDoor();
+		scene.transitionToNext();
 	}
 }
