@@ -1,6 +1,7 @@
 package game.entity.mobs;
 
 import engine.SimulationController;
+import engine.SimulationRenderer.Layer;
 import game.SushiController;
 import game.behavior.DropBodyOnDeath;
 import game.behavior.InertiaMoveController;
@@ -31,8 +32,8 @@ public abstract class Nored extends Mob {
 		removeBehavior(Bash.class);		
 		removeBehavior(DropBodyOnDeath.class);
 		createBehavior(new DropBodyOnDeath(Textures.obstacle + "0"));
-	
 		initFsm(null);
+		getRenderer().setLayer(Layer.Debug);
 	}
 
 	protected void initFixture() {
@@ -88,4 +89,5 @@ public abstract class Nored extends Mob {
 		boolean b = ( Math.abs((x-i))+Math.abs((y-j)) == 1);
 		return b;
 	}
+	
 }

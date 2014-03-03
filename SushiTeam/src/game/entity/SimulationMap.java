@@ -120,7 +120,7 @@ public class SimulationMap extends Entity {
 	}
 
 	protected void generateBlocs() {
-		for(int i=0 ; i<currentMap.getWidth(); ++i ) {
+			for(int i=0 ; i<currentMap.getWidth(); ++i ) {
 			for(int j=0 ; j<currentMap.getHeight(); ++j ) {
 				
 				int current = currentMap.get(j, i);
@@ -142,7 +142,7 @@ public class SimulationMap extends Entity {
 						neighbors += "1";
 					else neighbors += "0";
 				}
-				
+
 				Entity e = BlockFactory.createBlock(Block.values()[current], mSimController, i, j, neighbors, environment);
 				if(e instanceof Nored)
 					noredParts.add((Nored) e);

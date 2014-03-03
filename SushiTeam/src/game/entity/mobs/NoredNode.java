@@ -1,7 +1,5 @@
 package game.entity.mobs;
 
-import com.badlogic.gdx.utils.ObjectMap;
-
 import engine.SimulationController;
 import engine.message.ShowAnimation;
 import engine.render.OrientedAnim;
@@ -9,6 +7,8 @@ import game.behavior.AnimSwapper;
 import game.constants.Constants;
 import game.constants.Models;
 import game.gui.MobGUI;
+
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class NoredNode extends Nored {
 	
@@ -26,7 +26,6 @@ public class NoredNode extends Nored {
 		anims.put("default", Models.noredNode);
 		anims.put("off", Models.noredNodeOff);
 		setSize(2*s, s);
-		
 		swapper = (AnimSwapper) createBehavior(new AnimSwapper(anims));
 	}
 	

@@ -123,8 +123,8 @@ public class GameScene extends Scene {
 			}
 
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
-					10, //TODO : revert here
-					10) //TODO : revert here
+					20, //TODO : revert here
+					20) //TODO : revert here
 					,in);
 		}else{
 			for (PlayerControlInfo info : infos) {
