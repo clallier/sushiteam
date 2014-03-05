@@ -4,6 +4,7 @@ public class Scenario {
 	static int level = 0; 
 
 	public static GameLevel createLevel(int i) {
+		i+=3;
 		if(i == 0)
 			return new Level1();
 		else if (i == 1)
