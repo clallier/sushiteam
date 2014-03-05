@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.Array;
 
 import engine.InputController.InputType;
 import engine.SimulationController;
+import engine.Trigger;
 import engine.behavior.FollowCam;
 import engine.defines.EngineValues;
 import engine.defines.EngineValues.lang;
@@ -18,12 +19,12 @@ import engine.gui.VolumeWidget;
 import engine.input.InputData;
 import engine.scene.Scene;
 import engine.trigger.ConditionTrigger;
-import game.PlayerScore;
 import game.behavior.HeatActor;
 import game.behavior.InertiaMoveController;
 import game.behavior.ScriptedMoveController;
 import game.behavior.ScriptedMoveController.Move;
 import game.constants.Constants;
+import game.constants.Constants.Condition;
 import game.constants.Constants.LightColor;
 import game.entity.SimulationMap;
 import game.entity.SushiHero;
@@ -38,9 +39,9 @@ public class GameScene extends Scene {
 
 	protected GameLevel mCurrentLevel,mNextLevel;
 	public WaveController waves;
-	ConditionTrigger victoryCondition;
 	private FollowCam cam;
 	private ArrayList<Entity> lastLvl = new ArrayList<Entity>();
+	private ArrayList<Trigger> lastTriggers = new ArrayList<Trigger>();
 
 
 	public GameScene(SimulationController c) {
@@ -75,17 +76,23 @@ public class GameScene extends Scene {
 			waves = (WaveController) getSim().registerEntity(new WaveController(mCurrentLevel, this), new Vector2());
 		}
 
-		// victory condition
-		victoryCondition = WaveConditionFactory.create(mCurrentLevel, waves);
-		sim.createTrigger(victoryCondition, 10, 1, -2);			
-
-	
-
 		initTriggers();
 	}
 
 	private void initTriggers() {
 		//exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
+
+		// victory condition
+		ConditionTrigger cdt = WaveConditionFactory.create(mCurrentLevel.getVictoryCondition(), mCurrentLevel, waves);
+		lastTriggers.add(cdt);
+		sim.createTrigger(cdt, 10, 1, -2);			
+
+		//lose conditions
+		for(Condition c : mCurrentLevel.getLoseConditions()) {
+			cdt = WaveConditionFactory.create(c, mCurrentLevel, waves);
+			lastTriggers.add(cdt);
+			sim.createTrigger(cdt, 10, 1, -2);
+		}
 	}
 
 	public void nextLvl(GameLevel current){
@@ -94,6 +101,16 @@ public class GameScene extends Scene {
 			for (Entity e : lastLvl) {
 				e.destroy();
 			}
+			
+			for (Trigger t : lastTriggers) {
+				t.cancel();
+				t = null;
+			}
+			lastTriggers.clear();
+			
+			
+			
+
 			lastLvl = registered;
 			registered = new ArrayList<Entity>();
 		}
@@ -123,8 +140,8 @@ public class GameScene extends Scene {
 			}
 
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
-					10, //TODO : revert here
-					10) //TODO : revert here
+					10,
+					20)
 					,in);
 		}else{
 			for (PlayerControlInfo info : infos) {
@@ -171,20 +188,6 @@ public class GameScene extends Scene {
 	@Override
 	public void onUpdate(float dt) {
 		updateLight(dt);
-
-		for (Entity e : getSim().getPlayers()) { 
-			if(e.getBody().isActive()){
-				return;
-			}
-		}
-
-		PlayerScore score = new PlayerScore();
-		score.lvl = waves.getId();
-		score.score = (int) waves.gameScore;
-		score.time = (int) waves.time;
-		score.maxComboTime = (int) waves.timeAtMax;
-		GlobalVariables.score = score;
-		getSim().switchScene("Score", true);
 	}
 	
 	float timer = 0;
@@ -206,6 +209,8 @@ public class GameScene extends Scene {
 	}
 
 	public void endOflvl() {
+		waves.drop(mCurrentLevel.levelReward());
+		waves.setDone(true);
 		getSim().sendMessage(new EndOfLevel());
 		nextLvl(mCurrentLevel);
 	}

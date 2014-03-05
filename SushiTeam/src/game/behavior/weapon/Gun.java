@@ -11,12 +11,10 @@ public class Gun extends BaseGun {
 	private float baserange;
 	
 	public Gun(){
-		if(Constants.hard){
-			range = Constants.HGunRange*Constants.rangeScale;
-			power = Constants.HGunPower*Constants.powerScale;
-			baserange = range;
-			basepower = power;
-		}
+		range = Constants.HGunRange*Constants.rangeScale;
+		power = Constants.HGunPower*Constants.powerScale;
+		baserange = range;
+		basepower = power;	
 	}
 	
 	@Override

@@ -69,7 +69,8 @@ public class Models {
 	public static OrientedAnim jeep;
 	public static OrientedAnim cryoTube;
 	
-	public static OrientedAnim water1, water2, water3, water4, water5, water6, water7, water8, water9; 
+	public static OrientedAnim water1, water2, water3, water4, water5, water6, water7, water8, water9;
+	public static OrientedAnim kraken;
 	
 	public static void load(Assets a){
 		Vector2 E, W, N, S;
@@ -312,6 +313,9 @@ public class Models {
 		water7 = new OrientedAnim(Anims.water7);
 		water8 = new OrientedAnim(Anims.water8);
 		water9 = new OrientedAnim(Anims.water9);
+		
+		// kraken
+		kraken = new OrientedAnim(Anims.kraken);
 	}
 
 	public static OrientedAnim getWaterAnim(int type) {

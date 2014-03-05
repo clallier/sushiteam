@@ -42,6 +42,7 @@ public abstract class GameLevel {
 	protected String intro;
 	protected DropType levelReward;					// reward at the end of the level (could be empty) 
 	protected Condition victoryCondition;			// victory condition 
+	protected Array<Condition> loseConditions;		// loose conditions
 	protected ArrayGrid<Integer> blocks;			// the actual 2d level
 	protected SubWaveArray buffer;					// internal subwave array buffer 
 	protected Environment environment;				// environment (textures set)
@@ -59,6 +60,8 @@ public abstract class GameLevel {
 		this.rewards = new Array<DropType>();
 		this.loots = new Array<Array<DropType>>();
 		this.victoryCondition = null;
+		this.loseConditions = new Array<Condition>();
+		this.loseConditions.add(Condition.PlayerActiveCondition);
 		this.levelReward = DropType.none;
 	}
 
@@ -81,7 +84,7 @@ public abstract class GameLevel {
 		
 		if(loots != null)
 			this.loots.add(new Array<DropType>(loots));
-		else this.rewards.add(DropType.none);
+		else this.loots.add(new Array<DropType>(new DropType[]{DropType.none}));
 	}
 	
 	protected void beginWave() {
@@ -186,5 +189,13 @@ public abstract class GameLevel {
 
 	public boolean hasPlayerTorchlight() {
 		return hasPlayerTorchlight;
+	}
+
+	protected void addLoseCondition(Condition cdt) {
+		loseConditions.add(cdt);
+	}
+
+	public Array<Condition> getLoseConditions() {
+		return loseConditions;
 	}
 }

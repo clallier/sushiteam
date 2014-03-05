@@ -25,10 +25,8 @@ public class SMG extends BaseGun {
 		oriented = Models.smg;
 		range *= 1.2f;
 		maxDeviation = 0.3f;
-		if(Constants.hard){
-			range = Constants.HSMGRange*Constants.rangeScale;
-			power = Constants.HSMGPower*Constants.powerScale;
-		}
+		range = Constants.HSMGRange*Constants.rangeScale;
+		power = Constants.HSMGPower*Constants.powerScale;
 		baseRange = range;
 		baseP = power;
 	}

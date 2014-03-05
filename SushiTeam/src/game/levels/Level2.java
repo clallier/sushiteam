@@ -53,6 +53,7 @@ public class Level2 extends GameLevel {
 
 		// victory condition
 		setVictoryCondition(Condition.DefaultWaveCondition, DropType.SMG);
+		addLoseCondition(Condition.CryotubeCondition);
 	}
 
 }

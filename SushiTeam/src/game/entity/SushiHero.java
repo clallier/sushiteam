@@ -20,7 +20,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 import engine.SimulationRenderer;
-import engine.behavior.Behavior;
 import engine.behavior.OrientedTextureRenderer;
 import engine.entity.Hero;
 import engine.message.BaseMessage;
@@ -32,7 +31,6 @@ import game.behavior.InertiaMoveController;
 import game.behavior.MouseOrientController;
 import game.behavior.OrientController;
 import game.behavior.ScriptedMoveController;
-import game.behavior.ScriptedMoveController.Move;
 import game.behavior.collision.Interaction;
 import game.behavior.consumable.Consumable;
 import game.behavior.weapon.Weapon;
@@ -134,9 +132,7 @@ public class SushiHero extends Hero implements HeatActor{
 			orientController = (OrientController)createBehavior(new OrientController(lock));
 
 		}
-		dammageable.setValues(Constants.heroHp, 0f);
-		if(Constants.hard)
-			dammageable.setValues(Constants.HHp, 0);
+		dammageable.setValues(Constants.HeroHp, 0f);
 
 		createBehavior(new Interaction());
 		// rendering

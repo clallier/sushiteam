@@ -37,10 +37,8 @@ public class FlameThrower extends Weapon{
 		super();
 		weaponTexture = Textures.GUIflameThrower;
 		oriented = Models.flameThrower;
-		if(Constants.hard){
-			range = Constants.HFthrowerRange*Constants.rangeScale;
-			power = Constants.HFthrowerPower*Constants.powerScale;
-		}
+		range = Constants.HFthrowerRange*Constants.rangeScale;
+		power = Constants.HFthrowerPower*Constants.powerScale;
 		currenRange = range;
 		playTimeout = 1;
 	}

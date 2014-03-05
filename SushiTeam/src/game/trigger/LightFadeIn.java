@@ -26,7 +26,8 @@ public class LightFadeIn extends PositionTrigger{
 	}
 
 	@Override
-	public void exec() {
+	public boolean exec() {
 		scene.transitionLightTo(scene.getCurrentLevel().getLightColor(),0);
+		return true;
 	}
 }

@@ -115,10 +115,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 		
 		LabelStyle s = new LabelStyle(fnt,Color.WHITE);
 		
-		if(!Constants.hard)
-			scoreLabel = new Label("000" + " pts. No score for you, easy player!" ,s);
-		else
-			scoreLabel = new Label(player.score + " pts.",s);
+		scoreLabel = new Label(player.score + " pts.",s);
 		name = new Label("_ _ _",s);
 		end = new Label("The last of the Lonestars has fallen.\n Vegan will now thrive...",s);
 		end2 = new Label("Or be killed by frenzied mecharrots, their sensors are quite buggy!",s);
@@ -201,8 +198,7 @@ public abstract class ScoreGUI extends LayoutBehavior{
 	protected void updateGUI(float dt) {
 		if(cnt >= nbchar){
 			reset.setVisible(true);
-			if(Constants.hard)
-				valid.setVisible(true);
+			valid.setVisible(true);
 		}else{
 			reset.setVisible(false);
 			valid.setVisible(false);

@@ -56,8 +56,8 @@ public class Constants {
 		public static EnumSet<DropType> ConsoDrop = EnumSet.range(DropType.TurretKit, DropType.MineLauncher);
 	}
 	
-	public enum MobType{leader, leek, leekHaste, tomato, potatoe, mushroom, boss}
-	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave}
+	public enum MobType{leader, leek, leekHaste, tomato, potatoe, mushroom, boss, kraken}
+	public enum WaveType {empty, BomberWave, HordeWave, SpitterWave, SplatcherWave, HasteWave, MasherWave, RallyWave, BossWave, Kraken}
 	public enum HeroIdentity{NickySutter, NatachaPowers, JackFisher, SamFurry};
 	/**
 	 * 
@@ -83,7 +83,7 @@ public class Constants {
 				}
 			};
 	
-	public enum Condition{DefaultWaveCondition, NoredDeathCondition};
+	public enum Condition{DefaultWaveCondition, NoredDeathCondition, PlayerActiveCondition, CryotubeCondition};
 			
 	public static Integer lightRays = 32; // 32 for android, 256 for desktop
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture
@@ -111,7 +111,6 @@ public class Constants {
 	public static final int waveTimeLimit = 45000;
 	public static final float weaponDrop = 0.01f, bossWeaponDrop = 0.9f,bossConsoDrop = 0.1f;
 	public static final float consoPerCycle = 4;
-	public static final float heroHp = 15;
 	public static float cryoTubeHP = 80;
 	
 	public static int nbPlayer = 1;
@@ -128,8 +127,7 @@ public class Constants {
 	public static float stimTimer = 10000;
 	
 	//Hard mode game constants
-	public static boolean hard = true;
-	public static final float HHp = 150;
+	public static final float HeroHp = 15;
 	//Gunac
 	public static final float HGunRange = 25000;
 	public static final float HGunPower = 60;

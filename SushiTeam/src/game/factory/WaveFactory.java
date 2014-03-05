@@ -45,6 +45,9 @@ public class WaveFactory {
 		else if(t == WaveType.MasherWave)
 			g.add(MobType.potatoe, 1f);
 		
+		else if(t == WaveType.Kraken)
+			g.add(MobType.kraken, 1f);
+		
 		return g;
 	}
 }

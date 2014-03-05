@@ -31,10 +31,8 @@ public class Shotgun extends Weapon{
 		recoil = 500;
 		weaponTexture = Textures.GUIshotgun;
 		oriented = Models.shotgun;
-		if(Constants.hard){
-			range = Constants.HShotgRange*Constants.rangeScale;
-			power = 10;
-		}
+		range = Constants.HShotgRange*Constants.rangeScale;
+		power = 10;
 		baseRange = range*Constants.rangeScale;
 		basePower = power*Constants.powerScale;
 	}

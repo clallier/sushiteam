@@ -17,10 +17,8 @@ public class DualGun extends BaseGun{
 		maxDeviation = 0.0f;
 		weaponTexture = Textures.GUIdualgun;
 		oriented = Models.dualgun;
-		if(Constants.hard){
-			range = Constants.HDGunRange*Constants.rangeScale;
-			power = Constants.HDGunPower*Constants.powerScale;
-		}
+		range = Constants.HDGunRange*Constants.rangeScale;
+		power = Constants.HDGunPower*Constants.powerScale;
 		baseRange = range;
 		basePower = power;
 	}

@@ -6,6 +6,7 @@ import engine.Assets;
 import engine.render.Anim;
 
 public class Anims {
+
 	public static Anim turretL, turretR, turretF, turretB;
 	
 	public static Anim mobL, mobR, mobLAttack, mobRAttack;
@@ -88,7 +89,7 @@ public class Anims {
 	public static Anim noredLauncherOff;
 	
 	public static Anim water1, water2, water3, water4, water5, water6, water7, water8, water9;
-	
+	public static Anim kraken;	
 	
 	public static int speed = 125;
 	
@@ -658,5 +659,7 @@ public class Anims {
 		array.add(Textures.water9_1);
 		water9 = new Anim(a, array, 800);
 		array.clear();
+		
+		kraken = new Anim(a, Textures.kraken);
 	}
 }

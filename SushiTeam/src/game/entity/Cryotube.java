@@ -25,6 +25,7 @@ import game.gui.MobGUI;
 public class Cryotube extends Entity implements HeatActor{
 	protected OrientedTextureRenderer r;
 	protected AnimSwapper swapper = null;
+	Dammageable dammage;
 	
 	protected void initActions() {
 		super.initActions();
@@ -37,7 +38,7 @@ public class Cryotube extends Entity implements HeatActor{
 		swapper.setMod("shadow", Models.shadow);
 		
 		// Damages
-		Dammageable dammage = (Dammageable) createBehavior(new Dammageable());
+		dammage = (Dammageable) createBehavior(new Dammageable());
 		dammage.setValues(Constants.cryoTubeHP, 0f);
 		setSize(SushiController.TILE_SIZE, SushiController.TILE_SIZE);
 		createBehavior(new MobGUI());
@@ -97,5 +98,9 @@ public class Cryotube extends Entity implements HeatActor{
 	@Override
 	public boolean isTarget() {
 		return true;
+	}
+
+	public Dammageable getDammage() {
+		return dammage;
 	}
 }

@@ -29,8 +29,9 @@ public class MapEnter extends PositionTrigger{
 	}
 
 	@Override
-	public void exec() {
+	public boolean exec() {
 		scene.startLevel();
 		door.closeDoor();
+		return true;
 	}
 }

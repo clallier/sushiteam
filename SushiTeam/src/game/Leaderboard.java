@@ -53,9 +53,6 @@ public abstract class Leaderboard implements ILeaderboard{
 
 	@Override
 	public void submitScore(final String leaderboard, final IPlayerScore player) {
-		if(!Constants.hard)
-			return;
-
 		new Thread(new Runnable() {
 			@Override
 			public void run() {

@@ -2,6 +2,7 @@ package game.factory;
 
 import game.constants.Constants.MobType;
 import game.entity.mobs.Boss;
+import game.entity.mobs.Kraken;
 import game.entity.mobs.Leader;
 import game.entity.mobs.Leek;
 import game.entity.mobs.LeekHaste;
@@ -31,6 +32,9 @@ public class MobFactory {
 		
 		else if (m == MobType.leekHaste)
 			return new LeekHaste();
+		
+		else if (m == MobType.kraken)
+			return new Kraken();
 
 		else /*if (m == MobType.leek)*/
 			return new Leek();

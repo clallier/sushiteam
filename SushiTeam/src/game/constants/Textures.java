@@ -521,6 +521,8 @@ public class Textures {
 	public static String water8_1 = "water81";
 	public static String water9_0 = "water90";
 	public static String water9_1 = "water91";
+	
+	public static String kraken = "kraken";
 
 	public static final String intro = "transparent/intro";
 	public static final String team = "transparent/qilinteam";
