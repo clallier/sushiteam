@@ -34,7 +34,7 @@ public class BlockFactory {
 
 		// Water
 		else if(c == Block.Water) {
-			System.out.println(neighbors);
+			// System.out.println(neighbors);
 			e = sim.registerEntity(new Water(neighbors, environment), 
 					tileX*s + s/2, 
 					tileY*s + s/2);

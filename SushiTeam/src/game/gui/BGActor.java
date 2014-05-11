@@ -9,6 +9,7 @@ public class BGActor extends Table{
 	public float w;
 	public float h;
 	public Actor fg;
+	@SuppressWarnings("rawtypes")
 	public Cell cell;
 	public Drawable bg;
 	

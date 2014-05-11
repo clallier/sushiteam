@@ -36,7 +36,6 @@ public class Dammageable extends Behavior {
 			mPV += dTime * mRegenFactor;
 		if(mPV > mPVMax)
 			mPV = mPVMax;
-		Color c = Color.WHITE;
 		if(hit)
 			mHitTimer -= dTime;
 		

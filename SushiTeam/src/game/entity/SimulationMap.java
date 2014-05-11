@@ -36,6 +36,10 @@ public class SimulationMap extends Entity {
 	public LightMap getLightmap() {
 		return lightmap;
 	}
+	
+	public ArrayGrid<Integer> getCurrentMap() {
+		return currentMap;
+	}
 
 	public SimulationMap(ArrayGrid<Integer> map, Environment environment) {
 		this.currentMap = map;

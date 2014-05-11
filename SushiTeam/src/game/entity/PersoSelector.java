@@ -12,7 +12,7 @@ public class PersoSelector extends Entity {
 	
 	@Override
 	protected void initActions() {
-		PersoSelectorGUI GUI = (PersoSelectorGUI)createBehavior(new PersoSelectorGUI());
+		createBehavior(new PersoSelectorGUI());
 	}
 
 

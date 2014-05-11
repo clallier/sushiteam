@@ -18,8 +18,9 @@ public class Constants {
 		moon 		(.1f, .0f, .4f, .1f),
 		// object emitted color
 		hero		(1.f, .9f, .15f, .7f),
+		kraken		(1.f, .5f, .65f, .7f),
 		cryotube	(1.f, .9f, .15f, .7f),
-		black	(0f, 0f, .0f, .0f);
+		black		(0f, 0f, .0f, .0f);
 		
 		private final Color color;
 		
@@ -83,7 +84,7 @@ public class Constants {
 				}
 			};
 	
-	public enum Condition{DefaultWaveCondition, NoredDeathCondition, PlayerActiveCondition, CryotubeCondition};
+	public enum Condition{DefaultWaveCondition, NoredDeathCondition, PlayerActiveCondition, CryotubeCondition, KrakenDeathCondition};
 			
 	public static Integer lightRays = 32; // 32 for android, 256 for desktop
 	public static final Vector2 heroSize = new Vector2(0.5f,1.0f); //Values must be equals to pixelsize/basescale/scalefactor to match texture

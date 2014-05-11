@@ -1,4 +1,5 @@
 package game.levels;
+import engine.Trigger;
 import engine.tileMap.ArrayGrid;
 import game.constants.Constants.Condition;
 import game.constants.Constants.DropType;
@@ -48,6 +49,7 @@ public abstract class GameLevel {
 	protected Environment environment;				// environment (textures set)
 	protected LightColor light;						// the global "sun" color 
 	protected boolean hasPlayerTorchlight; 			// true if the player should have a torchlight
+	protected Array<Trigger> triggers;				// some additionnal triggers (ex the kraken)
 	
 	public GameLevel(String intro, Environment environment, LightColor globalLight, boolean hasPlayerTorchlight, int[][] map) {
 		this.intro = intro;
@@ -63,6 +65,7 @@ public abstract class GameLevel {
 		this.loseConditions = new Array<Condition>();
 		this.loseConditions.add(Condition.PlayerActiveCondition);
 		this.levelReward = DropType.none;
+		this.triggers = new Array<Trigger>();
 	}
 
 	protected void setGridValue(int x, int y, int value) {
@@ -197,5 +200,13 @@ public abstract class GameLevel {
 
 	public Array<Condition> getLoseConditions() {
 		return loseConditions;
+	}
+	
+	public void addTrigger(Trigger trigger) {
+		triggers.add(trigger);
+	}
+	
+	public Array<Trigger> getTriggers() {
+		return triggers;
 	}
 }

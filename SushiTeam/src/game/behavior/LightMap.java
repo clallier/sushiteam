@@ -47,7 +47,6 @@ public class LightMap extends Heatmap{
 		GridCoord pos = getGridCoordFromWorld(actor.getCenterOfHeat(), heatmap);
 		float r = actor.getRange();
 		int range = (int) (r/tilesize);
-		int raycount1 = 0,raycount2 = 0;
 		float angle = actor.getHeatAngle();
 		float a = actor.getHeatOrientation();
 		double theta1 = mod2KPI(a-angle);
@@ -64,7 +63,6 @@ public class LightMap extends Heatmap{
 					double alpha = mod2KPI(t);
 					if((alpha > theta1 && alpha <= mod2KPI(a+2*Math.PI)) || (alpha < theta2 && alpha >= a)){
 						rayCast(pos,new GridCoord(col, line),range);
-						raycount1++;
 					}
 				}
 			}
@@ -179,6 +177,7 @@ public class LightMap extends Heatmap{
 		}
 	}
 
+	/*
 	private boolean checkLos(GridCoord pos, GridCoord tar) {
 		int x0 = pos.col;
 		int y0 = pos.line;
@@ -228,7 +227,7 @@ public class LightMap extends Heatmap{
 		}
 		return true;
 	}
-
+	*/
 
 	public void ApplyHeatOnLine(GridCoord start,GridCoord end){
 

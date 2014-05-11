@@ -30,8 +30,6 @@ public abstract class BaseGun extends Weapon {
 	
 	protected PointLight fireLight;
 	protected int fireTiming;
-	private int lightTimer = 0; 
-
 	@Override
 	public void init(Entity entity, SimulationController simController) {
 		super.init(entity, simController);

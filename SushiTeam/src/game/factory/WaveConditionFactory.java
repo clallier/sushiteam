@@ -1,6 +1,7 @@
 package game.factory;
 
 import engine.trigger.ConditionTrigger;
+import engine.trigger.KrakenDeathCondition;
 import game.constants.Constants.Condition;
 import game.entity.WaveController;
 import game.levels.GameLevel;
@@ -24,6 +25,9 @@ public class WaveConditionFactory {
 		
 		else if (condition == Condition.PlayerActiveCondition)
 			return new PlayerActiveCondition(waves);
+		
+		else if (condition == Condition.KrakenDeathCondition)
+			return new KrakenDeathCondition();
 		
 		// default case
 		else return new WavesCondition(lvl, waves);

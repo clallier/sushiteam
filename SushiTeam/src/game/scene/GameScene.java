@@ -80,8 +80,6 @@ public class GameScene extends Scene {
 	}
 
 	private void initTriggers() {
-		//exit = new MapExit(getSim(),this, new Vector2(getSim().WORLD_W,getSim().WORLD_H/2),Target.ALLY);
-
 		// victory condition
 		ConditionTrigger cdt = WaveConditionFactory.create(mCurrentLevel.getVictoryCondition(), mCurrentLevel, waves);
 		lastTriggers.add(cdt);
@@ -92,6 +90,11 @@ public class GameScene extends Scene {
 			cdt = WaveConditionFactory.create(c, mCurrentLevel, waves);
 			lastTriggers.add(cdt);
 			sim.createTrigger(cdt, 10, 1, -2);
+		}
+		
+		for(Trigger t : mCurrentLevel.getTriggers()) {
+			lastTriggers.add(t);
+			sim.createTrigger(t, 10, 1, -2);
 		}
 	}
 
@@ -140,7 +143,7 @@ public class GameScene extends Scene {
 			}
 
 			getSim().createPlayer(new SushiHero(false,true), new Vector2(
-					10,
+					20,
 					20)
 					,in);
 		}else{
@@ -195,7 +198,7 @@ public class GameScene extends Scene {
 		timer += intensityChangeSpeed*dt;
 		if(srcIntensity != targetIntensity && timer < 1 && timer > 0){
 			intensity = Interpolation.exp10Out.apply(srcIntensity, targetIntensity,timer );
-			System.out.println(intensity);
+			// System.out.println(intensity);
 			getSim().getSimulationRenderer().setGlobalIntensity(intensity);
 		}
 	}
