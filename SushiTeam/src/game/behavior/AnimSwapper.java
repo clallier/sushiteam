@@ -63,7 +63,7 @@ public class AnimSwapper extends Behavior{
 		next();
 	}
 
-	private void switchAnim(String state, int count) {
+	public void switchAnim(String state, int count) {
 		if(this.count > 0)
 			return;
 		

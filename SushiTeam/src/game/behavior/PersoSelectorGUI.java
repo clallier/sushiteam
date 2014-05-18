@@ -63,6 +63,9 @@ public class PersoSelectorGUI extends LayoutBehavior {
 			Drawable up = hero.get("default").east().getTexture(t);
 			heros.get(i).setStyle(new ButtonStyle(up, null, null));
 		}
+		
+		if(t>10000)
+			mSimController.switchScene("Scenario", true);
 	}
 
 }
